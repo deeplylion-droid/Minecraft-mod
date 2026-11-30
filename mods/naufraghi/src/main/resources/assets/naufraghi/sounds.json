@@ -1,0 +1,283 @@
+{
+  "coconut_rustle": {
+    "sounds": [
+      "naufraghi:coconut_rustle"
+    ],
+    "subtitle": "subtitles.naufraghi.coconut_rustle"
+  },
+  "coconut_thud": {
+    "sounds": [
+      "naufraghi:coconut_thud1",
+      "naufraghi:coconut_thud2"
+    ],
+    "subtitle": "subtitles.naufraghi.coconut_thud"
+  },
+  "coconut_crack": {
+    "sounds": [
+      "naufraghi:coconut_crack1",
+      "naufraghi:coconut_crack2",
+      "naufraghi:coconut_crack3"
+    ],
+    "subtitle": "subtitles.naufraghi.coconut_crack"
+  },
+  "coconut_split": {
+    "sounds": [
+      "naufraghi:coconut_split"
+    ],
+    "subtitle": "subtitles.naufraghi.coconut_split"
+  },
+  "salt_spit": {
+    "sounds": [
+      "naufraghi:salt_spit"
+    ],
+    "subtitle": "subtitles.naufraghi.salt_spit"
+  },
+  "dehydration": {
+    "sounds": [
+      "naufraghi:dehydration"
+    ],
+    "subtitle": "subtitles.naufraghi.dehydration"
+  },
+  "pile_hint": {
+    "sounds": [
+      "naufraghi:pile_hint"
+    ],
+    "subtitle": "subtitles.naufraghi.pile_hint"
+  },
+  "pile_assemble": {
+    "sounds": [
+      "naufraghi:pile_assemble"
+    ],
+    "subtitle": "subtitles.naufraghi.pile_assemble"
+  },
+  "pile_done": {
+    "sounds": [
+      "naufraghi:pile_done"
+    ],
+    "subtitle": "subtitles.naufraghi.pile_done"
+  },
+  "filter_bubble": {
+    "sounds": [
+      "naufraghi:filter_bubble"
+    ],
+    "subtitle": "subtitles.naufraghi.filter_bubble"
+  },
+  "filter_drip": {
+    "sounds": [
+      "naufraghi:filter_drip1",
+      "naufraghi:filter_drip2",
+      "naufraghi:filter_drip3"
+    ],
+    "subtitle": "subtitles.naufraghi.filter_drip"
+  },
+  "filter_pour": {
+    "sounds": [
+      "naufraghi:filter_pour"
+    ],
+    "subtitle": "subtitles.naufraghi.filter_pour"
+  },
+  "rain_drip": {
+    "sounds": [
+      "naufraghi:rain_drip"
+    ],
+    "subtitle": "subtitles.naufraghi.rain_drip"
+  },
+  "raft_creak": {
+    "sounds": [
+      "naufraghi:raft_creak1",
+      "naufraghi:raft_creak2",
+      "naufraghi:raft_creak3"
+    ],
+    "subtitle": "subtitles.naufraghi.raft_creak"
+  },
+  "raft_bite": {
+    "sounds": [
+      "naufraghi:raft_bite1",
+      "naufraghi:raft_bite2"
+    ],
+    "subtitle": "subtitles.naufraghi.raft_bite"
+  },
+  "raft_break": {
+    "sounds": [
+      "naufraghi:raft_break"
+    ],
+    "subtitle": "subtitles.naufraghi.raft_break"
+  },
+  "raft_build": {
+    "sounds": [
+      "naufraghi:raft_build"
+    ],
+    "subtitle": "subtitles.naufraghi.raft_build"
+  },
+  "raft_repair": {
+    "sounds": [
+      "naufraghi:raft_repair"
+    ],
+    "subtitle": "subtitles.naufraghi.raft_repair"
+  },
+  "sail_flap": {
+    "sounds": [
+      "naufraghi:sail_flap1",
+      "naufraghi:sail_flap2"
+    ],
+    "subtitle": "subtitles.naufraghi.sail_flap"
+  },
+  "sail_rotate": {
+    "sounds": [
+      "naufraghi:sail_rotate"
+    ],
+    "subtitle": "subtitles.naufraghi.sail_rotate"
+  },
+  "anchor_drop": {
+    "sounds": [
+      "naufraghi:anchor_drop"
+    ],
+    "subtitle": "subtitles.naufraghi.anchor_drop"
+  },
+  "anchor_raise": {
+    "sounds": [
+      "naufraghi:anchor_raise"
+    ],
+    "subtitle": "subtitles.naufraghi.anchor_raise"
+  },
+  "paddle_stroke": {
+    "sounds": [
+      "naufraghi:paddle_stroke1",
+      "naufraghi:paddle_stroke2",
+      "naufraghi:paddle_stroke3"
+    ],
+    "subtitle": "subtitles.naufraghi.paddle_stroke"
+  },
+  "hook_throw": {
+    "sounds": [
+      "naufraghi:hook_throw"
+    ],
+    "subtitle": "subtitles.naufraghi.hook_throw"
+  },
+  "hook_splash": {
+    "sounds": [
+      "naufraghi:hook_splash"
+    ],
+    "subtitle": "subtitles.naufraghi.hook_splash"
+  },
+  "hook_reel": {
+    "sounds": [
+      "naufraghi:hook_reel"
+    ],
+    "subtitle": "subtitles.naufraghi.hook_reel"
+  },
+  "hook_catch": {
+    "sounds": [
+      "naufraghi:hook_catch"
+    ],
+    "subtitle": "subtitles.naufraghi.hook_catch"
+  },
+  "debris_open": {
+    "sounds": [
+      "naufraghi:debris_open"
+    ],
+    "subtitle": "subtitles.naufraghi.debris_open"
+  },
+  "bottle_cork": {
+    "sounds": [
+      "naufraghi:bottle_cork"
+    ],
+    "subtitle": "subtitles.naufraghi.bottle_cork"
+  },
+  "shark_tension": {
+    "sounds": [
+      {
+        "name": "naufraghi:shark_tension",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.shark_tension"
+  },
+  "shark_bite": {
+    "sounds": [
+      "naufraghi:shark_bite1",
+      "naufraghi:shark_bite2"
+    ],
+    "subtitle": "subtitles.naufraghi.shark_bite"
+  },
+  "shark_splash": {
+    "sounds": [
+      "naufraghi:shark_splash"
+    ],
+    "subtitle": "subtitles.naufraghi.shark_splash"
+  },
+  "shark_hurt": {
+    "sounds": [
+      "naufraghi:shark_hurt1",
+      "naufraghi:shark_hurt2"
+    ],
+    "subtitle": "subtitles.naufraghi.shark_hurt"
+  },
+  "shark_death": {
+    "sounds": [
+      "naufraghi:shark_death"
+    ],
+    "subtitle": "subtitles.naufraghi.shark_death"
+  },
+  "shark_breach": {
+    "sounds": [
+      "naufraghi:shark_breach"
+    ],
+    "subtitle": "subtitles.naufraghi.shark_breach"
+  },
+  "crab_click": {
+    "sounds": [
+      "naufraghi:crab_click1",
+      "naufraghi:crab_click2",
+      "naufraghi:crab_click3"
+    ],
+    "subtitle": "subtitles.naufraghi.crab_click"
+  },
+  "crab_hurt": {
+    "sounds": [
+      "naufraghi:crab_hurt"
+    ],
+    "subtitle": "subtitles.naufraghi.crab_hurt"
+  },
+  "crab_death": {
+    "sounds": [
+      "naufraghi:crab_death"
+    ],
+    "subtitle": "subtitles.naufraghi.crab_death"
+  },
+  "seagull_cry": {
+    "sounds": [
+      "naufraghi:seagull_cry1",
+      "naufraghi:seagull_cry2",
+      "naufraghi:seagull_cry3"
+    ],
+    "subtitle": "subtitles.naufraghi.seagull_cry"
+  },
+  "seagull_hurt": {
+    "sounds": [
+      "naufraghi:seagull_hurt"
+    ],
+    "subtitle": "subtitles.naufraghi.seagull_hurt"
+  },
+  "seagull_flap": {
+    "sounds": [
+      "naufraghi:seagull_flap"
+    ],
+    "subtitle": "subtitles.naufraghi.seagull_flap"
+  },
+  "day_start": {
+    "sounds": [
+      {
+        "name": "naufraghi:day_start",
+        "stream": false
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.day_start"
+  },
+  "waves": {
+    "sounds": [
+      "naufraghi:waves"
+    ],
+    "subtitle": "subtitles.naufraghi.waves"
+  }
+}

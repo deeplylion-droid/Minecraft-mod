@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "naufraghi:seashell"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "naufraghi:blocks/seashell"
+}

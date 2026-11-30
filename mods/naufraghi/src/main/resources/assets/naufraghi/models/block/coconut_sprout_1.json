@@ -1,0 +1,288 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "nut": "naufraghi:block/coconut_ripe",
+    "particle": "naufraghi:block/coconut_ripe",
+    "sprout": "naufraghi:block/coconut_sprout"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            10,
+            11,
+            16
+          ],
+          "texture": "#nut"
+        },
+        "east": {
+          "uv": [
+            5,
+            10,
+            11,
+            16
+          ],
+          "texture": "#nut"
+        },
+        "south": {
+          "uv": [
+            5,
+            10,
+            11,
+            16
+          ],
+          "texture": "#nut"
+        },
+        "west": {
+          "uv": [
+            5,
+            10,
+            11,
+            16
+          ],
+          "texture": "#nut"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#nut"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#nut"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        1,
+        4.5
+      ],
+      "to": [
+        11.5,
+        5,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            11,
+            11.5,
+            15
+          ],
+          "texture": "#nut"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            11,
+            11.5,
+            15
+          ],
+          "texture": "#nut"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            11,
+            11.5,
+            15
+          ],
+          "texture": "#nut"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            11,
+            11.5,
+            15
+          ],
+          "texture": "#nut"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#nut"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#nut"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        6,
+        6
+      ],
+      "to": [
+        10,
+        6.75,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            9.25,
+            10,
+            10
+          ],
+          "texture": "#nut"
+        },
+        "east": {
+          "uv": [
+            6,
+            9.25,
+            10,
+            10
+          ],
+          "texture": "#nut"
+        },
+        "south": {
+          "uv": [
+            6,
+            9.25,
+            10,
+            10
+          ],
+          "texture": "#nut"
+        },
+        "west": {
+          "uv": [
+            6,
+            9.25,
+            10,
+            10
+          ],
+          "texture": "#nut"
+        },
+        "up": {
+          "uv": [
+            12,
+            12,
+            16,
+            16
+          ],
+          "texture": "#nut"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        6.75,
+        5.5
+      ],
+      "to": [
+        8,
+        9.75,
+        10.5
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            5,
+            10.0,
+            11,
+            16
+          ],
+          "texture": "#sprout"
+        },
+        "west": {
+          "uv": [
+            5,
+            10.0,
+            11,
+            16
+          ],
+          "texture": "#sprout"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        5.5,
+        6.75,
+        8
+      ],
+      "to": [
+        10.5,
+        9.75,
+        8
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            10.0,
+            11,
+            16
+          ],
+          "texture": "#sprout"
+        },
+        "south": {
+          "uv": [
+            5,
+            10.0,
+            11,
+            16
+          ],
+          "texture": "#sprout"
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 22.5
+      }
+    }
+  ]
+}

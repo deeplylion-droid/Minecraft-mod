@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "naufraghi:palm_log",
+    "naufraghi:palm_wood",
+    "naufraghi:stripped_palm_log",
+    "naufraghi:stripped_palm_wood"
+  ]
+}

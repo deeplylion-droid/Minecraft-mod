@@ -508,3 +508,78 @@ Calderone gigante  _ verruca del Nether _ / lingotto di ferro, calderone, lingot
 | `/punizione allunga <vittima>` | allungato come dai cavalli, per un minuto |
 
 - Messaggi di morte per ogni macchinario, con il nome del boia: *Luigi ha perso la testa per colpa di Mario*, *Luigi è stato cotto nel toro di bronzo da Mario*, *Luigi è stato dato in pasto ai ratti da Mario*...
+
+### Naufraghi (`mods/naufraghi/`)
+
+![Lo squalo bianco attacca la zattera, la pinna sull'acqua, il naufrago vestito di stracci, le costruzioni a mucchio](docs/naufraghi-preview.png)
+
+Sopravvivenza su un'isola deserta, ispirata a Raft, per **Fabric 26.3** (con Fabric API). Jar: `naufraghi-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori. È pensata per giocare **senza altre mod**: c'è tutto quello che serve.
+
+**Il mondo**: crea il mondo con il tipo **Isole Deserte** (Altre opzioni del mondo → Tipo di mondo; su un server metti `level-type=naufraghi\:isole` nel `server.properties` prima di creare il mondo). È un oceano senza fine con isolette basse di sabbia, palmeti, spiagge con conchiglie, sassi, erba e legni portati dal mare; fra un'isola e l'altra il mare è profondo e scuro. Arrivando si riceve il **Diario del naufrago** e appare **Giorno 1**; a ogni alba **Giorno 2, 3...** sullo schermo di tutti.
+
+**Niente banco da lavoro: si costruisce a mucchio.** Butta a terra i pezzi uno sopra l'altro (con **Q**): quando il mucchio è giusto e nessuno aggiunge niente per due secondi, i pezzi si alzano, girano e **si montano da soli** in un oggetto o in una struttura 3D. Guardando un mucchio, sopra la barra appare **cosa sta diventando e cosa manca** (o cosa c'è di troppo). Alcune cose si costruiscono **solo in mare** (la zattera) o **solo a terra**. I pezzi buttati in un mucchio non si raccolgono passandoci sopra: **accovacciati** vicino al mucchio per riprenderli. Tutte le ricette sono nel **Diario** (tasto destro).
+
+| Cosa | Pezzi da buttare insieme |
+|---|---|
+| Pietra affilata | 2 sassi |
+| Corda | 3 fibre vegetali |
+| Coltello di pietra | pietra affilata + bastone + fibra vegetale |
+| Ascia primitiva | 2 pietre affilate + bastone + corda |
+| Lancia | pietra affilata + 2 bastoni + corda |
+| Martello | sasso (o pietrisco) + bastone + corda |
+| Rampino | 3 bastoni + 2 corde |
+| Pagaia | asse di palma + 2 bastoni |
+| Pesce salato | merluzzo (o salmone) + 2 sale |
+| Tronchi legati | 2 tronchi di palma (o legni portati dal mare) + corda |
+| Pavimento di assi (×2) | 4 assi di palma + corda |
+| **Zattera** (in mare) | 4 tronchi legati |
+| Vela | tronco di palma + 4 stracci + 2 corde |
+| Ancora | 3 pietrisco + 2 corde |
+| Cassa della zattera | 6 assi + corda |
+| **Filtro d'acqua** (a terra) | 4 bastoni + guscio di cocco + 2 sabbia + 2 foglie di palma |
+| Raccoglitore di pioggia (a terra) | 4 foglie di palma + 2 bastoni + corda |
+| Falò (a terra) | 3 bastoni + 2 sassi + fibra vegetale |
+| Griglia | 3 sassi (o pietrisco) + 2 assi + corda |
+| Nassa | 6 bastoni + 2 corde |
+| Cappello di paglia | 6 foglie di palma + fibra vegetale |
+| Camicia da naufrago | 4 stracci + corda |
+| Pantaloni strappati | 3 stracci + corda |
+| Sandali di fibra | 4 fibre vegetali + 2 foglie di palma |
+| Diario del naufrago | 4 foglie di palma + corda |
+
+**La sete**: sopra la barra della fame ci sono le **gocce della sete** (20 punti; da piena a vuota circa un quarto d'ora di gioco, di più se corri, nuoti, stai al sole o vicino al fuoco; di notte meno). Con poca sete **non si corre**, con pochissima si è lenti e deboli, a zero si perde vita (in difficile si muore, come per la fame). **L'acqua del mare fa peggio** (una bottiglia riempita in mare è *acqua di mare*: toglie sete e fa venire la nausea). L'acqua dolce viene dal **filtro** (bolle l'acqua di mare sul fuoco e la fa gocciolare dolce, lasciando ogni tanto del **sale**), dal **raccoglitore di pioggia**, dai **cocchi** e dal latte. Il **cappello di paglia** ripara dal sole, camicia e pantaloni un po'.
+
+**Le palme e i cocchi**: le palme sono alte e curve verso il mare, con i cocchi appesi che maturano (verdi, gialli, marroni). **Tasto destro a mano vuota sul tronco: la palma si scuote** e cadono i cocchi maturi (**fanno male in testa**). Il cocco si **spacca colpendolo** (2-4 colpi, prima si crepa): mezzo cocco con l'**acqua da bere**, poi la **polpa** da mangiare e il **guscio** che serve da ciotola (si riempie d'acqua). Un cocco a terra sulla sabbia **germoglia e diventa una palma**. L'erba della spiaggia dà le **fibre vegetali**, le foglie di palma le **foglie** (si staccano rompendole).
+
+**La zattera** (si fa in mare): 4 tronchi legati buttati in acqua diventano una **zattera 2×2 di tronchi**, in 3D, su cui si cammina. **Si allarga** guardando l'acqua accanto con altri tronchi legati in mano (fino a 15×15); il **pavimento di assi** sopra un tronco lo rinforza (resiste il doppio); il **martello** la ripara (consuma un'asse di palma dall'inventario), accovacciato smonta un pezzo. **Va alla deriva con la corrente** e porta con sé chi ci sta sopra, gli oggetti e le strutture. Sopra ci vanno la **vela** (tasto destro la alza o la ammaina, accovacciato la gira dove guardi: spinge col vento, la bandierina dice da dove soffia), l'**ancora** (la ferma), la **pagaia** (spinge dove guardi), la cassa, la griglia, la nassa.
+
+**Il mare porta cose**: la corrente porta **foglie, assi, corde, stracci, cocchi, tronchi, barili e casse** (barili e casse con dentro attrezzi, semi, corde, ferro, bottiglie...) e ogni tanto un **messaggio in bottiglia** (tasto destro: lo stappi e trovi il **biglietto di un altro naufrago**, 12 diversi, con consigli e storie). Si prendono a nuoto o col **rampino**: tieni premuto per lanciarlo lontano (fino a 26 blocchi, con la corda), usalo di nuovo per **riavvolgerlo** con tutto quello che ha agganciato.
+
+| Struttura | Come si usa |
+|---|---|
+| **Filtro dell'acqua** | tasto destro con **acqua di mare** (bottiglie o secchio) e con **legna** (bastoni, assi, tronchi, carbone...): l'acqua bolle nel guscio, il vapore sale nelle foglie e gocciola dolce nella tazza. Tasto destro con una **bottiglia vuota o un guscio**: acqua dolce. A mano vuota: quanta acqua c'è |
+| **Raccoglitore di pioggia** | si riempie **quando piove** (e un po' con la **rugiada dell'alba**); si svuota con bottiglie, gusci o un secchio |
+| **Griglia** | sopra una buca di pietre col fuoco, **anche sulla zattera** (dove il falò non si può mettere): legna nel fuoco, **cibo crudo sulla griglia** (4 pezzi), dopo un po' è cotto. Se lo lasci troppo **si brucia** |
+| **Nassa** | in **acqua** o **sulla zattera**: col tempo ci entrano **pesci** (merluzzi, salmoni, pesci tropicali, palla, a volte un granchio), fino a 4. Con un'**esca** (pesce, semi, carne, polpa di cocco) arrivano il doppio più in fretta |
+| **Cassa** | 27 posti, il coperchio si apre quando ci guardi dentro |
+| Vela, ancora | vedi la zattera |
+
+Per riprendere una struttura: **accovacciati e colpiscila due volte**.
+
+**Lo squalo** (squalo bianco, **6,5 blocchi**, in 3D: dorso grigio e pancia bianca, cicatrici, la **pinna dorsale con un morso**, un **arpione arrugginito** piantato nella schiena, file di denti): **c'è sempre uno squalo** intorno a chi va per mare. Gira con la **pinna fuori dall'acqua** (la vedi all'orizzonte, con la scia), poi **punta chi nuota**: gli gira intorno sempre più stretto (suona una musica di tensione), si lancia e **morde** (3,5 cuori; lo schermo diventa rosso e trema). Se nessuno nuota, prima o poi **morde la zattera**: la afferra e la strattona (la zattera trema, chi è sopra lo sente) finché **stacca un pezzo**. **Colpiscilo con la lancia** (arriva a 4,5 blocchi): con due colpi lascia la presa e **scappa** per un po'. Ha 30 cuori; ucciso lascia **carne di squalo** e **denti**, e dopo **3 minuti** ne arriva un altro. Le spiagge sono al sicuro: nell'acqua bassa non entra.
+
+**Gli animali della spiaggia**: **granchi** rossi (camminano di lato schioccando le chele; se li colpisci ti inseguono a chele alzate e pizzicano; lasciano carne di granchio e conchiglie) e **gabbiani** (volano in cerchio gridando, planano, si posano sulla sabbia e sulla zattera e scappano quando ti avvicini; lasciano piume).
+
+**Vestiti da naufrago**, tutti **in 3D** sul personaggio: **cappello di paglia** a tesa larga con la fascia rossa (meno sete al sole), **camicia a righe strappata** con i buchi da cui si vede la pelle e l'orlo a brandelli che sbatte camminando, **pantaloni stracciati** sotto il ginocchio con una toppa e la **cintura di corda**, **sandali di fibra** (più veloci sulla sabbia).
+
+**Cibo**: polpa di cocco, mezzo cocco (si beve), granchio e squalo (crudi o cotti: forno, affumicatore, falò, griglia), pesce salato (sazia tanto ma mette sete).
+
+Comandi (operatori): `/naufraghi spiaggia` (ti porta sulla spiaggia aperta più vicina), `/naufraghi palma` (vicino alla palma più vicina), `/naufraghi zattera [lato]` (una zattera davanti a te), `/naufraghi squalo` (uno squalo 20 blocchi davanti a te), `/naufraghi squalo zattera` (manda lo squalo a mordere la zattera adesso), `/naufraghi squalo foto` (uno squalo fermo con la bocca aperta, per le foto). Regole: `/gamerule naufraghi:sharks false` (niente squali), `naufraghi:thirst false` (niente sete), `naufraghi:debris false` (niente relitti).
+
+| Numeri | |
+|---|---|
+| Squalo | 30 cuori, morso 3,5 cuori, scappa dopo ~9 danni, torna dopo 3 minuti |
+| Morso alla zattera | ogni secondo, un tronco regge ~13 morsi, un tronco con le assi ~25 |
+| Sete | 20 gocce, una ogni ~45 s (×2,2 correndo, ×1,5 al sole, ×4 in fiamme) |
+| Lancia | 6 di danno, portata 4,5 blocchi |
+| Zattera | da 2×2 fino a 15×15, va alla deriva con la corrente |

@@ -1,0 +1,205 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "nut": "naufraghi:block/coconut_cracked_1",
+    "particle": "naufraghi:block/coconut_cracked_1"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        6,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            10,
+            11,
+            16
+          ],
+          "texture": "#nut"
+        },
+        "east": {
+          "uv": [
+            5,
+            10,
+            11,
+            16
+          ],
+          "texture": "#nut"
+        },
+        "south": {
+          "uv": [
+            5,
+            10,
+            11,
+            16
+          ],
+          "texture": "#nut"
+        },
+        "west": {
+          "uv": [
+            5,
+            10,
+            11,
+            16
+          ],
+          "texture": "#nut"
+        },
+        "up": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#nut"
+        },
+        "down": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#nut"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        1,
+        4.5
+      ],
+      "to": [
+        11.5,
+        5,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            11,
+            11.5,
+            15
+          ],
+          "texture": "#nut"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            11,
+            11.5,
+            15
+          ],
+          "texture": "#nut"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            11,
+            11.5,
+            15
+          ],
+          "texture": "#nut"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            11,
+            11.5,
+            15
+          ],
+          "texture": "#nut"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#nut"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#nut"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        6,
+        6
+      ],
+      "to": [
+        10,
+        6.75,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            9.25,
+            10,
+            10
+          ],
+          "texture": "#nut"
+        },
+        "east": {
+          "uv": [
+            6,
+            9.25,
+            10,
+            10
+          ],
+          "texture": "#nut"
+        },
+        "south": {
+          "uv": [
+            6,
+            9.25,
+            10,
+            10
+          ],
+          "texture": "#nut"
+        },
+        "west": {
+          "uv": [
+            6,
+            9.25,
+            10,
+            10
+          ],
+          "texture": "#nut"
+        },
+        "up": {
+          "uv": [
+            12,
+            12,
+            16,
+            16
+          ],
+          "texture": "#nut"
+        }
+      }
+    }
+  ]
+}

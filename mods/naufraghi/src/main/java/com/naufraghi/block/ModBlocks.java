@@ -1,0 +1,125 @@
+package com.naufraghi.block;
+
+import com.naufraghi.Naufraghi;
+import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Function;
+
+public final class ModBlocks {
+    private ModBlocks() {
+    }
+
+    /** Blocks that have an item of their own, in creative-tab order. */
+    public static final List<Item> BLOCK_ITEMS = new ArrayList<>();
+
+    // ------------------------------------------------------------------ coconut palm wood
+    public static final Block PALM_LOG = block("palm_log", RotatedPillarBlock::new,
+            Blocks.logProperties(MapColor.TERRACOTTA_WHITE, MapColor.COLOR_BROWN, SoundType.WOOD), true);
+    public static final Block PALM_WOOD = block("palm_wood", RotatedPillarBlock::new,
+            Blocks.logProperties(MapColor.COLOR_BROWN, MapColor.COLOR_BROWN, SoundType.WOOD), true);
+    public static final Block STRIPPED_PALM_LOG = block("stripped_palm_log", RotatedPillarBlock::new,
+            Blocks.logProperties(MapColor.TERRACOTTA_WHITE, MapColor.TERRACOTTA_WHITE, SoundType.WOOD), true);
+    public static final Block STRIPPED_PALM_WOOD = block("stripped_palm_wood", RotatedPillarBlock::new,
+            Blocks.logProperties(MapColor.TERRACOTTA_WHITE, MapColor.TERRACOTTA_WHITE, SoundType.WOOD), true);
+    public static final Block PALM_PLANKS = block("palm_planks", Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F)
+                    .sound(SoundType.WOOD).ignitedByLava(), true);
+    public static final Block PALM_STAIRS = block("palm_stairs", p -> new StairBlock(PALM_PLANKS.defaultBlockState(), p),
+            BlockBehaviour.Properties.ofLegacyCopy(PALM_PLANKS), true);
+    public static final Block PALM_SLAB = block("palm_slab", SlabBlock::new, BlockBehaviour.Properties.ofLegacyCopy(PALM_PLANKS), true);
+    public static final Block PALM_FENCE = block("palm_fence", FenceBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASS).strength(2.0F, 3.0F)
+                    .ignitedByLava().sound(SoundType.WOOD), true);
+    public static final Block PALM_FENCE_GATE = block("palm_fence_gate", p -> new FenceGateBlock(WoodType.JUNGLE, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).forceSolidOn().instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F, 3.0F).ignitedByLava(), true);
+    public static final Block PALM_DOOR = block("palm_door", p -> new DoorBlock(BlockSetType.JUNGLE, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion()
+                    .ignitedByLava().pushReaction(PushReaction.POPPED), true);
+    public static final Block PALM_TRAPDOOR = block("palm_trapdoor", p -> new TrapDoorBlock(BlockSetType.JUNGLE, p),
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BASS).strength(3.0F).noOcclusion()
+                    .isValidSpawn(Blocks::never).ignitedByLava(), true);
+    public static final Block PALM_LEAVES = block("palm_leaves", PalmLeavesBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion()
+                    .isValidSpawn(Blocks::never).isSuffocating(Blocks::never).ignitedByLava()
+                    .pushReaction(PushReaction.POPPED).isRedstoneConductor(Blocks::never), true);
+
+    // ------------------------------------------------------------------ coconuts
+    public static final Block HANGING_COCONUT = block("hanging_coconut", HangingCoconutBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.6F).sound(SoundType.WOOD).noOcclusion().randomTicks()
+                    .pushReaction(PushReaction.POPPED), false);
+    /** The coconut item places this: a whole coconut on the ground. */
+    public static final Block COCONUT = block("coconut", CoconutBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(0.4F).sound(SoundType.WOOD).noOcclusion().randomTicks()
+                    .pushReaction(PushReaction.POPPED), true);
+
+    // ------------------------------------------------------------------ beach
+    public static final Block BEACH_GRASS = block("beach_grass", BeachGrassBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).replaceable().noCollision().instabreak().sound(SoundType.GRASS)
+                    .offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.POPPED), true);
+    public static final Block SEASHELL = block("seashell", BeachDecorationBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instabreak().sound(SoundType.CORAL_BLOCK).noOcclusion()
+                    .pushReaction(PushReaction.POPPED), true);
+    public static final Block PEBBLES = block("pebble", BeachDecorationBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instabreak().sound(SoundType.STONE).noOcclusion()
+                    .pushReaction(PushReaction.POPPED), true);
+    public static final Block DRIFTWOOD = block("driftwood", RotatedPillarBlock::new,
+            Blocks.logProperties(MapColor.TERRACOTTA_LIGHT_GRAY, MapColor.TERRACOTTA_LIGHT_GRAY, SoundType.WOOD), true);
+    public static final Block THATCH = block("thatch", Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).instrument(NoteBlockInstrument.BANJO).strength(0.5F).sound(SoundType.GRASS)
+                    .ignitedByLava(), true);
+    public static final Block THATCH_STAIRS = block("thatch_stairs", p -> new StairBlock(THATCH.defaultBlockState(), p),
+            BlockBehaviour.Properties.ofLegacyCopy(THATCH), true);
+    public static final Block THATCH_SLAB = block("thatch_slab", SlabBlock::new, BlockBehaviour.Properties.ofLegacyCopy(THATCH), true);
+
+    private static Block block(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties, boolean item) {
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Naufraghi.id(name));
+        Block block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));
+        if (item) {
+            ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Naufraghi.id(name));
+            Item it = Registry.register(BuiltInRegistries.ITEM, itemKey,
+                    new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix()));
+            BLOCK_ITEMS.add(it);
+        }
+        return block;
+    }
+
+    public static void init() {
+        FlammableBlockRegistry f = FlammableBlockRegistry.getDefaultInstance();
+        for (Block b : new Block[]{PALM_LOG, PALM_WOOD, STRIPPED_PALM_LOG, STRIPPED_PALM_WOOD, DRIFTWOOD}) {
+            f.add(b, 5, 5);
+        }
+        for (Block b : new Block[]{PALM_PLANKS, PALM_STAIRS, PALM_SLAB, PALM_FENCE, PALM_FENCE_GATE}) {
+            f.add(b, 5, 20);
+        }
+        f.add(PALM_LEAVES, 30, 60);
+        f.add(BEACH_GRASS, 60, 100);
+        for (Block b : new Block[]{THATCH, THATCH_STAIRS, THATCH_SLAB}) {
+            f.add(b, 60, 20);
+        }
+    }
+}

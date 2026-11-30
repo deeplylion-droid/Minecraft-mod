@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "cracks=0,sprout=0": {
+      "model": "naufraghi:block/coconut"
+    },
+    "cracks=0,sprout=1": {
+      "model": "naufraghi:block/coconut_sprout_1"
+    },
+    "cracks=0,sprout=2": {
+      "model": "naufraghi:block/coconut_sprout_2"
+    },
+    "cracks=0,sprout=3": {
+      "model": "naufraghi:block/coconut_sprout_3"
+    },
+    "cracks=1,sprout=0": {
+      "model": "naufraghi:block/coconut_cracked_1"
+    },
+    "cracks=1,sprout=1": {
+      "model": "naufraghi:block/coconut_cracked_1"
+    },
+    "cracks=1,sprout=2": {
+      "model": "naufraghi:block/coconut_cracked_1"
+    },
+    "cracks=1,sprout=3": {
+      "model": "naufraghi:block/coconut_cracked_1"
+    },
+    "cracks=2,sprout=0": {
+      "model": "naufraghi:block/coconut_cracked_2"
+    },
+    "cracks=2,sprout=1": {
+      "model": "naufraghi:block/coconut_cracked_2"
+    },
+    "cracks=2,sprout=2": {
+      "model": "naufraghi:block/coconut_cracked_2"
+    },
+    "cracks=2,sprout=3": {
+      "model": "naufraghi:block/coconut_cracked_2"
+    },
+    "cracks=3,sprout=0": {
+      "model": "naufraghi:block/coconut_cracked_3"
+    },
+    "cracks=3,sprout=1": {
+      "model": "naufraghi:block/coconut_cracked_3"
+    },
+    "cracks=3,sprout=2": {
+      "model": "naufraghi:block/coconut_cracked_3"
+    },
+    "cracks=3,sprout=3": {
+      "model": "naufraghi:block/coconut_cracked_3"
+    }
+  }
+}

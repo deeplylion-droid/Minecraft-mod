@@ -1,0 +1,6 @@
+{
+  "layers": {
+    "humanoid": [{"texture": "naufraghi:castaway"}],
+    "humanoid_leggings": [{"texture": "naufraghi:castaway"}]
+  }
+}

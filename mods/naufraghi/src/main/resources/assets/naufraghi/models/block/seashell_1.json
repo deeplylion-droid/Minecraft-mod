@@ -1,0 +1,178 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "s": "naufraghi:block/seashell",
+    "particle": "naufraghi:block/seashell"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        0,
+        6
+      ],
+      "to": [
+        10,
+        3,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9,
+            3,
+            14,
+            6
+          ],
+          "texture": "#s"
+        },
+        "east": {
+          "uv": [
+            10,
+            3,
+            14,
+            6
+          ],
+          "texture": "#s"
+        },
+        "south": {
+          "uv": [
+            9,
+            3,
+            14,
+            6
+          ],
+          "texture": "#s"
+        },
+        "west": {
+          "uv": [
+            10,
+            3,
+            14,
+            6
+          ],
+          "texture": "#s"
+        },
+        "up": {
+          "uv": [
+            9,
+            1,
+            14,
+            5
+          ],
+          "texture": "#s"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        0.5,
+        7
+      ],
+      "to": [
+        12,
+        2,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            13,
+            4,
+            15,
+            6
+          ],
+          "texture": "#s"
+        },
+        "east": {
+          "uv": [
+            13,
+            4,
+            15,
+            6
+          ],
+          "texture": "#s"
+        },
+        "south": {
+          "uv": [
+            13,
+            4,
+            15,
+            6
+          ],
+          "texture": "#s"
+        },
+        "up": {
+          "uv": [
+            13,
+            2,
+            15,
+            4
+          ],
+          "texture": "#s"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        3,
+        7
+      ],
+      "to": [
+        9,
+        3.75,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            1,
+            13,
+            2
+          ],
+          "texture": "#s"
+        },
+        "east": {
+          "uv": [
+            10,
+            1,
+            12,
+            2
+          ],
+          "texture": "#s"
+        },
+        "south": {
+          "uv": [
+            10,
+            1,
+            13,
+            2
+          ],
+          "texture": "#s"
+        },
+        "west": {
+          "uv": [
+            10,
+            1,
+            12,
+            2
+          ],
+          "texture": "#s"
+        },
+        "up": {
+          "uv": [
+            10,
+            1,
+            13,
+            3
+          ],
+          "texture": "#s"
+        }
+      }
+    }
+  ]
+}

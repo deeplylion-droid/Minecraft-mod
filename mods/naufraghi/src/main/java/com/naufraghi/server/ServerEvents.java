@@ -1,0 +1,52 @@
+package com.naufraghi.server;
+
+import com.naufraghi.Naufraghi;
+import com.naufraghi.survival.ThirstLogic;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+
+/** Hooks the server-side systems to the game's events. */
+public final class ServerEvents {
+    private ServerEvents() {
+    }
+
+    public static void init() {
+        com.naufraghi.survival.IslandInteractions.init();
+        ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> ThirstLogic.forget(handler.player));
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> ThirstLogic.forget(newPlayer));
+    }
+
+    private static void tick(MinecraftServer server) {
+        try {
+            Days.tick(server);
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                ThirstLogic.tick(p);
+                com.naufraghi.survival.Clothes.tick(p);
+            }
+            for (net.minecraft.server.level.ServerLevel level : server.getAllLevels()) {
+                com.naufraghi.raft.Sea sea = com.naufraghi.raft.Sea.get(level);
+                sea.tick(level);
+                com.naufraghi.pile.PileCrafting.tick(level);
+                if (level.getGameRules().get(ModRules.DEBRIS)) {
+                    com.naufraghi.raft.DebrisSpawner.tick(level);
+                }
+                com.naufraghi.raft.SharkSpawner.tick(level);
+                com.naufraghi.raft.CritterSpawner.tick(level);
+                if (level.getGameTime() % 40 == 0) {
+                    com.naufraghi.net.Net.SeaState st = new com.naufraghi.net.Net.SeaState(sea.windAngle(), sea.windStrength(), sea.currentAngle());
+                    for (ServerPlayer p : level.players()) {
+                        if (net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(p, com.naufraghi.net.Net.SeaState.TYPE)) {
+                            net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(p, st);
+                        }
+                    }
+                }
+            }
+        } catch (RuntimeException e) {
+            Naufraghi.LOGGER.error("Naufraghi server tick", e);
+        }
+    }
+}

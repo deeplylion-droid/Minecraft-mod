@@ -1,0 +1,256 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "nut": "naufraghi:block/coconut_yellow",
+    "stalk": "naufraghi:block/coconut_green",
+    "particle": "naufraghi:block/coconut_yellow"
+  },
+  "elements": [
+    {
+      "from": [
+        5.0,
+        3.5,
+        1.0
+      ],
+      "to": [
+        11.0,
+        9.5,
+        7.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.0,
+            6.5,
+            11.0,
+            12.5
+          ],
+          "texture": "#nut"
+        },
+        "east": {
+          "uv": [
+            1.0,
+            6.5,
+            7.0,
+            12.5
+          ],
+          "texture": "#nut"
+        },
+        "south": {
+          "uv": [
+            5.0,
+            6.5,
+            11.0,
+            12.5
+          ],
+          "texture": "#nut"
+        },
+        "west": {
+          "uv": [
+            1.0,
+            6.5,
+            7.0,
+            12.5
+          ],
+          "texture": "#nut"
+        },
+        "up": {
+          "uv": [
+            5.0,
+            1.0,
+            11.0,
+            7.0
+          ],
+          "texture": "#nut"
+        },
+        "down": {
+          "uv": [
+            5.0,
+            1.0,
+            11.0,
+            7.0
+          ],
+          "texture": "#nut"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        4.5,
+        0.5
+      ],
+      "to": [
+        11.5,
+        8.5,
+        7.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            7.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#nut"
+        },
+        "east": {
+          "uv": [
+            0.5,
+            7.5,
+            7.5,
+            11.5
+          ],
+          "texture": "#nut"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            7.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#nut"
+        },
+        "west": {
+          "uv": [
+            0.5,
+            7.5,
+            7.5,
+            11.5
+          ],
+          "texture": "#nut"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            0.5,
+            11.5,
+            7.5
+          ],
+          "texture": "#nut"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            0.5,
+            11.5,
+            7.5
+          ],
+          "texture": "#nut"
+        }
+      }
+    },
+    {
+      "from": [
+        6.0,
+        9.5,
+        2.0
+      ],
+      "to": [
+        10.0,
+        10.25,
+        6.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.0,
+            5.75,
+            10.0,
+            6.5
+          ],
+          "texture": "#nut"
+        },
+        "east": {
+          "uv": [
+            2.0,
+            5.75,
+            6.0,
+            6.5
+          ],
+          "texture": "#nut"
+        },
+        "south": {
+          "uv": [
+            6.0,
+            5.75,
+            10.0,
+            6.5
+          ],
+          "texture": "#nut"
+        },
+        "west": {
+          "uv": [
+            2.0,
+            5.75,
+            6.0,
+            6.5
+          ],
+          "texture": "#nut"
+        },
+        "up": {
+          "uv": [
+            6.0,
+            2.0,
+            10.0,
+            6.0
+          ],
+          "texture": "#nut"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        10.25,
+        1.5
+      ],
+      "to": [
+        8.5,
+        16,
+        2.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            5.75
+          ],
+          "texture": "#stalk"
+        },
+        "east": {
+          "uv": [
+            1.5,
+            0,
+            2.5,
+            5.75
+          ],
+          "texture": "#stalk"
+        },
+        "south": {
+          "uv": [
+            7.5,
+            0,
+            8.5,
+            5.75
+          ],
+          "texture": "#stalk"
+        },
+        "west": {
+          "uv": [
+            1.5,
+            0,
+            2.5,
+            5.75
+          ],
+          "texture": "#stalk"
+        }
+      }
+    }
+  ]
+}

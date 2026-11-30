@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "ingredient": "naufraghi:raw_shark",
+  "result": {
+    "id": "naufraghi:cooked_shark"
+  }
+}

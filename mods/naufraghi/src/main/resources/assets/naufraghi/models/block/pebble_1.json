@@ -1,0 +1,128 @@
+{
+  "parent": "minecraft:block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "p": "naufraghi:block/pebble",
+    "particle": "naufraghi:block/pebble"
+  },
+  "elements": [
+    {
+      "from": [
+        4,
+        0,
+        5
+      ],
+      "to": [
+        9,
+        2.5,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            5,
+            5,
+            7.5
+          ],
+          "texture": "#p"
+        },
+        "east": {
+          "uv": [
+            0,
+            5,
+            4,
+            7.5
+          ],
+          "texture": "#p"
+        },
+        "south": {
+          "uv": [
+            0,
+            5,
+            5,
+            7.5
+          ],
+          "texture": "#p"
+        },
+        "west": {
+          "uv": [
+            0,
+            5,
+            4,
+            7.5
+          ],
+          "texture": "#p"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            5,
+            4
+          ],
+          "texture": "#p"
+        }
+      }
+    },
+    {
+      "from": [
+        10,
+        0,
+        9
+      ],
+      "to": [
+        13,
+        1.5,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8,
+            13,
+            11,
+            14.5
+          ],
+          "texture": "#p"
+        },
+        "east": {
+          "uv": [
+            8,
+            13,
+            11,
+            14.5
+          ],
+          "texture": "#p"
+        },
+        "south": {
+          "uv": [
+            8,
+            13,
+            11,
+            14.5
+          ],
+          "texture": "#p"
+        },
+        "west": {
+          "uv": [
+            8,
+            13,
+            11,
+            14.5
+          ],
+          "texture": "#p"
+        },
+        "up": {
+          "uv": [
+            8,
+            8,
+            11,
+            11
+          ],
+          "texture": "#p"
+        }
+      }
+    }
+  ]
+}

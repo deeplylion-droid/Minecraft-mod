@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "naufraghi:block/thatch_slab"
+    },
+    "type=double": {
+      "model": "naufraghi:block/thatch"
+    },
+    "type=top": {
+      "model": "naufraghi:block/thatch_slab_top"
+    }
+  }
+}

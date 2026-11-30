@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_right",
+  "textures": {
+    "bottom": "naufraghi:block/palm_door_bottom",
+    "top": "naufraghi:block/palm_door_top"
+  }
+}

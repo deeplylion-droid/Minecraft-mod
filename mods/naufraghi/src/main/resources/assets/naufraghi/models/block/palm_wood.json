@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "naufraghi:block/palm_log",
+    "side": "naufraghi:block/palm_log"
+  }
+}

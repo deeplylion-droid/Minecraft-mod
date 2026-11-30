@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "naufraghi:block/palm_planks",
+    "side": "naufraghi:block/palm_planks",
+    "top": "naufraghi:block/palm_planks"
+  }
+}

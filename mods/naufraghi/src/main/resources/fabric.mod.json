@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "naufraghi",
+  "version": "${version}",
+  "name": "Naufraghi",
+  "description": "Survival on a desert island, inspired by Raft: a world of endless ocean and small islands, coconut palms, thirst and salt water, water filters and other machines built by throwing their pieces on the ground, a log raft you walk on and sail, floating debris to hook, a great white shark, crabs and seagulls, castaway clothes.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/naufraghi/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.naufraghi.Naufraghi"
+    ],
+    "client": [
+      "com.naufraghi.client.NaufraghiClient"
+    ]
+  },
+  "mixins": [
+    "naufraghi.mixins.json",
+    {
+      "config": "naufraghi.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

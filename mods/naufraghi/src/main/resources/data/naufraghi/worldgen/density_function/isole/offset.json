@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:lerp",
+    "alpha": {
+      "type": "minecraft:blend_alpha"
+    },
+    "first": {
+      "type": "minecraft:blend_offset"
+    },
+    "second": {
+      "type": "minecraft:add",
+      "left": -0.50375,
+      "right": {
+        "type": "minecraft:add",
+        "left": "naufraghi:isole/offset_raw",
+        "right": {
+          "type": "minecraft:mul",
+          "left": -0.78,
+          "right": {
+            "type": "minecraft:max",
+            "left": "naufraghi:isole/offset_raw",
+            "right": 0.0
+          }
+        }
+      }
+    }
+  }
+}

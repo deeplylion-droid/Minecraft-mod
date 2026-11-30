@@ -8,7 +8,7 @@ description: Come lavorare alle mod Minecraft del repository deeplylion-droid/Mi
 Questa skill riassume come ho lavorato finora in questo repository: chi è l'utente, cosa abbiamo già fatto, come faccio una mod nuova dall'idea al jar consegnato, e gli errori che ho già pagato. Le note tecniche di ogni mod stanno nel `CLAUDE.md` del repository (leggilo sempre: è la fonte più dettagliata); qui c'è il metodo.
 
 File di supporto (leggili quando servono, non tutti subito):
-- `references/mod-fatte.md` - le 8 mod: cosa ha chiesto l'utente, cosa è venuto fuori, cosa gli è piaciuto o no, stato delle prove.
+- `references/mod-fatte.md` - le mod fatte: cosa ha chiesto l'utente, cosa è venuto fuori, cosa gli è piaciuto o no, stato delle prove.
 - `references/api-26.3.md` - Minecraft 26.3 + Fabric: nomi nuovi, schemi di codice veri presi dalle mod. Da leggere prima di scrivere codice 26.3.
 - `references/api-1.21.1-e-forge-1.20.1.md` - le due toolchain più vecchie, per aggiornare quelle mod.
 - `references/test-in-gioco.md` - come provo le mod: server dedicato + due client veri headless, input veri con `xdotool`, mod di test che scatta screenshot. I file pronti sono in `harness/` (Fabric 26.3) e `harness/forge/` (Forge 1.20.1).
