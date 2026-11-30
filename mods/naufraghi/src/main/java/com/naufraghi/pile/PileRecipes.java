@@ -76,6 +76,15 @@ public final class PileRecipes {
         item("castaway_trousers", ModItems.CASTAWAY_TROUSERS, 1, p(3, ModItems.RAGS), p(1, ModItems.ROPE));
         item("fiber_sandals", ModItems.FIBER_SANDALS, 1, p(4, ModItems.FIBER), p(2, ModItems.PALM_FROND));
         item("journal", ModItems.JOURNAL, 1, p(4, ModItems.PALM_FROND), p(1, ModItems.ROPE));
+        // weapons
+        item("branch_bow", ModItems.BRANCH_BOW, 1, p(3, Items.STICK), p(1, ModItems.ROPE), p(1, ModItems.FIBER));
+        item("arrows", Items.ARROW, 4, p(1, Items.STICK), p(1, ModItems.SHARP_STONE), p(1, Items.FEATHER));
+        item("boomerang", ModItems.BOOMERANG, 1, p(2, ModBlocks.PALM_PLANKS.asItem()), p(1, ModItems.SHARP_STONE));
+        item("shark_tooth_club", ModItems.SHARK_TOOTH_CLUB, 1, p(1, ModBlocks.PALM_LOG.asItem()), p(3, ModItems.SHARK_TOOTH), p(1, ModItems.ROPE));
+        // the sun
+        item("coconut_oil", ModItems.COCONUT_OIL, 1, p(2, ModItems.COCONUT_FLESH), p(1, ModItems.COCONUT_SHELL));
+        item("tiki_torch", ModBlocks.TIKI_TORCH.asItem(), 2, p(2, Items.STICK), p(1, ModItems.COCONUT_SHELL), p(1, Items.COAL, Items.CHARCOAL));
+        structure("parasol", "parasol", ModItems.PARASOL, PileRecipe.Where.ANY, p(3, Items.STICK), p(5, ModItems.PALM_FROND), p(1, ModItems.FIBER));
     }
 
     public static PileRecipe byId(String id) {

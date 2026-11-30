@@ -41,7 +41,8 @@ public final class SharkSpawner {
                 continue;
             }
             Long died = LAST_DEATH.get(p.getUUID());
-            if (died != null && level.getGameTime() - died < RESPAWN) {
+            // (a death "in the future" was in another world: in single player this map outlives the world)
+            if (died != null && level.getGameTime() - died < RESPAWN && died <= level.getGameTime()) {
                 continue;
             }
             if (!Shark.near(level, p.position(), 96.0).isEmpty()) {

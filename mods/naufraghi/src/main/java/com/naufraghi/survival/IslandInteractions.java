@@ -109,7 +109,8 @@ public final class IslandInteractions {
     private static void crack(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state) {
         long now = level.getGameTime();
         Long last = LAST_BLOW.get(player.getUUID());
-        if (last != null && now - last < 6) {
+        // (a blow "in the future" was in another world: in single player this map outlives the world)
+        if (last != null && now - last < 6 && last <= now) {
             return;
         }
         LAST_BLOW.put(player.getUUID(), now);

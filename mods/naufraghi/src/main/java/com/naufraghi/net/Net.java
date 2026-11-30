@@ -58,10 +58,27 @@ public final class Net {
         }
     }
 
+    /** The swallowed player hits from inside the anaconda (client to server). */
+    public record Struggle() implements CustomPacketPayload {
+        public static final Type<Struggle> TYPE = new Type<>(Naufraghi.id("struggle"));
+        public static final StreamCodec<ByteBuf, Struggle> CODEC = StreamCodec.unit(new Struggle());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public static void init() {
         PayloadTypeRegistry.clientboundPlay().register(SeaState.TYPE, SeaState.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SharkNear.TYPE, SharkNear.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SharkBite.TYPE, SharkBite.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(RaftShake.TYPE, RaftShake.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(Struggle.TYPE, Struggle.CODEC);
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Struggle.TYPE, (payload, context) -> {
+            if (context.player().getVehicle() instanceof com.naufraghi.entity.Anaconda a) {
+                a.struggle(context.player());
+            }
+        });
     }
 }

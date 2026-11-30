@@ -25,7 +25,7 @@ public class JournalScreen extends Screen {
     private static final int PAPER_DARK = 0xFFD8C49A;
     private static final int INK = 0xFF3B2A1A;
     private static final int INK_SOFT = 0xFF6E5638;
-    private static final String[] TIPS = {"intro", "thirst", "coconut", "raft", "shark", "sea"};
+    private static final String[] TIPS = {"intro", "thirst", "sun", "coconut", "raft", "shark", "anaconda", "weapons", "sea", "night"};
 
     private int spread;
     private Button prev;

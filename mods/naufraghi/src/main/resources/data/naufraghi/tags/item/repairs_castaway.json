@@ -1,3 +1,7 @@
 {
-  "values": ["naufraghi:fiber", "naufraghi:rags"]
+  "values": [
+    "naufraghi:fiber",
+    "naufraghi:rags",
+    "naufraghi:anaconda_skin"
+  ]
 }

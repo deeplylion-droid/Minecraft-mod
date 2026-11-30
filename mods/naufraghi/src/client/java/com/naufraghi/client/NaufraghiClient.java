@@ -26,11 +26,16 @@ public class NaufraghiClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.CRATE, c -> new StructureRenderer<>(c, "crate"));
         EntityRendererRegistry.register(ModEntities.GRILL, c -> new StructureRenderer<>(c, "grill"));
         EntityRendererRegistry.register(ModEntities.FISH_TRAP, c -> new StructureRenderer<>(c, "fish_trap"));
+        EntityRendererRegistry.register(ModEntities.PARASOL, c -> new StructureRenderer<>(c, "parasol"));
+        EntityRendererRegistry.register(ModEntities.THROWN_SPEAR, com.naufraghi.client.weapon.ThrownSpearRenderer::new);
+        EntityRendererRegistry.register(ModEntities.BOOMERANG, com.naufraghi.client.weapon.BoomerangRenderer::new);
+        EntityRendererRegistry.register(ModEntities.ANACONDA, com.naufraghi.client.anaconda.AnacondaRenderer::new);
         EntityRendererRegistry.register(ModEntities.DEBRIS, com.naufraghi.client.sea.DebrisRenderer::new);
         EntityRendererRegistry.register(ModEntities.HOOK, com.naufraghi.client.sea.HookRenderer::new);
         EntityRendererRegistry.register(ModEntities.SHARK, com.naufraghi.client.shark.SharkRenderer::new);
         EntityRendererRegistry.register(ModEntities.CRAB, com.naufraghi.client.critter.CrabRenderer::new);
         EntityRendererRegistry.register(ModEntities.SEAGULL, com.naufraghi.client.critter.SeagullRenderer::new);
+        EntityRendererRegistry.register(ModEntities.JELLYFISH, com.naufraghi.client.critter.JellyfishRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(Net.SeaState.TYPE, (payload, context) -> ClientSea.receive(payload));
         ClientPlayNetworking.registerGlobalReceiver(Net.SharkNear.TYPE, (payload, context) -> com.naufraghi.client.fx.ScreenFx.tension());
         ClientPlayNetworking.registerGlobalReceiver(Net.SharkBite.TYPE, (payload, context) -> com.naufraghi.client.fx.ScreenFx.bitten());
@@ -47,6 +52,7 @@ public class NaufraghiClient implements ClientModInitializer {
                 helper.register(new com.naufraghi.client.clothes.ClothesLayer(avatar, context.getResourceManager()));
             }
         });
+        ClientTickEvents.START_CLIENT_TICK.register(com.naufraghi.client.anaconda.Swallowed::startTick);
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             ClientSea.tick();
             RaftCarry.tick(mc);

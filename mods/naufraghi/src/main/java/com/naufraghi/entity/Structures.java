@@ -21,6 +21,7 @@ public final class Structures {
             case "crate" -> ModEntities.CRATE;
             case "grill" -> ModEntities.GRILL;
             case "fish_trap" -> ModEntities.FISH_TRAP;
+            case "parasol" -> ModEntities.PARASOL;
             default -> null;
         };
     }

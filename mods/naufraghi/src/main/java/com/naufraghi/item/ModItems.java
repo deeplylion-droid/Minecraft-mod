@@ -60,6 +60,19 @@ public final class ModItems {
             .component(net.minecraft.core.component.DataComponents.CONSUMABLE, Consumables.defaultDrink().onConsume(new ThirstEffect(-3)).build())
             .usingConvertsTo(Items.GLASS_BOTTLE));
 
+    // ------------------------------------------------------------------ sun
+    /** A cut aloe leaf: rub it on burnt skin (cools it at once, then heals faster and burns less for a minute and a half). */
+    public static final Item ALOE_LEAF = register("aloe_leaf", Item::new, new Item.Properties()
+            .component(net.minecraft.core.component.DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.0F)
+                    .animation(net.minecraft.world.item.ItemUseAnimation.BRUSH).sound(net.minecraft.sounds.SoundEvents.HONEY_DRINK)
+                    .hasConsumeParticles(false).onConsume(new com.naufraghi.survival.SkinCareEffect(35, 1800, 0)).build()));
+    /** Coconut oil in half a shell: rub it on and the sun burns much less for eight minutes. */
+    public static final Item COCONUT_OIL = register("coconut_oil", Item::new, new Item.Properties().stacksTo(16)
+            .component(net.minecraft.core.component.DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.2F)
+                    .animation(net.minecraft.world.item.ItemUseAnimation.BRUSH).sound(net.minecraft.sounds.SoundEvents.HONEY_DRINK)
+                    .hasConsumeParticles(false).onConsume(new com.naufraghi.survival.SkinCareEffect(5, 0, 9600)).build())
+            .usingConvertsTo(COCONUT_SHELL));
+
     // ------------------------------------------------------------------ food
     public static final Item RAW_CRAB = register("raw_crab", Item::new, new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).build(), Consumables.defaultFood()
@@ -78,9 +91,20 @@ public final class ModItems {
     // ------------------------------------------------------------------ tools (made by throwing their pieces in a pile)
     public static final Item STONE_HATCHET = register("stone_hatchet", Item::new, new Item.Properties().axe(ToolMaterial.STONE, 6.0F, -3.2F));
     public static final Item STONE_KNIFE = register("stone_knife", Item::new, new Item.Properties().sword(ToolMaterial.STONE, 1.5F, -1.8F));
-    /** A stone-tipped spear: it stabs at 4.5 blocks like the vanilla spears, and hits hard enough to scare off the shark. */
-    public static final Item SPEAR = register("spear", Item::new, new Item.Properties()
-            .spear(ToolMaterial.STONE, 0.75F, 0.82F, 0.7F, 4.5F, 13.0F, 9.0F, 5.1F, 13.75F, 4.6F)
+    /**
+     * A stone-tipped spear: left click stabs at 4.5 blocks like the vanilla spears (5 damage); hold right
+     * click and let go to throw it (8 damage). Hits hard enough to scare off the shark.
+     */
+    public static final Item SPEAR = register("spear", SpearItem::new, new Item.Properties()
+            .durability(ToolMaterial.STONE.durability()).repairable(ToolMaterial.STONE.repairItems()).enchantable(ToolMaterial.STONE.enchantmentValue())
+            .delayedHolderComponent(net.minecraft.core.component.DataComponents.DAMAGE_TYPE, net.minecraft.world.damagesource.DamageTypes.SPEAR)
+            .component(net.minecraft.core.component.DataComponents.PIERCING_WEAPON, new net.minecraft.world.item.component.PiercingWeapon(true, false,
+                    java.util.Optional.of(net.minecraft.sounds.SoundEvents.SPEAR_ATTACK), java.util.Optional.of(net.minecraft.sounds.SoundEvents.SPEAR_HIT)))
+            .component(net.minecraft.core.component.DataComponents.ATTACK_RANGE,
+                    new net.minecraft.world.item.component.AttackRange(2.0F, 4.5F, 2.0F, 6.5F, 0.125F, 0.5F))
+            .component(net.minecraft.core.component.DataComponents.MINIMUM_ATTACK_CHARGE, 1.0F)
+            .component(net.minecraft.core.component.DataComponents.ATTACK_ANIMATION,
+                    new net.minecraft.world.item.component.SwingAnimation(net.minecraft.world.item.SwingAnimationType.STAB, 15))
             .attributes(net.minecraft.world.item.component.ItemAttributeModifiers.builder()
                     .add(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE, new net.minecraft.world.entity.ai.attributes.AttributeModifier(
                             Item.BASE_ATTACK_DAMAGE_ID, 5.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
@@ -89,6 +113,16 @@ public final class ModItems {
                             Item.BASE_ATTACK_SPEED_ID, 1.0 / 0.75 - 4.0, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
                             net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
                     .build()));
+    /** A bow bent from a branch, strung with rope: shoots ordinary arrows. */
+    public static final Item BRANCH_BOW = register("branch_bow", net.minecraft.world.item.BowItem::new,
+            new Item.Properties().durability(192).enchantable(1));
+    /** Throw it and it comes back: hits everything on its loop, knocks coconuts down, brings back what it touches. */
+    public static final Item BOOMERANG = register("boomerang", BoomerangItem::new, new Item.Properties().stacksTo(1).durability(150).enchantable(5));
+    /** A heavy club with shark teeth: 8 damage, slow, and the target bleeds. */
+    public static final ToolMaterial CLUB_MATERIAL = new ToolMaterial(net.minecraft.tags.BlockTags.INCORRECT_FOR_STONE_TOOL, 260, 4.0F, 1.0F, 8,
+            com.naufraghi.world.ModTags.REPAIRS_CLUB);
+    public static final Item SHARK_TOOTH_CLUB = register("shark_tooth_club", ClubItem::new, new Item.Properties().sword(CLUB_MATERIAL, 6.0F, -3.0F));
+
     public static final Item HAMMER = register("hammer", RaftItems.Hammer::new, new Item.Properties().stacksTo(1).durability(250));
     public static final Item PADDLE = register("paddle", RaftItems.Paddle::new, new Item.Properties().stacksTo(1).durability(400));
     public static final Item HOOK = register("hook", HookItem::new, new Item.Properties().stacksTo(1).durability(300));
@@ -105,6 +139,8 @@ public final class ModItems {
     public static final Item CRATE = register("crate", p -> new StructureItem("crate", p), new Item.Properties().stacksTo(1));
     public static final Item GRILL = register("grill", p -> new StructureItem("grill", p), new Item.Properties().stacksTo(1));
     public static final Item FISH_TRAP = register("fish_trap", p -> new StructureItem("fish_trap", p), new Item.Properties().stacksTo(1));
+    /** A parasol of palm fronds: shade from the sun wherever you set it down (also on the raft). */
+    public static final Item PARASOL = register("parasol", p -> new StructureItem("parasol", p), new Item.Properties().stacksTo(1));
 
     // ------------------------------------------------------------------ clothes
     /**
@@ -135,6 +171,12 @@ public final class ModItems {
             new Item.Properties().spawnEgg(com.naufraghi.entity.ModEntities.SHARK));
     public static final Item CRAB_SPAWN_EGG = register("crab_spawn_egg", net.minecraft.world.item.SpawnEggItem::new,
             new Item.Properties().spawnEgg(com.naufraghi.entity.ModEntities.CRAB));
+    public static final Item ANACONDA_SPAWN_EGG = register("anaconda_spawn_egg", net.minecraft.world.item.SpawnEggItem::new,
+            new Item.Properties().spawnEgg(com.naufraghi.entity.ModEntities.ANACONDA));
+    /** The anaconda's skin: a trophy (and good leather for the castaway's clothes). */
+    public static final Item ANACONDA_SKIN = register("anaconda_skin", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final Item JELLYFISH_SPAWN_EGG = register("jellyfish_spawn_egg", net.minecraft.world.item.SpawnEggItem::new,
+            new Item.Properties().spawnEgg(com.naufraghi.entity.ModEntities.JELLYFISH));
     public static final Item SEAGULL_SPAWN_EGG = register("seagull_spawn_egg", net.minecraft.world.item.SpawnEggItem::new,
             new Item.Properties().spawnEgg(com.naufraghi.entity.ModEntities.SEAGULL));
 

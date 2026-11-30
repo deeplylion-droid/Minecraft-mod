@@ -59,6 +59,11 @@ public final class ThirstLogic {
             if (p.isOnFire()) {
                 rate *= 4.0F;
             }
+            // burnt skin makes you thirstier
+            rate *= SunburnLogic.thirstFactor(p);
+            if (sun && com.naufraghi.entity.Parasol.shades(p)) {
+                rate /= 1.5F;
+            }
             // the castaway's clothes keep the sun off a little
             if (sun && p.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.CASTAWAY_SHIRT)) {
                 rate *= 0.92F;
@@ -101,6 +106,10 @@ public final class ThirstLogic {
         float ex = amount > 0 ? 0.0F : EXHAUSTION.getOrDefault(p.getUUID(), t.exhaustion());
         EXHAUSTION.put(p.getUUID(), ex);
         set(p, new Thirst(Math.max(0, Math.min(Thirst.MAX, t.level() + amount)), ex));
+        if (amount > 0) {
+            // a cool drink takes some heat away
+            SunburnLogic.care(p, 2 + amount / 2, 0, 0);
+        }
         if (amount < 0) {
             p.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 140, 0));
             p.level().playSound(null, p.getX(), p.getY(), p.getZ(), ModSounds.SALT_SPIT, SoundSource.PLAYERS, 0.9F, 1.0F);

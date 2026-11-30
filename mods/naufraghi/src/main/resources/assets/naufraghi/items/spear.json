@@ -1,6 +1,33 @@
 {
-  "model": {
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui",
+     "ground",
+     "fixed",
+     "on_shelf"
+    ],
+    "model": {
+     "type": "minecraft:model",
+     "model": "naufraghi:item/spear_icon"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:condition",
+   "property": "minecraft:using_item",
+   "on_false": {
     "type": "minecraft:model",
-    "model": "naufraghi:item/spear"
+    "model": "naufraghi:item/spear_3d"
+   },
+   "on_true": {
+    "type": "minecraft:model",
+    "model": "naufraghi:item/spear_throwing"
+   }
   }
+ },
+ "swap_animation_scale": 1.95
 }

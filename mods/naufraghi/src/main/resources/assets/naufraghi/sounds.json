@@ -279,5 +279,170 @@
       "naufraghi:waves"
     ],
     "subtitle": "subtitles.naufraghi.waves"
+  },
+  "sunburn_sizzle": {
+    "subtitle": "subtitles.naufraghi.sunburn_sizzle",
+    "sounds": [
+      "naufraghi:sunburn_sizzle1",
+      "naufraghi:sunburn_sizzle2"
+    ]
+  },
+  "sunstroke": {
+    "subtitle": "subtitles.naufraghi.sunstroke",
+    "sounds": [
+      "naufraghi:sunstroke"
+    ]
+  },
+  "skin_rub": {
+    "subtitle": "subtitles.naufraghi.skin_rub",
+    "sounds": [
+      "naufraghi:skin_rub1",
+      "naufraghi:skin_rub2"
+    ]
+  },
+  "spear_throw": {
+    "subtitle": "subtitles.naufraghi.spear_throw",
+    "sounds": [
+      "naufraghi:spear_throw1",
+      "naufraghi:spear_throw2"
+    ]
+  },
+  "boomerang_throw": {
+    "subtitle": "subtitles.naufraghi.boomerang_throw",
+    "sounds": [
+      "naufraghi:boomerang_throw1",
+      "naufraghi:boomerang_throw2"
+    ]
+  },
+  "boomerang_whirr": {
+    "subtitle": "subtitles.naufraghi.boomerang_whirr",
+    "sounds": [
+      "naufraghi:boomerang_whirr"
+    ]
+  },
+  "boomerang_catch": {
+    "subtitle": "subtitles.naufraghi.boomerang_catch",
+    "sounds": [
+      "naufraghi:boomerang_catch"
+    ]
+  },
+  "boomerang_hit": {
+    "subtitle": "subtitles.naufraghi.boomerang_hit",
+    "sounds": [
+      "naufraghi:boomerang_hit1",
+      "naufraghi:boomerang_hit2"
+    ]
+  },
+  "boomerang_clack": {
+    "subtitle": "subtitles.naufraghi.boomerang_clack",
+    "sounds": [
+      "naufraghi:boomerang_clack"
+    ]
+  },
+  "anaconda_hiss": {
+    "subtitle": "subtitles.naufraghi.anaconda_hiss",
+    "sounds": [
+      {
+        "name": "naufraghi:anaconda_hiss1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "naufraghi:anaconda_hiss2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "naufraghi:anaconda_hiss3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "anaconda_strike": {
+    "subtitle": "subtitles.naufraghi.anaconda_strike",
+    "sounds": [
+      {
+        "name": "naufraghi:anaconda_strike",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "anaconda_squeeze": {
+    "subtitle": "subtitles.naufraghi.anaconda_squeeze",
+    "sounds": [
+      {
+        "name": "naufraghi:anaconda_squeeze1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "naufraghi:anaconda_squeeze2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "anaconda_gulp": {
+    "subtitle": "subtitles.naufraghi.anaconda_gulp",
+    "sounds": [
+      {
+        "name": "naufraghi:anaconda_gulp1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "naufraghi:anaconda_gulp2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "anaconda_digest": {
+    "subtitle": "subtitles.naufraghi.anaconda_digest",
+    "sounds": [
+      {
+        "name": "naufraghi:anaconda_digest",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "anaconda_spit": {
+    "subtitle": "subtitles.naufraghi.anaconda_spit",
+    "sounds": [
+      {
+        "name": "naufraghi:anaconda_spit",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "anaconda_hurt": {
+    "subtitle": "subtitles.naufraghi.anaconda_hurt",
+    "sounds": [
+      {
+        "name": "naufraghi:anaconda_hurt1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "naufraghi:anaconda_hurt2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "anaconda_death": {
+    "subtitle": "subtitles.naufraghi.anaconda_death",
+    "sounds": [
+      {
+        "name": "naufraghi:anaconda_death",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "jellyfish_sting": {
+    "subtitle": "subtitles.naufraghi.jellyfish_sting",
+    "sounds": [
+      "naufraghi:jellyfish_sting1",
+      "naufraghi:jellyfish_sting2"
+    ]
+  },
+  "jellyfish_squish": {
+    "subtitle": "subtitles.naufraghi.jellyfish_squish",
+    "sounds": [
+      "naufraghi:jellyfish_squish1",
+      "naufraghi:jellyfish_squish2"
+    ]
   }
 }

@@ -25,10 +25,18 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The seagull: circles high over the beach and the raft crying, glides, now and then comes down to
- * stand on the sand or on the raft; takes off when someone comes close or hits it.
+ * stand on the sand or on the raft; takes off when someone comes close or hits it. A thief: it dives on
+ * whoever holds food (or on food left on the ground), snatches it and flies off with it.
  */
 public class Seagull extends PathfinderMob {
     private static final EntityDataAccessor<Boolean> FLYING = SynchedEntityData.defineId(Seagull.class, EntityDataSerializers.BOOLEAN);
+    /** Food it stole (drawn in its beak). */
+    private static final EntityDataAccessor<net.minecraft.world.item.ItemStack> CARRIED = SynchedEntityData.defineId(Seagull.class,
+            EntityDataSerializers.ITEM_STACK);
+    private java.util.@Nullable UUID thief;
+    private int diveTicks;
+    private int stealCooldown = 300 + (int) (Math.random() * 900);
+    private int eatTimer;
     private Vec3 centre = Vec3.ZERO;
     private double angle;
     private int dir = 1;
@@ -58,6 +66,11 @@ public class Seagull extends PathfinderMob {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(FLYING, true);
+        builder.define(CARRIED, net.minecraft.world.item.ItemStack.EMPTY);
+    }
+
+    public net.minecraft.world.item.ItemStack carried() {
+        return this.entityData.get(CARRIED);
     }
 
     public boolean flying() {
@@ -82,6 +95,12 @@ public class Seagull extends PathfinderMob {
     protected void customServerAiStep(ServerLevel level) {
         this.timer--;
         Player near = level.getNearestPlayer(this, 40.0);
+        if (this.stealCooldown > 0) {
+            this.stealCooldown--;
+        }
+        if (this.thieving(level, near)) {
+            return;
+        }
         if (this.flying()) {
             if (this.centre == Vec3.ZERO || this.tickCount % 200 == 0) {
                 this.centre = near != null ? near.position() : this.position();
@@ -124,6 +143,130 @@ public class Seagull extends PathfinderMob {
             if (this.random.nextInt(80) == 0) {
                 this.getNavigation().moveTo(this.getX() + this.random.nextGaussian() * 2, this.getY(), this.getZ() + this.random.nextGaussian() * 2, 0.6);
             }
+        }
+    }
+
+    /**
+     * The thief: someone with food in their hand (or food left on the ground) and the gull dives, snatches
+     * one piece and flies off with it, crying; a while later it has eaten it. Hit it before and it drops it.
+     */
+    private boolean thieving(ServerLevel level, @Nullable Player near) {
+        net.minecraft.world.item.ItemStack carried = this.carried();
+        if (!carried.isEmpty()) {
+            if (!this.flying()) {
+                this.setFlying(true);
+            }
+            Vec3 away = near != null ? this.position().subtract(near.position()) : Vec3.directionFromRotation(0, this.getYRot());
+            away = new Vec3(away.x, 0, away.z);
+            if (away.lengthSqr() < 1.0E-4) {
+                away = new Vec3(1, 0, 0);
+            }
+            Vec3 goal = this.position().add(away.normalize().scale(10.0));
+            this.fly(goal, this.ground(level, goal.x, goal.z) + 16.0);
+            if (--this.eatTimer <= 0) {
+                this.entityData.set(CARRIED, net.minecraft.world.item.ItemStack.EMPTY);
+                this.playSound(ModSounds.SEAGULL_CRY, 1.2F, 1.3F);
+                this.stealCooldown = 2400 + this.random.nextInt(2400);
+            }
+            return true;
+        }
+        if (this.thief != null) {
+            net.minecraft.world.entity.Entity t = level.getEntity(this.thief);
+            boolean ok = t != null && t.isAlive() && ++this.diveTicks < 160 && (t instanceof Player p ? food(p) != null
+                    : t instanceof net.minecraft.world.entity.item.ItemEntity ie && isFood(ie.getItem()));
+            if (!ok) {
+                this.thief = null;
+                return false;
+            }
+            Vec3 goal = t instanceof Player ? t.getEyePosition().add(0, -0.55, 0) : t.position().add(0, 0.2, 0);
+            if (!this.flying()) {
+                this.setFlying(true);
+            }
+            Vec3 to = goal.subtract(this.position());
+            double d = to.length();
+            float yaw = (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90.0F;
+            this.setYRot(Mth.approachDegrees(this.getYRot(), yaw, 14.0F));
+            this.yBodyRot = this.getYRot();
+            this.yHeadRot = this.getYRot();
+            this.setDeltaMovement(to.scale(Math.min(0.55, d) / Math.max(d, 1.0E-4)));
+            this.setXRot((float) Mth.clamp(-to.y / Math.max(d, 0.1) * 60.0, -45, 45));
+            if (d < 1.3) {
+                this.snatch(level, t);
+                this.thief = null;
+            }
+            return true;
+        }
+        if (this.stealCooldown == 0 && this.tickCount % 60 == 0 && this.random.nextInt(4) == 0
+                && level.getGameRules().get(com.naufraghi.server.ModRules.SEAGULL_THIEVES)) {
+            for (Player p : level.players()) {
+                if (!p.isCreative() && !p.isSpectator() && p.distanceToSqr(this) < 28 * 28 && food(p) != null) {
+                    this.thief = p.getUUID();
+                    this.diveTicks = 0;
+                    this.playSound(ModSounds.SEAGULL_CRY, 1.3F, 1.1F);
+                    return true;
+                }
+            }
+            for (net.minecraft.world.entity.item.ItemEntity ie : level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    this.getBoundingBox().inflate(24.0), ie -> isFood(ie.getItem()) && ie.onGround())) {
+                this.thief = ie.getUUID();
+                this.diveTicks = 0;
+                return true;
+            }
+            this.stealCooldown = 200;
+        }
+        return false;
+    }
+
+    /** For /naufraghi gabbiano: ready to steal right now. */
+    public void provoke() {
+        this.stealCooldown = 0;
+    }
+
+    private static boolean isFood(net.minecraft.world.item.ItemStack s) {
+        return !s.isEmpty() && s.has(net.minecraft.core.component.DataComponents.FOOD);
+    }
+
+    /** The food in a player's hands, or null. */
+    private static net.minecraft.world.item.@Nullable ItemStack food(Player p) {
+        if (isFood(p.getMainHandItem())) {
+            return p.getMainHandItem();
+        }
+        return isFood(p.getOffhandItem()) ? p.getOffhandItem() : null;
+    }
+
+    private void snatch(ServerLevel level, net.minecraft.world.entity.Entity t) {
+        net.minecraft.world.item.ItemStack taken = net.minecraft.world.item.ItemStack.EMPTY;
+        if (t instanceof Player p) {
+            net.minecraft.world.item.ItemStack held = food(p);
+            if (held != null) {
+                taken = held.split(1);
+                if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
+                    sp.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("naufraghi.seagull.stole", taken.getHoverName())
+                            .withStyle(net.minecraft.ChatFormatting.YELLOW));
+                }
+            }
+        } else if (t instanceof net.minecraft.world.entity.item.ItemEntity ie) {
+            taken = ie.getItem().split(1);
+            if (ie.getItem().isEmpty()) {
+                ie.discard();
+            }
+        }
+        if (!taken.isEmpty()) {
+            this.entityData.set(CARRIED, taken);
+            this.eatTimer = 300 + this.random.nextInt(200);
+            this.playSound(ModSounds.SEAGULL_CRY, 1.5F, 1.25F);
+            this.playSound(ModSounds.SEAGULL_FLAP, 1.0F, 1.0F);
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, this.getX(), this.getY() + 0.3, this.getZ(), 6, 0.2, 0.2, 0.2, 0.02);
+        }
+    }
+
+    /** It lets go of what it stole. */
+    private void dropCarried(ServerLevel level) {
+        net.minecraft.world.item.ItemStack c = this.carried();
+        if (!c.isEmpty()) {
+            this.spawnAtLocation(level, c);
+            this.entityData.set(CARRIED, net.minecraft.world.item.ItemStack.EMPTY);
+            this.stealCooldown = 1200;
         }
     }
 
@@ -194,6 +337,10 @@ public class Seagull extends PathfinderMob {
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         boolean hurt = super.hurtServer(level, source, amount);
+        if (hurt) {
+            this.dropCarried(level);
+            this.thief = null;
+        }
         if (hurt && !this.flying()) {
             this.setFlying(true);
             this.setDeltaMovement(this.getDeltaMovement().add(0, 0.5, 0));

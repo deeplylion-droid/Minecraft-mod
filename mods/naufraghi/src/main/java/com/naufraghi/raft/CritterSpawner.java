@@ -16,7 +16,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/** Crabs on the beaches near the players, seagulls over the beaches and the sea. */
+/** Crabs on the beaches near the players, seagulls over the beaches and the sea, jellyfish in the sea at night. */
 public final class CritterSpawner {
     private CritterSpawner() {
     }
@@ -44,6 +44,27 @@ public final class CritterSpawner {
                     }
                     spawn(level, ModEntities.CRAB, x + 0.5, y, z + 0.5, r);
                     break;
+                }
+            }
+            // at night the jellyfish come up, glowing
+            if (!level.isBrightOutside() && level.getGameRules().get(com.naufraghi.server.ModRules.JELLYFISH)
+                    && level.getEntitiesOfClass(com.naufraghi.entity.Jellyfish.class, p.getBoundingBox().inflate(48.0, 24.0, 48.0)).size() < 10) {
+                for (int i = 0; i < 4; i++) {
+                    double a = r.nextDouble() * Math.PI * 2;
+                    double d = 10 + r.nextDouble() * 30;
+                    int x = Mth.floor(p.getX() + Math.cos(a) * d);
+                    int z = Mth.floor(p.getZ() + Math.sin(a) * d);
+                    int sea = level.getSeaLevel();
+                    if (!level.isLoaded(new BlockPos(x, sea, z)) || !level.getFluidState(new BlockPos(x, sea - 1, z)).is(net.minecraft.tags.FluidTags.WATER)
+                            || !level.getFluidState(new BlockPos(x, sea - 3, z)).is(net.minecraft.tags.FluidTags.WATER)) {
+                        continue;
+                    }
+                    var j = ModEntities.JELLYFISH.create(level, net.minecraft.world.entity.EntitySpawnReason.NATURAL);
+                    if (j != null) {
+                        j.snapTo(x + 0.5, sea - 1.5 - r.nextDouble() * 1.5, z + 0.5, r.nextFloat() * 360.0F, 0.0F);
+                        j.setColour(r.nextInt(3));
+                        level.addFreshEntity(j);
+                    }
                 }
             }
             if (level.getEntitiesOfClass(Seagull.class, p.getBoundingBox().inflate(48.0, 32.0, 48.0)).size() < 2 && level.isBrightOutside()) {

@@ -513,7 +513,9 @@ Calderone gigante  _ verruca del Nether _ / lingotto di ferro, calderone, lingot
 
 ![Lo squalo bianco attacca la zattera, la pinna sull'acqua, il naufrago vestito di stracci, le costruzioni a mucchio](docs/naufraghi-preview.png)
 
-Sopravvivenza su un'isola deserta, ispirata a Raft, per **Fabric 26.3** (con Fabric API). Jar: `naufraghi-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori. È pensata per giocare **senza altre mod**: c'è tutto quello che serve.
+![Dalla 1.1.0: scottature, ombrellone, meduse, torce tiki, mappe del tesoro, armi in 3D e l'anaconda che avvolge, inghiotte e aspetta nell'acqua](docs/naufraghi-1.1-preview.png)
+
+Sopravvivenza su un'isola deserta, ispirata a Raft, per **Fabric 26.3** (con Fabric API). Jar: `naufraghi-1.1.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori. È pensata per giocare **senza altre mod**: c'è tutto quello che serve.
 
 **Il mondo**: crea il mondo con il tipo **Isole Deserte** (Altre opzioni del mondo → Tipo di mondo; su un server metti `level-type=naufraghi\:isole` nel `server.properties` prima di creare il mondo). È un oceano senza fine con isolette basse di sabbia, palmeti, spiagge con conchiglie, sassi, erba e legni portati dal mare; fra un'isola e l'altra il mare è profondo e scuro. Arrivando si riceve il **Diario del naufrago** e appare **Giorno 1**; a ogni alba **Giorno 2, 3...** sullo schermo di tutti.
 
@@ -546,14 +548,23 @@ Sopravvivenza su un'isola deserta, ispirata a Raft, per **Fabric 26.3** (con Fab
 | Pantaloni strappati | 3 stracci + corda |
 | Sandali di fibra | 4 fibre vegetali + 2 foglie di palma |
 | Diario del naufrago | 4 foglie di palma + corda |
+| **Arco di ramo** | 3 bastoni + corda + fibra vegetale |
+| Frecce (×4) | bastone + pietra affilata + piuma |
+| **Boomerang** | 2 assi di palma + pietra affilata |
+| **Mazza con denti di squalo** | tronco di palma + 3 denti di squalo + corda |
+| Olio di cocco | 2 polpe di cocco + guscio di cocco |
+| **Ombrellone di foglie** | 3 bastoni + 5 foglie di palma + fibra vegetale |
+| Torce tiki (×2) | 2 bastoni + guscio di cocco + carbone (o carbonella) |
 
 **La sete**: sopra la barra della fame ci sono le **gocce della sete** (20 punti; da piena a vuota circa un quarto d'ora di gioco, di più se corri, nuoti, stai al sole o vicino al fuoco; di notte meno). Con poca sete **non si corre**, con pochissima si è lenti e deboli, a zero si perde vita (in difficile si muore, come per la fame). **L'acqua del mare fa peggio** (una bottiglia riempita in mare è *acqua di mare*: toglie sete e fa venire la nausea). L'acqua dolce viene dal **filtro** (bolle l'acqua di mare sul fuoco e la fa gocciolare dolce, lasciando ogni tanto del **sale**), dal **raccoglitore di pioggia**, dai **cocchi** e dal latte. Il **cappello di paglia** ripara dal sole, camicia e pantaloni un po'.
+
+**Il sole scotta** (tutto regolabile con le regole del gioco): al sole diretto la pelle si scalda e accanto alle gocce compare un **piccolo sole** che si riempie di rosso (i raggi brillano finché sei al sole). **Arrossato**: più sete. **Scottato**: debole, e **ogni colpo fa più male**; si vede il sudore. **Insolazione**: lento, giramenti di testa a ondate, un **bagliore** che acceca e si perde vita. La pelle **diventa rossa sul personaggio** (la vedono tutti, anche il tuo braccio in prima persona), poi si spella, poi le vesciche. Il sole picchia di più a mezzogiorno; protegge l'ombra (alberi, tetti, l'**ombrellone di foglie**, che si mette anche sulla zattera), il **cappello di paglia** (molto), camicia, pantaloni e scarpe; l'**olio di cocco** spalmato (tieni premuto il tasto destro) per 8 minuti fa scottare molto meno. Si guarisce all'ombra, di notte e in acqua (più in fretta), bevendo, e con l'**aloe**: la pianta cresce sulle spiagge, tasto destro per tagliarne una foglia (ricresce) e strofinarla sulla pelle.
 
 **Le palme e i cocchi**: le palme sono alte e curve verso il mare, con i cocchi appesi che maturano (verdi, gialli, marroni). **Tasto destro a mano vuota sul tronco: la palma si scuote** e cadono i cocchi maturi (**fanno male in testa**). Il cocco si **spacca colpendolo** (2-4 colpi, prima si crepa): mezzo cocco con l'**acqua da bere**, poi la **polpa** da mangiare e il **guscio** che serve da ciotola (si riempie d'acqua). Un cocco a terra sulla sabbia **germoglia e diventa una palma**. L'erba della spiaggia dà le **fibre vegetali**, le foglie di palma le **foglie** (si staccano rompendole).
 
 **La zattera** (si fa in mare): 4 tronchi legati buttati in acqua diventano una **zattera 2×2 di tronchi**, in 3D, su cui si cammina. **Si allarga** guardando l'acqua accanto con altri tronchi legati in mano (fino a 15×15); il **pavimento di assi** sopra un tronco lo rinforza (resiste il doppio); il **martello** la ripara (consuma un'asse di palma dall'inventario), accovacciato smonta un pezzo. **Va alla deriva con la corrente** e porta con sé chi ci sta sopra, gli oggetti e le strutture. Sopra ci vanno la **vela** (tasto destro la alza o la ammaina, accovacciato la gira dove guardi: spinge col vento, la bandierina dice da dove soffia), l'**ancora** (la ferma), la **pagaia** (spinge dove guardi), la cassa, la griglia, la nassa.
 
-**Il mare porta cose**: la corrente porta **foglie, assi, corde, stracci, cocchi, tronchi, barili e casse** (barili e casse con dentro attrezzi, semi, corde, ferro, bottiglie...) e ogni tanto un **messaggio in bottiglia** (tasto destro: lo stappi e trovi il **biglietto di un altro naufrago**, 12 diversi, con consigli e storie). Si prendono a nuoto o col **rampino**: tieni premuto per lanciarlo lontano (fino a 26 blocchi, con la corda), usalo di nuovo per **riavvolgerlo** con tutto quello che ha agganciato.
+**Il mare porta cose**: la corrente porta **foglie, assi, corde, stracci, cocchi, tronchi, barili e casse** (barili e casse con dentro attrezzi, semi, corde, ferro, bottiglie...) e ogni tanto un **messaggio in bottiglia** (tasto destro: lo stappi e trovi il **biglietto di un altro naufrago**, 12 diversi, con consigli e storie). Nelle **casse** alla deriva (3 volte su 10) e in un **messaggio in bottiglia** su 4 c'è anche una **mappa del tesoro**: la X è su una spiaggia, lì è sepolto un forziere. Sulle spiagge ci sono anche i relitti delle navi. Si prendono a nuoto o col **rampino**: tieni premuto per lanciarlo lontano (fino a 26 blocchi, con la corda), usalo di nuovo per **riavvolgerlo** con tutto quello che ha agganciato.
 
 | Struttura | Come si usa |
 |---|---|
@@ -568,18 +579,32 @@ Per riprendere una struttura: **accovacciati e colpiscila due volte**.
 
 **Lo squalo** (squalo bianco, **6,5 blocchi**, in 3D: dorso grigio e pancia bianca, cicatrici, la **pinna dorsale con un morso**, un **arpione arrugginito** piantato nella schiena, file di denti): **c'è sempre uno squalo** intorno a chi va per mare. Gira con la **pinna fuori dall'acqua** (la vedi all'orizzonte, con la scia), poi **punta chi nuota**: gli gira intorno sempre più stretto (suona una musica di tensione), si lancia e **morde** (3,5 cuori; lo schermo diventa rosso e trema). Se nessuno nuota, prima o poi **morde la zattera**: la afferra e la strattona (la zattera trema, chi è sopra lo sente) finché **stacca un pezzo**. **Colpiscilo con la lancia** (arriva a 4,5 blocchi): con due colpi lascia la presa e **scappa** per un po'. Ha 30 cuori; ucciso lascia **carne di squalo** e **denti**, e dopo **3 minuti** ne arriva un altro. Le spiagge sono al sicuro: nell'acqua bassa non entra.
 
-**Gli animali della spiaggia**: **granchi** rossi (camminano di lato schioccando le chele; se li colpisci ti inseguono a chele alzate e pizzicano; lasciano carne di granchio e conchiglie) e **gabbiani** (volano in cerchio gridando, planano, si posano sulla sabbia e sulla zattera e scappano quando ti avvicini; lasciano piume).
+**Le armi**, tutte **in 3D** in mano: la **lancia** colpisce lontano (sinistro) e **si tira** (tieni premuto il destro e lascia, come il tridente: 8 di danno); galleggia, si riprende nuotandoci sopra. L'**arco di ramo** (un ramo curvo con due foglioline e la corda) tira le frecce normali. Il **boomerang** vola dove miri, gira e **torna in mano** con una curva: colpisce all'andata e al ritorno, **stacca i cocchi dalle palme** e **riporta le cose** che tocca (anche in acqua); se all'andata sbatte contro un muro o per terra **rimbalza e torna** da lì, al ritorno invece cade. La **mazza con denti di squalo** è lenta ma fa 8 di danno e **fa sanguinare** (e lo squalo sente il sangue da lontano).
+
+**L'anaconda** (13 blocchi e mezzo, in 3D: testa con gli occhi gialli che brillano, la mascella che si spalanca, la lingua biforcuta; il corpo a macchie nere segue la strada fatta dalla testa e fa le curve a S): sta in agguato **nell'acqua bassa vicino alla riva**, arrotolata: si vedono appena il dorso e gli occhi a pelo d'acqua. Si avvicina piano, **scatta**, ti **avvolge nelle spire** (non puoi muoverti, ti stritola) e poi **ti inghiotte**: gli altri vedono il **rigonfiamento** nella pancia, tu vedi l'interno del serpente. Dentro vieni **digerito** (in 30 secondi se nessuno fa niente: lì dentro non ti curi). **Gli altri devono colpirla** (ovunque sul corpo: lancia, arco, boomerang, spade) finché **ti sputa fuori**; anche tu puoi colpirla da dentro (con una lama va meglio, a mani nude quasi niente). Mangia anche gli animali. Ha 40 cuori; uccisa lascia la **pelle di anaconda** (un trofeo, ripara i vestiti) e cuoio.
+
+**La notte**: il mare si accende di **meduse luminose** rosa, azzurre e ambra, che pulsano vicino alla superficie: **pungono** (danno e veleno). Con una **bottiglia vuota** se ne cattura una: diventa una **lanterna di medusa** da mettere a terra. Per il campo ci sono anche le **torce tiki**, alte, di bambù, con le braci in un guscio di cocco.
+
+**Gli animali della spiaggia**: **granchi** rossi (camminano di lato schioccando le chele; se li colpisci ti inseguono a chele alzate e pizzicano; lasciano carne di granchio e conchiglie) e **gabbiani** (volano in cerchio gridando, planano, si posano sulla sabbia e sulla zattera e scappano quando ti avvicini; lasciano piume). I gabbiani sono **ladri**: se tieni del cibo in mano (o lo lasci a terra) uno si tuffa, **te lo strappa** e vola via a mangiarselo; colpiscilo e lo lascia cadere.
 
 **Vestiti da naufrago**, tutti **in 3D** sul personaggio: **cappello di paglia** a tesa larga con la fascia rossa (meno sete al sole), **camicia a righe strappata** con i buchi da cui si vede la pelle e l'orlo a brandelli che sbatte camminando, **pantaloni stracciati** sotto il ginocchio con una toppa e la **cintura di corda**, **sandali di fibra** (più veloci sulla sabbia).
 
 **Cibo**: polpa di cocco, mezzo cocco (si beve), granchio e squalo (crudi o cotti: forno, affumicatore, falò, griglia), pesce salato (sazia tanto ma mette sete).
 
-Comandi (operatori): `/naufraghi spiaggia` (ti porta sulla spiaggia aperta più vicina), `/naufraghi palma` (vicino alla palma più vicina), `/naufraghi zattera [lato]` (una zattera davanti a te), `/naufraghi squalo` (uno squalo 20 blocchi davanti a te), `/naufraghi squalo zattera` (manda lo squalo a mordere la zattera adesso), `/naufraghi squalo foto` (uno squalo fermo con la bocca aperta, per le foto). Regole: `/gamerule naufraghi:sharks false` (niente squali), `naufraghi:thirst false` (niente sete), `naufraghi:debris false` (niente relitti).
+Comandi (operatori): `/naufraghi spiaggia` (ti porta sulla spiaggia aperta più vicina), `/naufraghi palma` (vicino alla palma più vicina), `/naufraghi zattera [lato]` (una zattera davanti a te), `/naufraghi squalo` (uno squalo 20 blocchi davanti a te), `/naufraghi squalo zattera` (manda lo squalo a mordere la zattera adesso), `/naufraghi squalo foto` (uno squalo fermo con la bocca aperta, per le foto). `/naufraghi anaconda` (un'anaconda davanti a te; `foto`: ferma, per le foto), `/naufraghi anaconda inghiotti <chi>` (la più vicina lo prende subito), `/naufraghi scottatura <giocatori> <0-100>` (quanto è scottata la pelle), `/naufraghi gabbiano` (i gabbiani vicini sono subito pronti a rubare).
+
+Regole (`/gamerule ...`): `naufraghi:sharks false` (niente squali), `naufraghi:thirst false` (niente sete), `naufraghi:debris false` (niente relitti), `naufraghi:sunburn false` (niente scottature), `naufraghi:sunburn_minutes 10` (minuti al sole di mezzogiorno, senza niente addosso, prima dell'insolazione), `naufraghi:sunburn_recovery_minutes 5` (minuti all'ombra per guarire), `naufraghi:sunburn_damage false` (l'insolazione non toglie vita), `naufraghi:anacondas false` (niente anaconde), `naufraghi:anaconda_digest_seconds 30` (secondi per digerire chi è inghiottito), `naufraghi:anaconda_rescue_damage 16` (danni da fare all'anaconda per farla sputare), `naufraghi:jellyfish false` (niente meduse), `naufraghi:seagull_thieves false` (i gabbiani non rubano).
 
 | Numeri | |
 |---|---|
 | Squalo | 30 cuori, morso 3,5 cuori, scappa dopo ~9 danni, torna dopo 3 minuti |
 | Morso alla zattera | ogni secondo, un tronco regge ~13 morsi, un tronco con le assi ~25 |
 | Sete | 20 gocce, una ogni ~45 s (×2,2 correndo, ×1,5 al sole, ×4 in fiamme) |
-| Lancia | 6 di danno, portata 4,5 blocchi |
+| Lancia | 6 di danno, portata 4,5 blocchi; tirata 8 |
+| Boomerang | 6 di danno all'andata e al ritorno, fino a 16 blocchi |
+| Mazza con denti di squalo | 8 di danno, sanguinamento 1 danno ogni ~1,2 s per 5 s |
+| Scottature | arrossato 25, scottato 50, insolazione 75 (su 100); 10 minuti di sole pieno fino all'insolazione |
+| Protezioni dal sole | cappello di paglia 40%, altro elmo 30%, petto 25%, gambe 12%, scarpe 5%, olio di cocco 60% per 8 minuti |
+| Anaconda | 40 cuori, stritola 1 cuore al secondo, digerisce in 30 s, la salvano 16 danni |
+| Medusa | 1 cuore e veleno per 4 s |
 | Zattera | da 2×2 fino a 15×15, va alla deriva con la corrente |

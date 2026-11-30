@@ -11,18 +11,28 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** The thirst droplets go right above the food bar; the air bubbles move one row higher. */
+/**
+ * The thirst droplets go right above the food bar (the sun icon at their right end); the air bubbles
+ * move one row higher; the heat haze goes under everything.
+ */
 @Mixin(Hud.class)
 public abstract class HudMixin {
     @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V", at = @At("TAIL"))
     private void naufraghi$overlays(GuiGraphicsExtractor graphics, net.minecraft.client.DeltaTracker delta, CallbackInfo ci) {
         com.naufraghi.client.fx.ScreenFx.draw(graphics);
         com.naufraghi.client.pile.PileHud.draw(graphics);
+        com.naufraghi.client.anaconda.Swallowed.draw(graphics);
+    }
+
+    @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V", at = @At("HEAD"))
+    private void naufraghi$under(GuiGraphicsExtractor graphics, net.minecraft.client.DeltaTracker delta, CallbackInfo ci) {
+        com.naufraghi.client.sun.SunHud.overlay(graphics);
     }
 
     @Inject(method = "extractFood", at = @At("TAIL"))
     private void naufraghi$thirst(GuiGraphicsExtractor graphics, Player player, int yLineBase, int xRight, CallbackInfo ci) {
         ThirstHud.draw(graphics, player, yLineBase - 10, xRight);
+        com.naufraghi.client.sun.SunHud.icon(graphics, player, yLineBase - 10, xRight);
     }
 
     @ModifyVariable(method = "extractAirBubbles", at = @At("HEAD"), argsOnly = true, ordinal = 1)

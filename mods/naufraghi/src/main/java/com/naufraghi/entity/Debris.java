@@ -236,6 +236,15 @@ public class Debris extends Entity {
             }
         }
         Kind k = this.kind();
+        if (k == Kind.CRATE && level.getRandom().nextInt(10) < 3) {
+            // a captain's chart: a red X on a beach
+            ItemStack map = com.naufraghi.item.TreasureMaps.create(level, this.blockPosition());
+            if (!map.isEmpty()) {
+                player.getInventory().placeItemBackInInventory(map, net.minecraft.util.Prediction.SERVER_ONLY);
+                player.sendOverlayMessage(net.minecraft.network.chat.Component.translatable("naufraghi.treasure.map")
+                        .withStyle(net.minecraft.ChatFormatting.GOLD));
+            }
+        }
         if (k == Kind.BARREL || k == Kind.CRATE) {
             level.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.DEBRIS_OPEN, SoundSource.BLOCKS, 1.0F, 1.0F);
         } else if (k == Kind.BOTTLE) {

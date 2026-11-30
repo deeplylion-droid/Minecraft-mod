@@ -53,6 +53,17 @@ public class MessageBottleItem extends Item {
             // the note takes the bottle's place in the hand (set after use, so it is not overwritten), the empty bottle goes in the inventory
             ItemStack result = net.minecraft.world.item.ItemUtils.createFilledResult(stack, player, book);
             player.getInventory().placeItemBackInInventory(new ItemStack(Items.GLASS_BOTTLE), net.minecraft.util.Prediction.SERVER_ONLY);
+            // one bottle in four has a treasure map rolled up with the note
+            if (server.getRandom().nextInt(4) == 0) {
+                ItemStack map = TreasureMaps.create(server, player.blockPosition());
+                if (com.naufraghi.entity.Shark.DEBUG) {
+                    com.naufraghi.Naufraghi.LOGGER.info("[bottle] treasure map: {}", map.isEmpty() ? "no treasure within 50 chunks" : "found");
+                }
+                if (!map.isEmpty()) {
+                    player.getInventory().placeItemBackInInventory(map, net.minecraft.util.Prediction.SERVER_ONLY);
+                    player.sendOverlayMessage(Component.translatable("naufraghi.treasure.map").withStyle(net.minecraft.ChatFormatting.GOLD));
+                }
+            }
             level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.BOTTLE_CORK, SoundSource.PLAYERS, 1.0F, 1.0F);
             return InteractionResult.SUCCESS.heldItemTransformedTo(result);
         }

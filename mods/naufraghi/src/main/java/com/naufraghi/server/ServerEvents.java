@@ -16,8 +16,20 @@ public final class ServerEvents {
     public static void init() {
         com.naufraghi.survival.IslandInteractions.init();
         ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> ThirstLogic.forget(handler.player));
-        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> ThirstLogic.forget(newPlayer));
+        // inside the anaconda: no drowning, no suffocating in the ground, no falling; only the snake hurts
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) ->
+                !(com.naufraghi.entity.Anaconda.holding(entity) && (source.is(net.minecraft.world.damagesource.DamageTypes.DROWN)
+                        || source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) || source.is(net.minecraft.world.damagesource.DamageTypes.FALL)
+                        || source.is(net.minecraft.world.damagesource.DamageTypes.CRAMMING)
+                        || source.is(net.minecraft.world.damagesource.DamageTypes.FLY_INTO_WALL))));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            ThirstLogic.forget(handler.player);
+            com.naufraghi.survival.SunburnLogic.forget(handler.player);
+        });
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+            ThirstLogic.forget(newPlayer);
+            com.naufraghi.survival.SunburnLogic.forget(newPlayer);
+        });
     }
 
     private static void tick(MinecraftServer server) {
@@ -25,6 +37,7 @@ public final class ServerEvents {
             Days.tick(server);
             for (ServerPlayer p : server.getPlayerList().getPlayers()) {
                 ThirstLogic.tick(p);
+                com.naufraghi.survival.SunburnLogic.tick(p);
                 com.naufraghi.survival.Clothes.tick(p);
             }
             for (net.minecraft.server.level.ServerLevel level : server.getAllLevels()) {
@@ -35,6 +48,7 @@ public final class ServerEvents {
                     com.naufraghi.raft.DebrisSpawner.tick(level);
                 }
                 com.naufraghi.raft.SharkSpawner.tick(level);
+                com.naufraghi.raft.AnacondaSpawner.tick(level);
                 com.naufraghi.raft.CritterSpawner.tick(level);
                 if (level.getGameTime() % 40 == 0) {
                     com.naufraghi.net.Net.SeaState st = new com.naufraghi.net.Net.SeaState(sea.windAngle(), sea.windStrength(), sea.currentAngle());

@@ -24,10 +24,29 @@ public class SeagullRenderer extends MobRenderer<Seagull, SeagullRenderer.State,
         public float glide;
         public float bank;
         public int seed;
+        public final net.minecraft.client.renderer.item.ItemStackRenderState carried = new net.minecraft.client.renderer.item.ItemStackRenderState();
+        public boolean hasCarried;
     }
 
     public SeagullRenderer(EntityRendererProvider.Context context) {
         super(context, new Model(BbModel.load(context.getResourceManager(), Naufraghi.id("geometry/seagull.bbmodel"))), 0.25F);
+        // what it stole, in its beak
+        this.addLayer(new net.minecraft.client.renderer.entity.layers.RenderLayer<>(this) {
+            @Override
+            public void submit(PoseStack poseStack, net.minecraft.client.renderer.SubmitNodeCollector collector, int light, State s, float yRot,
+                               float xRot) {
+                if (!s.hasCarried) {
+                    return;
+                }
+                poseStack.pushPose();
+                this.getParentModel().beak(poseStack);
+                poseStack.rotateDegrees(Axis.ZP, 180.0F);
+                poseStack.rotateDegrees(Axis.YP, 90.0F);
+                poseStack.scale(0.8F, 0.8F, 0.8F);
+                s.carried.submit(poseStack, collector, light, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, s.outlineColor);
+                poseStack.popPose();
+            }
+        });
     }
 
     @Override
@@ -48,6 +67,10 @@ public class SeagullRenderer extends MobRenderer<Seagull, SeagullRenderer.State,
         s.glide = e.glide;
         s.bank = Mth.wrapDegrees(e.getYRot() - e.yRotO) * 4.0F;
         s.seed = e.getId();
+        s.hasCarried = !e.carried().isEmpty();
+        if (s.hasCarried) {
+            this.itemModelResolver.updateForLiving(s.carried, e.carried(), net.minecraft.world.item.ItemDisplayContext.GROUND, e);
+        }
     }
 
     @Override
@@ -70,9 +93,11 @@ public class SeagullRenderer extends MobRenderer<Seagull, SeagullRenderer.State,
         private final ModelPart legR;
         private final ModelPart legL;
         private final ModelPart body;
+        private final ModelPart whole;
 
         Model(BbModel bb) {
             super(bb.root, RenderTypes::entityCutout);
+            this.whole = bb.bone("seagull");
             this.body = bb.bone("body");
             this.head = bb.bone("head");
             this.wingR = bb.bone("wing_r");
@@ -81,6 +106,16 @@ public class SeagullRenderer extends MobRenderer<Seagull, SeagullRenderer.State,
             this.tipL = bb.bone("wingtip_l");
             this.legR = bb.bone("leg_r");
             this.legL = bb.bone("leg_l");
+        }
+
+        /** From the model's origin to the tip of the beak (where it holds what it stole). */
+        void beak(PoseStack poseStack) {
+            this.root().translateAndRotate(poseStack);
+            this.whole.translateAndRotate(poseStack);
+            this.body.translateAndRotate(poseStack);
+            this.head.translateAndRotate(poseStack);
+            // the tip of the beak: 4.5 pixels in front of the head pivot, a little below it
+            poseStack.translate(0.0F, 0.06F, -4.6F / 16.0F);
         }
 
         private static void rot(ModelPart p, float rx, float ry, float rz) {

@@ -53,6 +53,25 @@ public final class ModSounds {
     public static final SoundEvent SEAGULL_FLAP = register("seagull_flap");
     public static final SoundEvent DAY_START = register("day_start");
     public static final SoundEvent WAVES = register("waves");
+    public static final SoundEvent SUNBURN_SIZZLE = register("sunburn_sizzle");
+    public static final SoundEvent SUNSTROKE = register("sunstroke");
+    public static final SoundEvent SKIN_RUB = register("skin_rub");
+    public static final SoundEvent SPEAR_THROW = register("spear_throw");
+    public static final SoundEvent BOOMERANG_THROW = register("boomerang_throw");
+    public static final SoundEvent BOOMERANG_WHIRR = register("boomerang_whirr");
+    public static final SoundEvent BOOMERANG_CATCH = register("boomerang_catch");
+    public static final SoundEvent BOOMERANG_HIT = register("boomerang_hit");
+    public static final SoundEvent BOOMERANG_CLACK = register("boomerang_clack");
+    public static final SoundEvent ANACONDA_HISS = register("anaconda_hiss");
+    public static final SoundEvent ANACONDA_STRIKE = register("anaconda_strike");
+    public static final SoundEvent ANACONDA_SQUEEZE = register("anaconda_squeeze");
+    public static final SoundEvent ANACONDA_GULP = register("anaconda_gulp");
+    public static final SoundEvent ANACONDA_DIGEST = register("anaconda_digest");
+    public static final SoundEvent ANACONDA_SPIT = register("anaconda_spit");
+    public static final SoundEvent ANACONDA_HURT = register("anaconda_hurt");
+    public static final SoundEvent ANACONDA_DEATH = register("anaconda_death");
+    public static final SoundEvent JELLYFISH_STING = register("jellyfish_sting");
+    public static final SoundEvent JELLYFISH_SQUISH = register("jellyfish_squish");
 
     private static SoundEvent register(String name) {
         Identifier id = Naufraghi.id(name);

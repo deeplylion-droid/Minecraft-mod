@@ -157,7 +157,7 @@ public class Shark extends WaterAnimal implements Enemy {
         return p;
     }
 
-    /** The closest player worth hunting: survival players at sea. */
+    /** The closest player worth hunting: survival players at sea (a bleeding one counts as three times closer). */
     private @Nullable Player pickTarget(ServerLevel level) {
         Player best = null;
         double bestD = 64 * 64;
@@ -166,6 +166,10 @@ public class Shark extends WaterAnimal implements Enemy {
                 continue;
             }
             double d = p.distanceToSqr(this);
+            if (p.hasEffect(com.naufraghi.effect.ModEffects.BLEEDING) && d < 96 * 96) {
+                // it smells blood from far away
+                d /= 9.0;
+            }
             if (d < bestD) {
                 bestD = d;
                 best = p;
@@ -260,6 +264,10 @@ public class Shark extends WaterAnimal implements Enemy {
         if (target == null || !swimming(target)) {
             this.setMode(CRUISE);
             return;
+        }
+        if (target.hasEffect(com.naufraghi.effect.ModEffects.BLEEDING)) {
+            // blood in the water: less patience
+            this.modeTicks += 2;
         }
         double r = Math.max(6.0, 11.0 - this.modeTicks * 0.02);
         this.circle += this.circleDir * 0.03;

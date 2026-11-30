@@ -19,6 +19,14 @@ public final class ModData {
     public static final AttachmentType<Boolean> WELCOMED = AttachmentRegistry.create(Naufraghi.id("welcomed"),
             b -> b.persistent(com.mojang.serialization.Codec.BOOL).copyOnDeath());
 
+    /** Sunburn: saved, gone with death, known by everybody (the others see the red skin). */
+    public static final AttachmentType<Sunburn> SUNBURN = AttachmentRegistry.create(Naufraghi.id("sunburn"),
+            b -> b.persistent(Sunburn.CODEC).syncWith(Sunburn.STREAM_CODEC, AttachmentSyncPredicate.all()));
+
+    public static Sunburn sunburn(Entity e) {
+        return e.getAttachedOrElse(SUNBURN, Sunburn.NONE);
+    }
+
     public static Thirst thirst(Entity e) {
         return e.getAttachedOrElse(THIRST, Thirst.FULL);
     }

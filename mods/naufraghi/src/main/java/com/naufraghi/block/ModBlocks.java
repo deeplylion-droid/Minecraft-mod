@@ -96,6 +96,21 @@ public final class ModBlocks {
             BlockBehaviour.Properties.ofLegacyCopy(THATCH), true);
     public static final Block THATCH_SLAB = block("thatch_slab", SlabBlock::new, BlockBehaviour.Properties.ofLegacyCopy(THATCH), true);
 
+    /** Aloe vera on the beaches: its leaves soothe sunburn. */
+    public static final Block ALOE = block("aloe", AloeBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().instabreak().sound(SoundType.GRASS).randomTicks()
+                    .offsetType(BlockBehaviour.OffsetType.XZ).ignitedByLava().pushReaction(PushReaction.POPPED), true);
+
+    /** A jellyfish in a bottle: a soft light (placed on the ground, on a table, on the raft). */
+    public static final Block JELLYFISH_LANTERN = block("jellyfish_lantern", JellyfishLanternBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).strength(0.3F).sound(SoundType.GLASS).noOcclusion().lightLevel(s -> 12)
+                    .pushReaction(PushReaction.POPPED), true);
+
+    /** A tall bamboo torch with a coconut-shell bowl of embers: light for the camp. */
+    public static final Block TIKI_TORCH = block("tiki_torch", TikiTorchBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).noCollision().instabreak().sound(SoundType.BAMBOO).lightLevel(s -> 15)
+                    .pushReaction(PushReaction.POPPED), true);
+
     private static Block block(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties, boolean item) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Naufraghi.id(name));
         Block block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));

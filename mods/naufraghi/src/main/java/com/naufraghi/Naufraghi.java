@@ -26,7 +26,9 @@ public class Naufraghi implements ModInitializer {
     @Override
     public void onInitialize() {
         ModSounds.init();
+        com.naufraghi.effect.ModEffects.init();
         ThirstEffect.init();
+        com.naufraghi.survival.SkinCareEffect.init();
         ModBlocks.init();
         com.naufraghi.world.ModFeatures.init();
         ModItems.init();

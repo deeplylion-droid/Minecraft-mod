@@ -1,0 +1,473 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "texture_size": [
+  16,
+  16
+ ],
+ "textures": {
+  "tex": "naufraghi:block/jellyfish_lantern",
+  "particle": "naufraghi:block/jellyfish_lantern"
+ },
+ "elements": [
+  {
+   "name": "jar",
+   "from": [
+    5.0,
+    0.0,
+    5.0
+   ],
+   "to": [
+    11.0,
+    8.0,
+    11.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      6.0,
+      8.0
+     ],
+     "texture": "#tex"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      6.0,
+      8.0
+     ],
+     "texture": "#tex"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      6.0,
+      8.0
+     ],
+     "texture": "#tex"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      6.0,
+      8.0
+     ],
+     "texture": "#tex"
+    },
+    "up": {
+     "uv": [
+      6.0,
+      0.0,
+      12.0,
+      6.0
+     ],
+     "texture": "#tex"
+    },
+    "down": {
+     "uv": [
+      6.0,
+      0.0,
+      12.0,
+      6.0
+     ],
+     "texture": "#tex"
+    }
+   }
+  },
+  {
+   "name": "neck",
+   "from": [
+    5.6,
+    8.0,
+    5.6
+   ],
+   "to": [
+    10.4,
+    9.0,
+    10.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      8.0,
+      6.0,
+      9.0
+     ],
+     "texture": "#tex"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      8.0,
+      6.0,
+      9.0
+     ],
+     "texture": "#tex"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      8.0,
+      6.0,
+      9.0
+     ],
+     "texture": "#tex"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      8.0,
+      6.0,
+      9.0
+     ],
+     "texture": "#tex"
+    }
+   }
+  },
+  {
+   "name": "cork",
+   "from": [
+    6.2,
+    9.0,
+    6.2
+   ],
+   "to": [
+    9.8,
+    10.6,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      12.0,
+      0.0,
+      16.0,
+      4.0
+     ],
+     "texture": "#tex"
+    },
+    "south": {
+     "uv": [
+      12.0,
+      0.0,
+      16.0,
+      4.0
+     ],
+     "texture": "#tex"
+    },
+    "east": {
+     "uv": [
+      12.0,
+      0.0,
+      16.0,
+      4.0
+     ],
+     "texture": "#tex"
+    },
+    "west": {
+     "uv": [
+      12.0,
+      0.0,
+      16.0,
+      4.0
+     ],
+     "texture": "#tex"
+    },
+    "up": {
+     "uv": [
+      12.0,
+      0.0,
+      16.0,
+      4.0
+     ],
+     "texture": "#tex"
+    }
+   }
+  },
+  {
+   "name": "jelly",
+   "from": [
+    6.4,
+    3.6,
+    6.4
+   ],
+   "to": [
+    9.6,
+    5.8,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      10.0,
+      4.0,
+      14.0
+     ],
+     "texture": "#tex"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      10.0,
+      4.0,
+      14.0
+     ],
+     "texture": "#tex"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      10.0,
+      4.0,
+      14.0
+     ],
+     "texture": "#tex"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      10.0,
+      4.0,
+      14.0
+     ],
+     "texture": "#tex"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      10.0,
+      4.0,
+      14.0
+     ],
+     "texture": "#tex"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      10.0,
+      4.0,
+      14.0
+     ],
+     "texture": "#tex"
+    }
+   },
+   "light_emission": 15
+  },
+  {
+   "name": "strand0",
+   "from": [
+    6.9,
+    1.0,
+    6.9
+   ],
+   "to": [
+    7.3,
+    3.65,
+    7.3
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    },
+    "south": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    },
+    "east": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    },
+    "west": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    }
+   },
+   "light_emission": 15
+  },
+  {
+   "name": "strand1",
+   "from": [
+    8.7,
+    1.0,
+    6.9
+   ],
+   "to": [
+    9.1,
+    3.65,
+    7.3
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    },
+    "south": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    },
+    "east": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    },
+    "west": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    }
+   },
+   "light_emission": 15
+  },
+  {
+   "name": "strand2",
+   "from": [
+    6.9,
+    1.0,
+    8.7
+   ],
+   "to": [
+    7.3,
+    3.65,
+    9.1
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    },
+    "south": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    },
+    "east": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    },
+    "west": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    }
+   },
+   "light_emission": 15
+  },
+  {
+   "name": "strand3",
+   "from": [
+    8.7,
+    1.0,
+    8.7
+   ],
+   "to": [
+    9.1,
+    3.65,
+    9.1
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    },
+    "south": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    },
+    "east": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    },
+    "west": {
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      15.0
+     ],
+     "texture": "#tex"
+    }
+   },
+   "light_emission": 15
+  }
+ ],
+ "render_type": "minecraft:translucent"
+}

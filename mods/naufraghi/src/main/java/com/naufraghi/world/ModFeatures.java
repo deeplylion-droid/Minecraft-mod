@@ -51,8 +51,8 @@ public final class ModFeatures {
     }
 
     /**
-     * What the sea leaves on a beach: tufts of grass, seashells, pebbles, bleached driftwood, a stray
-     * coconut; under shallow water only shells and pebbles.
+     * What the sea leaves on a beach: tufts of grass, aloe, seashells, pebbles, bleached driftwood, a
+     * stray coconut; under shallow water only shells and pebbles.
      */
     public record Beach(int tries) implements Feature {
         public static final MapCodec<Beach> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -82,11 +82,14 @@ public final class ModFeatures {
                 return true;
             }
             int roll = random.nextInt(100);
-            if (roll < 50) {
+            if (roll < 45) {
                 if (!below.is(BlockTags.SAND) && !below.is(BlockTags.DIRT)) {
                     return false;
                 }
                 level.setBlock(pos, ModBlocks.BEACH_GRASS.defaultBlockState(), 2);
+            } else if (roll < 51) {
+                // aloe, for sunburn
+                level.setBlock(pos, ModBlocks.ALOE.defaultBlockState().setValue(com.naufraghi.block.AloeBlock.AGE, 2 + random.nextInt(2)), 2);
             } else if (roll < 72) {
                 level.setBlock(pos, deco(ModBlocks.SEASHELL, random), 2);
             } else if (roll < 88) {

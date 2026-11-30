@@ -5,7 +5,10 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "HudMixin",
-    "GameRendererMixin"
+    "GameRendererMixin",
+    "AvatarRendererMixin",
+    "EntityRenderDispatcherMixin",
+    "LivingEntityRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

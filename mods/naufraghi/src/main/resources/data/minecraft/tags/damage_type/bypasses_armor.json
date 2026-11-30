@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "naufraghi:dehydration",
+    "naufraghi:sunstroke",
+    "naufraghi:bleeding",
+    "naufraghi:digested"
+  ]
+}

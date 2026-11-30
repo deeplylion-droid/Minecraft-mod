@@ -140,6 +140,7 @@ public class StructureRenderer<T extends Structure> extends EntityRenderer<T, St
                 case "crate" -> this.crate(s);
                 case "grill" -> this.grill(s);
                 case "fish_trap" -> this.trap(s);
+                case "parasol" -> this.parasol(s);
                 default -> {
                 }
             }
@@ -231,6 +232,18 @@ public class StructureRenderer<T extends Structure> extends EntityRenderer<T, St
             ModelPart bait = this.p("bait");
             if (bait != null) {
                 bait.visible = s.v[0] > 0.5F;
+            }
+        }
+
+        private void parasol(State s) {
+            // the fronds flutter in the wind, each a little differently
+            for (int i = 0; i < 16; i++) {
+                ModelPart frond = this.p("frond_" + i);
+                if (frond != null) {
+                    float k = 0.02F + 0.05F * s.wind;
+                    frond.xRot += k * Mth.sin(s.time * (0.21F + 0.013F * i) + i * 1.7F);
+                    frond.zRot += k * 0.6F * Mth.sin(s.time * 0.17F + i * 2.3F);
+                }
             }
         }
 

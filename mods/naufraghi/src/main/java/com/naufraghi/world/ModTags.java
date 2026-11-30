@@ -14,4 +14,6 @@ public final class ModTags {
     public static final TagKey<Biome> SALTY_WATER = TagKey.create(Registries.BIOME, Naufraghi.id("salty_water"));
     /** What mends the castaway's clothes: fibre and rags. */
     public static final TagKey<net.minecraft.world.item.Item> REPAIRS_CASTAWAY = TagKey.create(Registries.ITEM, Naufraghi.id("repairs_castaway"));
+    /** What mends the shark-tooth club: shark teeth. */
+    public static final TagKey<net.minecraft.world.item.Item> REPAIRS_CLUB = TagKey.create(Registries.ITEM, Naufraghi.id("repairs_club"));
 }

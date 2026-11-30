@@ -31,6 +31,51 @@ public final class NaufraghiCommand {
         dispatcher.register(Commands.literal("naufraghi").requires(op)
                 .then(Commands.literal("spiaggia").executes(c -> beach(c.getSource())))
                 .then(Commands.literal("palma").executes(c -> palm(c.getSource())))
+                .then(Commands.literal("anaconda").executes(c -> anaconda(c.getSource(), false))
+                        .then(Commands.literal("foto").executes(c -> anaconda(c.getSource(), true)))
+                        .then(Commands.literal("inghiotti").then(Commands.argument("chi", net.minecraft.commands.arguments.EntityArgument.entity())
+                                .executes(c -> {
+                                    net.minecraft.world.entity.Entity e = net.minecraft.commands.arguments.EntityArgument.getEntity(c, "chi");
+                                    if (!(e instanceof net.minecraft.world.entity.LivingEntity victim)) {
+                                        return 0;
+                                    }
+                                    ServerLevel level = c.getSource().getLevel();
+                                    com.naufraghi.entity.Anaconda a = null;
+                                    for (com.naufraghi.entity.Anaconda x : com.naufraghi.entity.Anaconda.SERVER) {
+                                        if (x.level() == level && x.isAlive() && x.distanceToSqr(victim) < 48 * 48 && x.getPassengers().isEmpty()) {
+                                            a = x;
+                                        }
+                                    }
+                                    if (a == null) {
+                                        a = com.naufraghi.raft.AnacondaSpawner.spawn(level, victim.position().add(1.5, 0, 0), 90.0F);
+                                    }
+                                    if (a != null) {
+                                        a.forceGrab(level, victim);
+                                    }
+                                    return 1;
+                                }))))
+                .then(Commands.literal("scottatura").then(Commands.argument("chi", net.minecraft.commands.arguments.EntityArgument.players())
+                        .then(Commands.argument("calore", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 100)).executes(c -> {
+                            int heat = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "calore");
+                            int n = 0;
+                            for (net.minecraft.server.level.ServerPlayer p : net.minecraft.commands.arguments.EntityArgument.getPlayers(c, "chi")) {
+                                com.naufraghi.survival.SunburnLogic.setHeat(p, heat);
+                                n++;
+                            }
+                            return n;
+                        }))))
+                .then(Commands.literal("gabbiano").executes(c -> {
+                    // the seagulls around are ready to steal at once
+                    int n = 0;
+                    for (com.naufraghi.entity.Seagull g : c.getSource().getLevel().getEntitiesOfClass(com.naufraghi.entity.Seagull.class,
+                            net.minecraft.world.phys.AABB.ofSize(c.getSource().getPosition(), 96, 96, 96))) {
+                        g.provoke();
+                        n++;
+                    }
+                    int k = n;
+                    c.getSource().sendSuccess(() -> Component.literal("Gabbiani pronti a rubare: " + k), false);
+                    return n;
+                }))
                 .then(Commands.literal("squalo").executes(c -> shark(c.getSource()))
                         .then(Commands.literal("foto").executes(c -> {
                             // a still shark (no AI) 7 blocks in front, mouth open: for pictures
@@ -219,6 +264,28 @@ public final class NaufraghiCommand {
     }
 
     /** A shark in deep water in front of the player, 20 blocks out (for tests and videos). */
+    /** An anaconda 7 blocks in front of the player (with foto: still, for pictures). */
+    private static int anaconda(CommandSourceStack source, boolean still) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.server.level.ServerPlayer p = source.getPlayerOrException();
+        ServerLevel level = source.getLevel();
+        net.minecraft.world.phys.Vec3 look = p.getViewVector(1.0F);
+        net.minecraft.world.phys.Vec3 flat = new net.minecraft.world.phys.Vec3(look.x, 0, look.z).normalize();
+        net.minecraft.world.phys.Vec3 at = p.position().add(flat.scale(7.0));
+        BlockPos top = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, BlockPos.containing(at));
+        float yaw = (float) Math.toDegrees(Math.atan2(p.getZ() - at.z, p.getX() - at.x)) - 90.0F;
+        boolean water = level.getFluidState(top.below()).is(net.minecraft.tags.FluidTags.WATER);
+        var a = com.naufraghi.raft.AnacondaSpawner.spawn(level, new net.minecraft.world.phys.Vec3(at.x, top.getY() - (water ? 0.45 : 0.0), at.z), yaw);
+        if (a == null) {
+            return 0;
+        }
+        if (still) {
+            a.setNoAi(true);
+            a.setPersistenceRequired();
+        }
+        source.sendSuccess(() -> Component.literal("Anaconda a " + (int) at.x + " " + (int) at.z), false);
+        return 1;
+    }
+
     private static int shark(CommandSourceStack source) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         net.minecraft.server.level.ServerPlayer p = source.getPlayerOrException();
         ServerLevel level = source.getLevel();
