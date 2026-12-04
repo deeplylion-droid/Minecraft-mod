@@ -10,7 +10,7 @@ public final class ClientQuests {
     private ClientQuests() {
     }
 
-    public static Net.QuestState state = new Net.QuestState(0, 0, false, 0, 0, -1, 0, false, 1, 0, 0, 0, 0, false, -1);
+    public static Net.QuestState state = new Net.QuestState(0, 0, false, 0, 0, -1, 0, false, 1, 0, 0, 0, 0, false, -1, 0);
     /** The shell being pinned right now (it flies onto the board) and when it started (client game time). */
     public static int pinning = -1;
     public static long pinnedAt;

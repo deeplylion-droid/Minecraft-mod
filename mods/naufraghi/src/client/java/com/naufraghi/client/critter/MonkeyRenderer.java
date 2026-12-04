@@ -31,11 +31,13 @@ import org.jspecify.annotations.Nullable;
  */
 public class MonkeyRenderer extends MobRenderer<Monkey, MonkeyRenderer.State, MonkeyRenderer.Model> {
     private static final Identifier TEXTURE = Naufraghi.id("textures/entity/monkey.png");
-    /** Where the hands hold a thing: from the chest pivot, in model pixels (right, down, towards the front). */
+    /** Where the hands hold a thing if the model has no {@code item} bone: from the chest pivot, in model pixels (right, down, towards the front). */
     public static final float HOLD_X = 0.0F;
     public static final float HOLD_Y = 1.5F;
     public static final float HOLD_Z = -4.2F;
     public static final float HOLD_SCALE = 0.5F;
+    /** How fast the walk plays for the ground covered (the feet must not slide). */
+    public static final float WALK_RATE = 2.0F;
     /** Up a trunk the body turns this far nose up (degrees), about a point this high (blocks). */
     public static final float CLIMB_PITCH = 78.0F;
     public static final float CLIMB_PIVOT = 0.32F;
@@ -146,15 +148,20 @@ public class MonkeyRenderer extends MobRenderer<Monkey, MonkeyRenderer.State, Mo
         private final BbModel bb;
         private final @Nullable ModelPart head;
         private final @Nullable ModelPart hat;
+        private final @Nullable ModelPart item;
 
         Model(BbModel bb) {
             super(bb.root, RenderTypes::entityCutout);
             this.bb = bb;
             this.head = bb.find("head");
             this.hat = bb.find("hat");
+            this.item = bb.find("item");
         }
 
-        /** From the model's origin to the point in front of the chest where the hands hold a thing. */
+        /**
+         * From the model's origin to where the hands hold a thing: the model's own locator bone
+         * {@code item} (the animations move it with the hands), or a point in front of the chest.
+         */
         void hands(PoseStack poseStack) {
             this.root().translateAndRotate(poseStack);
             for (String name : CHAIN) {
@@ -163,7 +170,11 @@ public class MonkeyRenderer extends MobRenderer<Monkey, MonkeyRenderer.State, Mo
                     p.translateAndRotate(poseStack);
                 }
             }
-            poseStack.translate(HOLD_X / 16.0F, HOLD_Y / 16.0F, HOLD_Z / 16.0F);
+            if (this.item != null) {
+                this.item.translateAndRotate(poseStack);
+            } else {
+                poseStack.translate(HOLD_X / 16.0F, HOLD_Y / 16.0F, HOLD_Z / 16.0F);
+            }
         }
 
         private void play(String name, float seconds, float weight) {
@@ -191,7 +202,8 @@ public class MonkeyRenderer extends MobRenderer<Monkey, MonkeyRenderer.State, Mo
             float walk = Math.min(1.0F, s.walkAnimationSpeed * 2.2F) * ground * (1.0F - air);
             this.play("idle", t, ground * (1.0F - walk) * (1.0F - air) + s.sit * 0.3F);
             float walkLen = Math.max(0.1F, this.length("walk"));
-            this.play("walk", s.walkAnimationPos * 0.6662F / Mth.TWO_PI * walkLen, walk);
+            // the loop is drawn for a block of ground
+            this.play("walk", s.walkAnimationPos * 0.6662F / Mth.TWO_PI * walkLen * WALK_RATE, walk);
             // scrambling up a trunk: the walk, fast
             this.play("walk", t * 2.4F, climb);
             this.play("leap", this.length("leap") * 0.5F, air);

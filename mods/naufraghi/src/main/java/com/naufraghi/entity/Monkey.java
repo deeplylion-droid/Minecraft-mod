@@ -842,8 +842,11 @@ public class Monkey extends PathfinderMob {
             return;
         }
         ThrownCoconut c = new ThrownCoconut(level, this);
-        double dx = v.getX() - this.getX();
-        double dz = v.getZ() - this.getZ();
+        // out of the right hand, where the model's arm lets go
+        float a = this.yBodyRot * Mth.DEG_TO_RAD;
+        c.setPos(this.getX() - Mth.cos(a) * 0.38 - Mth.sin(a) * 0.52, this.getY() + 0.77, this.getZ() - Mth.sin(a) * 0.38 + Mth.cos(a) * 0.52);
+        double dx = v.getX() - c.getX();
+        double dz = v.getZ() - c.getZ();
         double h = Math.max(0.1, Math.sqrt(dx * dx + dz * dz));
         double dy = v.getY(0.75) - c.getY();
         float speed = 1.15F;

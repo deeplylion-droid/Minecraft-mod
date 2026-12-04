@@ -464,7 +464,7 @@ public final class Quests {
                 continue;
             }
             if (tobia != null && to != null && tobia.distanceToSqr(to) < 24.0 * 24.0) {
-                tobia.throwTo(to, stack, 12 + 9 * i++);
+                tobia.throwTo(to, stack, 12 + 14 * i++);
             } else {
                 ItemEntity e = new ItemEntity(level, where.x, where.y + 1.2, where.z, stack, 0.0, 0.25, 0.0);
                 e.setPickUpDelay(10);
@@ -510,7 +510,7 @@ public final class Quests {
         QuestBook b = QuestBook.get(server);
         return new Net.QuestState(b.chapter, b.progress, b.completedAt >= 0, b.shells, b.rows, b.daily, b.dailyProgress, b.dailyDone,
                 (int) Days.day(server.overworld()), b.trophies, b.sharks, b.anacondas, b.deaths, b.rescued,
-                server.overworld().getGameTime() - b.lastPinnedAt < 40 ? b.lastPinned : -1);
+                server.overworld().getGameTime() - b.lastPinnedAt < 40 ? b.lastPinned : -1, Math.min(b.stories, Stories.COUNT));
     }
 
     public static void sync(MinecraftServer server) {

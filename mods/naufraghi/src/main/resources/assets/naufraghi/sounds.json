@@ -844,5 +844,143 @@
       "naufraghi:grave_take"
     ],
     "subtitle": "subtitles.naufraghi.grave_take"
+  },
+  "race_count": {
+    "sounds": [
+      "naufraghi:race_count"
+    ],
+    "subtitle": "subtitles.naufraghi.race_count"
+  },
+  "race_go": {
+    "sounds": [
+      "naufraghi:race_go"
+    ],
+    "subtitle": "subtitles.naufraghi.race_go"
+  },
+  "race_scuttle": {
+    "sounds": [
+      "naufraghi:race_scuttle1",
+      "naufraghi:race_scuttle2"
+    ],
+    "subtitle": "subtitles.naufraghi.race_scuttle"
+  },
+  "race_win": {
+    "sounds": [
+      "naufraghi:race_win"
+    ],
+    "subtitle": "subtitles.naufraghi.race_win"
+  },
+  "race_lose": {
+    "sounds": [
+      "naufraghi:race_lose"
+    ],
+    "subtitle": "subtitles.naufraghi.race_lose"
+  },
+  "volley_bump": {
+    "sounds": [
+      "naufraghi:volley_bump1",
+      "naufraghi:volley_bump2",
+      "naufraghi:volley_bump3"
+    ],
+    "subtitle": "subtitles.naufraghi.volley_bump"
+  },
+  "volley_spike": {
+    "sounds": [
+      "naufraghi:volley_spike1",
+      "naufraghi:volley_spike2"
+    ],
+    "subtitle": "subtitles.naufraghi.volley_spike"
+  },
+  "volley_net": {
+    "sounds": [
+      "naufraghi:volley_net1",
+      "naufraghi:volley_net2"
+    ],
+    "subtitle": "subtitles.naufraghi.volley_net"
+  },
+  "volley_land": {
+    "sounds": [
+      "naufraghi:volley_land1",
+      "naufraghi:volley_land2"
+    ],
+    "subtitle": "subtitles.naufraghi.volley_land"
+  },
+  "volley_splash": {
+    "sounds": [
+      "naufraghi:volley_splash"
+    ],
+    "subtitle": "subtitles.naufraghi.volley_splash"
+  },
+  "volley_whistle": {
+    "sounds": [
+      "naufraghi:volley_whistle"
+    ],
+    "subtitle": "subtitles.naufraghi.volley_whistle"
+  },
+  "volley_win": {
+    "sounds": [
+      {
+        "name": "naufraghi:volley_win",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.volley_win"
+  },
+  "whale_song": {
+    "sounds": [
+      {
+        "name": "naufraghi:whale_song1",
+        "attenuation_distance": 160
+      },
+      {
+        "name": "naufraghi:whale_song2",
+        "attenuation_distance": 160
+      },
+      {
+        "name": "naufraghi:whale_song3",
+        "attenuation_distance": 160
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.whale_song"
+  },
+  "whale_blow": {
+    "sounds": [
+      {
+        "name": "naufraghi:whale_blow1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "naufraghi:whale_blow2",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.whale_blow"
+  },
+  "whale_breach": {
+    "sounds": [
+      {
+        "name": "naufraghi:whale_breach",
+        "attenuation_distance": 128
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.whale_breach"
+  },
+  "whale_fluke": {
+    "sounds": [
+      {
+        "name": "naufraghi:whale_fluke",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.whale_fluke"
+  },
+  "whale_calf": {
+    "sounds": [
+      {
+        "name": "naufraghi:whale_calf",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.whale_calf"
   }
 }

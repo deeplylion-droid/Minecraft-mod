@@ -1,7 +1,9 @@
 package com.naufraghi.client.screen;
 
+import com.naufraghi.client.quest.ClientQuests;
 import com.naufraghi.pile.PileRecipe;
 import com.naufraghi.pile.PileRecipes;
+import com.naufraghi.quest.Stories;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -14,9 +16,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The castaway's journal: an open book. The first pages tell how to survive; then one page for every
- * thing you can build by throwing its pieces in a pile, with the pieces, the count and where (on land,
- * in the sea).
+ * The castaway's journal: an open book. The first pages tell how to survive; then the stories Tobia
+ * has told round the fire so far; then one page for every thing you can build by throwing its pieces
+ * in a pile, with the pieces, the count and where (on land, in the sea).
  */
 public class JournalScreen extends Screen {
     private static final int PAGE_W = 150;
@@ -26,7 +28,12 @@ public class JournalScreen extends Screen {
     private static final int INK = 0xFF3B2A1A;
     private static final int INK_SOFT = 0xFF6E5638;
     private static final String[] TIPS = {"intro", "tobia", "shells", "thirst", "sun", "coconut", "camp", "raft", "shark", "anaconda", "weapons",
-            "sea", "seabed", "monkeys", "monkey_friend", "storm", "night", "graves", "rescue"};
+            "sea", "seabed", "monkeys", "monkey_friend", "storm", "race", "volley", "night", "graves", "rescue", "stories"};
+    /** Rows of a story on its first page (under the title) and on the following ones. */
+    private static final int STORY_ROWS_FIRST = 14;
+    private static final int STORY_ROWS = 17;
+    /** Rows of advice on a page, under its title. */
+    private static final int TIP_ROWS = 14;
 
     private int spread;
     private Button prev;
@@ -36,8 +43,70 @@ public class JournalScreen extends Screen {
         super(Component.translatable("item.naufraghi.journal"));
     }
 
+    // the told stories, laid out in pages: the rows of each page, its story and whether it is the story's first or last page
+    private final List<List<FormattedCharSequence>> storyRows = new ArrayList<>();
+    private final List<Integer> storyOf = new ArrayList<>();
+    private final List<Boolean> storyFirst = new ArrayList<>();
+    private final List<Boolean> storyLast = new ArrayList<>();
+    private int storiesLaidOut = -1;
+
+    private void layoutStories() {
+        int told = Math.max(0, Math.min(ClientQuests.state.stories(), Stories.COUNT));
+        if (told == this.storiesLaidOut) {
+            return;
+        }
+        this.storiesLaidOut = told;
+        this.storyRows.clear();
+        this.storyOf.clear();
+        this.storyFirst.clear();
+        this.storyLast.clear();
+        int w = PAGE_W - 22;
+        for (int story = 0; story < told; story++) {
+            List<FormattedCharSequence> rows = new ArrayList<>();
+            for (int line = 0; line < Stories.LINES; line++) {
+                rows.addAll(this.font.split(Component.translatable(Stories.line(story, line)), w));
+            }
+            int at = 0;
+            while (at < rows.size()) {
+                int end = Math.min(rows.size(), at + (at == 0 ? STORY_ROWS_FIRST : STORY_ROWS));
+                this.storyRows.add(new ArrayList<>(rows.subList(at, end)));
+                this.storyOf.add(story);
+                this.storyFirst.add(at == 0);
+                this.storyLast.add(end == rows.size());
+                at = end;
+            }
+        }
+    }
+
+    // the advice, laid out in pages too: a long one goes on over the next page
+    private final List<List<FormattedCharSequence>> tipRows = new ArrayList<>();
+    private final List<Integer> tipOf = new ArrayList<>();
+    private final List<Boolean> tipFirst = new ArrayList<>();
+    private final List<Boolean> tipLast = new ArrayList<>();
+
+    private void layoutTips() {
+        if (!this.tipRows.isEmpty()) {
+            return;
+        }
+        int w = PAGE_W - 22;
+        for (int tip = 0; tip < TIPS.length; tip++) {
+            List<FormattedCharSequence> rows = this.font.split(Component.translatable("naufraghi.journal." + TIPS[tip]), w);
+            int at = 0;
+            do {
+                int end = Math.min(rows.size(), at + TIP_ROWS);
+                this.tipRows.add(new ArrayList<>(rows.subList(at, end)));
+                this.tipOf.add(tip);
+                this.tipFirst.add(at == 0);
+                this.tipLast.add(end == rows.size());
+                at = end;
+            } while (at < rows.size());
+        }
+    }
+
     private int pages() {
-        return TIPS.length + PileRecipes.ALL.size();
+        this.layoutTips();
+        this.layoutStories();
+        return this.tipRows.size() + this.storyRows.size() + PileRecipes.ALL.size();
     }
 
     private int spreads() {
@@ -122,14 +191,42 @@ public class JournalScreen extends Screen {
     }
 
     private void page(GuiGraphicsExtractor g, int page, int x, int y, int w) {
-        if (page < TIPS.length) {
-            String id = TIPS[page];
-            g.text(this.font, Component.translatable("naufraghi.journal." + id + ".title"), x, y, INK, false);
+        this.layoutTips();
+        if (page < this.tipRows.size()) {
+            String id = TIPS[this.tipOf.get(page)];
+            // the title again, paler, on the pages where the advice goes on
+            g.text(this.font, Component.translatable("naufraghi.journal." + id + ".title"), x, y, this.tipFirst.get(page) ? INK : INK_SOFT, false);
             y += 14;
-            this.paragraph(g, Component.translatable("naufraghi.journal." + id), x, y, w);
+            for (FormattedCharSequence row : this.tipRows.get(page)) {
+                g.text(this.font, row, x, y, INK, false);
+                y += 10;
+            }
+            if (id.equals("stories") && this.tipLast.get(page)) {
+                g.text(this.font, Component.translatable("naufraghi.journal.stories.count", Math.min(ClientQuests.state.stories(), Stories.COUNT),
+                        Stories.COUNT), x, y + 6, INK_SOFT, false);
+            }
             return;
         }
-        PileRecipe r = PileRecipes.ALL.get(page - TIPS.length);
+        page -= this.tipRows.size();
+        if (page < this.storyRows.size()) {
+            int story = this.storyOf.get(page);
+            if (this.storyFirst.get(page)) {
+                g.text(this.font, Component.translatable("naufraghi.journal.stories.title"), x, y, INK_SOFT, false);
+                g.text(this.font, Component.translatable(Stories.title(story)), x, y + 11, INK, false);
+                g.fill(x, y + 22, x + w, y + 23, INK_SOFT);
+                y += 27;
+            }
+            for (FormattedCharSequence row : this.storyRows.get(page)) {
+                g.text(this.font, row, x, y, INK, false);
+                y += 9;
+            }
+            if (this.storyLast.get(page) && y + 14 < (this.height - PAGE_H) / 2 - 8 + PAGE_H - 14) {
+                Component by = Component.translatable("naufraghi.journal.story.by");
+                g.text(this.font, by, x + w - this.font.width(by), y + 5, INK_SOFT, false);
+            }
+            return;
+        }
+        PileRecipe r = PileRecipes.ALL.get(page - this.storyRows.size());
         // big icon, name
         g.pose().pushMatrix();
         g.pose().translate(x, y);
@@ -171,11 +268,12 @@ public class JournalScreen extends Screen {
         this.paragraph(g, Component.translatable("naufraghi.pile." + r.id() + ".desc"), x, y, w);
     }
 
-    private void paragraph(GuiGraphicsExtractor g, Component text, int x, int y, int w) {
+    private int paragraph(GuiGraphicsExtractor g, Component text, int x, int y, int w) {
         List<FormattedCharSequence> lines = new ArrayList<>(this.font.split(text, w));
         for (FormattedCharSequence line : lines) {
             g.text(this.font, line, x, y, INK, false);
             y += 10;
         }
+        return y;
     }
 }

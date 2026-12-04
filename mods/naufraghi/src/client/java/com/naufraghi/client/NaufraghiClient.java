@@ -28,6 +28,9 @@ public class NaufraghiClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.FISH_TRAP, c -> new StructureRenderer<>(c, "fish_trap"));
         EntityRendererRegistry.register(ModEntities.PARASOL, c -> new StructureRenderer<>(c, "parasol"));
         EntityRendererRegistry.register(ModEntities.HAMMOCK, c -> new StructureRenderer<>(c, "hammock"));
+        EntityRendererRegistry.register(ModEntities.CRAB_TRACK, com.naufraghi.client.render.CrabTrackRenderer::new);
+        EntityRendererRegistry.register(ModEntities.VOLLEY_NET, com.naufraghi.client.volley.VolleyNetRenderer::new);
+        EntityRendererRegistry.register(ModEntities.VOLLEY_BALL, com.naufraghi.client.volley.VolleyBallRenderer::new);
         EntityRendererRegistry.register(ModEntities.PYRE, c -> new StructureRenderer<>(c, "pyre"));
         EntityRendererRegistry.register(ModEntities.BOARD, com.naufraghi.client.quest.BoardRenderer::new);
         EntityRendererRegistry.register(ModEntities.TOBIA, com.naufraghi.client.tobia.TobiaRenderer::new);
@@ -104,6 +107,7 @@ public class NaufraghiClient implements ClientModInitializer {
         particles.register(com.naufraghi.ModParticles.SHINE, com.naufraghi.client.particle.ShineParticle.Provider::new);
         particles.register(com.naufraghi.ModParticles.FLARE_SPARK, com.naufraghi.client.particle.FlareSparkParticle.Provider::new);
         ClientTickEvents.START_CLIENT_TICK.register(com.naufraghi.client.anaconda.Swallowed::startTick);
+        ClientTickEvents.START_CLIENT_TICK.register(com.naufraghi.client.volley.VolleyClient::startTick);
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             ClientSea.tick();
             RaftCarry.tick(mc);

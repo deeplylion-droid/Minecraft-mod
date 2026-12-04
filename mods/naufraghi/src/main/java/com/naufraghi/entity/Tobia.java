@@ -5,6 +5,7 @@ import com.naufraghi.net.Net;
 import com.naufraghi.quest.Chapters;
 import com.naufraghi.quest.QuestBook;
 import com.naufraghi.quest.Quests;
+import com.naufraghi.quest.Stories;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -32,6 +33,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.ValueInput;
@@ -85,8 +87,21 @@ public class Tobia extends PathfinderMob {
     private record Line(String key, int ticks, int overlay, List<String> args, boolean chat) {
     }
 
-    private record Toss(UUID to, ItemStack stack, long at) {
+    /** Something he is about to throw: the arm starts {@code WIND_UP} ticks before the thing leaves the hand. */
+    private static final class Toss {
+        final UUID to;
+        final ItemStack stack;
+        final long at;
+        boolean wound;
+
+        Toss(UUID to, ItemStack stack, long at) {
+            this.to = to;
+            this.stack = stack;
+            this.at = at;
+        }
     }
+
+    private static final int WIND_UP = 8;
 
     private final Deque<Line> lines = new ArrayDeque<>();
     /** Things to say as soon as somebody is near. */
@@ -109,6 +124,27 @@ public class Tobia extends PathfinderMob {
     private @Nullable UUID arrivingTo;
     private int arriveTicks;
     private boolean registered;
+
+    // stories round the fire
+    /** One story an evening, from late afternoon to midnight. */
+    private static final long STORY_FROM = 11400L;
+    private static final long STORY_TO = 18000L;
+    /** A fire this close to the board, with somebody this close to it; who drifts further than {@code STORY_STAY} is not listening any more. */
+    private static final int STORY_FIRE = 12;
+    private static final double STORY_NEAR = 6.5;
+    private static final double STORY_STAY = 11.0;
+    /** He sits this far from the fire. */
+    private static final double STORY_SEAT = 2.3;
+    private @Nullable BlockPos storyFire;
+    private @Nullable Vec3 storySeat;
+    private int storyIndex;
+    /** The next line (-1 while he is still on his way to the fire). */
+    private int storyLine = -1;
+    private int storyWalk;
+    private int storyPause;
+    private int storyCheck = 100;
+    /** Asked for by command: whatever the hour (for a while). */
+    private long storyForced = -1;
 
     // client: blends between the stances
     public float sit;
@@ -292,7 +328,8 @@ public class Tobia extends PathfinderMob {
             this.sleepO = this.sleep;
             this.cheerO = this.cheer;
             int st = this.stance();
-            this.sit += ((st == SIT || st == SLEEP ? 1.0F : 0.0F) - this.sit) * 0.18F;
+            // a second to sit down (the clip's length), a little less to get up
+            this.sit = st == SIT || st == SLEEP ? Math.min(1.0F, this.sit + 0.05F) : Math.max(0.0F, this.sit - 0.07F);
             this.sleep += ((st == SLEEP ? 1.0F : 0.0F) - this.sleep) * 0.1F;
             this.cheer += ((st == CHEER ? 1.0F : 0.0F) - this.cheer) * 0.25F;
             if (this.overlay() != this.shownOverlay || this.overlayAge(0.0F) + 0.5F < this.shownAge) {
@@ -379,6 +416,9 @@ public class Tobia extends PathfinderMob {
             return;
         }
         long time = level.getOverworldClockTime() % 24000L;
+        if (this.story(level, book, camp, time, now)) {
+            return;
+        }
         boolean night = time > 13300L && time < 23300L;
         if ((night || level.isThundering()) && this.awakeTicks <= 0) {
             this.night(level, home, near);
@@ -635,12 +675,267 @@ public class Tobia extends PathfinderMob {
         Quests.sync(level.getServer());
     }
 
+    // ------------------------------------------------------------------ stories round the fire
+
+    /**
+     * In the evening, a fire near the board with somebody beside it: he walks there, sits down and
+     * tells a story, a line at a time. True while he is busy with it.
+     */
+    private boolean story(ServerLevel level, QuestBook book, BlockPos camp, long time, long now) {
+        if (this.storyFire == null) {
+            if (--this.storyCheck > 0) {
+                return false;
+            }
+            this.storyCheck = 40;
+            boolean forced = this.storyForced >= 0 && now - this.storyForced < 1200 && now >= this.storyForced;
+            if (!forced && (!book.met || book.storyDay == com.naufraghi.server.Days.day(level) || time < STORY_FROM || time > STORY_TO
+                    || level.isThundering() || com.naufraghi.server.Storm.raging(level))) {
+                this.storyCheck = 100;
+                return false;
+            }
+            BlockPos fire = findFire(level, camp);
+            if (fire == null || audience(level, fire, STORY_NEAR).isEmpty()) {
+                return false;
+            }
+            this.storyFire = fire;
+            this.storyForced = -1;
+            this.storyIndex = Math.floorMod(book.stories, Stories.COUNT);
+            this.storyLine = -1;
+            this.storyWalk = 0;
+            this.storySeat = this.seat(level, fire);
+            if (this.stance() != STAND) {
+                this.setStance(STAND);
+            }
+            this.sitTicks = 0;
+            this.say("naufraghi.story.call", 70, WAVE);
+            if (Shark.DEBUG) {
+                com.naufraghi.Naufraghi.LOGGER.info("[tobia] story {} at the fire {}", Stories.IDS[this.storyIndex], fire.toShortString());
+            }
+            return true;
+        }
+        BlockPos fire = this.storyFire;
+        Vec3 centre = Vec3.atBottomCenterOf(fire);
+        boolean lit = burning(level, fire);
+        if (this.storyLine < 0) {
+            // on his way
+            if (!lit || ++this.storyWalk > 600) {
+                this.endStory(600);
+                return false;
+            }
+            Vec3 seat = this.storySeat;
+            if (seat != null && this.position().distanceToSqr(seat) > 1.2 * 1.2 && this.storyWalk < 400) {
+                if (this.getNavigation().isDone()) {
+                    this.getNavigation().moveTo(seat.x, seat.y, seat.z, 0.95);
+                }
+                return true;
+            }
+            if (this.position().distanceToSqr(centre) > 8.0 * 8.0) {
+                // he cannot get there tonight
+                this.endStory(1200);
+                return false;
+            }
+            this.getNavigation().stop();
+            this.setStance(SIT);
+            this.turnTo(centre);
+            this.storyLine = 0;
+            this.storyPause = 24;
+            return true;
+        }
+        // telling it
+        this.getNavigation().stop();
+        if (this.stance() != SIT) {
+            this.setStance(SIT);
+        }
+        this.sitTicks = 0;
+        List<ServerPlayer> listeners = audience(level, fire, STORY_STAY);
+        if (listeners.isEmpty() || !lit) {
+            // the same story, another evening
+            if (!listeners.isEmpty() || level.getNearestPlayer(this, 24.0) != null) {
+                this.say(lit ? "naufraghi.story.alone" : "naufraghi.story.out", 90, SAD);
+            }
+            this.endStory(2400);
+            return true;
+        }
+        if (this.storyPause > 0) {
+            this.storyPause--;
+            this.getLookControl().setLookAt(centre.x, centre.y + 0.4, centre.z, 20.0F, 30.0F);
+            return true;
+        }
+        if (this.storyLine < Stories.LINES) {
+            int line = this.storyLine++;
+            // a look at each of them in turn
+            this.listener = listeners.get(line % listeners.size()).getUUID();
+            this.say(Stories.line(this.storyIndex, line), Stories.ticks(this.storyIndex, line), Stories.gesture(this.storyIndex, line));
+            this.storyPause = 8;
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.LAVA, centre.x, centre.y + 0.5, centre.z, 2, 0.15, 0.1, 0.15, 0.0);
+            level.playSound(null, centre.x, centre.y, centre.z, net.minecraft.sounds.SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 1.0F,
+                    0.8F + this.random.nextFloat() * 0.3F);
+            return true;
+        }
+        this.finishStory(level, book, listeners);
+        return true;
+    }
+
+    /** By command: he tells his next story as soon as there is a fire with somebody beside it, whatever the hour. */
+    public void tellStory() {
+        this.endStory(0);
+        this.storyForced = this.level().getGameTime();
+    }
+
+    private void endStory(int again) {
+        this.storyFire = null;
+        this.storySeat = null;
+        this.storyLine = -1;
+        this.storyCheck = again;
+    }
+
+    private void finishStory(ServerLevel level, QuestBook book, List<ServerPlayer> listeners) {
+        int story = this.storyIndex;
+        boolean first = book.stories < Stories.COUNT;
+        ServerPlayer near = listeners.get(0);
+        for (ServerPlayer p : listeners) {
+            if (p.distanceToSqr(this) < near.distanceToSqr(this)) {
+                near = p;
+            }
+        }
+        if (first) {
+            this.listener = near.getUUID();
+            this.say(Stories.gift(story), 80, NOD);
+            // some gifts are one each, some are one for the lot (to whoever sits nearest)
+            boolean each = story == 0 || story == 2 || story == 3 || story == 5 || story == 6;
+            int delay = 26;
+            for (ServerPlayer p : each ? listeners : List.of(near)) {
+                this.throwTo(p, this.gift(level, book, story), delay);
+                delay += 14;
+            }
+        }
+        book.stories++;
+        book.storyDay = com.naufraghi.server.Days.day(level);
+        book.setDirty();
+        Quests.sync(level.getServer());
+        int heard = Math.min(book.stories, Stories.COUNT);
+        for (ServerPlayer p : listeners) {
+            if (first) {
+                p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("naufraghi.story.learned",
+                        net.minecraft.network.chat.Component.translatable(Stories.title(story)), heard, Stories.COUNT)
+                        .withStyle(net.minecraft.ChatFormatting.GOLD));
+                if (book.stories == Stories.COUNT) {
+                    p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("naufraghi.story.all")
+                            .withStyle(net.minecraft.ChatFormatting.GOLD));
+                }
+            }
+            level.playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 0.9F);
+        }
+        if (Shark.DEBUG) {
+            com.naufraghi.Naufraghi.LOGGER.info("[tobia] story {} told to {} ({} in all)", Stories.IDS[story], listeners.size(), book.stories);
+        }
+        this.endStory(200);
+    }
+
+    /** What he gives away after a story. */
+    private ItemStack gift(ServerLevel level, QuestBook book, int story) {
+        switch (story) {
+            case 0:
+                return new ItemStack(com.naufraghi.item.ModItems.SALTED_FISH, 2);
+            case 1:
+                return new ItemStack(com.naufraghi.item.ModItems.FLARE);
+            case 2:
+                return new ItemStack(com.naufraghi.item.ModItems.ALOE_LEAF, 2);
+            case 3:
+                return new ItemStack(com.naufraghi.item.ModItems.BANANA, 3);
+            case 4: {
+                ItemStack map = com.naufraghi.item.TreasureMaps.create(level, this.blockPosition());
+                return map.isEmpty() ? new ItemStack(com.naufraghi.item.ModItems.MESSAGE_BOTTLE) : map;
+            }
+            case 5:
+                return new ItemStack(com.naufraghi.block.ModBlocks.JELLYFISH_LANTERN.asItem());
+            case 6:
+                return new ItemStack(com.naufraghi.item.ModItems.ROPE, 2);
+            default: {
+                // a shell the board still lacks, from the bottom of his pocket
+                List<com.naufraghi.shell.ShellKind> missing = new ArrayList<>();
+                for (com.naufraghi.shell.ShellKind k : com.naufraghi.shell.ShellKind.ALL) {
+                    if (!book.has(k) && k != com.naufraghi.shell.ShellKind.STORM && k != com.naufraghi.shell.ShellKind.GHOST
+                            && k != com.naufraghi.shell.ShellKind.GOLDEN) {
+                        missing.add(k);
+                    }
+                }
+                return missing.isEmpty() ? new ItemStack(com.naufraghi.item.ModItems.PEARL)
+                        : new ItemStack(missing.get(this.random.nextInt(missing.size())).item());
+            }
+        }
+    }
+
+    /** A burning fire near the board: the nearest lit campfire, else a grill with something on it. */
+    private static @Nullable BlockPos findFire(ServerLevel level, BlockPos camp) {
+        BlockPos best = null;
+        double bestD = Double.MAX_VALUE;
+        for (BlockPos p : BlockPos.betweenClosed(camp.offset(-STORY_FIRE, -4, -STORY_FIRE), camp.offset(STORY_FIRE, 5, STORY_FIRE))) {
+            BlockState s = level.getBlockState(p);
+            if (s.getBlock() instanceof CampfireBlock && s.getValue(CampfireBlock.LIT)) {
+                double d = p.distSqr(camp);
+                if (d < bestD) {
+                    bestD = d;
+                    best = p.immutable();
+                }
+            }
+        }
+        if (best != null) {
+            return best;
+        }
+        for (Grill g : level.getEntitiesOfClass(Grill.class, new AABB(camp).inflate(STORY_FIRE, 5.0, STORY_FIRE), Grill::burning)) {
+            return g.blockPosition();
+        }
+        return null;
+    }
+
+    private static boolean burning(ServerLevel level, BlockPos fire) {
+        BlockState s = level.getBlockState(fire);
+        if (s.getBlock() instanceof CampfireBlock) {
+            return s.getValue(CampfireBlock.LIT);
+        }
+        return !level.getEntitiesOfClass(Grill.class, new AABB(fire).inflate(1.5), Grill::burning).isEmpty();
+    }
+
+    private static List<ServerPlayer> audience(ServerLevel level, BlockPos fire, double range) {
+        List<ServerPlayer> out = new ArrayList<>();
+        Vec3 c = Vec3.atBottomCenterOf(fire);
+        for (ServerPlayer p : level.players()) {
+            if (p.isAlive() && !p.isSpectator() && p.position().distanceToSqr(c) < range * range) {
+                out.add(p);
+            }
+        }
+        return out;
+    }
+
+    /** A dry place to sit by the fire: on his side of it if he can, else wherever there is room. */
+    private @Nullable Vec3 seat(ServerLevel level, BlockPos fire) {
+        Vec3 c = Vec3.atBottomCenterOf(fire);
+        double base = Math.atan2(this.getZ() - c.z, this.getX() - c.x);
+        for (int i = 0; i < 12; i++) {
+            double a = base + ((i + 1) / 2) * (i % 2 == 0 ? 1 : -1) * Math.PI / 6.0;
+            Vec3 g = ground(level, c.x + Math.cos(a) * STORY_SEAT, c.z + Math.sin(a) * STORY_SEAT);
+            if (g != null && Math.abs(g.y - c.y) < 1.6) {
+                return g;
+            }
+        }
+        return null;
+    }
+
+    private void turnTo(Vec3 at) {
+        float yaw = (float) (Mth.atan2(at.z - this.getZ(), at.x - this.getX()) * Mth.RAD_TO_DEG) - 90.0F;
+        this.setYRot(yaw);
+        this.yBodyRot = yaw;
+        this.yHeadRot = yaw;
+    }
+
     // ------------------------------------------------------------------ talking
 
     /** A line in a bubble (queued after the ones he is saying). */
     public void say(String key, int ticks, int overlay, String... args) {
         boolean chat = key.contains(".ask.") || key.contains(".done.") || key.contains(".daily.") || key.contains(".intro.")
-                || key.contains(".event.") || key.contains(".ship.") || key.contains(".storm.") || key.equals("naufraghi.tobia.board");
+                || key.contains(".event.") || key.contains(".ship.") || key.contains(".storm.") || key.equals("naufraghi.tobia.board")
+                || key.startsWith("naufraghi.story.");
         this.lines.add(new Line(key, ticks, overlay, List.of(args), chat));
         while (this.lines.size() > 6) {
             this.lines.poll();
@@ -726,29 +1021,54 @@ public class Tobia extends PathfinderMob {
     private void flushTosses(ServerLevel level, long now) {
         for (Iterator<Toss> it = this.tosses.iterator(); it.hasNext(); ) {
             Toss t = it.next();
-            if (now < t.at && t.at - now < 400) {
+            boolean stale = t.at - now >= 400;
+            if (now < t.at - WIND_UP && !stale) {
+                continue;
+            }
+            Player p = level.getPlayerByUUID(t.to);
+            boolean near = p != null && p.distanceToSqr(this) < 40.0 * 40.0;
+            if (!t.wound) {
+                // the arm goes back: the thing leaves the hand eight ticks later
+                t.wound = true;
+                this.setOverlay(THROW);
+                this.overlayTicks = 16;
+                if (near) {
+                    this.getLookControl().setLookAt(p, 60.0F, 30.0F);
+                }
+            }
+            if (now < t.at && !stale) {
                 continue;
             }
             it.remove();
-            Player p = level.getPlayerByUUID(t.to);
-            Vec3 from = this.position().add(0, 1.35, 0);
+            // from the palm of his free hand (the left), where the toss lets go
+            float yaw = this.yBodyRot * Mth.DEG_TO_RAD;
+            double fx = -Math.sin(yaw), fz = Math.cos(yaw);
+            double lx = Math.cos(yaw), lz = Math.sin(yaw);
+            boolean seated = this.stance() != STAND && this.stance() != CHEER;
+            Vec3 from = this.position().add(lx * 0.47 + fx * 0.86, seated ? 0.87 : 1.45, lz * 0.47 + fz * 0.86);
+            if (!level.getBlockState(BlockPos.containing(from)).getCollisionShape(level, BlockPos.containing(from)).isEmpty()) {
+                from = this.position().add(0.0, seated ? 0.9 : 1.35, 0.0);
+            }
             Vec3 v;
-            if (p != null && p.distanceToSqr(this) < 40.0 * 40.0) {
+            if (near) {
                 Vec3 d = p.position().add(0, 0.9, 0).subtract(from);
                 double h = Math.sqrt(d.x * d.x + d.z * d.z);
                 double speed = 0.16 + Math.min(0.5, h * 0.035);
                 v = new Vec3(d.x / Math.max(0.1, h) * speed, 0.3 + Math.max(0.0, d.y) * 0.05, d.z / Math.max(0.1, h) * speed);
-                this.getLookControl().setLookAt(p, 60.0F, 30.0F);
             } else {
                 v = new Vec3(0, 0.25, 0);
             }
             ItemEntity e = new ItemEntity(level, from.x, from.y, from.z, t.stack, v.x, v.y, v.z);
             e.setPickUpDelay(12);
             level.addFreshEntity(e);
-            this.setOverlay(THROW);
-            this.overlayTicks = 16;
             level.playSound(null, this.getX(), this.getY(), this.getZ(), net.minecraft.sounds.SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.7F, 0.8F);
         }
+    }
+
+    /** No further than the beard allows (the body turns the rest of the way). */
+    @Override
+    public int getMaxHeadYRot() {
+        return 40;
     }
 
     // ------------------------------------------------------------------ players

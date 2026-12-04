@@ -62,11 +62,13 @@ public class TobiaRenderer extends MobRenderer<Tobia, TobiaRenderer.State, Tobia
     public static final class Model extends EntityModel<State> {
         private final BbModel bb;
         private final @Nullable ModelPart head;
+        private final @Nullable ModelPart beard;
 
         Model(BbModel bb) {
             super(bb.root, RenderTypes::entityCutout);
             this.bb = bb;
             this.head = bb.find("head");
+            this.beard = bb.find("beard_1");
         }
 
         private void play(String name, float seconds, float weight) {
@@ -81,6 +83,18 @@ public class TobiaRenderer extends MobRenderer<Tobia, TobiaRenderer.State, Tobia
             return a != null ? a.length : 0.0F;
         }
 
+        /** A gesture of the upper body: sitting, its seated twin (the arms rest somewhere else). */
+        private void gesture(int overlay, float age, float weight, boolean seated) {
+            if (overlay <= 0 || overlay >= OVERLAYS.length) {
+                return;
+            }
+            String name = OVERLAYS[overlay];
+            if (seated && this.bb.animations.containsKey(name + "_sit")) {
+                name += "_sit";
+            }
+            this.play(name, age / 20.0F, weight);
+        }
+
         @Override
         public void setupAnim(State s) {
             super.setupAnim(s);
@@ -88,22 +102,30 @@ public class TobiaRenderer extends MobRenderer<Tobia, TobiaRenderer.State, Tobia
             float standing = (1.0F - s.sit) * (1.0F - s.cheer);
             float walk = Math.min(1.0F, s.walkAnimationSpeed * 2.4F) * standing;
             this.play("idle", t, standing * (1.0F - walk) + s.sit * (1.0F - s.sleep) * 0.35F);
-            // one turn of the walk for every two steps of the vanilla limb swing
+            // one turn of the limp is 1.125 blocks of ground
             float walkLen = Math.max(0.1F, this.length("walk"));
-            this.play("walk", s.walkAnimationPos * 0.6662F / Mth.TWO_PI * walkLen, walk);
-            this.play("sit", this.length("sit"), s.sit * (1.0F - s.sleep) * (1.0F - s.cheer));
+            this.play("walk", s.walkAnimationPos / 4.5F * walkLen, walk);
+            // sitting down is the clip itself, as far as he has got; asleep is a pose of its own
+            this.play("sit", s.sit * this.length("sit"), s.sit > 0.0F ? (1.0F - s.sleep) * (1.0F - s.cheer) : 0.0F);
             this.play("sleep", t, s.sleep * (1.0F - s.cheer));
             this.play("cheer", t, s.cheer);
-            if (s.overlay > 0 && s.overlay < OVERLAYS.length) {
-                this.play(OVERLAYS[s.overlay], s.overlayAge / 20.0F, s.blend);
-            }
-            if (s.prevOverlay > 0 && s.prevOverlay < OVERLAYS.length && s.blend < 1.0F) {
-                this.play(OVERLAYS[s.prevOverlay], s.prevOverlayAge / 20.0F, 1.0F - s.blend);
+            boolean seated = s.sit > 0.5F;
+            float awake = 1.0F - s.sleep;
+            this.gesture(s.overlay, s.overlayAge, s.blend * awake, seated);
+            if (s.blend < 1.0F) {
+                this.gesture(s.prevOverlay, s.prevOverlayAge, (1.0F - s.blend) * awake, seated);
             }
             if (this.head != null) {
-                float look = 1.0F - s.sleep;
-                this.head.yRot += s.yRot * Mth.DEG_TO_RAD * look;
-                this.head.xRot += s.xRot * Mth.DEG_TO_RAD * look;
+                // no further than the beard and the sleeves allow, less when he sits
+                float yaw = Mth.clamp(s.yRot, -40.0F, 40.0F) * Mth.DEG_TO_RAD * awake * (1.0F - 0.6F * s.sit);
+                float pitch = Mth.clamp(s.xRot, -15.0F, 15.0F) * Mth.DEG_TO_RAD * awake * (1.0F - 0.35F * s.sit);
+                this.head.yRot += yaw;
+                this.head.xRot += pitch;
+                if (this.beard != null) {
+                    // the beard hangs back
+                    this.beard.yRot -= 0.6F * yaw;
+                    this.beard.xRot -= 0.8F * pitch;
+                }
             }
         }
     }

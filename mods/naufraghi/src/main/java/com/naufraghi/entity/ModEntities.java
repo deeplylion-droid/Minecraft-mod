@@ -35,10 +35,16 @@ public final class ModEntities {
             EntityType.Builder.<Board>of(Board::new, MobCategory.MISC).sized(1.0F, 2.9F).clientTrackingRange(10).updateInterval(5));
     public static final EntityType<Hammock> HAMMOCK = register("hammock",
             EntityType.Builder.<Hammock>of(Hammock::new, MobCategory.MISC).sized(1.0F, 1.0F).clientTrackingRange(10).updateInterval(5));
+    public static final EntityType<CrabTrack> CRAB_TRACK = register("crab_track",
+            EntityType.Builder.<CrabTrack>of(CrabTrack::new, MobCategory.MISC).sized(2.9F, 0.55F).clientTrackingRange(10).updateInterval(5));
+    public static final EntityType<VolleyNet> VOLLEY_NET = register("volley_net",
+            EntityType.Builder.<VolleyNet>of(VolleyNet::new, MobCategory.MISC).sized(1.0F, 2.5F).clientTrackingRange(10).updateInterval(5));
+    public static final EntityType<VolleyBall> VOLLEY_BALL = register("volley_ball",
+            EntityType.Builder.<VolleyBall>of(VolleyBall::new, MobCategory.MISC).noLootTable().sized(0.5F, 0.5F).clientTrackingRange(10).updateInterval(1));
     public static final EntityType<SignalPyre> PYRE = register("pyre",
             EntityType.Builder.<SignalPyre>of(SignalPyre::new, MobCategory.MISC).sized(2.0F, 1.2F).clientTrackingRange(16).updateInterval(5).fireImmune());
     public static final EntityType<Tobia> TOBIA = register("tobia",
-            EntityType.Builder.<Tobia>of(Tobia::new, MobCategory.MISC).sized(0.6F, 1.85F).eyeHeight(1.6F).clientTrackingRange(10).fireImmune());
+            EntityType.Builder.<Tobia>of(Tobia::new, MobCategory.MISC).sized(0.6F, 1.95F).eyeHeight(1.7F).clientTrackingRange(10).fireImmune());
     public static final EntityType<Flare> FLARE = register("flare",
             EntityType.Builder.<Flare>of(Flare::new, MobCategory.MISC).noLootTable().sized(0.3F, 0.3F).clientTrackingRange(16).updateInterval(2).fireImmune());
     public static final EntityType<Debris> DEBRIS = register("debris",

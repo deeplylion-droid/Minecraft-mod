@@ -23,6 +23,25 @@ public final class QuestCommands {
     private QuestCommands() {
     }
 
+    private static int story(CommandSourceStack source, int which) {
+        Tobia t = Tobia.find(source.getLevel());
+        if (t == null) {
+            source.sendFailure(Component.literal("Tobia non c'è"));
+            return 0;
+        }
+        QuestBook book = QuestBook.get(source.getServer());
+        if (which > 0) {
+            book.stories = which - 1;
+        }
+        book.storyDay = -1;
+        book.setDirty();
+        Quests.sync(source.getServer());
+        t.tellStory();
+        int next = Math.floorMod(book.stories, com.naufraghi.quest.Stories.COUNT) + 1;
+        source.sendSuccess(() -> Component.literal("Tobia racconta la storia " + next + " appena c'è un fuoco acceso con qualcuno vicino"), false);
+        return 1;
+    }
+
     public static void add(LiteralArgumentBuilder<CommandSourceStack> root) {
         root.then(Commands.literal("tobia")
                 // he comes here now (walking in from the trees if he is not on the island yet)
@@ -37,6 +56,10 @@ public final class QuestCommands {
                     t.say(StringArgumentType.getString(c, "chiave"), 100, Tobia.TALK);
                     return 1;
                 })))
+                // his next story (or the one asked for) as soon as there is a fire near the board with somebody beside it
+                .then(Commands.literal("storia").executes(c -> story(c.getSource(), 0))
+                        .then(Commands.argument("quale", IntegerArgumentType.integer(1, com.naufraghi.quest.Stories.COUNT))
+                                .executes(c -> story(c.getSource(), IntegerArgumentType.getInteger(c, "quale")))))
                 .then(Commands.literal("festa").executes(c -> {
                     Tobia t = Tobia.find(c.getSource().getLevel());
                     if (t == null) {

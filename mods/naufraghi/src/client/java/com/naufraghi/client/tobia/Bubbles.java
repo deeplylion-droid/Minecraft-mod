@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
@@ -149,7 +150,9 @@ public final class Bubbles {
                 continue;
             }
             poseStack.pushPose();
-            poseStack.translate(pos.x - cam.x, pos.y - cam.y + e.getBbHeight() + 0.5 + all.size() * 0.11, pos.z - cam.z);
+            // above his head, wherever it is: he is 2 blocks tall standing, 1.4 sitting
+            double top = e instanceof com.naufraghi.entity.Tobia tobia ? Mth.lerp(Mth.lerp(partial, tobia.sitO, tobia.sit), 2.0, 1.42) : e.getBbHeight();
+            poseStack.translate(pos.x - cam.x, pos.y - cam.y + top + 0.5 + all.size() * 0.11, pos.z - cam.z);
             poseStack.rotate(camera.orientation);
             poseStack.scale(s, -s, s);
             int light = LightCoordsUtil.FULL_BRIGHT;

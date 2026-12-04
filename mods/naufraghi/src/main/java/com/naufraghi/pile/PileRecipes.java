@@ -91,6 +91,12 @@ public final class PileRecipes {
                 p(6, ModItems.FIBER));
         structure("pyre", "pyre", ModItems.PYRE, PileRecipe.Where.LAND, p(6, ModBlocks.PALM_LOG.asItem(), ModBlocks.DRIFTWOOD.asItem()),
                 p(4, ModItems.PALM_FROND));
+        // games
+        structure("crab_track", "crab_track", ModItems.CRAB_TRACK, PileRecipe.Where.LAND, p(2, ModBlocks.PALM_LOG.asItem(), ModBlocks.DRIFTWOOD.asItem()),
+                p(4, Items.STICK), p(3, ModItems.FIBER), p(1, ModItems.COCONUT_SHELL));
+        structure("volley_net", "volley_net", ModItems.VOLLEY_NET, PileRecipe.Where.LAND, p(2, ModBlocks.PALM_LOG.asItem(), ModBlocks.DRIFTWOOD.asItem()),
+                p(3, ModItems.ROPE), p(4, Items.STICK));
+        item("volley_ball", ModItems.VOLLEY_BALL, 1, p(2, ModItems.RAGS), p(2, ModItems.FIBER), p(1, Items.COAL, Items.CHARCOAL));
     }
 
     public static PileRecipe byId(String id) {

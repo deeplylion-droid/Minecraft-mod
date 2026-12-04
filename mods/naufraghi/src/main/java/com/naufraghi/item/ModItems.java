@@ -184,6 +184,10 @@ public final class ModItems {
     public static final Item FIRE_DRILL = register("fire_drill", FireDrillItem::new, new Item.Properties().stacksTo(1).durability(48));
     public static final Item BOARD = register("board", p -> new StructureItem("board", p), new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final Item HAMMOCK = register("hammock", p -> new StructureItem("hammock", p), new Item.Properties().stacksTo(1));
+    public static final Item CRAB_TRACK = register("crab_track", p -> new StructureItem("crab_track", p), new Item.Properties().stacksTo(1));
+    public static final Item VOLLEY_NET = register("volley_net", p -> new StructureItem("volley_net", p), new Item.Properties().stacksTo(1));
+    /** Ugo, the rag ball: right click throws it (the serve). */
+    public static final Item VOLLEY_BALL = register("volley_ball", VolleyBallItem::new, new Item.Properties().stacksTo(1));
     public static final Item PYRE = register("pyre", p -> new StructureItem("pyre", p), new Item.Properties().stacksTo(1));
     /** Blow it: everybody hears it from far away and sees where you are. */
     public static final Item CONCH_HORN = register("conch_horn", ConchHornItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));

@@ -69,9 +69,21 @@ public final class Net {
         }
     }
 
+    /** A hand on the volley ball (client to server): 0 a hit where you look, 1 a set, 2 a catch. */
+    public record Volley(int ball, int kind) implements CustomPacketPayload {
+        public static final Type<Volley> TYPE = new Type<>(Naufraghi.id("volley"));
+        public static final StreamCodec<ByteBuf, Volley> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Volley::ball, ByteBufCodecs.VAR_INT, Volley::kind,
+                Volley::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     /** The group's progress with Tobia: to everybody, when something changes and when they join. */
     public record QuestState(int chapter, int progress, boolean done, int shells, int rows, int daily, int dailyProgress, boolean dailyDone,
-                             int day, int trophies, int sharks, int anacondas, int deaths, boolean rescued, int lastPinned)
+                             int day, int trophies, int sharks, int anacondas, int deaths, boolean rescued, int lastPinned, int stories)
             implements CustomPacketPayload {
         public static final Type<QuestState> TYPE = new Type<>(Naufraghi.id("quest_state"));
         public static final StreamCodec<ByteBuf, QuestState> CODEC = StreamCodec.of((buf, v) -> {
@@ -90,11 +102,12 @@ public final class Net {
             ByteBufCodecs.VAR_INT.encode(buf, v.deaths);
             buf.writeBoolean(v.rescued);
             ByteBufCodecs.VAR_INT.encode(buf, v.lastPinned + 1);
+            ByteBufCodecs.VAR_INT.encode(buf, v.stories);
         }, buf -> new QuestState(ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), buf.readBoolean(),
                 ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf) - 1,
                 ByteBufCodecs.VAR_INT.decode(buf), buf.readBoolean(), ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
                 ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), buf.readBoolean(),
-                ByteBufCodecs.VAR_INT.decode(buf) - 1));
+                ByteBufCodecs.VAR_INT.decode(buf) - 1, ByteBufCodecs.VAR_INT.decode(buf)));
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
@@ -239,6 +252,12 @@ public final class Net {
         net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Struggle.TYPE, (payload, context) -> {
             if (context.player().getVehicle() instanceof com.naufraghi.entity.Anaconda a) {
                 a.struggle(context.player());
+            }
+        });
+        PayloadTypeRegistry.serverboundPlay().register(Volley.TYPE, Volley.CODEC);
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Volley.TYPE, (payload, context) -> {
+            if (context.player().level().getEntity(payload.ball()) instanceof com.naufraghi.entity.VolleyBall ball) {
+                ball.hand(context.player(), payload.kind());
             }
         });
     }

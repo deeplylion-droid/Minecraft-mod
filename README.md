@@ -515,7 +515,9 @@ Calderone gigante  _ verruca del Nether _ / lingotto di ferro, calderone, lingot
 
 ![Dalla 1.1.0: scottature, ombrellone, meduse, torce tiki, mappe del tesoro, armi in 3D e l'anaconda che avvolge, inghiotte e aspetta nell'acqua](docs/naufraghi-1.1-preview.png)
 
-Sopravvivenza su un'isola deserta, ispirata a Raft, per **Fabric 26.3** (con Fabric API). Jar: `naufraghi-1.1.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori. È pensata per giocare **senza altre mod**: c'è tutto quello che serve.
+![Dalla 1.2.0: il Vecchio Tobia e il suo tabellone con le 15 conchiglie, le scimmie, l'ostrica gigante, la tempesta, il falò e la nave, la corsa dei granchi e il beach volley](docs/naufraghi-1.2-preview.png)
+
+Sopravvivenza su un'isola deserta, ispirata a Raft, per **Fabric 26.3** (con Fabric API). Jar: `naufraghi-1.2.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori. È pensata per giocare **senza altre mod**: c'è tutto quello che serve.
 
 **Il mondo**: crea il mondo con il tipo **Isole Deserte** (Altre opzioni del mondo → Tipo di mondo; su un server metti `level-type=naufraghi\:isole` nel `server.properties` prima di creare il mondo). È un oceano senza fine con isolette basse di sabbia, palmeti, spiagge con conchiglie, sassi, erba e legni portati dal mare; fra un'isola e l'altra il mare è profondo e scuro. Arrivando si riceve il **Diario del naufrago** e appare **Giorno 1**; a ogni alba **Giorno 2, 3...** sullo schermo di tutti.
 
@@ -555,6 +557,12 @@ Sopravvivenza su un'isola deserta, ispirata a Raft, per **Fabric 26.3** (con Fab
 | Olio di cocco | 2 polpe di cocco + guscio di cocco |
 | **Ombrellone di foglie** | 3 bastoni + 5 foglie di palma + fibra vegetale |
 | Torce tiki (×2) | 2 bastoni + guscio di cocco + carbone (o carbonella) |
+| **Trapano a fuoco** | 2 bastoni + corda + asse di palma |
+| **Amaca** (a terra) | 2 tronchi di palma (o legni portati dal mare) + 6 fibre vegetali |
+| **Falò di segnalazione** (a terra) | 6 tronchi di palma (o legni portati dal mare) + 4 foglie di palma |
+| **Pista dei granchi** (a terra) | 2 tronchi + 4 bastoni + 3 fibre vegetali + guscio di cocco |
+| **Rete da beach volley** (a terra) | 2 tronchi + 3 corde + 4 bastoni |
+| **Ugo, la palla di stracci** | 2 stracci + 2 fibre vegetali + carbone (o carbonella) |
 
 **La sete**: sopra la barra della fame ci sono le **gocce della sete** (20 punti; da piena a vuota circa un quarto d'ora di gioco, di più se corri, nuoti, stai al sole o vicino al fuoco; di notte meno). Con poca sete **non si corre**, con pochissima si è lenti e deboli, a zero si perde vita (in difficile si muore, come per la fame). **L'acqua del mare fa peggio** (una bottiglia riempita in mare è *acqua di mare*: toglie sete e fa venire la nausea). L'acqua dolce viene dal **filtro** (bolle l'acqua di mare sul fuoco e la fa gocciolare dolce, lasciando ogni tanto del **sale**), dal **raccoglitore di pioggia**, dai **cocchi** e dal latte. Il **cappello di paglia** ripara dal sole, camicia e pantaloni un po'.
 
@@ -591,9 +599,51 @@ Per riprendere una struttura: **accovacciati e colpiscila due volte**.
 
 **Cibo**: polpa di cocco, mezzo cocco (si beve), granchio e squalo (crudi o cotti: forno, affumicatore, falò, griglia), pesce salato (sazia tanto ma mette sete).
 
-Comandi (operatori): `/naufraghi spiaggia` (ti porta sulla spiaggia aperta più vicina), `/naufraghi palma` (vicino alla palma più vicina), `/naufraghi zattera [lato]` (una zattera davanti a te), `/naufraghi squalo` (uno squalo 20 blocchi davanti a te), `/naufraghi squalo zattera` (manda lo squalo a mordere la zattera adesso), `/naufraghi squalo foto` (uno squalo fermo con la bocca aperta, per le foto). `/naufraghi anaconda` (un'anaconda davanti a te; `foto`: ferma, per le foto), `/naufraghi anaconda inghiotti <chi>` (la più vicina lo prende subito), `/naufraghi scottatura <giocatori> <0-100>` (quanto è scottata la pelle), `/naufraghi gabbiano` (i gabbiani vicini sono subito pronti a rubare).
+**Dalla 1.2.0, "Il Vecchio Tobia"**: tante cose da fare insieme, pensate per giocare in gruppo.
 
-Regole (`/gamerule ...`): `naufraghi:sharks false` (niente squali), `naufraghi:thirst false` (niente sete), `naufraghi:debris false` (niente relitti), `naufraghi:sunburn false` (niente scottature), `naufraghi:sunburn_minutes 10` (minuti al sole di mezzogiorno, senza niente addosso, prima dell'insolazione), `naufraghi:sunburn_recovery_minutes 5` (minuti all'ombra per guarire), `naufraghi:sunburn_damage false` (l'insolazione non toglie vita), `naufraghi:anacondas false` (niente anaconde), `naufraghi:anaconda_digest_seconds 30` (secondi per digerire chi è inghiottito), `naufraghi:anaconda_rescue_damage 16` (danni da fare all'anaconda per farla sputare), `naufraghi:jellyfish false` (niente meduse), `naufraghi:seagull_thieves false` (i gabbiani non rubano).
+**Il Vecchio Tobia**: un minuto dopo il vostro arrivo compare un **vecchio naufrago** in 3D (vent'anni sull'isola, bandana rossa, barba bianca, una **gamba di legno**: l'altra se l'è presa lo squalo). Pianta il suo **tabellone** vicino a voi e vive lì attorno: parla con i **fumetti sopra la testa**, saluta chi arriva, indica la nave, esulta, **lancia i premi**, si arrabbia se lo colpite (non muore), di notte si siede e dorme. **Tasto destro su di lui**: dice cosa gli serve. Le **missioni valgono per tutto il gruppo**: una storia a **capitoli** e una **richiesta del giorno** che cambia a ogni alba (granchio cotto, aloe, una lanterna di medusa, banane, ricci, piume...; in premio una conchiglia che vi manca e qualcosa di utile). Si consegna con il tasto destro su di lui o sul tabellone, con l'oggetto in mano.
+
+| Capitolo | Cosa vuole Tobia | Premio |
+|---|---|---|
+| Sete | 4 noci di cocco (o mezzi cocchi, o gusci d'acqua) | **trapano a fuoco**, 4 corde |
+| Fame | 3 cibi cotti (pesce, granchio, squalo, pesce salato) | nassa, 2 torce tiki |
+| La collezione | 3 conchiglie appese al tabellone | **corno di conchiglia** |
+| Casa | 2 amache vicino al tabellone | 3 germogli di banano, 2 olio di cocco |
+| Acqua | un filtro e un raccoglitore di pioggia vicino al tabellone | cannocchiale |
+| La zattera | una zattera di almeno 4 pezzi con la vela | ancora, **maschera da sub** |
+| Le perle | 3 perle delle ostriche giganti | **machete** |
+| Lo squalo | un dente di squalo | **pistola lanciarazzi**, 2 razzi |
+| L'anaconda | una pelle di anaconda | 2 razzi, 2 mele d'oro |
+| Il segnale | il grande falò costruito fino in cima | 1 razzo |
+| Il salvataggio | farsi vedere dalla nave | il finale |
+
+**Il tabellone** (grande, in 3D): le **15 nicchie della collezione**, dove ogni conchiglia consegnata viene **appesa**, i due **cartelli delle missioni** con l'oggetto richiesto e la barra, il **contagiorni**, la mensola dei trofei. A mano vuota si apre la **pergamena** con tutto: le missioni, la collezione (passa il mouse su una conchiglia: nome e dove si trova) e i numeri del gruppo. Si sposta come ogni struttura: **dove sta il tabellone, sta Tobia**.
+
+**Le 15 conchiglie colorate** (dalla capasanta bianca alla **conchiglia d'oro**): a ogni **alba la marea** ne lascia qualcuna sulla riva vicino a voi. Le comuni stanno sulla sabbia, le altre **sul fondale** (più giù, più rare); dopo una **tempesta** ce n'è una speciale, certe **notti** brilla quella fantasma, quella d'oro è nei **tesori sepolti**. Ogni fila completa sul tabellone è un premio.
+
+**Farsi salvare** (il finale): con il mucchio giusto nasce la base del **grande falò di segnalazione**; buttandoci sopra legna, foglie e bastoni **cresce in tre stadi** fino in cima. Dal giorno 5, ogni 3 giorni, **una nave a vapore passa all'orizzonte**: suona la sirena e Tobia grida. Vi vede solo se il falò è **acceso** (più è alto, prima vi vede; con la pioggia dura la metà) o se sparate un **razzo** con la pistola lanciarazzi. Se vi vede **vira verso l'isola**, getta l'ancora al largo e arriva il **finale**: titoli, i numeri della vostra avventura e la musica. Poi si può continuare a giocare.
+
+**Il naufragio**: la prima volta che entri c'è l'**inizio**: buio, la tempesta, poi **apri gli occhi sdraiato sulla sabbia** e compare il titolo.
+
+**L'accampamento**: il **falò** fatto a mucchio nasce spento e si accende con il **trapano a fuoco** (tieni premuto il tasto destro: prima fumo, poi fuoco; **in due si fa prima**, sotto la pioggia ci vuole il triplo). Nelle **amache** ci si sdraia (tutti vedono chi dorme): quando di notte ci siete tutti la notte passa, e chi muore rinasce alla sua amaca. **La sera**, se vicino al tabellone c'è un fuoco acceso con qualcuno accanto, Tobia viene a sedersi e **racconta una storia**: una per sera, otto in tutto; chi resta fino alla fine riceve un regalo e la storia finisce nel diario.
+
+**La tempesta tropicale**: ogni qualche giorno, la mattina, Tobia sente odore di tempesta. Dopo mezzogiorno il cielo viene giù per **cinque minuti**: le **raffiche spingono** chi è all'aperto, portano via **cappelli, ombrelloni** e quello che è per terra, fanno cadere i cocchi, cadono i fulmini e le **zattere senza ancora vanno al largo**. Sotto un tetto, o accovacciati, si resiste. La mattina dopo la riva è piena di **relitti e conchiglie**.
+
+**Le scimmie** (nei palmeti, in 3D): **rubano** il cibo dalle mani o il **cappello** (e se lo mettono), scappano in cima a una palma e ridono. Tira una **banana** lì vicino e ridanno tutto. Se ne colpisci una **tirano cocchi**, tutte insieme. Con qualche banana data in mano una scimmia diventa **tua amica**: ti segue o resta (mano vuota), **ti sale in spalla** (accovacciato a mano vuota) e da lì scuote i cocchi dalle palme, con un **bastone la mandi a rubare a un compagno**, porta il cappello di paglia che le dai e ogni tanto ti fa un regalo. Le banane crescono sui **banani** (pianta i germogli) e la **buccia** lasciata per terra **fa scivolare** chiunque ci passi sopra.
+
+**Il fondale**: con la **maschera da sub** sott'acqua vedi chiaro e hai il triplo del fiato. Sul fondo le **ostriche giganti** si aprono e si chiudono: dentro, a volte, c'è una **perla**. Infila la mano quando è aperta; se si chiude **ti tiene lì sotto**, e solo i colpi sul guscio ti liberano: **quelli di un amico valgono doppio**. Nell'acqua bassa ci sono i **ricci di mare**: senza sandali pungono (ma si mangiano).
+
+**I giochi sulla spiaggia**:
+- **Corsa dei granchi**: una pista con quattro corsie e quattro granchi. Clic: prendi una corsia, e **l'oggetto che hai in mano è la tua puntata**. Accovacciato + clic: tre, due, uno, via! I granchi corrono come gli pare (si fermano, tornano indietro, scattano); **salta vicino alla pista per incitare il tuo**. Chi vince prende tutte le puntate.
+- **Beach volley**: la **rete** con le corde che segnano i due campi (Arancioni e Azzurri) e **Ugo, la palla di stracci** con la faccia disegnata col carbone. Con la palla in mano, tasto destro: **batti**. Quando è in aria: il **sinistro la colpisce** dove guardi, il **destro la alza**, e se salti e ce l'hai sopra la testa il sinistro è una **schiacciata**. Anche il corpo la fa rimbalzare. Un **cerchio a terra mostra dove cadrà**. Palla a terra nel campo degli altri: punto; fuori, sotto la rete o presa in mano: punto agli altri. Il **punteggio sta sopra la rete**, si vince a 7 (fuochi d'artificio).
+
+**Morire sull'isola**: chi muore lascia una **croce di legno** con il suo nome, il giorno e come è morto: dentro ci sono tutte le sue cose (in mare, un **barile che galleggia**). Accovacciati e clicca per riprenderle; gli altri possono saccheggiarla, ma **lo vengono a sapere tutti**.
+
+**Attrezzi nuovi**: il **corno di conchiglia** (soffiaci: gli altri ti sentono da lontano e vedono sullo schermo dove sei), la **pistola lanciarazzi**, la **maschera da sub**, il **machete di Tobia** (taglia foglie, liane e bambù come burro, ed è una buona arma), il **trapano a fuoco**.
+
+Comandi (operatori): `/naufraghi spiaggia` (ti porta sulla spiaggia aperta più vicina), `/naufraghi palma` (vicino alla palma più vicina), `/naufraghi zattera [lato]` (una zattera davanti a te), `/naufraghi squalo` (uno squalo 20 blocchi davanti a te), `/naufraghi squalo zattera` (manda lo squalo a mordere la zattera adesso), `/naufraghi squalo foto` (uno squalo fermo con la bocca aperta, per le foto). `/naufraghi anaconda` (un'anaconda davanti a te; `foto`: ferma, per le foto), `/naufraghi anaconda inghiotti <chi>` (la più vicina lo prende subito), `/naufraghi scottatura <giocatori> <0-100>` (quanto è scottata la pelle), `/naufraghi gabbiano` (i gabbiani vicini sono subito pronti a rubare), `/naufraghi scimmia` (una scimmia davanti a te; `amica`: già tua amica; `regalo`: ti porta un regalo adesso). Per Tobia e le missioni: `/naufraghi tobia` (viene qui adesso; `nuovo`: si presenta di nuovo e pianta un tabellone nuovo; `storia [1-8]`: racconta quella storia al prossimo fuoco; `festa`: esulta), `/naufraghi missione` (a che capitolo siete; `<numero>`: salta a quel capitolo; `giorno`: una nuova richiesta del giorno), `/naufraghi conchiglie` (te le dà tutte e 15; `marea`: la marea ne lascia adesso; `appendi <quante>`, `azzera`), `/naufraghi tabellone` (un tabellone davanti a te), `/naufraghi nave` (una nave all'orizzonte adesso; `via`, `stato`, `ancora`: le navi passano di nuovo dopo il finale), `/naufraghi tempesta` (subito, cinque minuti; `<secondi>`, `avviso`, `fine`, `mattina`, `stato`), `/naufraghi ostrica` (un'ostrica gigante davanti a te; `perla`: quelle vicine hanno tutte la perla), `/naufraghi ricci` (mette dei ricci nell'acqua bassa vicina), `/naufraghi intro <giocatori>` (rivedi il naufragio dell'inizio).
+
+Regole (`/gamerule ...`): `naufraghi:sharks false` (niente squali), `naufraghi:thirst false` (niente sete), `naufraghi:debris false` (niente relitti), `naufraghi:sunburn false` (niente scottature), `naufraghi:sunburn_minutes 10` (minuti al sole di mezzogiorno, senza niente addosso, prima dell'insolazione), `naufraghi:sunburn_recovery_minutes 5` (minuti all'ombra per guarire), `naufraghi:sunburn_damage false` (l'insolazione non toglie vita), `naufraghi:anacondas false` (niente anaconde), `naufraghi:anaconda_digest_seconds 30` (secondi per digerire chi è inghiottito), `naufraghi:anaconda_rescue_damage 16` (danni da fare all'anaconda per farla sputare), `naufraghi:jellyfish false` (niente meduse), `naufraghi:seagull_thieves false` (i gabbiani non rubano), `naufraghi:tobia false` (niente Tobia), `naufraghi:shells false` (la marea non porta conchiglie), `naufraghi:ship_first_day 5` (il giorno della prima nave), `naufraghi:ship_days 3` (ogni quanti giorni passa; 0: mai), `naufraghi:storm_days 4` (ogni quanti giorni, circa, una tempesta; 0: mai), `naufraghi:monkeys false` (niente scimmie), `naufraghi:graves false` (niente croci: gli oggetti cadono a terra come sempre), `naufraghi:intro false` (niente naufragio all'inizio).
 
 | Numeri | |
 |---|---|
@@ -608,3 +658,9 @@ Regole (`/gamerule ...`): `naufraghi:sharks false` (niente squali), `naufraghi:t
 | Anaconda | 40 cuori, stritola 1 cuore al secondo, digerisce in 30 s, la salvano 16 danni |
 | Medusa | 1 cuore e veleno per 4 s |
 | Zattera | da 2×2 fino a 15×15, va alla deriva con la corrente |
+| Missioni di Tobia | 11 capitoli, una richiesta del giorno, 15 conchiglie, 8 storie |
+| Nave | dal giorno 5, ogni 3 giorni |
+| Tempesta | circa ogni 4 giorni, 5 minuti |
+| Beach volley | campi di 7×5 blocchi, rete alta 2,4 blocchi, si vince a 7 |
+| Corsa dei granchi | 4 corsie, chi vince prende tutte le puntate |
+| Machete | 6 di danno |

@@ -53,6 +53,9 @@ public final class QuestBook extends SavedData {
     public int shipsSeen;
     public boolean rescued;
     public long rescuedDay;
+    /** Tobia's stories round the fire: how many he has told, and the day of the last one. */
+    public int stories;
+    public long storyDay = -1;
     // ------------------------------------------------------------------ the sea's calendar
     public long tideDay = -1;
     public long ghostDay = -1;
@@ -95,6 +98,8 @@ public final class QuestBook extends SavedData {
         this.shipsSeen = t.getIntOr("ships_seen", 0);
         this.rescued = t.getBooleanOr("rescued", false);
         this.rescuedDay = t.getLongOr("rescued_day", 0);
+        this.stories = t.getIntOr("stories", 0);
+        this.storyDay = t.getLongOr("story_day", -1);
         this.tideDay = t.getLongOr("tide_day", -1);
         this.ghostDay = t.getLongOr("ghost_day", -1);
         this.stormDay = t.getLongOr("storm_day", 0);
@@ -131,6 +136,8 @@ public final class QuestBook extends SavedData {
         t.putInt("ships_seen", this.shipsSeen);
         t.putBoolean("rescued", this.rescued);
         t.putLong("rescued_day", this.rescuedDay);
+        t.putInt("stories", this.stories);
+        t.putLong("story_day", this.storyDay);
         t.putLong("tide_day", this.tideDay);
         t.putLong("ghost_day", this.ghostDay);
         t.putLong("storm_day", this.stormDay);

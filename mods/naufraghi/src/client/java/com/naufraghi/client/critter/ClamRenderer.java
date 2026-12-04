@@ -105,5 +105,5 @@ public class ClamRenderer extends EntityRenderer<GiantClam, ClamRenderer.State> 
     }
 
     /** Which way the upper shell turns on its hinge (the model's back is +Z). */
-    public static final float HINGE = 1.0F;
+    public static final float HINGE = -1.0F;
 }

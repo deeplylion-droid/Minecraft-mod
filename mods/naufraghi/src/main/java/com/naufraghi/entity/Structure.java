@@ -36,6 +36,8 @@ public abstract class Structure extends Entity {
     /** The raft it stands on (entity id, -1 none) and where on it (blocks, from the raft's origin). */
     private static final EntityDataAccessor<Integer> RAFT = SynchedEntityData.defineId(Structure.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Vector3fc> OFFSET = SynchedEntityData.defineId(Structure.class, EntityDataSerializers.VECTOR3);
+    /** Two crouched hits take a structure back: this is how long the second one may take (ticks). */
+    private static final int BREAK_WINDOW = 30;
     private int breakHits;
     private long lastBreakHit;
 
@@ -130,7 +132,7 @@ public abstract class Structure extends Entity {
             return true;
         }
         long now = level.getGameTime();
-        if (now - this.lastBreakHit > 10) {
+        if (now - this.lastBreakHit > BREAK_WINDOW) {
             this.breakHits = 0;
         }
         this.lastBreakHit = now;

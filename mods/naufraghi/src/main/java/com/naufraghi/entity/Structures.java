@@ -25,6 +25,8 @@ public final class Structures {
             case "board" -> ModEntities.BOARD;
             case "hammock" -> ModEntities.HAMMOCK;
             case "pyre" -> ModEntities.PYRE;
+            case "crab_track" -> ModEntities.CRAB_TRACK;
+            case "volley_net" -> ModEntities.VOLLEY_NET;
             default -> null;
         };
     }
@@ -41,6 +43,10 @@ public final class Structures {
         Entity e = type.create(level, EntitySpawnReason.TRIGGERED);
         if (e == null) {
             return null;
+        }
+        if (e instanceof CrabTrack || e instanceof VolleyNet) {
+            // long and narrow: it lies square to the compass
+            yaw = Math.round(yaw / 90.0F) * 90.0F;
         }
         e.snapTo(pos.x, pos.y, pos.z, yaw, 0.0F);
         level.addFreshEntity(e);
