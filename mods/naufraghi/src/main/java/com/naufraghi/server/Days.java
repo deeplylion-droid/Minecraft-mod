@@ -44,14 +44,26 @@ public final class Days {
                 }
             }
         }
+        Intros.tick(server);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            if (!p.getAttachedOrElse(ModData.WELCOMED, false) && p.tickCount > 60) {
+            if (!p.getAttachedOrElse(ModData.WELCOMED, false) && p.tickCount > 30 && !Intros.playing(p)) {
                 p.setAttached(ModData.WELCOMED, true);
-                p.getInventory().placeItemBackInInventory(new ItemStack(ModItems.JOURNAL), net.minecraft.util.Prediction.SERVER_ONLY);
-                show(p, day);
-                p.sendSystemMessage(Component.translatable("naufraghi.welcome").withStyle(ChatFormatting.GOLD));
+                // the shipwreck first (if the rule is on and the client has the mod), then the journal and the day
+                if (level.getGameRules().get(ModRules.INTRO) && p.level() == level && !p.isSpectator()
+                        && net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(p, com.naufraghi.net.Net.Intro.TYPE)) {
+                    Intros.start(p);
+                } else {
+                    welcome(p);
+                }
             }
         }
+    }
+
+    /** The journal and "Day N" for someone who has just arrived. */
+    public static void welcome(ServerPlayer p) {
+        p.getInventory().placeItemBackInInventory(new ItemStack(ModItems.JOURNAL), net.minecraft.util.Prediction.SERVER_ONLY);
+        show(p, day(p.level().getServer().overworld()));
+        p.sendSystemMessage(Component.translatable("naufraghi.welcome").withStyle(ChatFormatting.GOLD));
     }
 
     public static void show(ServerPlayer p, long day) {

@@ -1,0 +1,107 @@
+{
+ "parent": "naufraghi:block/shell_turban",
+ "display": {
+  "fixed": {
+   "rotation": [
+    -28,
+    12,
+    0
+   ],
+   "translation": [
+    0.067,
+    5.396,
+    -2.511
+   ],
+   "scale": [
+    1.292,
+    1.292,
+    1.292
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0.097,
+    3.057,
+    2.451
+   ],
+   "scale": [
+    0.546,
+    0.546,
+    0.546
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0.097,
+    3.057,
+    2.451
+   ],
+   "scale": [
+    0.546,
+    0.546,
+    0.546
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    0.115,
+    3.929,
+    0.633
+   ],
+   "scale": [
+    0.651,
+    0.651,
+    0.651
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    0.115,
+    3.929,
+    0.633
+   ],
+   "scale": [
+    0.651,
+    0.651,
+    0.651
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    5.544,
+    0.173
+   ],
+   "scale": [
+    0.693,
+    0.693,
+    0.693
+   ]
+  }
+ }
+}

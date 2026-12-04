@@ -26,6 +26,7 @@ public class Naufraghi implements ModInitializer {
     @Override
     public void onInitialize() {
         ModSounds.init();
+        ModParticles.init();
         com.naufraghi.effect.ModEffects.init();
         ThirstEffect.init();
         com.naufraghi.survival.SkinCareEffect.init();
@@ -37,6 +38,7 @@ public class Naufraghi implements ModInitializer {
         com.naufraghi.server.ModRules.init();
         com.naufraghi.net.Net.init();
         com.naufraghi.pile.PileRecipes.init();
+        com.naufraghi.quest.Chapters.init();
         ServerEvents.init();
         CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> NaufraghiCommand.register(dispatcher));
     }

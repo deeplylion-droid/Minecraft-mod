@@ -38,6 +38,17 @@ public final class ModDamage {
     /** A jellyfish's sting. */
     public static final ResourceKey<DamageType> JELLYFISH = key("jellyfish");
 
+    /** Flat on the back after a banana peel. */
+    public static final ResourceKey<DamageType> SLIP = key("slip");
+    /** A sea urchin under a bare foot. */
+    public static final ResourceKey<DamageType> URCHIN = key("urchin");
+    /** A hand caught in a giant clam. */
+    public static final ResourceKey<DamageType> CLAM = key("clam");
+    /** A coconut thrown by a monkey. */
+    public static final ResourceKey<DamageType> MONKEY = key("monkey");
+    /** Something blown about by the storm. */
+    public static final ResourceKey<DamageType> STORM = key("storm");
+
     private static ResourceKey<DamageType> key(String name) {
         return ResourceKey.create(Registries.DAMAGE_TYPE, Naufraghi.id(name));
     }

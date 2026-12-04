@@ -1,6 +1,24 @@
 {
-  "model": {
-    "type": "minecraft:model",
-    "model": "naufraghi:item/hook"
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui",
+     "ground",
+     "fixed",
+     "on_shelf"
+    ],
+    "model": {
+     "type": "minecraft:model",
+     "model": "naufraghi:item/hook"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "naufraghi:item/hook_3d"
   }
+ }
 }

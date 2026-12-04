@@ -1,0 +1,173 @@
+package com.naufraghi.quest;
+
+import com.mojang.serialization.Codec;
+import com.naufraghi.Naufraghi;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
+import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * What the whole group has done on the island (one per world, shared by everybody): Tobia's chapter
+ * and its progress, the shells pinned on the board, the request of the day, where the camp is, the
+ * trophies, the numbers for the ending, and the calendar of the sea (tides, storms, ships).
+ */
+public final class QuestBook extends SavedData {
+    public static final Codec<QuestBook> CODEC = CompoundTag.CODEC.xmap(QuestBook::new, QuestBook::save);
+    public static final SavedDataType<QuestBook> TYPE = new SavedDataType<>(Naufraghi.id("quests"), QuestBook::new, CODEC, null);
+    private static final long NONE = Long.MIN_VALUE;
+
+    // ------------------------------------------------------------------ Tobia's chapters
+    /** The chapter in course ({@code Chapters.ALL.size()} when they are all done). */
+    public int chapter;
+    public int progress;
+    /** Game time when the chapter in course was completed (it stays stamped on the board a few seconds), or -1. */
+    public long completedAt = -1;
+    // ------------------------------------------------------------------ the collection
+    public int shells;
+    /** Rows already rewarded (bits 0-2) and the whole collection (bit 3). */
+    public int rows;
+    // ------------------------------------------------------------------ the request of the day
+    public int daily = -1;
+    public int dailyProgress;
+    public boolean dailyDone;
+    public long dailyDay = -1;
+    // ------------------------------------------------------------------ the camp
+    private long camp = NONE;
+    public float campYaw;
+    /** Tobia has come out of the trees (he arrives a minute after the first players). */
+    public boolean arrived;
+    /** He has introduced himself (said once). */
+    public boolean met;
+    public long firstSeen = -1;
+    // ------------------------------------------------------------------ trophies and numbers
+    public int trophies;
+    public int sharks;
+    public int anacondas;
+    public int deaths;
+    public int shipsSeen;
+    public boolean rescued;
+    public long rescuedDay;
+    // ------------------------------------------------------------------ the sea's calendar
+    public long tideDay = -1;
+    public long ghostDay = -1;
+    /** Day of the next storm (0 = not drawn yet). */
+    public long stormDay;
+    /** The morning the sea gives back what the last storm took (0 = none). */
+    public long stormWash;
+    /** Day of the next ship (0 = not drawn yet) and the time of day it comes. */
+    public long shipDay;
+    public int shipTime;
+    /** Where the tide has left shells (so it does not heap them up). */
+    private final List<Long> spots = new ArrayList<>();
+
+    // not saved: the last shell pinned (for the animation on the board)
+    public int lastPinned = -1;
+    public long lastPinnedAt;
+
+    public QuestBook() {
+    }
+
+    private QuestBook(CompoundTag t) {
+        this.chapter = t.getIntOr("chapter", 0);
+        this.progress = t.getIntOr("progress", 0);
+        this.completedAt = t.getLongOr("completed_at", -1);
+        this.shells = t.getIntOr("shells", 0);
+        this.rows = t.getIntOr("rows", 0);
+        this.daily = t.getIntOr("daily", -1);
+        this.dailyProgress = t.getIntOr("daily_progress", 0);
+        this.dailyDone = t.getBooleanOr("daily_done", false);
+        this.dailyDay = t.getLongOr("daily_day", -1);
+        this.camp = t.getLongOr("camp", NONE);
+        this.campYaw = t.getFloatOr("camp_yaw", 0.0F);
+        this.arrived = t.getBooleanOr("arrived", false);
+        this.met = t.getBooleanOr("met", this.camp != NONE);
+        this.firstSeen = t.getLongOr("first_seen", -1);
+        this.trophies = t.getIntOr("trophies", 0);
+        this.sharks = t.getIntOr("sharks", 0);
+        this.anacondas = t.getIntOr("anacondas", 0);
+        this.deaths = t.getIntOr("deaths", 0);
+        this.shipsSeen = t.getIntOr("ships_seen", 0);
+        this.rescued = t.getBooleanOr("rescued", false);
+        this.rescuedDay = t.getLongOr("rescued_day", 0);
+        this.tideDay = t.getLongOr("tide_day", -1);
+        this.ghostDay = t.getLongOr("ghost_day", -1);
+        this.stormDay = t.getLongOr("storm_day", 0);
+        this.stormWash = t.getLongOr("storm_wash", 0);
+        this.shipDay = t.getLongOr("ship_day", 0);
+        this.shipTime = t.getIntOr("ship_time", 6000);
+        t.getLongArray("spots").ifPresent(a -> {
+            for (long l : a) {
+                this.spots.add(l);
+            }
+        });
+    }
+
+    private CompoundTag save() {
+        CompoundTag t = new CompoundTag();
+        t.putInt("chapter", this.chapter);
+        t.putInt("progress", this.progress);
+        t.putLong("completed_at", this.completedAt);
+        t.putInt("shells", this.shells);
+        t.putInt("rows", this.rows);
+        t.putInt("daily", this.daily);
+        t.putInt("daily_progress", this.dailyProgress);
+        t.putBoolean("daily_done", this.dailyDone);
+        t.putLong("daily_day", this.dailyDay);
+        t.putLong("camp", this.camp);
+        t.putFloat("camp_yaw", this.campYaw);
+        t.putBoolean("arrived", this.arrived);
+        t.putBoolean("met", this.met);
+        t.putLong("first_seen", this.firstSeen);
+        t.putInt("trophies", this.trophies);
+        t.putInt("sharks", this.sharks);
+        t.putInt("anacondas", this.anacondas);
+        t.putInt("deaths", this.deaths);
+        t.putInt("ships_seen", this.shipsSeen);
+        t.putBoolean("rescued", this.rescued);
+        t.putLong("rescued_day", this.rescuedDay);
+        t.putLong("tide_day", this.tideDay);
+        t.putLong("ghost_day", this.ghostDay);
+        t.putLong("storm_day", this.stormDay);
+        t.putLong("storm_wash", this.stormWash);
+        t.putLong("ship_day", this.shipDay);
+        t.putInt("ship_time", this.shipTime);
+        long[] a = new long[this.spots.size()];
+        for (int i = 0; i < a.length; i++) {
+            a[i] = this.spots.get(i);
+        }
+        t.putLongArray("spots", a);
+        return t;
+    }
+
+    public static QuestBook get(MinecraftServer server) {
+        return server.overworld().getDataStorage().computeIfAbsent(TYPE);
+    }
+
+    public @Nullable BlockPos camp() {
+        return this.camp == NONE ? null : BlockPos.of(this.camp);
+    }
+
+    public void setCamp(@Nullable BlockPos pos, float yaw) {
+        this.camp = pos == null ? NONE : pos.asLong();
+        this.campYaw = yaw;
+        this.setDirty();
+    }
+
+    public List<Long> spots() {
+        return this.spots;
+    }
+
+    public boolean has(com.naufraghi.shell.ShellKind kind) {
+        return (this.shells & kind.bit()) != 0;
+    }
+
+    public int shellCount() {
+        return Integer.bitCount(this.shells);
+    }
+}

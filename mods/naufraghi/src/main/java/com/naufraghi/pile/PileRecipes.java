@@ -85,6 +85,12 @@ public final class PileRecipes {
         item("coconut_oil", ModItems.COCONUT_OIL, 1, p(2, ModItems.COCONUT_FLESH), p(1, ModItems.COCONUT_SHELL));
         item("tiki_torch", ModBlocks.TIKI_TORCH.asItem(), 2, p(2, Items.STICK), p(1, ModItems.COCONUT_SHELL), p(1, Items.COAL, Items.CHARCOAL));
         structure("parasol", "parasol", ModItems.PARASOL, PileRecipe.Where.ANY, p(3, Items.STICK), p(5, ModItems.PALM_FROND), p(1, ModItems.FIBER));
+        // the camp and the rescue
+        item("fire_drill", ModItems.FIRE_DRILL, 1, p(2, Items.STICK), p(1, ModItems.ROPE), p(1, ModBlocks.PALM_PLANKS.asItem()));
+        structure("hammock", "hammock", ModItems.HAMMOCK, PileRecipe.Where.LAND, p(2, ModBlocks.PALM_LOG.asItem(), ModBlocks.DRIFTWOOD.asItem()),
+                p(6, ModItems.FIBER));
+        structure("pyre", "pyre", ModItems.PYRE, PileRecipe.Where.LAND, p(6, ModBlocks.PALM_LOG.asItem(), ModBlocks.DRIFTWOOD.asItem()),
+                p(4, ModItems.PALM_FROND));
     }
 
     public static PileRecipe byId(String id) {

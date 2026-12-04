@@ -444,5 +444,244 @@
       "naufraghi:jellyfish_squish1",
       "naufraghi:jellyfish_squish2"
     ]
+  },
+  "tobia_talk": {
+    "sounds": [
+      "naufraghi:tobia_talk1",
+      "naufraghi:tobia_talk2",
+      "naufraghi:tobia_talk3",
+      "naufraghi:tobia_talk4",
+      "naufraghi:tobia_talk5",
+      "naufraghi:tobia_talk6",
+      "naufraghi:tobia_talk7",
+      "naufraghi:tobia_talk8"
+    ],
+    "subtitle": "subtitles.naufraghi.tobia_talk"
+  },
+  "tobia_hey": {
+    "sounds": [
+      {
+        "name": "naufraghi:tobia_hey",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.tobia_hey"
+  },
+  "tobia_laugh": {
+    "sounds": [
+      "naufraghi:tobia_laugh"
+    ],
+    "subtitle": "subtitles.naufraghi.tobia_laugh"
+  },
+  "tobia_hmm": {
+    "sounds": [
+      "naufraghi:tobia_hmm"
+    ],
+    "subtitle": "subtitles.naufraghi.tobia_hmm"
+  },
+  "tobia_ouch": {
+    "sounds": [
+      "naufraghi:tobia_ouch"
+    ],
+    "subtitle": "subtitles.naufraghi.tobia_ouch"
+  },
+  "tobia_angry": {
+    "sounds": [
+      "naufraghi:tobia_angry"
+    ],
+    "subtitle": "subtitles.naufraghi.tobia_angry"
+  },
+  "tobia_cheer": {
+    "sounds": [
+      {
+        "name": "naufraghi:tobia_cheer",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.tobia_cheer"
+  },
+  "tobia_snore": {
+    "sounds": [
+      "naufraghi:tobia_snore"
+    ],
+    "subtitle": "subtitles.naufraghi.tobia_snore"
+  },
+  "tobia_whistle": {
+    "sounds": [
+      {
+        "name": "naufraghi:tobia_whistle",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.tobia_whistle"
+  },
+  "tobia_sad": {
+    "sounds": [
+      "naufraghi:tobia_sad"
+    ],
+    "subtitle": "subtitles.naufraghi.tobia_sad"
+  },
+  "peg_step": {
+    "sounds": [
+      "naufraghi:peg_step1",
+      "naufraghi:peg_step2"
+    ],
+    "subtitle": "subtitles.naufraghi.peg_step"
+  },
+  "shell_pin": {
+    "sounds": [
+      "naufraghi:shell_pin"
+    ],
+    "subtitle": "subtitles.naufraghi.shell_pin"
+  },
+  "shell_pickup": {
+    "sounds": [
+      "naufraghi:shell_pickup1",
+      "naufraghi:shell_pickup2"
+    ],
+    "subtitle": "subtitles.naufraghi.shell_pickup"
+  },
+  "shell_row": {
+    "sounds": [
+      "naufraghi:shell_row"
+    ],
+    "subtitle": "subtitles.naufraghi.shell_row"
+  },
+  "quest_done": {
+    "sounds": [
+      "naufraghi:quest_done"
+    ],
+    "subtitle": "subtitles.naufraghi.quest_done"
+  },
+  "quest_new": {
+    "sounds": [
+      "naufraghi:quest_new"
+    ],
+    "subtitle": "subtitles.naufraghi.quest_new"
+  },
+  "collection_complete": {
+    "sounds": [
+      {
+        "name": "naufraghi:collection_complete",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.collection_complete"
+  },
+  "ship_horn": {
+    "sounds": [
+      {
+        "name": "naufraghi:ship_horn",
+        "attenuation_distance": 256
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.ship_horn"
+  },
+  "ship_horn_triple": {
+    "sounds": [
+      {
+        "name": "naufraghi:ship_horn_triple",
+        "attenuation_distance": 256
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.ship_horn_triple"
+  },
+  "rescue_sting": {
+    "sounds": [
+      {
+        "name": "naufraghi:rescue_sting",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.rescue_sting"
+  },
+  "pyre_ignite": {
+    "sounds": [
+      {
+        "name": "naufraghi:pyre_ignite",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.pyre_ignite"
+  },
+  "pyre_burn": {
+    "sounds": [
+      {
+        "name": "naufraghi:pyre_burn",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.pyre_burn"
+  },
+  "pyre_add": {
+    "sounds": [
+      "naufraghi:pyre_add1",
+      "naufraghi:pyre_add2"
+    ],
+    "subtitle": "subtitles.naufraghi.pyre_add"
+  },
+  "drill_spin": {
+    "sounds": [
+      "naufraghi:drill_spin"
+    ],
+    "subtitle": "subtitles.naufraghi.drill_spin"
+  },
+  "drill_ember": {
+    "sounds": [
+      "naufraghi:drill_ember"
+    ],
+    "subtitle": "subtitles.naufraghi.drill_ember"
+  },
+  "flare_shot": {
+    "sounds": [
+      {
+        "name": "naufraghi:flare_shot",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.flare_shot"
+  },
+  "flare_burn": {
+    "sounds": [
+      {
+        "name": "naufraghi:flare_burn",
+        "attenuation_distance": 64
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.flare_burn"
+  },
+  "ending_theme": {
+    "sounds": [
+      {
+        "name": "naufraghi:ending_theme",
+        "stream": true
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.ending_theme"
+  },
+  "intro_storm": {
+    "sounds": [
+      "naufraghi:intro_storm"
+    ],
+    "subtitle": "subtitles.naufraghi.intro_storm"
+  },
+  "intro_cough": {
+    "sounds": [
+      "naufraghi:intro_cough"
+    ],
+    "subtitle": "subtitles.naufraghi.intro_cough"
+  },
+  "intro_wake": {
+    "sounds": [
+      "naufraghi:intro_wake"
+    ],
+    "subtitle": "subtitles.naufraghi.intro_wake"
+  },
+  "quest_tick": {
+    "sounds": [
+      "naufraghi:shell_pickup1",
+      "naufraghi:shell_pickup2"
+    ],
+    "subtitle": "subtitles.naufraghi.quest_tick"
   }
 }

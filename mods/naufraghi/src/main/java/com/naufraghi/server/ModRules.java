@@ -51,6 +51,31 @@ public final class ModRules {
     public static final GameRule<Boolean> JELLYFISH = GameRuleBuilder.forBoolean(true).category(GameRuleCategory.SPAWNING)
             .buildAndRegister(Naufraghi.id("jellyfish"));
 
+    /** Old Tobia: he arrives a minute after the first players, with his board and his missions. */
+    public static final GameRule<Boolean> TOBIA = GameRuleBuilder.forBoolean(true).category(GameRuleCategory.MISC)
+            .buildAndRegister(Naufraghi.id("tobia"));
+    /** The tide brings collection shells on the shores and the sea bed every dawn. */
+    public static final GameRule<Boolean> SHELLS = GameRuleBuilder.forBoolean(true).category(GameRuleCategory.MISC)
+            .buildAndRegister(Naufraghi.id("shells"));
+    /** A ship passes on the horizon every this many days (0 = never). */
+    public static final GameRule<Integer> SHIP_DAYS = GameRuleBuilder.forInteger(3).range(0, 100).category(GameRuleCategory.MISC)
+            .buildAndRegister(Naufraghi.id("ship_days"));
+    /** No ship before this day. */
+    public static final GameRule<Integer> SHIP_FIRST_DAY = GameRuleBuilder.forInteger(5).range(1, 1000).category(GameRuleCategory.MISC)
+            .buildAndRegister(Naufraghi.id("ship_first_day"));
+    /** A tropical storm about every this many days (0 = never). */
+    public static final GameRule<Integer> STORM_DAYS = GameRuleBuilder.forInteger(4).range(0, 100).category(GameRuleCategory.MISC)
+            .buildAndRegister(Naufraghi.id("storm_days"));
+    /** Where a player dies a driftwood cross keeps their things. */
+    public static final GameRule<Boolean> GRAVES = GameRuleBuilder.forBoolean(true).category(GameRuleCategory.PLAYER)
+            .buildAndRegister(Naufraghi.id("graves"));
+    /** Monkeys in the palm groves (they steal and throw coconuts). */
+    public static final GameRule<Boolean> MONKEYS = GameRuleBuilder.forBoolean(true).category(GameRuleCategory.SPAWNING)
+            .buildAndRegister(Naufraghi.id("monkeys"));
+    /** The shipwreck scene the first time a player enters the world. */
+    public static final GameRule<Boolean> INTRO = GameRuleBuilder.forBoolean(true).category(GameRuleCategory.PLAYER)
+            .buildAndRegister(Naufraghi.id("intro"));
+
     public static void init() {
     }
 }

@@ -1,0 +1,454 @@
+{
+ "variants": {
+  "facing=north,kind=0,waterlogged=false": {
+   "model": "naufraghi:block/shell_scallop"
+  },
+  "facing=north,kind=0,waterlogged=true": {
+   "model": "naufraghi:block/shell_scallop"
+  },
+  "facing=east,kind=0,waterlogged=false": {
+   "model": "naufraghi:block/shell_scallop",
+   "y": 90
+  },
+  "facing=east,kind=0,waterlogged=true": {
+   "model": "naufraghi:block/shell_scallop",
+   "y": 90
+  },
+  "facing=south,kind=0,waterlogged=false": {
+   "model": "naufraghi:block/shell_scallop",
+   "y": 180
+  },
+  "facing=south,kind=0,waterlogged=true": {
+   "model": "naufraghi:block/shell_scallop",
+   "y": 180
+  },
+  "facing=west,kind=0,waterlogged=false": {
+   "model": "naufraghi:block/shell_scallop",
+   "y": 270
+  },
+  "facing=west,kind=0,waterlogged=true": {
+   "model": "naufraghi:block/shell_scallop",
+   "y": 270
+  },
+  "facing=north,kind=1,waterlogged=false": {
+   "model": "naufraghi:block/shell_tellin"
+  },
+  "facing=north,kind=1,waterlogged=true": {
+   "model": "naufraghi:block/shell_tellin"
+  },
+  "facing=east,kind=1,waterlogged=false": {
+   "model": "naufraghi:block/shell_tellin",
+   "y": 90
+  },
+  "facing=east,kind=1,waterlogged=true": {
+   "model": "naufraghi:block/shell_tellin",
+   "y": 90
+  },
+  "facing=south,kind=1,waterlogged=false": {
+   "model": "naufraghi:block/shell_tellin",
+   "y": 180
+  },
+  "facing=south,kind=1,waterlogged=true": {
+   "model": "naufraghi:block/shell_tellin",
+   "y": 180
+  },
+  "facing=west,kind=1,waterlogged=false": {
+   "model": "naufraghi:block/shell_tellin",
+   "y": 270
+  },
+  "facing=west,kind=1,waterlogged=true": {
+   "model": "naufraghi:block/shell_tellin",
+   "y": 270
+  },
+  "facing=north,kind=2,waterlogged=false": {
+   "model": "naufraghi:block/shell_cone"
+  },
+  "facing=north,kind=2,waterlogged=true": {
+   "model": "naufraghi:block/shell_cone"
+  },
+  "facing=east,kind=2,waterlogged=false": {
+   "model": "naufraghi:block/shell_cone",
+   "y": 90
+  },
+  "facing=east,kind=2,waterlogged=true": {
+   "model": "naufraghi:block/shell_cone",
+   "y": 90
+  },
+  "facing=south,kind=2,waterlogged=false": {
+   "model": "naufraghi:block/shell_cone",
+   "y": 180
+  },
+  "facing=south,kind=2,waterlogged=true": {
+   "model": "naufraghi:block/shell_cone",
+   "y": 180
+  },
+  "facing=west,kind=2,waterlogged=false": {
+   "model": "naufraghi:block/shell_cone",
+   "y": 270
+  },
+  "facing=west,kind=2,waterlogged=true": {
+   "model": "naufraghi:block/shell_cone",
+   "y": 270
+  },
+  "facing=north,kind=3,waterlogged=false": {
+   "model": "naufraghi:block/shell_mussel"
+  },
+  "facing=north,kind=3,waterlogged=true": {
+   "model": "naufraghi:block/shell_mussel"
+  },
+  "facing=east,kind=3,waterlogged=false": {
+   "model": "naufraghi:block/shell_mussel",
+   "y": 90
+  },
+  "facing=east,kind=3,waterlogged=true": {
+   "model": "naufraghi:block/shell_mussel",
+   "y": 90
+  },
+  "facing=south,kind=3,waterlogged=false": {
+   "model": "naufraghi:block/shell_mussel",
+   "y": 180
+  },
+  "facing=south,kind=3,waterlogged=true": {
+   "model": "naufraghi:block/shell_mussel",
+   "y": 180
+  },
+  "facing=west,kind=3,waterlogged=false": {
+   "model": "naufraghi:block/shell_mussel",
+   "y": 270
+  },
+  "facing=west,kind=3,waterlogged=true": {
+   "model": "naufraghi:block/shell_mussel",
+   "y": 270
+  },
+  "facing=north,kind=4,waterlogged=false": {
+   "model": "naufraghi:block/shell_turban"
+  },
+  "facing=north,kind=4,waterlogged=true": {
+   "model": "naufraghi:block/shell_turban"
+  },
+  "facing=east,kind=4,waterlogged=false": {
+   "model": "naufraghi:block/shell_turban",
+   "y": 90
+  },
+  "facing=east,kind=4,waterlogged=true": {
+   "model": "naufraghi:block/shell_turban",
+   "y": 90
+  },
+  "facing=south,kind=4,waterlogged=false": {
+   "model": "naufraghi:block/shell_turban",
+   "y": 180
+  },
+  "facing=south,kind=4,waterlogged=true": {
+   "model": "naufraghi:block/shell_turban",
+   "y": 180
+  },
+  "facing=west,kind=4,waterlogged=false": {
+   "model": "naufraghi:block/shell_turban",
+   "y": 270
+  },
+  "facing=west,kind=4,waterlogged=true": {
+   "model": "naufraghi:block/shell_turban",
+   "y": 270
+  },
+  "facing=north,kind=5,waterlogged=false": {
+   "model": "naufraghi:block/shell_murex"
+  },
+  "facing=north,kind=5,waterlogged=true": {
+   "model": "naufraghi:block/shell_murex"
+  },
+  "facing=east,kind=5,waterlogged=false": {
+   "model": "naufraghi:block/shell_murex",
+   "y": 90
+  },
+  "facing=east,kind=5,waterlogged=true": {
+   "model": "naufraghi:block/shell_murex",
+   "y": 90
+  },
+  "facing=south,kind=5,waterlogged=false": {
+   "model": "naufraghi:block/shell_murex",
+   "y": 180
+  },
+  "facing=south,kind=5,waterlogged=true": {
+   "model": "naufraghi:block/shell_murex",
+   "y": 180
+  },
+  "facing=west,kind=5,waterlogged=false": {
+   "model": "naufraghi:block/shell_murex",
+   "y": 270
+  },
+  "facing=west,kind=5,waterlogged=true": {
+   "model": "naufraghi:block/shell_murex",
+   "y": 270
+  },
+  "facing=north,kind=6,waterlogged=false": {
+   "model": "naufraghi:block/shell_cowrie"
+  },
+  "facing=north,kind=6,waterlogged=true": {
+   "model": "naufraghi:block/shell_cowrie"
+  },
+  "facing=east,kind=6,waterlogged=false": {
+   "model": "naufraghi:block/shell_cowrie",
+   "y": 90
+  },
+  "facing=east,kind=6,waterlogged=true": {
+   "model": "naufraghi:block/shell_cowrie",
+   "y": 90
+  },
+  "facing=south,kind=6,waterlogged=false": {
+   "model": "naufraghi:block/shell_cowrie",
+   "y": 180
+  },
+  "facing=south,kind=6,waterlogged=true": {
+   "model": "naufraghi:block/shell_cowrie",
+   "y": 180
+  },
+  "facing=west,kind=6,waterlogged=false": {
+   "model": "naufraghi:block/shell_cowrie",
+   "y": 270
+  },
+  "facing=west,kind=6,waterlogged=true": {
+   "model": "naufraghi:block/shell_cowrie",
+   "y": 270
+  },
+  "facing=north,kind=7,waterlogged=false": {
+   "model": "naufraghi:block/shell_triton"
+  },
+  "facing=north,kind=7,waterlogged=true": {
+   "model": "naufraghi:block/shell_triton"
+  },
+  "facing=east,kind=7,waterlogged=false": {
+   "model": "naufraghi:block/shell_triton",
+   "y": 90
+  },
+  "facing=east,kind=7,waterlogged=true": {
+   "model": "naufraghi:block/shell_triton",
+   "y": 90
+  },
+  "facing=south,kind=7,waterlogged=false": {
+   "model": "naufraghi:block/shell_triton",
+   "y": 180
+  },
+  "facing=south,kind=7,waterlogged=true": {
+   "model": "naufraghi:block/shell_triton",
+   "y": 180
+  },
+  "facing=west,kind=7,waterlogged=false": {
+   "model": "naufraghi:block/shell_triton",
+   "y": 270
+  },
+  "facing=west,kind=7,waterlogged=true": {
+   "model": "naufraghi:block/shell_triton",
+   "y": 270
+  },
+  "facing=north,kind=8,waterlogged=false": {
+   "model": "naufraghi:block/shell_abalone"
+  },
+  "facing=north,kind=8,waterlogged=true": {
+   "model": "naufraghi:block/shell_abalone"
+  },
+  "facing=east,kind=8,waterlogged=false": {
+   "model": "naufraghi:block/shell_abalone",
+   "y": 90
+  },
+  "facing=east,kind=8,waterlogged=true": {
+   "model": "naufraghi:block/shell_abalone",
+   "y": 90
+  },
+  "facing=south,kind=8,waterlogged=false": {
+   "model": "naufraghi:block/shell_abalone",
+   "y": 180
+  },
+  "facing=south,kind=8,waterlogged=true": {
+   "model": "naufraghi:block/shell_abalone",
+   "y": 180
+  },
+  "facing=west,kind=8,waterlogged=false": {
+   "model": "naufraghi:block/shell_abalone",
+   "y": 270
+  },
+  "facing=west,kind=8,waterlogged=true": {
+   "model": "naufraghi:block/shell_abalone",
+   "y": 270
+  },
+  "facing=north,kind=9,waterlogged=false": {
+   "model": "naufraghi:block/shell_queen_conch"
+  },
+  "facing=north,kind=9,waterlogged=true": {
+   "model": "naufraghi:block/shell_queen_conch"
+  },
+  "facing=east,kind=9,waterlogged=false": {
+   "model": "naufraghi:block/shell_queen_conch",
+   "y": 90
+  },
+  "facing=east,kind=9,waterlogged=true": {
+   "model": "naufraghi:block/shell_queen_conch",
+   "y": 90
+  },
+  "facing=south,kind=9,waterlogged=false": {
+   "model": "naufraghi:block/shell_queen_conch",
+   "y": 180
+  },
+  "facing=south,kind=9,waterlogged=true": {
+   "model": "naufraghi:block/shell_queen_conch",
+   "y": 180
+  },
+  "facing=west,kind=9,waterlogged=false": {
+   "model": "naufraghi:block/shell_queen_conch",
+   "y": 270
+  },
+  "facing=west,kind=9,waterlogged=true": {
+   "model": "naufraghi:block/shell_queen_conch",
+   "y": 270
+  },
+  "facing=north,kind=10,waterlogged=false": {
+   "model": "naufraghi:block/shell_nautilus"
+  },
+  "facing=north,kind=10,waterlogged=true": {
+   "model": "naufraghi:block/shell_nautilus"
+  },
+  "facing=east,kind=10,waterlogged=false": {
+   "model": "naufraghi:block/shell_nautilus",
+   "y": 90
+  },
+  "facing=east,kind=10,waterlogged=true": {
+   "model": "naufraghi:block/shell_nautilus",
+   "y": 90
+  },
+  "facing=south,kind=10,waterlogged=false": {
+   "model": "naufraghi:block/shell_nautilus",
+   "y": 180
+  },
+  "facing=south,kind=10,waterlogged=true": {
+   "model": "naufraghi:block/shell_nautilus",
+   "y": 180
+  },
+  "facing=west,kind=10,waterlogged=false": {
+   "model": "naufraghi:block/shell_nautilus",
+   "y": 270
+  },
+  "facing=west,kind=10,waterlogged=true": {
+   "model": "naufraghi:block/shell_nautilus",
+   "y": 270
+  },
+  "facing=north,kind=11,waterlogged=false": {
+   "model": "naufraghi:block/shell_black_oyster"
+  },
+  "facing=north,kind=11,waterlogged=true": {
+   "model": "naufraghi:block/shell_black_oyster"
+  },
+  "facing=east,kind=11,waterlogged=false": {
+   "model": "naufraghi:block/shell_black_oyster",
+   "y": 90
+  },
+  "facing=east,kind=11,waterlogged=true": {
+   "model": "naufraghi:block/shell_black_oyster",
+   "y": 90
+  },
+  "facing=south,kind=11,waterlogged=false": {
+   "model": "naufraghi:block/shell_black_oyster",
+   "y": 180
+  },
+  "facing=south,kind=11,waterlogged=true": {
+   "model": "naufraghi:block/shell_black_oyster",
+   "y": 180
+  },
+  "facing=west,kind=11,waterlogged=false": {
+   "model": "naufraghi:block/shell_black_oyster",
+   "y": 270
+  },
+  "facing=west,kind=11,waterlogged=true": {
+   "model": "naufraghi:block/shell_black_oyster",
+   "y": 270
+  },
+  "facing=north,kind=12,waterlogged=false": {
+   "model": "naufraghi:block/shell_storm"
+  },
+  "facing=north,kind=12,waterlogged=true": {
+   "model": "naufraghi:block/shell_storm"
+  },
+  "facing=east,kind=12,waterlogged=false": {
+   "model": "naufraghi:block/shell_storm",
+   "y": 90
+  },
+  "facing=east,kind=12,waterlogged=true": {
+   "model": "naufraghi:block/shell_storm",
+   "y": 90
+  },
+  "facing=south,kind=12,waterlogged=false": {
+   "model": "naufraghi:block/shell_storm",
+   "y": 180
+  },
+  "facing=south,kind=12,waterlogged=true": {
+   "model": "naufraghi:block/shell_storm",
+   "y": 180
+  },
+  "facing=west,kind=12,waterlogged=false": {
+   "model": "naufraghi:block/shell_storm",
+   "y": 270
+  },
+  "facing=west,kind=12,waterlogged=true": {
+   "model": "naufraghi:block/shell_storm",
+   "y": 270
+  },
+  "facing=north,kind=13,waterlogged=false": {
+   "model": "naufraghi:block/shell_ghost"
+  },
+  "facing=north,kind=13,waterlogged=true": {
+   "model": "naufraghi:block/shell_ghost"
+  },
+  "facing=east,kind=13,waterlogged=false": {
+   "model": "naufraghi:block/shell_ghost",
+   "y": 90
+  },
+  "facing=east,kind=13,waterlogged=true": {
+   "model": "naufraghi:block/shell_ghost",
+   "y": 90
+  },
+  "facing=south,kind=13,waterlogged=false": {
+   "model": "naufraghi:block/shell_ghost",
+   "y": 180
+  },
+  "facing=south,kind=13,waterlogged=true": {
+   "model": "naufraghi:block/shell_ghost",
+   "y": 180
+  },
+  "facing=west,kind=13,waterlogged=false": {
+   "model": "naufraghi:block/shell_ghost",
+   "y": 270
+  },
+  "facing=west,kind=13,waterlogged=true": {
+   "model": "naufraghi:block/shell_ghost",
+   "y": 270
+  },
+  "facing=north,kind=14,waterlogged=false": {
+   "model": "naufraghi:block/shell_golden"
+  },
+  "facing=north,kind=14,waterlogged=true": {
+   "model": "naufraghi:block/shell_golden"
+  },
+  "facing=east,kind=14,waterlogged=false": {
+   "model": "naufraghi:block/shell_golden",
+   "y": 90
+  },
+  "facing=east,kind=14,waterlogged=true": {
+   "model": "naufraghi:block/shell_golden",
+   "y": 90
+  },
+  "facing=south,kind=14,waterlogged=false": {
+   "model": "naufraghi:block/shell_golden",
+   "y": 180
+  },
+  "facing=south,kind=14,waterlogged=true": {
+   "model": "naufraghi:block/shell_golden",
+   "y": 180
+  },
+  "facing=west,kind=14,waterlogged=false": {
+   "model": "naufraghi:block/shell_golden",
+   "y": 270
+  },
+  "facing=west,kind=14,waterlogged=true": {
+   "model": "naufraghi:block/shell_golden",
+   "y": 270
+  }
+ }
+}

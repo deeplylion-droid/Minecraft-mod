@@ -1,0 +1,107 @@
+{
+ "parent": "naufraghi:block/shell_murex",
+ "display": {
+  "fixed": {
+   "rotation": [
+    -90,
+    180,
+    0
+   ],
+   "translation": [
+    0.016,
+    -0.123,
+    -5.106
+   ],
+   "scale": [
+    1.11,
+    1.11,
+    1.11
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0.029,
+    2.976,
+    1.925
+   ],
+   "scale": [
+    0.431,
+    0.431,
+    0.431
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0.029,
+    2.976,
+    1.925
+   ],
+   "scale": [
+    0.431,
+    0.431,
+    0.431
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    0.035,
+    3.298,
+    0.451
+   ],
+   "scale": [
+    0.509,
+    0.509,
+    0.509
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    0.035,
+    3.298,
+    0.451
+   ],
+   "scale": [
+    0.509,
+    0.509,
+    0.509
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.008,
+    4.035,
+    0.059
+   ],
+   "scale": [
+    0.538,
+    0.538,
+    0.538
+   ]
+  }
+ }
+}

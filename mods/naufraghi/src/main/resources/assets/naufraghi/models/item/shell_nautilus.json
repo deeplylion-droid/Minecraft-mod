@@ -1,0 +1,107 @@
+{
+ "parent": "naufraghi:block/shell_nautilus",
+ "display": {
+  "fixed": {
+   "rotation": [
+    -8,
+    14,
+    0
+   ],
+   "translation": [
+    -0.447,
+    4.005,
+    -0.45
+   ],
+   "scale": [
+    1.151,
+    1.151,
+    1.151
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    -0.126,
+    2.782,
+    1.537
+   ],
+   "scale": [
+    0.445,
+    0.445,
+    0.445
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    -0.126,
+    2.782,
+    1.537
+   ],
+   "scale": [
+    0.445,
+    0.445,
+    0.445
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    -0.149,
+    2.791,
+    0.467
+   ],
+   "scale": [
+    0.527,
+    0.527,
+    0.527
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    -0.149,
+    2.791,
+    0.467
+   ],
+   "scale": [
+    0.527,
+    0.527,
+    0.527
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.223,
+    4.456,
+    0.0
+   ],
+   "scale": [
+    0.557,
+    0.557,
+    0.557
+   ]
+  }
+ }
+}

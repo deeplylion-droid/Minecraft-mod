@@ -36,4 +36,12 @@ public abstract class PlayerMixin {
             cir.setReturnValue(false);
         }
     }
+
+    /** Dead: what they carried goes into a grave where they fell instead of being scattered. */
+    @Inject(method = "dropEquipment", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;dropAll()V"))
+    private void naufraghi$grave(net.minecraft.server.level.ServerLevel level, org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
+        if ((Object) this instanceof net.minecraft.server.level.ServerPlayer dead) {
+            com.naufraghi.server.Graves.bury(level, dead);
+        }
+    }
 }

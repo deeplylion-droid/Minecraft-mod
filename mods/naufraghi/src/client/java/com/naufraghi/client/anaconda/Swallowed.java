@@ -27,6 +27,8 @@ public final class Swallowed {
 
     /** On a living entity's render state: the anaconda's yaw while it is being swallowed (drawn lying, going in head first). */
     public static final RenderStateDataKey<Float> LYING = RenderStateDataKey.create(() -> "naufraghi:swallowed");
+    /** With {@link #LYING}: the swing of the hammock the body lies in (degrees). */
+    public static final RenderStateDataKey<Float> SWING = RenderStateDataKey.create(() -> "naufraghi:swing");
     private static final Identifier STOMACH = Naufraghi.id("textures/gui/stomach.png");
     private static int clicks;
 

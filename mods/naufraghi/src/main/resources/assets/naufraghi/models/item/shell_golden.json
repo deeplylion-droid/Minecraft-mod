@@ -1,0 +1,107 @@
+{
+ "parent": "naufraghi:block/shell_golden",
+ "display": {
+  "fixed": {
+   "rotation": [
+    -82,
+    180,
+    0
+   ],
+   "translation": [
+    0.771,
+    1.049,
+    -7.466
+   ],
+   "scale": [
+    1.178,
+    1.178,
+    1.178
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    -0.206,
+    3.039,
+    2.811
+   ],
+   "scale": [
+    0.446,
+    0.446,
+    0.446
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    -0.206,
+    3.039,
+    2.811
+   ],
+   "scale": [
+    0.446,
+    0.446,
+    0.446
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    -0.244,
+    4.285,
+    0.827
+   ],
+   "scale": [
+    0.528,
+    0.528,
+    0.528
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    -0.244,
+    4.285,
+    0.827
+   ],
+   "scale": [
+    0.528,
+    0.528,
+    0.528
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.365,
+    4.464,
+    0.0
+   ],
+   "scale": [
+    0.558,
+    0.558,
+    0.558
+   ]
+  }
+ }
+}

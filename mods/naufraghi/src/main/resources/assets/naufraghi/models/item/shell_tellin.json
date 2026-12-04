@@ -1,0 +1,107 @@
+{
+ "parent": "naufraghi:block/shell_tellin",
+ "display": {
+  "fixed": {
+   "rotation": [
+    -90,
+    180,
+    0
+   ],
+   "translation": [
+    -0.0,
+    0.418,
+    -9.657
+   ],
+   "scale": [
+    1.344,
+    1.344,
+    1.344
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    -0.113,
+    3.563,
+    3.531
+   ],
+   "scale": [
+    0.513,
+    0.513,
+    0.513
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    -0.113,
+    3.563,
+    3.531
+   ],
+   "scale": [
+    0.513,
+    0.513,
+    0.513
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    -0.134,
+    5.34,
+    0.629
+   ],
+   "scale": [
+    0.61,
+    0.61,
+    0.61
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    -0.134,
+    5.34,
+    0.629
+   ],
+   "scale": [
+    0.61,
+    0.61,
+    0.61
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0.0,
+    5.184,
+    -0.201
+   ],
+   "scale": [
+    0.648,
+    0.648,
+    0.648
+   ]
+  }
+ }
+}

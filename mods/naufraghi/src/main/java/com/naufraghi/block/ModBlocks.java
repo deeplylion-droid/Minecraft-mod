@@ -111,6 +111,25 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).noCollision().instabreak().sound(SoundType.BAMBOO).lightLevel(s -> 15)
                     .pushReaction(PushReaction.POPPED), true);
 
+    /** The collection shells (fifteen kinds in one block; their items are in ModItems.SHELLS). */
+    public static final Block SHELL = block("shell", com.naufraghi.shell.ShellBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instabreak().sound(SoundType.CORAL_BLOCK).noOcclusion()
+                    .lightLevel(s -> s.getValue(com.naufraghi.shell.ShellBlock.KIND) == com.naufraghi.shell.ShellKind.GHOST.ordinal() ? 7 : 0)
+                    .pushReaction(PushReaction.POPPED), false);
+
+    /** A banana plant: a shoot that grows into a tall plant and bears a bunch again and again. */
+    public static final Block BANANA_PLANT = block("banana_plant", BananaPlantBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollision().strength(0.3F).sound(SoundType.GRASS).randomTicks()
+                    .ignitedByLava().pushReaction(PushReaction.POPPED), false);
+    /** A banana peel on the ground: who walks on it slips. */
+    public static final Block BANANA_PEEL = block("banana_peel", BananaPeelBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).noCollision().instabreak().sound(SoundType.SLIME_BLOCK)
+                    .pushReaction(PushReaction.POPPED), false);
+    /** A sea urchin in the shallows: do not step on it barefoot. */
+    public static final Block SEA_URCHIN = block("sea_urchin", SeaUrchinBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollision().instabreak().sound(SoundType.CORAL_BLOCK)
+                    .pushReaction(PushReaction.POPPED), false);
+
     private static Block block(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties, boolean item) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Naufraghi.id(name));
         Block block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));
@@ -133,6 +152,7 @@ public final class ModBlocks {
         }
         f.add(PALM_LEAVES, 30, 60);
         f.add(BEACH_GRASS, 60, 100);
+        f.add(BANANA_PLANT, 30, 60);
         for (Block b : new Block[]{THATCH, THATCH_STAIRS, THATCH_SLAB}) {
             f.add(b, 60, 20);
         }

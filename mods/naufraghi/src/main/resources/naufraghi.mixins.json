@@ -10,7 +10,8 @@
     "ConsumableMixin",
     "LevelMixin",
     "ServerLevelMixin",
-    "LivingEntityMixin"
+    "LivingEntityMixin",
+    "LightningBoltMixin"
   ],
   "injectors": {
     "defaultRequire": 1

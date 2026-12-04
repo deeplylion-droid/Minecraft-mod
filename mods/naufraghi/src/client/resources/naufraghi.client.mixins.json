@@ -8,7 +8,10 @@
     "GameRendererMixin",
     "AvatarRendererMixin",
     "EntityRenderDispatcherMixin",
-    "LivingEntityRendererMixin"
+    "LivingEntityRendererMixin",
+    "CameraMixin",
+    "WaterFogEnvironmentMixin",
+    "PlayerModelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

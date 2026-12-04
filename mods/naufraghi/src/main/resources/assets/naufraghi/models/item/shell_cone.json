@@ -1,0 +1,107 @@
+{
+ "parent": "naufraghi:block/shell_cone",
+ "display": {
+  "fixed": {
+   "rotation": [
+    -90,
+    205,
+    0
+   ],
+   "translation": [
+    0.405,
+    0.411,
+    -6.848
+   ],
+   "scale": [
+    1.191,
+    1.191,
+    1.191
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    -0.213,
+    3.321,
+    2.673
+   ],
+   "scale": [
+    0.486,
+    0.486,
+    0.486
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    -0.213,
+    3.321,
+    2.673
+   ],
+   "scale": [
+    0.486,
+    0.486,
+    0.486
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    -0.252,
+    4.282,
+    0.457
+   ],
+   "scale": [
+    0.576,
+    0.576,
+    0.576
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    -0.252,
+    4.282,
+    0.457
+   ],
+   "scale": [
+    0.576,
+    0.576,
+    0.576
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.099,
+    4.888,
+    -0.279
+   ],
+   "scale": [
+    0.611,
+    0.611,
+    0.611
+   ]
+  }
+ }
+}

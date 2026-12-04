@@ -27,6 +27,10 @@ public class NaufraghiClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.GRILL, c -> new StructureRenderer<>(c, "grill"));
         EntityRendererRegistry.register(ModEntities.FISH_TRAP, c -> new StructureRenderer<>(c, "fish_trap"));
         EntityRendererRegistry.register(ModEntities.PARASOL, c -> new StructureRenderer<>(c, "parasol"));
+        EntityRendererRegistry.register(ModEntities.HAMMOCK, c -> new StructureRenderer<>(c, "hammock"));
+        EntityRendererRegistry.register(ModEntities.PYRE, c -> new StructureRenderer<>(c, "pyre"));
+        EntityRendererRegistry.register(ModEntities.BOARD, com.naufraghi.client.quest.BoardRenderer::new);
+        EntityRendererRegistry.register(ModEntities.TOBIA, com.naufraghi.client.tobia.TobiaRenderer::new);
         EntityRendererRegistry.register(ModEntities.THROWN_SPEAR, com.naufraghi.client.weapon.ThrownSpearRenderer::new);
         EntityRendererRegistry.register(ModEntities.BOOMERANG, com.naufraghi.client.weapon.BoomerangRenderer::new);
         EntityRendererRegistry.register(ModEntities.ANACONDA, com.naufraghi.client.anaconda.AnacondaRenderer::new);
@@ -36,7 +40,21 @@ public class NaufraghiClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.CRAB, com.naufraghi.client.critter.CrabRenderer::new);
         EntityRendererRegistry.register(ModEntities.SEAGULL, com.naufraghi.client.critter.SeagullRenderer::new);
         EntityRendererRegistry.register(ModEntities.JELLYFISH, com.naufraghi.client.critter.JellyfishRenderer::new);
+        EntityRendererRegistry.register(ModEntities.GIANT_CLAM, com.naufraghi.client.critter.ClamRenderer::new);
+        EntityRendererRegistry.register(ModEntities.GRAVE, com.naufraghi.client.render.GraveRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(Net.SeaState.TYPE, (payload, context) -> ClientSea.receive(payload));
+        ClientPlayNetworking.registerGlobalReceiver(Net.QuestState.TYPE, (payload, context) -> com.naufraghi.client.quest.ClientQuests.receive(payload));
+        ClientPlayNetworking.registerGlobalReceiver(Net.Bubble.TYPE, (payload, context) -> com.naufraghi.client.tobia.Bubbles.receive(payload));
+        ClientPlayNetworking.registerGlobalReceiver(Net.Ship.TYPE, (payload, context) -> com.naufraghi.client.rescue.ShipView.receive(payload));
+        ClientPlayNetworking.registerGlobalReceiver(Net.Ending.TYPE, (payload, context) -> com.naufraghi.client.rescue.Ending.start(payload));
+        ClientPlayNetworking.registerGlobalReceiver(Net.Intro.TYPE, (payload, context) -> com.naufraghi.client.fx.Intro.start(payload.ticks()));
+        ClientPlayNetworking.registerGlobalReceiver(Net.Ping.TYPE, (payload, context) -> com.naufraghi.client.hud.PingHud.receive(payload));
+        ClientPlayNetworking.registerGlobalReceiver(Net.Storm.TYPE, (payload, context) -> com.naufraghi.client.fx.StormFx.receive(payload));
+        net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.COLLECT_SUBMITS.register(com.naufraghi.client.rescue.ShipView::submit);
+        EntityRendererRegistry.register(ModEntities.FLARE, c -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(c, 1.6F, true));
+        ClientPlayNetworking.registerGlobalReceiver(Net.OpenBoard.TYPE, (payload, context) ->
+                net.minecraft.client.Minecraft.getInstance().gui.setScreen(new com.naufraghi.client.screen.BoardScreen()));
+        net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.COLLECT_SUBMITS.register(com.naufraghi.client.tobia.Bubbles::submit);
         ClientPlayNetworking.registerGlobalReceiver(Net.SharkNear.TYPE, (payload, context) -> com.naufraghi.client.fx.ScreenFx.tension());
         ClientPlayNetworking.registerGlobalReceiver(Net.SharkBite.TYPE, (payload, context) -> com.naufraghi.client.fx.ScreenFx.bitten());
         ClientPlayNetworking.registerGlobalReceiver(Net.RaftShake.TYPE, (payload, context) -> com.naufraghi.client.fx.ScreenFx.shake(1.6F, 12));
@@ -52,11 +70,21 @@ public class NaufraghiClient implements ClientModInitializer {
                 helper.register(new com.naufraghi.client.clothes.ClothesLayer(avatar, context.getResourceManager()));
             }
         });
+        net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry particles = net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance();
+        particles.register(com.naufraghi.ModParticles.WIND_STREAK, com.naufraghi.client.particle.WindStreakParticle.Provider::new);
+        particles.register(com.naufraghi.ModParticles.SPRAY, com.naufraghi.client.particle.SprayParticle.Provider::new);
+        particles.register(com.naufraghi.ModParticles.FLYING_LEAF, com.naufraghi.client.particle.FlyingLeafParticle.Provider::new);
+        particles.register(com.naufraghi.ModParticles.SHINE, com.naufraghi.client.particle.ShineParticle.Provider::new);
+        particles.register(com.naufraghi.ModParticles.FLARE_SPARK, com.naufraghi.client.particle.FlareSparkParticle.Provider::new);
         ClientTickEvents.START_CLIENT_TICK.register(com.naufraghi.client.anaconda.Swallowed::startTick);
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             ClientSea.tick();
             RaftCarry.tick(mc);
             PileHud.tick(mc);
+            com.naufraghi.client.tobia.Bubbles.tick(mc);
+            com.naufraghi.client.fx.Intro.tick(mc);
+            com.naufraghi.client.fx.StormFx.tick(mc);
+            com.naufraghi.client.clam.ClamHold.tick(mc);
         });
     }
 }

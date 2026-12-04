@@ -31,7 +31,7 @@ public final class PileResults {
             BlockPos b = BlockPos.containing(pos.x, pos.y + 0.2, pos.z);
             BlockState here = level.getBlockState(b);
             if ((here.isAir() || here.canBeReplaced()) && level.getBlockState(b.below()).isSolid()) {
-                level.setBlockAndUpdate(b, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true));
+                level.setBlockAndUpdate(b, Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, false));
                 return;
             }
         } else {

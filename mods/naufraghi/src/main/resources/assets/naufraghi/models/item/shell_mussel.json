@@ -1,0 +1,107 @@
+{
+ "parent": "naufraghi:block/shell_mussel",
+ "display": {
+  "fixed": {
+   "rotation": [
+    -90,
+    180,
+    0
+   ],
+   "translation": [
+    0.711,
+    0.299,
+    -8.361
+   ],
+   "scale": [
+    1.262,
+    1.262,
+    1.262
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    -0.279,
+    3.235,
+    3.184
+   ],
+   "scale": [
+    0.493,
+    0.493,
+    0.493
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    -0.279,
+    3.235,
+    3.184
+   ],
+   "scale": [
+    0.493,
+    0.493,
+    0.493
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    -0.331,
+    4.793,
+    0.806
+   ],
+   "scale": [
+    0.585,
+    0.585,
+    0.585
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    -0.331,
+    4.793,
+    0.806
+   ],
+   "scale": [
+    0.585,
+    0.585,
+    0.585
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.35,
+    4.968,
+    -0.147
+   ],
+   "scale": [
+    0.621,
+    0.621,
+    0.621
+   ]
+  }
+ }
+}

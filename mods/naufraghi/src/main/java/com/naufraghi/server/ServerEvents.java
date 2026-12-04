@@ -29,12 +29,31 @@ public final class ServerEvents {
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
             ThirstLogic.forget(newPlayer);
             com.naufraghi.survival.SunburnLogic.forget(newPlayer);
+            if (!alive) {
+                Sleep.respawn(newPlayer);
+            }
+        });
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            com.naufraghi.quest.Quests.sync(handler.player);
+            com.naufraghi.rescue.Ships.sync(handler.player);
+        });
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) ->
+                com.naufraghi.quest.Quests.onDeath(entity));
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
+            if (entity instanceof net.minecraft.world.entity.item.ItemEntity item) {
+                Slips.dropped(item);
+            }
         });
     }
 
     private static void tick(MinecraftServer server) {
         try {
             Days.tick(server);
+            com.naufraghi.quest.Quests.tick(server);
+            com.naufraghi.shell.Tide.tick(server.overworld());
+            Sleep.tick(server.overworld());
+            com.naufraghi.rescue.Ships.tick(server.overworld());
+            Storm.tick(server.overworld());
             for (ServerPlayer p : server.getPlayerList().getPlayers()) {
                 ThirstLogic.tick(p);
                 com.naufraghi.survival.SunburnLogic.tick(p);
@@ -44,12 +63,14 @@ public final class ServerEvents {
                 com.naufraghi.raft.Sea sea = com.naufraghi.raft.Sea.get(level);
                 sea.tick(level);
                 com.naufraghi.pile.PileCrafting.tick(level);
+                Slips.tick(level);
                 if (level.getGameRules().get(ModRules.DEBRIS)) {
                     com.naufraghi.raft.DebrisSpawner.tick(level);
                 }
                 com.naufraghi.raft.SharkSpawner.tick(level);
                 com.naufraghi.raft.AnacondaSpawner.tick(level);
                 com.naufraghi.raft.CritterSpawner.tick(level);
+                com.naufraghi.raft.ClamSpawner.tick(level);
                 if (level.getGameTime() % 40 == 0) {
                     com.naufraghi.net.Net.SeaState st = new com.naufraghi.net.Net.SeaState(sea.windAngle(), sea.windStrength(), sea.currentAngle());
                     for (ServerPlayer p : level.players()) {

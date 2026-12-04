@@ -31,6 +31,16 @@ public final class ModEntities {
             EntityType.Builder.<FishTrap>of(FishTrap::new, MobCategory.MISC).sized(0.9F, 0.7F).clientTrackingRange(10).updateInterval(5));
     public static final EntityType<Parasol> PARASOL = register("parasol",
             EntityType.Builder.<Parasol>of(Parasol::new, MobCategory.MISC).sized(0.35F, 2.6F).clientTrackingRange(10).updateInterval(5));
+    public static final EntityType<Board> BOARD = register("board",
+            EntityType.Builder.<Board>of(Board::new, MobCategory.MISC).sized(1.0F, 2.9F).clientTrackingRange(10).updateInterval(5));
+    public static final EntityType<Hammock> HAMMOCK = register("hammock",
+            EntityType.Builder.<Hammock>of(Hammock::new, MobCategory.MISC).sized(1.0F, 1.0F).clientTrackingRange(10).updateInterval(5));
+    public static final EntityType<SignalPyre> PYRE = register("pyre",
+            EntityType.Builder.<SignalPyre>of(SignalPyre::new, MobCategory.MISC).sized(2.0F, 1.2F).clientTrackingRange(16).updateInterval(5).fireImmune());
+    public static final EntityType<Tobia> TOBIA = register("tobia",
+            EntityType.Builder.<Tobia>of(Tobia::new, MobCategory.MISC).sized(0.6F, 1.85F).eyeHeight(1.6F).clientTrackingRange(10).fireImmune());
+    public static final EntityType<Flare> FLARE = register("flare",
+            EntityType.Builder.<Flare>of(Flare::new, MobCategory.MISC).noLootTable().sized(0.3F, 0.3F).clientTrackingRange(16).updateInterval(2).fireImmune());
     public static final EntityType<Debris> DEBRIS = register("debris",
             EntityType.Builder.<Debris>of(Debris::new, MobCategory.MISC).sized(0.8F, 0.5F).clientTrackingRange(10).updateInterval(2));
     public static final EntityType<HookEntity> HOOK = register("hook",
@@ -54,6 +64,11 @@ public final class ModEntities {
     public static final EntityType<Jellyfish> JELLYFISH = register("jellyfish",
             EntityType.Builder.<Jellyfish>of(Jellyfish::new, MobCategory.WATER_AMBIENT).sized(0.65F, 0.85F).eyeHeight(0.5F).clientTrackingRange(10));
 
+    public static final EntityType<GiantClam> GIANT_CLAM = register("giant_clam",
+            EntityType.Builder.<GiantClam>of(GiantClam::new, MobCategory.MISC).sized(1.5F, 0.85F).clientTrackingRange(8).updateInterval(10).fireImmune());
+    public static final EntityType<Grave> GRAVE = register("grave",
+            EntityType.Builder.<Grave>of(Grave::new, MobCategory.MISC).sized(0.8F, 1.45F).clientTrackingRange(10).updateInterval(10).fireImmune());
+
     public static final EntityType<Crab> CRAB = register("crab",
             EntityType.Builder.<Crab>of(Crab::new, MobCategory.CREATURE).sized(0.8F, 0.45F).eyeHeight(0.4F).clientTrackingRange(8));
     public static final EntityType<Seagull> SEAGULL = register("seagull",
@@ -70,5 +85,6 @@ public final class ModEntities {
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(ANACONDA, Anaconda.createAttributes());
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(JELLYFISH, Jellyfish.createAttributes());
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(SEAGULL, Seagull.createAttributes());
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(TOBIA, Tobia.createAttributes());
     }
 }

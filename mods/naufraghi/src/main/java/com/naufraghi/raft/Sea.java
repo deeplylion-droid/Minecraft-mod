@@ -34,7 +34,10 @@ public final class Sea {
         this.windAngle += (this.random.nextFloat() - 0.5F) * 0.004F;
         this.currentAngle += (this.windAngle - this.currentAngle) * 0.0005F + (this.random.nextFloat() - 0.5F) * 0.001F;
         float target = level.isThundering() ? 1.0F : level.isRaining() ? 0.85F : 0.45F + 0.2F * Mth.sin(level.getGameTime() * 0.0004F);
-        this.windStrength += (target - this.windStrength) * 0.002F;
+        float storm = com.naufraghi.server.Storm.strength(level);
+        // in a storm the wind is stronger than a sail has ever seen, and it comes up fast
+        target += storm * 0.6F;
+        this.windStrength += (target - this.windStrength) * (storm > 0.0F ? 0.01F : 0.002F);
     }
 
     /** Unit vector the wind blows towards. */

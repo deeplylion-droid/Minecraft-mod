@@ -22,11 +22,16 @@ public abstract class HudMixin {
         com.naufraghi.client.fx.ScreenFx.draw(graphics);
         com.naufraghi.client.pile.PileHud.draw(graphics);
         com.naufraghi.client.anaconda.Swallowed.draw(graphics);
+        com.naufraghi.client.hud.PingHud.draw(graphics);
+        com.naufraghi.client.fx.StormFx.draw(graphics);
+        com.naufraghi.client.fx.Intro.draw(graphics);
+        com.naufraghi.client.rescue.Ending.draw(graphics);
     }
 
     @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V", at = @At("HEAD"))
     private void naufraghi$under(GuiGraphicsExtractor graphics, net.minecraft.client.DeltaTracker delta, CallbackInfo ci) {
         com.naufraghi.client.sun.SunHud.overlay(graphics);
+        com.naufraghi.client.hud.MaskHud.draw(graphics);
     }
 
     @Inject(method = "extractFood", at = @At("TAIL"))

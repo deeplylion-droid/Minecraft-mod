@@ -56,7 +56,12 @@ public class ClothesLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
         }
     }
 
+    private static final Identifier CROWN_TEXTURE = Naufraghi.id("textures/entity/shell_crown.png");
+    private static final RenderType CROWN_TYPE = RenderTypes.entityCutout(CROWN_TEXTURE);
+    private static final Identifier MASK_TEXTURE = Naufraghi.id("textures/entity/diving_mask.png");
+    private static final RenderType MASK_TYPE = RenderTypes.entityCutout(MASK_TEXTURE);
     private final @Nullable Piece hat, shirt, sleeveRight, sleeveLeft, belt, trousersRight, trousersLeft, sandalRight, sandalLeft;
+    private final @Nullable Piece crown, mask;
 
     public ClothesLayer(AvatarRenderer<?> renderer, ResourceManager manager) {
         super(renderer);
@@ -70,6 +75,14 @@ public class ClothesLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
         this.trousersLeft = piece(bb, "castaway_trousers_left");
         this.sandalRight = piece(bb, "fiber_sandal_right");
         this.sandalLeft = piece(bb, "fiber_sandal_left");
+        this.crown = other(manager, "shell_crown", "crown");
+        this.mask = other(manager, "diving_mask", "mask");
+    }
+
+    /** A piece with a model file and a texture of its own (drawn only if the file is there). */
+    private static @Nullable Piece other(ResourceManager manager, String file, String bone) {
+        Identifier id = Naufraghi.id("geometry/" + file + ".bbmodel");
+        return manager.getResource(id).isPresent() ? piece(BbModel.load(manager, id), bone) : null;
     }
 
     /** A piece drawn from the vanilla part's pivot (the bone's own offset is already there). */
@@ -92,11 +105,19 @@ public class ClothesLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
         boolean shirt = state.chestEquipment.is(ModItems.CASTAWAY_SHIRT);
         boolean trousers = state.legsEquipment.is(ModItems.CASTAWAY_TROUSERS);
         boolean sandals = state.feetEquipment.is(ModItems.FIBER_SANDALS);
-        if (!hat && !shirt && !trousers && !sandals) {
+        boolean crown = state.headEquipment.is(ModItems.SHELL_CROWN);
+        boolean mask = state.headEquipment.is(ModItems.DIVING_MASK);
+        if (!hat && !shirt && !trousers && !sandals && !crown && !mask) {
             return;
         }
         PlayerModel model = this.getParentModel();
         int overlay = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
+        if (crown) {
+            this.on(poseStack, collector, model, model.head, this.crown, NONE, CROWN_TYPE, light, overlay);
+        }
+        if (mask) {
+            this.on(poseStack, collector, model, model.head, this.mask, NONE, MASK_TYPE, light, overlay);
+        }
         if (hat) {
             this.on(poseStack, collector, model, model.head, this.hat, NONE, light, overlay);
         }
@@ -126,13 +147,18 @@ public class ClothesLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
 
     private void on(PoseStack poseStack, SubmitNodeCollector collector, PlayerModel model, ModelPart attach, @Nullable Piece piece, float[] turns,
                     int light, int overlay) {
+        this.on(poseStack, collector, model, attach, piece, turns, TYPE, light, overlay);
+    }
+
+    private void on(PoseStack poseStack, SubmitNodeCollector collector, PlayerModel model, ModelPart attach, @Nullable Piece piece, float[] turns,
+                    RenderType type, int light, int overlay) {
         if (piece == null) {
             return;
         }
         poseStack.pushPose();
         model.root().translateAndRotate(poseStack);
         attach.translateAndRotate(poseStack);
-        collector.submitModel(piece, turns, poseStack, TYPE, light, overlay, EntityRenderState.NO_OUTLINE);
+        collector.submitModel(piece, turns, poseStack, type, light, overlay, EntityRenderState.NO_OUTLINE);
         poseStack.popPose();
     }
 }

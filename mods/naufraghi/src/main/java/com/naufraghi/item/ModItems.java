@@ -164,6 +164,53 @@ public final class ModItems {
     public static final Item FIBER_SANDALS = register("fiber_sandals", Item::new,
             new Item.Properties().humanoidArmor(CASTAWAY, net.minecraft.world.item.equipment.ArmorType.BOOTS));
 
+    // ------------------------------------------------------------------ Tobia: the collection, his rewards, the camp, the rescue
+    /** The fifteen shells of the collection (index = ShellKind): pin them on the board, or lay them down as decoration. */
+    public static final Item[] SHELLS = new Item[com.naufraghi.shell.ShellKind.COUNT];
+
+    static {
+        for (com.naufraghi.shell.ShellKind kind : com.naufraghi.shell.ShellKind.ALL) {
+            SHELLS[kind.ordinal()] = register("shell_" + kind.id, p -> new com.naufraghi.shell.ShellItem(ModBlocks.SHELL, kind, p),
+                    new Item.Properties().rarity(kind.tier.rarity));
+        }
+    }
+
+    /** From the giant clams on the sea bed. */
+    public static final Item PEARL = register("pearl", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
+    /** A crown of shells: for whoever completes Tobia's collection. */
+    public static final Item SHELL_CROWN = register("shell_crown", Item::new,
+            new Item.Properties().humanoidArmor(CASTAWAY, net.minecraft.world.item.equipment.ArmorType.HELMET).rarity(Rarity.EPIC));
+    /** Hold right click on the signal pyre or on an unlit campfire: smoke, then fire. */
+    public static final Item FIRE_DRILL = register("fire_drill", FireDrillItem::new, new Item.Properties().stacksTo(1).durability(48));
+    public static final Item BOARD = register("board", p -> new StructureItem("board", p), new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final Item HAMMOCK = register("hammock", p -> new StructureItem("hammock", p), new Item.Properties().stacksTo(1));
+    public static final Item PYRE = register("pyre", p -> new StructureItem("pyre", p), new Item.Properties().stacksTo(1));
+    /** Blow it: everybody hears it from far away and sees where you are. */
+    public static final Item CONCH_HORN = register("conch_horn", ConchHornItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    /** Goggles and a snorkel: three times the breath, clear water. */
+    public static final Item DIVING_MASK = register("diving_mask", Item::new,
+            new Item.Properties().humanoidArmor(CASTAWAY, net.minecraft.world.item.equipment.ArmorType.HELMET)
+                    .attributes(CASTAWAY.createAttributes(net.minecraft.world.item.equipment.ArmorType.HELMET).withModifierAdded(
+                            net.minecraft.world.entity.ai.attributes.Attributes.OXYGEN_BONUS,
+                            new net.minecraft.world.entity.ai.attributes.AttributeModifier(Naufraghi.id("diving_mask"), 2.0,
+                                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE),
+                            net.minecraft.world.entity.EquipmentSlotGroup.HEAD)).rarity(Rarity.UNCOMMON));
+    /** A broad blade: a good weapon (6 damage) that goes through leaves, vines, bamboo and webs like butter. */
+    public static final Item MACHETE = register("machete", Item::new, new Item.Properties().sword(ToolMaterial.IRON, 3.0F, -2.0F)
+            .component(net.minecraft.core.component.DataComponents.TOOL, macheteTool()).rarity(Rarity.UNCOMMON));
+    public static final Item FLARE_GUN = register("flare_gun", FlareGunItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final Item FLARE = register("flare", Item::new, new Item.Properties().stacksTo(16));
+    /** What is left of a banana: put it (or drop it) on the ground and somebody will slip on it. */
+    public static final Item BANANA_PEEL = register("banana_peel", p -> new net.minecraft.world.item.BlockItem(ModBlocks.BANANA_PEEL, p),
+            new Item.Properties());
+    public static final Item BANANA = register("banana", Item::new, new Item.Properties()
+            .food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.4F).build()).usingConvertsTo(BANANA_PEEL));
+    /** Plant it on sand or earth: in a day it is a banana plant. */
+    public static final Item BANANA_SHOOT = register("banana_shoot", p -> new net.minecraft.world.item.BlockItem(ModBlocks.BANANA_PLANT, p),
+            new Item.Properties());
+    public static final Item SEA_URCHIN = register("sea_urchin", Item::new, new Item.Properties()
+            .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).build()));
+
     // ------------------------------------------------------------------ others
     public static final Item JOURNAL = register("journal", Item::new, new Item.Properties().stacksTo(1));
     public static final Item MESSAGE_BOTTLE = register("message_bottle", MessageBottleItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
@@ -179,6 +226,25 @@ public final class ModItems {
             new Item.Properties().spawnEgg(com.naufraghi.entity.ModEntities.JELLYFISH));
     public static final Item SEAGULL_SPAWN_EGG = register("seagull_spawn_egg", net.minecraft.world.item.SpawnEggItem::new,
             new Item.Properties().spawnEgg(com.naufraghi.entity.ModEntities.SEAGULL));
+
+    private static net.minecraft.world.item.component.Tool macheteTool() {
+        net.minecraft.core.HolderGetter<net.minecraft.world.level.block.Block> blocks = BuiltInRegistries.acquireBootstrapRegistrationLookup(
+                BuiltInRegistries.BLOCK);
+        return new net.minecraft.world.item.component.Tool(List.of(
+                net.minecraft.world.item.component.Tool.Rule.minesAndDrops(net.minecraft.core.HolderSet.direct(
+                        net.minecraft.world.level.block.Blocks.COBWEB.builtInRegistryHolder()), 15.0F),
+                net.minecraft.world.item.component.Tool.Rule.overrideSpeed(blocks.getOrThrow(net.minecraft.tags.BlockTags.LEAVES), 15.0F),
+                net.minecraft.world.item.component.Tool.Rule.overrideSpeed(net.minecraft.core.HolderSet.direct(
+                        net.minecraft.world.level.block.Blocks.VINE.builtInRegistryHolder(),
+                        net.minecraft.world.level.block.Blocks.BAMBOO.builtInRegistryHolder(),
+                        net.minecraft.world.level.block.Blocks.SUGAR_CANE.builtInRegistryHolder(),
+                        net.minecraft.world.level.block.Blocks.MELON.builtInRegistryHolder(),
+                        ModBlocks.BANANA_PLANT.builtInRegistryHolder(), ModBlocks.THATCH.builtInRegistryHolder()), 12.0F),
+                net.minecraft.world.item.component.Tool.Rule.overrideSpeed(blocks.getOrThrow(net.minecraft.tags.BlockTags.SWORD_INSTANTLY_MINES),
+                        Float.MAX_VALUE),
+                net.minecraft.world.item.component.Tool.Rule.overrideSpeed(blocks.getOrThrow(net.minecraft.tags.BlockTags.SWORD_EFFICIENT), 1.5F)),
+                1.0F, 1, false);
+    }
 
     private static Item register(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Naufraghi.id(name));

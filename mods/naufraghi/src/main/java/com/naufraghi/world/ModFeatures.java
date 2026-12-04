@@ -52,7 +52,7 @@ public final class ModFeatures {
 
     /**
      * What the sea leaves on a beach: tufts of grass, aloe, seashells, pebbles, bleached driftwood, a
-     * stray coconut; under shallow water only shells and pebbles.
+     * stray coconut, here and there a banana plant; under shallow water shells, pebbles and sea urchins.
      */
     public record Beach(int tries) implements Feature {
         public static final MapCodec<Beach> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -77,8 +77,20 @@ public final class ModFeatures {
                 if (!level.getBlockState(pos.above()).isAir() && !level.getBlockState(pos.above(2)).isAir() || !here.getFluidState().isSource()) {
                     return false;
                 }
+                if (random.nextInt(7) == 0) {
+                    // a sea urchin where bare feet go
+                    level.setBlock(pos, ModBlocks.SEA_URCHIN.defaultBlockState()
+                            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.WATERLOGGED, true), 2);
+                    return true;
+                }
                 Block b = random.nextInt(3) == 0 ? ModBlocks.PEBBLES : ModBlocks.SEASHELL;
                 level.setBlock(pos, deco(b, random).setValue(BeachDecorationBlock.WATERLOGGED, true), 2);
+                return true;
+            }
+            // banana plants: a few behind the beach, more inland
+            if (random.nextInt(below.is(BlockTags.DIRT) ? 12 : 70) == 0 && level.getBlockState(pos.above()).isAir()) {
+                level.setBlock(pos, ModBlocks.BANANA_PLANT.defaultBlockState()
+                        .setValue(com.naufraghi.block.BananaPlantBlock.AGE, random.nextInt(4) == 0 ? 2 : 3), 2);
                 return true;
             }
             int roll = random.nextInt(100);

@@ -397,6 +397,11 @@ public class Raft extends Entity {
         }
         if (!anchor) {
             accel = accel.add(sea.current().scale(0.08)).add(sails);
+            // a storm carries off the rafts that are not anchored (or pulled up on the shore)
+            float blow = com.naufraghi.server.Storm.blow(level);
+            if (blow > 0.0F) {
+                accel = accel.add(sea.wind().scale(0.0016 * blow));
+            }
         }
         accel = accel.add(this.push);
         this.push = Vec3.ZERO;

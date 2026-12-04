@@ -28,7 +28,9 @@ public final class NaufraghiCommand {
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         Predicate<CommandSourceStack> op = Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
-        dispatcher.register(Commands.literal("naufraghi").requires(op)
+        com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("naufraghi").requires(op);
+        QuestCommands.add(root);
+        dispatcher.register(root
                 .then(Commands.literal("spiaggia").executes(c -> beach(c.getSource())))
                 .then(Commands.literal("palma").executes(c -> palm(c.getSource())))
                 .then(Commands.literal("anaconda").executes(c -> anaconda(c.getSource(), false))

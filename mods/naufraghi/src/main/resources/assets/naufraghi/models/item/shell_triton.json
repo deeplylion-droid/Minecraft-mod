@@ -1,0 +1,107 @@
+{
+ "parent": "naufraghi:block/shell_triton",
+ "display": {
+  "fixed": {
+   "rotation": [
+    -90,
+    180,
+    0
+   ],
+   "translation": [
+    1.24,
+    0.062,
+    -6.629
+   ],
+   "scale": [
+    1.163,
+    1.163,
+    1.163
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    -0.351,
+    2.847,
+    2.521
+   ],
+   "scale": [
+    0.443,
+    0.443,
+    0.443
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    -0.351,
+    2.847,
+    2.521
+   ],
+   "scale": [
+    0.443,
+    0.443,
+    0.443
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    -0.415,
+    3.876,
+    0.888
+   ],
+   "scale": [
+    0.524,
+    0.524,
+    0.524
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    10,
+    45,
+    0
+   ],
+   "translation": [
+    -0.415,
+    3.876,
+    0.888
+   ],
+   "scale": [
+    0.524,
+    0.524,
+    0.524
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    -0.591,
+    4.432,
+    -0.03
+   ],
+   "scale": [
+    0.554,
+    0.554,
+    0.554
+   ]
+  }
+ }
+}

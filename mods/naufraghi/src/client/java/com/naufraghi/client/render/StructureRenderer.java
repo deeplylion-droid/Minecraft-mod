@@ -40,12 +40,16 @@ public class StructureRenderer<T extends Structure> extends EntityRenderer<T, St
 
     private final Model model;
     private final Identifier texture;
+    private final String kind;
+    private final @Nullable Identifier glow;
     private final net.minecraft.client.renderer.item.ItemModelResolver itemModels;
 
     public StructureRenderer(EntityRendererProvider.Context context, String kind) {
         super(context);
         this.model = new Model(BbModel.load(context.getResourceManager(), Naufraghi.id("geometry/" + kind + ".bbmodel")), kind);
         this.texture = Naufraghi.id("textures/entity/" + kind + ".png");
+        this.kind = kind;
+        this.glow = kind.equals("pyre") ? Naufraghi.id("textures/entity/pyre_glow.png") : null;
         this.itemModels = context.getItemModelResolver();
         this.shadowRadius = 0.5F;
         this.shadowStrength = 0.6F;
@@ -82,7 +86,7 @@ public class StructureRenderer<T extends Structure> extends EntityRenderer<T, St
 
     @Override
     protected AABB getBoundingBoxForCulling(T e, float partialTicks) {
-        return e.getBoundingBox().inflate(1.5, 2.0, 1.5);
+        return e instanceof com.naufraghi.entity.SignalPyre ? e.getBoundingBox().inflate(2.0, 6.5, 2.0) : e.getBoundingBox().inflate(1.5, 2.0, 1.5);
     }
 
     @Override
@@ -94,7 +98,21 @@ public class StructureRenderer<T extends Structure> extends EntityRenderer<T, St
         poseStack.translate(0.0F, -1.501F, 0.0F);
         collector.submitModel(this.model, s, poseStack, RenderTypes.entityCutout(this.texture), s.lightCoords, OverlayTexture.NO_OVERLAY, -1, null,
                 s.outlineColor);
+        if (this.glow != null && s.v[1] > 0.5F) {
+            collector.submitModel(this.model, s, poseStack, RenderTypes.eyes(this.glow), s.lightCoords, OverlayTexture.NO_OVERLAY, -1, null,
+                    s.outlineColor);
+        }
         poseStack.popPose();
+        if (this.kind.equals("pyre") && s.v[1] > 0.5F) {
+            // the fire: taller with the heap
+            float stage = s.v[0];
+            float h = stage >= 2.0F ? 4.6F : stage >= 1.0F ? 2.6F : 1.3F;
+            float r = stage >= 2.0F ? 0.75F : stage >= 1.0F ? 0.65F : 0.5F;
+            poseStack.pushPose();
+            poseStack.translate(0.0F, 0.15F, 0.0F);
+            Flames.ring(collector, poseStack, s.time, 1.0F, stage >= 2.0F ? 11 : stage >= 1.0F ? 8 : 5, r, h, 1.1F + 0.35F * stage, 77L);
+            poseStack.popPose();
+        }
         if (s.itemCount > 0) {
             for (int i = 0; i < s.items.length; i++) {
                 float[] p = s.itemPoses[i];
@@ -141,6 +159,8 @@ public class StructureRenderer<T extends Structure> extends EntityRenderer<T, St
                 case "grill" -> this.grill(s);
                 case "fish_trap" -> this.trap(s);
                 case "parasol" -> this.parasol(s);
+                case "hammock" -> this.hammock(s);
+                case "pyre" -> this.pyre(s);
                 default -> {
                 }
             }
@@ -244,6 +264,44 @@ public class StructureRenderer<T extends Structure> extends EntityRenderer<T, St
                     frond.xRot += k * Mth.sin(s.time * (0.21F + 0.013F * i) + i * 1.7F);
                     frond.zRot += k * 0.6F * Mth.sin(s.time * 0.17F + i * 2.3F);
                 }
+            }
+        }
+
+        private void hammock(State s) {
+            ModelPart net = this.p("net");
+            if (net != null) {
+                net.xRot += s.v[1] * Mth.DEG_TO_RAD;
+            }
+            ModelPart empty = this.p("net_empty");
+            ModelPart full = this.p("net_full");
+            if (empty != null && full != null) {
+                empty.visible = s.v[0] < 0.5F;
+                full.visible = s.v[0] >= 0.5F;
+            }
+        }
+
+        private void pyre(State s) {
+            boolean burnt = s.v[4] > 0.5F;
+            int stage = (int) s.v[0];
+            ModelPart s0 = this.p("stage_0");
+            ModelPart s1 = this.p("stage_1");
+            ModelPart s2 = this.p("stage_2");
+            ModelPart ash = this.p("ash");
+            ModelPart embers = this.p("embers");
+            if (s0 != null) {
+                s0.visible = true;
+            }
+            if (s1 != null) {
+                s1.visible = !burnt && stage >= 1;
+            }
+            if (s2 != null) {
+                s2.visible = !burnt && stage >= 2;
+            }
+            if (ash != null) {
+                ash.visible = burnt;
+            }
+            if (embers != null) {
+                embers.visible = s.v[1] > 0.5F;
             }
         }
 
