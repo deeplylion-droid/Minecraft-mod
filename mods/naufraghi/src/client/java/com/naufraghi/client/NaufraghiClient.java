@@ -39,6 +39,33 @@ public class NaufraghiClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.SHARK, com.naufraghi.client.shark.SharkRenderer::new);
         EntityRendererRegistry.register(ModEntities.CRAB, com.naufraghi.client.critter.CrabRenderer::new);
         EntityRendererRegistry.register(ModEntities.SEAGULL, com.naufraghi.client.critter.SeagullRenderer::new);
+        EntityRendererRegistry.register(ModEntities.MONKEY, com.naufraghi.client.critter.MonkeyRenderer::new);
+        // a line under the name of the things of the mod: what a shell is and where the sea leaves it, what a thing is for
+        net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+            net.minecraft.resources.Identifier id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+            if (!id.getNamespace().equals(com.naufraghi.Naufraghi.MOD_ID) || lines.isEmpty()) {
+                return;
+            }
+            int at = 1;
+            com.naufraghi.shell.ShellKind kind = com.naufraghi.shell.ShellKind.of(stack);
+            if (kind != null) {
+                lines.add(at++, net.minecraft.network.chat.Component.translatable("naufraghi.shell.tier." + kind.tier.name().toLowerCase(java.util.Locale.ROOT))
+                        .withStyle(kind.tier.rarity.color()).append(net.minecraft.network.chat.Component.literal(" · ").withStyle(net.minecraft.ChatFormatting.DARK_GRAY))
+                        .append(net.minecraft.network.chat.Component.translatable("naufraghi.shell.tooltip").withStyle(net.minecraft.ChatFormatting.GRAY)));
+                lines.add(at, net.minecraft.network.chat.Component.translatable("naufraghi.shell.where." + kind.id)
+                        .withStyle(net.minecraft.ChatFormatting.DARK_GRAY, net.minecraft.ChatFormatting.ITALIC));
+                return;
+            }
+            String key = "naufraghi.tip." + id.getPath();
+            if (net.minecraft.locale.Language.getInstance().has(key)) {
+                lines.add(at++, net.minecraft.network.chat.Component.translatable(key).withStyle(net.minecraft.ChatFormatting.GRAY));
+            }
+            if (stack.getItem() instanceof com.naufraghi.item.StructureItem) {
+                lines.add(at, net.minecraft.network.chat.Component.translatable("naufraghi.tip.structure")
+                        .withStyle(net.minecraft.ChatFormatting.DARK_GRAY, net.minecraft.ChatFormatting.ITALIC));
+            }
+        });
+        EntityRendererRegistry.register(ModEntities.THROWN_COCONUT, context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context, 1.3F, false));
         EntityRendererRegistry.register(ModEntities.JELLYFISH, com.naufraghi.client.critter.JellyfishRenderer::new);
         EntityRendererRegistry.register(ModEntities.GIANT_CLAM, com.naufraghi.client.critter.ClamRenderer::new);
         EntityRendererRegistry.register(ModEntities.GRAVE, com.naufraghi.client.render.GraveRenderer::new);

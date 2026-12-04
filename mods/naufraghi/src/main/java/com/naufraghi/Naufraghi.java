@@ -32,6 +32,7 @@ public class Naufraghi implements ModInitializer {
         com.naufraghi.survival.SkinCareEffect.init();
         ModBlocks.init();
         com.naufraghi.world.ModFeatures.init();
+        com.naufraghi.world.ShellLoot.init();
         ModItems.init();
         ModData.init();
         com.naufraghi.entity.ModEntities.init();

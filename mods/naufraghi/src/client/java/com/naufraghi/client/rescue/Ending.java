@@ -152,7 +152,7 @@ public final class Ending {
         if (end > 0.0F) {
             int a = (int) (255 * end);
             if (logo) {
-                float scale = Math.min(2.5F, w / 300.0F);
+                float scale = Math.min(2.0F, w / 320.0F);
                 int lw = (int) (256 * scale);
                 int lh = (int) (64 * scale);
                 g.blit(RenderPipelines.GUI_TEXTURED, LOGO, (w - lw) / 2, (int) (h * 0.4F) - lh / 2, 0.0F, 0.0F, lw, lh, 256, 64, 256, 64,

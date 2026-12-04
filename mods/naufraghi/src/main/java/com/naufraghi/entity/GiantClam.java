@@ -214,6 +214,9 @@ public class GiantClam extends Entity {
         level.sendParticles(ParticleTypes.BUBBLE, this.getX(), this.getY() + 0.7, this.getZ(), 6, 0.4, 0.15, 0.4, 0.02);
         if (this.trapped != null) {
             this.blows += p.getUUID().equals(this.trapped) ? 1 : 2;
+            if (Shark.DEBUG) {
+                com.naufraghi.Naufraghi.LOGGER.info("[clam] hit by {}: {} blows of {}", p.getName().getString(), this.blows, FREE_BLOWS);
+            }
             if (this.blows >= FREE_BLOWS) {
                 this.release(level, p);
             }

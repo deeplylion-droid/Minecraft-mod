@@ -28,6 +28,7 @@ public final class Intro {
     }
 
     private static final Identifier LOGO = Naufraghi.id("textures/gui/logo.png");
+    private static final Identifier EYELID = Naufraghi.id("textures/gui/eyelid.png");
     /** Seconds: the eyes start opening, are open, the castaway is up. */
     private static final float OPEN = 5.9F;
     private static final float AWAKE = 8.2F;
@@ -152,14 +153,17 @@ public final class Intro {
             }
             float glare = (1.0F - o) * 0.75F;
             g.fill(0, 0, w, h, ARGB.color((int) (255 * glare * 0.6F), 255, 250, 235));
-            int lid = (int) ((1.0F - o) * (h / 2.0F + 14.0F));
-            int soft = 18;
-            g.fill(0, 0, w, lid, 0xFF000000);
-            g.fill(0, h - lid, w, h, 0xFF000000);
-            for (int i = 0; i < soft; i++) {
-                int a = (int) (255 * (1.0F - (i + 1) / (float) soft) * (1.0F - o * 0.5F));
-                g.fill(0, lid + i, w, lid + i + 1, ARGB.color(a, 0, 0, 0));
-                g.fill(0, h - lid - i - 1, w, h - lid - i, ARGB.color(a, 0, 0, 0));
+            // the two lids seen from inside: an arch with the blur of the lashes (the lower one is the same picture turned round)
+            float edge = (1.0F - o) * (h / 2.0F + 14.0F);
+            int th = Math.max(16, w / 4);
+            int ly = Math.round(edge - th * 12.5F / 64.0F - o * th * 51.5F / 64.0F);
+            if (ly > 0) {
+                g.fill(0, 0, w, ly, 0xFF000000);
+                g.fill(0, h - ly, w, h, 0xFF000000);
+            }
+            if (ly + th > 0) {
+                g.blit(RenderPipelines.GUI_TEXTURED, EYELID, 0, ly, 0.0F, 0.0F, w, th, 256, 64, 256, 64, 0xFFFFFFFF);
+                g.blit(RenderPipelines.GUI_TEXTURED, EYELID, 0, h - ly - th, 256.0F, 64.0F, w, th, -256, -64, 256, 64, 0xFFFFFFFF);
             }
         }
         // the name of the game

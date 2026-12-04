@@ -683,5 +683,166 @@
       "naufraghi:shell_pickup2"
     ],
     "subtitle": "subtitles.naufraghi.quest_tick"
+  },
+  "storm_wind": {
+    "sounds": [
+      "naufraghi:storm_wind"
+    ],
+    "subtitle": "subtitles.naufraghi.storm_wind"
+  },
+  "storm_gust": {
+    "sounds": [
+      {
+        "name": "naufraghi:storm_gust1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "naufraghi:storm_gust2",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.storm_gust"
+  },
+  "storm_warning": {
+    "sounds": [
+      "naufraghi:storm_warning"
+    ],
+    "subtitle": "subtitles.naufraghi.storm_warning"
+  },
+  "structure_blown": {
+    "sounds": [
+      {
+        "name": "naufraghi:structure_blown",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.structure_blown"
+  },
+  "hammock_creak": {
+    "sounds": [
+      "naufraghi:hammock_creak1",
+      "naufraghi:hammock_creak2"
+    ],
+    "subtitle": "subtitles.naufraghi.hammock_creak"
+  },
+  "hammock_in": {
+    "sounds": [
+      "naufraghi:hammock_in"
+    ],
+    "subtitle": "subtitles.naufraghi.hammock_in"
+  },
+  "monkey_chatter": {
+    "sounds": [
+      "naufraghi:monkey_chatter1",
+      "naufraghi:monkey_chatter2",
+      "naufraghi:monkey_chatter3"
+    ],
+    "subtitle": "subtitles.naufraghi.monkey_chatter"
+  },
+  "monkey_screech": {
+    "sounds": [
+      {
+        "name": "naufraghi:monkey_screech1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "naufraghi:monkey_screech2",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.monkey_screech"
+  },
+  "monkey_laugh": {
+    "sounds": [
+      {
+        "name": "naufraghi:monkey_laugh",
+        "attenuation_distance": 24
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.monkey_laugh"
+  },
+  "monkey_eat": {
+    "sounds": [
+      "naufraghi:monkey_eat"
+    ],
+    "subtitle": "subtitles.naufraghi.monkey_eat"
+  },
+  "monkey_hurt": {
+    "sounds": [
+      "naufraghi:monkey_hurt"
+    ],
+    "subtitle": "subtitles.naufraghi.monkey_hurt"
+  },
+  "monkey_death": {
+    "sounds": [
+      "naufraghi:monkey_death"
+    ],
+    "subtitle": "subtitles.naufraghi.monkey_death"
+  },
+  "coconut_bonk": {
+    "sounds": [
+      "naufraghi:coconut_bonk"
+    ],
+    "subtitle": "subtitles.naufraghi.coconut_bonk"
+  },
+  "banana_slip": {
+    "sounds": [
+      "naufraghi:banana_slip"
+    ],
+    "subtitle": "subtitles.naufraghi.banana_slip"
+  },
+  "banana_peel_drop": {
+    "sounds": [
+      "naufraghi:banana_peel_drop"
+    ],
+    "subtitle": "subtitles.naufraghi.banana_peel_drop"
+  },
+  "clam_open": {
+    "sounds": [
+      "naufraghi:clam_open"
+    ],
+    "subtitle": "subtitles.naufraghi.clam_open"
+  },
+  "clam_snap": {
+    "sounds": [
+      "naufraghi:clam_snap"
+    ],
+    "subtitle": "subtitles.naufraghi.clam_snap"
+  },
+  "pearl_take": {
+    "sounds": [
+      "naufraghi:pearl_take"
+    ],
+    "subtitle": "subtitles.naufraghi.pearl_take"
+  },
+  "urchin_prick": {
+    "sounds": [
+      "naufraghi:urchin_prick"
+    ],
+    "subtitle": "subtitles.naufraghi.urchin_prick"
+  },
+  "conch_horn": {
+    "sounds": [
+      "naufraghi:conch_horn"
+    ],
+    "subtitle": "subtitles.naufraghi.conch_horn"
+  },
+  "ping": {
+    "sounds": [
+      "naufraghi:ping"
+    ],
+    "subtitle": "subtitles.naufraghi.ping"
+  },
+  "grave_place": {
+    "sounds": [
+      "naufraghi:grave_place"
+    ],
+    "subtitle": "subtitles.naufraghi.grave_place"
+  },
+  "grave_take": {
+    "sounds": [
+      "naufraghi:grave_take"
+    ],
+    "subtitle": "subtitles.naufraghi.grave_take"
   }
 }

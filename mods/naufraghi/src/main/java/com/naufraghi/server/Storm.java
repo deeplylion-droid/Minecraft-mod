@@ -70,6 +70,12 @@ public final class Storm {
     private static long nextShout;
     private static float strength;
 
+    private static void log(String what, Object... args) {
+        if (com.naufraghi.entity.Shark.DEBUG) {
+            com.naufraghi.Naufraghi.LOGGER.info("[storm] " + what, args);
+        }
+    }
+
     private static void reset() {
         startedAt = -1;
         endsAt = 0;
@@ -137,6 +143,7 @@ public final class Storm {
         if (now >= nextGust && strength > 0.3F && left > 80) {
             gustUntil = now + 50 + r.nextInt(50);
             nextGust = gustUntil + 60 + r.nextInt(140);
+            log("gust for {} ticks, strength {}", gustUntil - now, strength);
             gust(level, r);
             send(level);
         } else if (now % 10 == 0 || now == gustUntil) {
@@ -157,6 +164,7 @@ public final class Storm {
                 if (!p.isCreative() && exposed(level, p) && !p.isCrouching() && !p.isPassenger() && r.nextInt(4) == 0) {
                     // something the wind has picked up
                     if (p.hurtServer(level, level.damageSources().source(ModDamage.STORM), 1.0F)) {
+                        log("hit {}", p.getGameProfile().name());
                         p.sendSystemMessage(Component.translatable("naufraghi.storm.shelter").withStyle(ChatFormatting.RED), true);
                     }
                 }
@@ -242,6 +250,7 @@ public final class Storm {
         book.stormWash = day + 1;
         book.setDirty();
         server.setWeatherParameters(0, (int) (endsAt - now) + 200, true, true);
+        log("start, {} ticks, next on day {}", endsAt - now, book.stormDay);
         for (ServerPlayer p : level.players()) {
             p.sendSystemMessage(Component.translatable("naufraghi.storm.start").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.BOLD));
         }
@@ -260,6 +269,7 @@ public final class Storm {
         startedAt = -1;
         strength = 0.0F;
         gustUntil = 0;
+        log("end");
         send(level);
         if (clear) {
             level.getServer().setWeatherParameters(8000 + level.getRandom().nextInt(8000), 0, false, false);
@@ -302,6 +312,7 @@ public final class Storm {
                 p.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
                 fling(level, hat.copy(), p.getX(), p.getY() + p.getBbHeight() + 0.1, p.getZ(), wind, r, 0.55, 0.38);
                 p.sendSystemMessage(Component.translatable("naufraghi.storm.hat").withStyle(ChatFormatting.YELLOW), true);
+                log("hat of {}", p.getGameProfile().name());
             }
             for (Parasol parasol : level.getEntitiesOfClass(Parasol.class, p.getBoundingBox().inflate(40.0, 16.0, 40.0))) {
                 if (!seen.contains(parasol)) {
@@ -315,6 +326,7 @@ public final class Storm {
                 level.playSound(null, parasol.getX(), parasol.getY(), parasol.getZ(), net.minecraft.sounds.SoundEvents.WOOL_BREAK,
                         net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.7F);
                 parasol.discard();
+                log("parasol blown away");
             }
         }
     }
@@ -366,6 +378,7 @@ public final class Storm {
             BlockPos pos = found.get(r.nextInt(found.size()));
             BlockState state = level.getBlockState(pos);
             HangingCoconutBlock.drop(level, pos, state);
+            log("coconut at {}", pos.toShortString());
         }
     }
 
@@ -420,6 +433,7 @@ public final class Storm {
             d.setPos(x, surface - 0.12, z);
             d.setYRot(r.nextFloat() * 360.0F);
             level.addFreshEntity(d);
+            log("wreckage at {}", top.toShortString());
             left--;
         }
         p.sendSystemMessage(Component.translatable("naufraghi.storm.morning").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));

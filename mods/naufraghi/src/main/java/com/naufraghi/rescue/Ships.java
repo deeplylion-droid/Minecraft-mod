@@ -52,10 +52,13 @@ public final class Ships {
     public static final int APPROACH_TICKS = 20 * 45;
     public static final int WAIT_TICKS = 20 * 10;
     public static final int LEAVE_TICKS = 20 * 100;
-    /** How far off the camp it passes, how long the stretch it covers, how far off the beach it anchors. */
+    /** How far off the camp it passes, how long the stretch it covers. */
     public static final double DISTANCE = 165.0;
     public static final double SPAN = 440.0;
-    public static final double ANCHOR = 80.0;
+    /** It anchors between this near and this far from the fire, with this much open sea all round it. */
+    public static final double ANCHOR_MIN = 56.0;
+    public static final double ANCHOR_MAX = 164.0;
+    public static final double HULL_ROOM = 30.0;
     /** Seconds of full pyre it takes to be seen. */
     public static final float NOTICE_SECONDS = 18.0F;
     /** Ticks the ending lasts on the clients. */
@@ -268,6 +271,23 @@ public final class Ships {
         return level.getFluidState(p).is(FluidTags.WATER) && level.getFluidState(p.below(2)).is(FluidTags.WATER) ? 1.0 : 0.0;
     }
 
+    /** Room for the whole hull, whichever way it lies: open sea here and all round. */
+    private static boolean clear(ServerLevel level, Vec3 at) {
+        if (open(level, at) < 0.5) {
+            return false;
+        }
+        for (int ring = 1; ring <= 2; ring++) {
+            double r = HULL_ROOM * ring / 2.0;
+            for (int i = 0; i < 8; i++) {
+                double ang = i * Math.PI / 4.0 + ring * 0.39;
+                if (open(level, at.add(Math.cos(ang) * r, 0.0, Math.sin(ang) * r)) < 0.5) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
     private static void passing(ServerLevel level, QuestBook book, long now, long age, Vec3 pos) {
         // who is burning a fire for it?
         float gain = 0.0F;
@@ -321,10 +341,32 @@ public final class Ships {
     }
 
     private static void noticed(ServerLevel level, QuestBook book, Vec3 pos, @Nullable Tobia tobia) {
-        // it drops anchor off the beach, on the side it came from
-        Vec3 target = centre.add(bearing.scale(ANCHOR));
-        for (int i = 0; i < 4 && open(level, target) < 0.5; i++) {
-            target = target.add(bearing.scale(16.0));
+        // it comes for the fire that called it, and drops anchor where the sea is open all round the hull
+        Vec3 focus = centre;
+        float strongest = 0.0F;
+        for (SignalPyre p : SignalPyre.SERVER) {
+            if (p.isAlive() && p.level() == level && p.burning() && p.position().distanceToSqr(pos) < 320.0 * 320.0 && p.signal() > strongest) {
+                strongest = p.signal();
+                focus = p.position();
+            }
+        }
+        Vec3 out = new Vec3(pos.x - focus.x, 0.0, pos.z - focus.z);
+        out = out.lengthSqr() < 1.0 ? bearing : out.normalize();
+        Vec3 target = null;
+        search:
+        for (double dist = ANCHOR_MIN; dist <= ANCHOR_MAX; dist += 12.0) {
+            for (int k = 0; k < 9; k++) {
+                // straight towards it first, then more and more to the sides
+                float turn = ((k + 1) / 2) * (k % 2 == 0 ? 1.0F : -1.0F) * Mth.PI / 10.0F;
+                Vec3 at = focus.add(out.yRot(turn).scale(dist));
+                if (clear(level, at)) {
+                    target = at;
+                    break search;
+                }
+            }
+        }
+        if (target == null) {
+            target = focus.add(out.scale(ANCHOR_MAX));
         }
         target = new Vec3(target.x, pos.y, target.z);
         set(level, NOTICED, APPROACH_TICKS, pos, target, yaw1, heading(pos, target));

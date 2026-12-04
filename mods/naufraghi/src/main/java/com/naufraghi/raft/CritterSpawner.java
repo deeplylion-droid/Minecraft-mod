@@ -67,6 +67,28 @@ public final class CritterSpawner {
                     }
                 }
             }
+            // monkeys live where the palms are: two at a time, never a crowd
+            if (level.isBrightOutside() && level.getGameRules().get(com.naufraghi.server.ModRules.MONKEYS)
+                    && level.getEntitiesOfClass(com.naufraghi.entity.Monkey.class, p.getBoundingBox().inflate(64.0, 32.0, 64.0)).size() < 3) {
+                for (int i = 0; i < 8; i++) {
+                    double a = r.nextDouble() * Math.PI * 2;
+                    double d = 20 + r.nextDouble() * 16;
+                    int x = Mth.floor(p.getX() + Math.cos(a) * d);
+                    int z = Mth.floor(p.getZ() + Math.sin(a) * d);
+                    if (!level.isLoaded(new BlockPos(x, 64, z))) {
+                        continue;
+                    }
+                    int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                    BlockPos below = new BlockPos(x, y - 1, z);
+                    if (y <= level.getSeaLevel() || !level.getFluidState(below).isEmpty() || !level.getBlockState(below).isSolidRender()
+                            || !nearPalm(level, below.above())) {
+                        continue;
+                    }
+                    spawn(level, ModEntities.MONKEY, x + 0.5, y, z + 0.5, r);
+                    spawn(level, ModEntities.MONKEY, x + 0.5 + (r.nextDouble() - 0.5) * 3, y, z + 0.5 + (r.nextDouble() - 0.5) * 3, r);
+                    break;
+                }
+            }
             if (level.getEntitiesOfClass(Seagull.class, p.getBoundingBox().inflate(48.0, 32.0, 48.0)).size() < 2 && level.isBrightOutside()) {
                 double a = r.nextDouble() * Math.PI * 2;
                 double x = p.getX() + Math.cos(a) * 30;
@@ -86,6 +108,20 @@ public final class CritterSpawner {
             for (int dz = -4; dz <= 4; dz += 2) {
                 if (level.getFluidState(p.offset(dx, 0, dz)).is(FluidTags.WATER)) {
                     return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** A palm trunk within a few blocks: where a monkey can run to. */
+    private static boolean nearPalm(ServerLevel level, BlockPos p) {
+        for (int dx = -6; dx <= 6; dx += 2) {
+            for (int dz = -6; dz <= 6; dz += 2) {
+                for (int dy = 0; dy <= 3; dy++) {
+                    if (level.getBlockState(p.offset(dx, dy, dz)).is(com.naufraghi.block.ModBlocks.PALM_LOG)) {
+                        return true;
+                    }
                 }
             }
         }

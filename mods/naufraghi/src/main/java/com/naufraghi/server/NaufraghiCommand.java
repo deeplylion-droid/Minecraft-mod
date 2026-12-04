@@ -66,6 +66,22 @@ public final class NaufraghiCommand {
                             }
                             return n;
                         }))))
+                .then(Commands.literal("scimmia").executes(c -> monkey(c.getSource(), false))
+                        .then(Commands.literal("amica").executes(c -> monkey(c.getSource(), true)))
+                        .then(Commands.literal("regalo").executes(c -> {
+                            // the tame monkeys around bring a present at once
+                            int n = 0;
+                            for (com.naufraghi.entity.Monkey m : c.getSource().getLevel().getEntitiesOfClass(com.naufraghi.entity.Monkey.class,
+                                    net.minecraft.world.phys.AABB.ofSize(c.getSource().getPosition(), 64, 64, 64))) {
+                                if (m.isTame()) {
+                                    m.giftSoon();
+                                    n++;
+                                }
+                            }
+                            int k = n;
+                            c.getSource().sendSuccess(() -> Component.literal("Scimmie con un regalo: " + k), false);
+                            return n;
+                        })))
                 .then(Commands.literal("gabbiano").executes(c -> {
                     // the seagulls around are ready to steal at once
                     int n = 0;
@@ -285,6 +301,24 @@ public final class NaufraghiCommand {
             a.setPersistenceRequired();
         }
         source.sendSuccess(() -> Component.literal("Anaconda a " + (int) at.x + " " + (int) at.z), false);
+        return 1;
+    }
+
+    /** A monkey three blocks in front of who asks: wild, or already a friend of theirs. */
+    private static int monkey(CommandSourceStack source, boolean friend) {
+        net.minecraft.server.level.ServerLevel level = source.getLevel();
+        net.minecraft.world.phys.Vec3 at = source.getPosition();
+        net.minecraft.world.phys.Vec3 look = net.minecraft.world.phys.Vec3.directionFromRotation(0.0F, source.getRotation().y);
+        com.naufraghi.entity.Monkey m = com.naufraghi.entity.ModEntities.MONKEY.create(level, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        if (m == null) {
+            return 0;
+        }
+        m.snapTo(at.x + look.x * 3.0, at.y, at.z + look.z * 3.0, source.getRotation().y + 180.0F, 0.0F);
+        level.addFreshEntity(m);
+        if (friend && source.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) {
+            m.befriend(p);
+        }
+        source.sendSuccess(() -> Component.literal(friend ? "Una scimmia amica." : "Una scimmia selvatica."), false);
         return 1;
     }
 

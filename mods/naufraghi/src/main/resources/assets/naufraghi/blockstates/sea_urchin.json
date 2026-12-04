@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "waterlogged=false": {
+   "model": "naufraghi:block/sea_urchin"
+  },
+  "waterlogged=true": {
+   "model": "naufraghi:block/sea_urchin"
+  }
+ }
+}

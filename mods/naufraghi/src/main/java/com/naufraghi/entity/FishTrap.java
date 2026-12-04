@@ -131,8 +131,12 @@ public class FishTrap extends Structure implements ShowsItems {
         if (n < 88) {
             return Items.TROPICAL_FISH;
         }
-        if (n < 95) {
+        if (n < 93) {
             return ModItems.RAW_CRAB;
+        }
+        if (n < 96) {
+            // what crawls into a trap on the sea bed
+            return (r.nextBoolean() ? com.naufraghi.shell.ShellKind.COWRIE : com.naufraghi.shell.ShellKind.MUSSEL).item();
         }
         return Items.PUFFERFISH;
     }

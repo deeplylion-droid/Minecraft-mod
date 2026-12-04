@@ -74,6 +74,12 @@ public final class ModEntities {
     public static final EntityType<Seagull> SEAGULL = register("seagull",
             EntityType.Builder.<Seagull>of(Seagull::new, MobCategory.CREATURE).sized(0.6F, 0.6F).eyeHeight(0.5F).clientTrackingRange(10));
 
+    public static final EntityType<Monkey> MONKEY = register("monkey",
+            EntityType.Builder.<Monkey>of(Monkey::new, MobCategory.CREATURE).sized(0.55F, 0.78F).eyeHeight(0.6F).clientTrackingRange(10).noLootTable());
+    public static final EntityType<ThrownCoconut> THROWN_COCONUT = register("thrown_coconut",
+            EntityType.Builder.<ThrownCoconut>of(ThrownCoconut::new, MobCategory.MISC).noLootTable().sized(0.3F, 0.3F).clientTrackingRange(4)
+                    .updateInterval(10));
+
     private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Naufraghi.id(name));
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
@@ -86,5 +92,7 @@ public final class ModEntities {
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(JELLYFISH, Jellyfish.createAttributes());
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(SEAGULL, Seagull.createAttributes());
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(TOBIA, Tobia.createAttributes());
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(MONKEY, Monkey.createAttributes());
+        com.naufraghi.server.Slips.SURE_FOOTED.add(MONKEY);
     }
 }

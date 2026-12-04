@@ -104,6 +104,8 @@ public class GraveRenderer extends EntityRenderer<Grave, GraveRenderer.State> {
     }
 
     static final class Model extends EntityModel<State> {
+        /** The hat hung on the cross, against the model's own size. */
+        private static final float HAT_SCALE = 0.62F;
         private final @Nullable ModelPart mound, afloat, hat;
 
         Model(BbModel bb) {
@@ -124,6 +126,10 @@ public class GraveRenderer extends EntityRenderer<Grave, GraveRenderer.State> {
             }
             if (this.hat != null) {
                 this.hat.visible = s.hat;
+                // a hat on a cross, not a parasol
+                this.hat.xScale = HAT_SCALE;
+                this.hat.yScale = HAT_SCALE;
+                this.hat.zScale = HAT_SCALE;
                 this.hat.zRot += Mth.sin(s.time * 0.045F) * 0.05F;
             }
         }

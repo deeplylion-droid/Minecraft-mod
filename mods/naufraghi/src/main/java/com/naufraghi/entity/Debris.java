@@ -225,7 +225,11 @@ public class Debris extends Entity {
                 2, Items.LANTERN, 1, 1,
                 3, Items.SHEARS, 1, 1,
                 4, Items.COPPER_INGOT, 2, 4,
-                3, ModItems.MESSAGE_BOTTLE, 1, 1);
+                3, ModItems.MESSAGE_BOTTLE, 1, 1,
+                2, com.naufraghi.shell.ShellKind.TRITON.item(), 1, 1,
+                2, com.naufraghi.shell.ShellKind.MUREX.item(), 1, 1,
+                1, com.naufraghi.shell.ShellKind.QUEEN_CONCH.item(), 1, 1,
+                3, ModItems.BANANA, 2, 4);
     }
 
     /** Gives its things to the player and goes. */
