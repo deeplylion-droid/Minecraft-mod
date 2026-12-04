@@ -34,6 +34,14 @@ public class Seagull extends PathfinderMob {
     private static final EntityDataAccessor<net.minecraft.world.item.ItemStack> CARRIED = SynchedEntityData.defineId(Seagull.class,
             EntityDataSerializers.ITEM_STACK);
     private java.util.@Nullable UUID thief;
+    /** The hatching: the baby turtle it has been sent after, and how long it has been at it (or carrying it). */
+    private @Nullable Hatchling prey;
+    private int preyTicks;
+    /** A player this near a hatchling keeps the gulls off it. */
+    public static final double GUARD = 3.0;
+    /** How fast it dives (blocks a tick), and how long it flies with a hatchling before it is gone for good. */
+    public static final double DIVE = 0.5;
+    public static final int CARRY_TICKS = 200;
     private int diveTicks;
     private int stealCooldown = 300 + (int) (Math.random() * 900);
     private int eatTimer;
@@ -97,6 +105,9 @@ public class Seagull extends PathfinderMob {
         Player near = level.getNearestPlayer(this, 40.0);
         if (this.stealCooldown > 0) {
             this.stealCooldown--;
+        }
+        if (this.huntingSafely(level, near)) {
+            return;
         }
         if (this.thieving(level, near)) {
             return;
@@ -215,6 +226,136 @@ public class Seagull extends PathfinderMob {
             this.stealCooldown = 200;
         }
         return false;
+    }
+
+    // ------------------------------------------------------------------ the hatching
+
+    /** Has it something else to do (or in its claws)? */
+    public boolean busy() {
+        return this.prey != null || this.thief != null || !this.carried().isEmpty() || this.isVehicle();
+    }
+
+    /** Is it after this hatchling, or carrying it? */
+    public boolean after(Hatchling h) {
+        return this.prey == h || h.getVehicle() == this;
+    }
+
+    /** Sent after a baby turtle on the sand. */
+    public boolean hunt(Hatchling h) {
+        if (this.busy() || !this.isAlive()) {
+            return false;
+        }
+        this.prey = h;
+        this.preyTicks = 0;
+        h.hunter = this;
+        this.landing = null;
+        if (!this.flying()) {
+            this.setFlying(true);
+            this.setDeltaMovement(this.getDeltaMovement().add(0, 0.45, 0));
+        }
+        this.playSound(ModSounds.SEAGULL_CRY, 1.8F, 0.85F);
+        return true;
+    }
+
+    private void letGo(Hatchling h) {
+        if (h.hunter == this) {
+            h.hunter = null;
+        }
+        if (this.prey == h) {
+            this.prey = null;
+        }
+    }
+
+    /**
+     * The hatching: it dives on the baby turtle it was sent after. Somebody standing by the little
+     * one and it gives up; else it takes it in its claws and flies off over the sea: hit it in time
+     * and it lets go.
+     */
+    private boolean huntingSafely(ServerLevel level, @Nullable Player near) {
+        try {
+            return this.hunting(level, near);
+        } catch (RuntimeException e) {
+            com.naufraghi.Naufraghi.LOGGER.error("A gull's hunt failed", e);
+            this.prey = null;
+            this.ejectPassengers();
+            return false;
+        }
+    }
+
+    private boolean hunting(ServerLevel level, @Nullable Player near) {
+        if (this.getFirstPassenger() instanceof Hatchling h) {
+            if (!this.flying()) {
+                this.setFlying(true);
+            }
+            Vec3 away = near != null ? this.position().subtract(near.position()) : Vec3.directionFromRotation(0, this.getYRot());
+            away = new Vec3(away.x, 0, away.z);
+            if (away.lengthSqr() < 1.0E-4) {
+                away = new Vec3(1, 0, 0);
+            }
+            Vec3 goal = this.position().add(away.normalize().scale(10.0));
+            this.fly(goal, this.ground(level, goal.x, goal.z) + 13.0);
+            if (++this.preyTicks > CARRY_TICKS) {
+                h.stopRiding();
+                com.naufraghi.turtle.Hatching.taken(level, h, this);
+                h.discard();
+                this.letGo(h);
+                this.playSound(ModSounds.SEAGULL_CRY, 1.2F, 1.3F);
+                this.stealCooldown = Math.max(this.stealCooldown, 600);
+                this.timer = 600 + this.random.nextInt(600);
+            }
+            return true;
+        }
+        Hatchling h = this.prey;
+        if (h == null) {
+            return false;
+        }
+        if (!h.onLand() || ++this.preyTicks > 260) {
+            this.letGo(h);
+            return false;
+        }
+        Vec3 to = h.position().add(0, 0.2, 0).subtract(this.position());
+        double d = to.length();
+        if (d < 8.0) {
+            Player guard = level.getNearestPlayer(h.getX(), h.getY(), h.getZ(), GUARD, e -> !e.isSpectator());
+            if (guard != null) {
+                // somebody is watching over it: not this one
+                this.letGo(h);
+                Vec3 v = this.getDeltaMovement();
+                this.setDeltaMovement(v.x * 0.5, 0.45, v.z * 0.5);
+                this.playSound(ModSounds.SEAGULL_CRY, 1.4F, 1.4F);
+                this.timer = 400 + this.random.nextInt(300);
+                com.naufraghi.turtle.Hatching.scared(level, this, guard);
+                return false;
+            }
+        }
+        if (!this.flying()) {
+            this.setFlying(true);
+        }
+        float yaw = (float) (Mth.atan2(to.z, to.x) * Mth.RAD_TO_DEG) - 90.0F;
+        this.setYRot(Mth.approachDegrees(this.getYRot(), yaw, 16.0F));
+        this.yBodyRot = this.getYRot();
+        this.yHeadRot = this.getYRot();
+        this.setDeltaMovement(to.scale(Math.min(DIVE, d) / Math.max(d, 1.0E-4)));
+        this.setXRot((float) Mth.clamp(-to.y / Math.max(d, 0.1) * 60.0, -45, 45));
+        if (d < 0.9) {
+            this.prey = null;
+            if (h.startRiding(this, true, true)) {
+                this.preyTicks = 0;
+                this.playSound(ModSounds.SEAGULL_CRY, 1.6F, 1.2F);
+                this.playSound(ModSounds.SEAGULL_FLAP, 1.0F, 1.0F);
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, h.getX(), h.getY() + 0.2, h.getZ(), 5, 0.15, 0.1, 0.15, 0.01);
+                com.naufraghi.turtle.Hatching.snatched(level, h, this);
+            } else {
+                this.letGo(h);
+            }
+        }
+        return true;
+    }
+
+    @Override
+    protected Vec3 getPassengerAttachmentPoint(net.minecraft.world.entity.Entity passenger, net.minecraft.world.entity.EntityDimensions dimensions, float scale) {
+        // in its claws, under the belly
+        return new Vec3(0.0, -0.16, 0.0);
     }
 
     /** For /naufraghi gabbiano: ready to steal right now. */
@@ -340,6 +481,15 @@ public class Seagull extends PathfinderMob {
         if (hurt) {
             this.dropCarried(level);
             this.thief = null;
+            if (this.getFirstPassenger() instanceof Hatchling) {
+                // it lets the little turtle go
+                this.ejectPassengers();
+                this.preyTicks = 0;
+                com.naufraghi.turtle.Hatching.dropped(level, this, source.getEntity());
+            }
+            if (this.prey != null) {
+                this.letGo(this.prey);
+            }
         }
         if (hurt && !this.flying()) {
             this.setFlying(true);

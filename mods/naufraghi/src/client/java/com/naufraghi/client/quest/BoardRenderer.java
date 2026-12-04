@@ -76,7 +76,7 @@ public class BoardRenderer extends EntityRenderer<Board, BoardRenderer.State> {
         public final ItemStackRenderState[] shell = new ItemStackRenderState[ShellKind.COUNT];
         public final ItemStackRenderState chapterIcon = new ItemStackRenderState();
         public final ItemStackRenderState dailyIcon = new ItemStackRenderState();
-        public final ItemStackRenderState[] trophy = new ItemStackRenderState[5];
+        public final ItemStackRenderState[] trophy = new ItemStackRenderState[Quests.TROPHIES];
 
         State() {
             for (int i = 0; i < this.shell.length; i++) {
@@ -208,7 +208,9 @@ public class BoardRenderer extends EntityRenderer<Board, BoardRenderer.State> {
         }
         for (int i = 0; i < s.trophy.length; i++) {
             if ((s.trophies & (1 << i)) != 0) {
-                item(poseStack, collector, s.trophy[i], s, 16.0F - 8.0F * i, 8.85F, 4.25F, 0.3F, 25.0F - i * 37.0F, true);
+                // side by side along the shelf, each turned its own way
+                item(poseStack, collector, s.trophy[i], s, 16.0F - 32.0F / (s.trophy.length - 1) * i, 8.85F, 4.25F, s.trophy.length > 5 ? 0.27F : 0.3F,
+                        25.0F - i * 37.0F, true);
             }
         }
         // the day on the hanging sign

@@ -177,6 +177,8 @@ public final class ModItems {
 
     /** From the giant clams on the sea bed. */
     public static final Item PEARL = register("pearl", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
+    /** What a whale leaves on the sea when it breaches: worth more than gold to Tobia. */
+    public static final Item AMBERGRIS = register("ambergris", Item::new, new Item.Properties().rarity(Rarity.RARE));
     /** A crown of shells: for whoever completes Tobia's collection. */
     public static final Item SHELL_CROWN = register("shell_crown", Item::new,
             new Item.Properties().humanoidArmor(CASTAWAY, net.minecraft.world.item.equipment.ArmorType.HELMET).rarity(Rarity.EPIC));

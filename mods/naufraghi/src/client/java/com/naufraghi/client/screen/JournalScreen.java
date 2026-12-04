@@ -28,7 +28,7 @@ public class JournalScreen extends Screen {
     private static final int INK = 0xFF3B2A1A;
     private static final int INK_SOFT = 0xFF6E5638;
     private static final String[] TIPS = {"intro", "tobia", "shells", "thirst", "sun", "coconut", "camp", "raft", "shark", "anaconda", "weapons",
-            "sea", "seabed", "monkeys", "monkey_friend", "storm", "race", "volley", "night", "graves", "rescue", "stories"};
+            "sea", "whale", "seabed", "monkeys", "monkey_friend", "storm", "race", "volley", "night", "graves", "rescue", "stories"};
     /** Rows of a story on its first page (under the title) and on the following ones. */
     private static final int STORY_ROWS_FIRST = 14;
     private static final int STORY_ROWS = 17;

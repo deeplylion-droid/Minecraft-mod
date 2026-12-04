@@ -22,6 +22,9 @@ public final class ServerEvents {
                         || source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) || source.is(net.minecraft.world.damagesource.DamageTypes.FALL)
                         || source.is(net.minecraft.world.damagesource.DamageTypes.CRAMMING)
                         || source.is(net.minecraft.world.damagesource.DamageTypes.FLY_INTO_WALL))));
+        // thrown into the sky by the whale: wherever they come down, the fall does not hurt
+        net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) ->
+                !(source.is(net.minecraft.world.damagesource.DamageTypes.FALL) && com.naufraghi.whale.Whales.noFall(entity)));
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             ThirstLogic.forget(handler.player);
             com.naufraghi.survival.SunburnLogic.forget(handler.player);
@@ -53,6 +56,13 @@ public final class ServerEvents {
             com.naufraghi.shell.Tide.tick(server.overworld());
             Sleep.tick(server.overworld());
             com.naufraghi.rescue.Ships.tick(server.overworld());
+            com.naufraghi.whale.Whales.tick(server.overworld());
+            try {
+                com.naufraghi.turtle.Hatching.tick(server.overworld());
+            } catch (RuntimeException e) {
+                // the turtles must never stop a server
+                com.naufraghi.Naufraghi.LOGGER.error("The turtles' evening failed", e);
+            }
             Storm.tick(server.overworld());
             for (ServerPlayer p : server.getPlayerList().getPlayers()) {
                 ThirstLogic.tick(p);

@@ -19,6 +19,12 @@ public final class ModParticles {
     public static final SimpleParticleType SHINE = register("shine", false);
     /** A red spark falling from a flare. */
     public static final SimpleParticleType FLARE_SPARK = register("flare_spark", true);
+    /** A big soft puff of spray (the whale's blow, the foam where it falls): seen from far away. */
+    public static final SimpleParticleType WHALE_MIST = register("whale_mist", true);
+    /** A big drop of sea water thrown up by the whale: it flies and falls back. */
+    public static final SimpleParticleType WHALE_DROP = register("whale_drop", true);
+    /** A small patch of foam where the whale's body parts the water. */
+    public static final SimpleParticleType WHALE_FOAM = register("whale_foam", true);
 
     private static SimpleParticleType register(String name, boolean always) {
         return Registry.register(BuiltInRegistries.PARTICLE_TYPE, Naufraghi.id(name), FabricParticleTypes.simple(always));

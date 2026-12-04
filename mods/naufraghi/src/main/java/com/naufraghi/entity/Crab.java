@@ -52,6 +52,9 @@ public class Crab extends PathfinderMob {
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        // a baby turtle on the sand is a meal
+        this.targetSelector.addGoal(2, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(this, Hatchling.class, 10, true, false,
+                (target, level) -> target instanceof Hatchling h && h.onLand()));
     }
 
     @Override

@@ -81,6 +81,17 @@ public final class Net {
         }
     }
 
+    /** "I grab the whale's back" (the client has checked that it is within reach). */
+    public record WhaleRide(int whale) implements CustomPacketPayload {
+        public static final Type<WhaleRide> TYPE = new Type<>(Naufraghi.id("whale_ride"));
+        public static final StreamCodec<ByteBuf, WhaleRide> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, WhaleRide::whale, WhaleRide::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     /** The group's progress with Tobia: to everybody, when something changes and when they join. */
     public record QuestState(int chapter, int progress, boolean done, int shells, int rows, int daily, int dailyProgress, boolean dailyDone,
                              int day, int trophies, int sharks, int anacondas, int deaths, boolean rescued, int lastPinned, int stories)
@@ -252,6 +263,12 @@ public final class Net {
         net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Struggle.TYPE, (payload, context) -> {
             if (context.player().getVehicle() instanceof com.naufraghi.entity.Anaconda a) {
                 a.struggle(context.player());
+            }
+        });
+        PayloadTypeRegistry.serverboundPlay().register(WhaleRide.TYPE, WhaleRide.CODEC);
+        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(WhaleRide.TYPE, (payload, context) -> {
+            if (context.player().level().getEntity(payload.whale()) instanceof com.naufraghi.entity.Whale whale) {
+                whale.grab(context.player());
             }
         });
         PayloadTypeRegistry.serverboundPlay().register(Volley.TYPE, Volley.CODEC);

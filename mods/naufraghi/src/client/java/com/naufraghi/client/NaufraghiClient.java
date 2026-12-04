@@ -38,9 +38,12 @@ public class NaufraghiClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.BOOMERANG, com.naufraghi.client.weapon.BoomerangRenderer::new);
         EntityRendererRegistry.register(ModEntities.ANACONDA, com.naufraghi.client.anaconda.AnacondaRenderer::new);
         EntityRendererRegistry.register(ModEntities.DEBRIS, com.naufraghi.client.sea.DebrisRenderer::new);
+        EntityRendererRegistry.register(ModEntities.WHALE, com.naufraghi.client.whale.WhaleRenderer::new);
         EntityRendererRegistry.register(ModEntities.HOOK, com.naufraghi.client.sea.HookRenderer::new);
         EntityRendererRegistry.register(ModEntities.SHARK, com.naufraghi.client.shark.SharkRenderer::new);
         EntityRendererRegistry.register(ModEntities.CRAB, com.naufraghi.client.critter.CrabRenderer::new);
+        // a baby turtle to look at: the vanilla one
+        EntityRendererRegistry.register(ModEntities.HATCHLING, net.minecraft.client.renderer.entity.TurtleRenderer::new);
         EntityRendererRegistry.register(ModEntities.SEAGULL, com.naufraghi.client.critter.SeagullRenderer::new);
         EntityRendererRegistry.register(ModEntities.MONKEY, com.naufraghi.client.critter.MonkeyRenderer::new);
         // a line under the name of the things of the mod: what a shell is and where the sea leaves it, what a thing is for
@@ -106,8 +109,12 @@ public class NaufraghiClient implements ClientModInitializer {
         particles.register(com.naufraghi.ModParticles.FLYING_LEAF, com.naufraghi.client.particle.FlyingLeafParticle.Provider::new);
         particles.register(com.naufraghi.ModParticles.SHINE, com.naufraghi.client.particle.ShineParticle.Provider::new);
         particles.register(com.naufraghi.ModParticles.FLARE_SPARK, com.naufraghi.client.particle.FlareSparkParticle.Provider::new);
+        particles.register(com.naufraghi.ModParticles.WHALE_MIST, com.naufraghi.client.particle.WhaleMistParticle.Provider::new);
+        particles.register(com.naufraghi.ModParticles.WHALE_DROP, com.naufraghi.client.particle.WhaleDropParticle.Provider::new);
+        particles.register(com.naufraghi.ModParticles.WHALE_FOAM, com.naufraghi.client.particle.WhaleMistParticle.Foam::new);
         ClientTickEvents.START_CLIENT_TICK.register(com.naufraghi.client.anaconda.Swallowed::startTick);
         ClientTickEvents.START_CLIENT_TICK.register(com.naufraghi.client.volley.VolleyClient::startTick);
+        ClientTickEvents.START_CLIENT_TICK.register(com.naufraghi.client.whale.WhaleClient::startTick);
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             ClientSea.tick();
             RaftCarry.tick(mc);

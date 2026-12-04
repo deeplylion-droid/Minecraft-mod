@@ -60,6 +60,12 @@ public final class ModSounds {
     public static final SoundEvent VOLLEY_SPLASH = register("volley_splash");
     public static final SoundEvent VOLLEY_WHISTLE = register("volley_whistle");
     public static final SoundEvent VOLLEY_WIN = register("volley_win");
+    public static final SoundEvent WHALE_SONG = register("whale_song");
+    public static final SoundEvent WHALE_BLOW = register("whale_blow");
+    public static final SoundEvent WHALE_BREACH = register("whale_breach");
+    public static final SoundEvent WHALE_FLUKE = register("whale_fluke");
+    public static final SoundEvent WHALE_CALF = register("whale_calf");
+    public static final SoundEvent WHALE_SLAP = register("whale_slap");
     public static final SoundEvent SEAGULL_CRY = register("seagull_cry");
     public static final SoundEvent SEAGULL_HURT = register("seagull_hurt");
     public static final SoundEvent SEAGULL_FLAP = register("seagull_flap");

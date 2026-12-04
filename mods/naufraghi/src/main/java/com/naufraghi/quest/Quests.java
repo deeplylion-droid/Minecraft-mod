@@ -61,6 +61,11 @@ public final class Quests {
     public static final int TROPHY_PEARL = 4;
     public static final int TROPHY_COLLECTION = 8;
     public static final int TROPHY_RESCUE = 16;
+    /** Thrown into the sky by the whale. */
+    public static final int TROPHY_WHALE = 32;
+    /** Most of a nest of turtles seen safely to the sea. */
+    public static final int TROPHY_TURTLE = 64;
+    public static final int TROPHIES = 7;
     /** What lies on the board's shelf for each trophy bit. */
     public static Item trophyItem(int index) {
         return switch (index) {
@@ -68,6 +73,8 @@ public final class Quests {
             case 1 -> ModItems.ANACONDA_SKIN;
             case 2 -> ModItems.PEARL;
             case 3 -> ModItems.SHELL_CROWN;
+            case 5 -> ModItems.AMBERGRIS;
+            case 6 -> Items.TURTLE_EGG;
             default -> Items.SPYGLASS;
         };
     }
@@ -205,6 +212,10 @@ public final class Quests {
         ShellKind kind = ShellKind.of(stack);
         if (kind != null) {
             pin(level, book, player, stack, kind, tobia, where);
+            return true;
+        }
+        if (stack.is(ModItems.AMBERGRIS)) {
+            ambergris(level, book, player, stack, tobia, where);
             return true;
         }
         Chapter c = Chapters.current(book);
@@ -457,6 +468,27 @@ public final class Quests {
     // ------------------------------------------------------------------ rewards
 
     /** Tobia throws the rewards to the player (if he is there), else they appear at the board. */
+    /** Ambergris is worth more than gold: Tobia pays for it with a shell the board still lacks (the rarest first), or with pearls. */
+    private static void ambergris(ServerLevel level, QuestBook book, ServerPlayer player, ItemStack stack, @Nullable Tobia tobia, Vec3 where) {
+        ShellKind pay = null;
+        for (int i = ShellKind.COUNT - 1; i >= 0; i--) {
+            ShellKind k = ShellKind.byIndex(i);
+            if (!book.has(k) && !player.getInventory().contains(new ItemStack(k.item()))) {
+                pay = k;
+                break;
+            }
+        }
+        stack.shrink(1);
+        ItemStack reward = pay != null ? new ItemStack(pay.item()) : new ItemStack(ModItems.PEARL, 2);
+        give(level, book, List.of(reward), tobia, player, where);
+        sound(level, where, ModSounds.QUEST_TICK, 1.0F);
+        if (tobia != null) {
+            tobia.say(pay != null ? "naufraghi.tobia.whale.ambergris" : "naufraghi.tobia.whale.ambergris_pearls", 120, Tobia.NOD);
+        } else {
+            player.sendOverlayMessage(Component.translatable("naufraghi.whale.ambergris_paid", reward.getHoverName()));
+        }
+    }
+
     public static void give(ServerLevel level, QuestBook book, List<ItemStack> stacks, @Nullable Tobia tobia, @Nullable ServerPlayer to, Vec3 where) {
         int i = 0;
         for (ItemStack stack : stacks) {

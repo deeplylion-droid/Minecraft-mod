@@ -982,5 +982,14 @@
       }
     ],
     "subtitle": "subtitles.naufraghi.whale_calf"
+  },
+  "whale_slap": {
+    "sounds": [
+      {
+        "name": "naufraghi:shark_splash",
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.whale_slap"
   }
 }

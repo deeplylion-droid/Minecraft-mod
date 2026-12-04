@@ -63,6 +63,12 @@ public final class ModRules {
     /** No ship before this day. */
     public static final GameRule<Integer> SHIP_FIRST_DAY = GameRuleBuilder.forInteger(5).range(1, 1000).category(GameRuleCategory.MISC)
             .buildAndRegister(Naufraghi.id("ship_first_day"));
+    /** The old whale passes off the shore every this many days (0 = never). */
+    public static final GameRule<Integer> WHALE_DAYS = GameRuleBuilder.forInteger(2).range(0, 100).category(GameRuleCategory.MISC)
+            .buildAndRegister(Naufraghi.id("whale_days"));
+    /** A turtle nest hatches on the beach every this many days (0 = never: off until the evening has been played for real). */
+    public static final GameRule<Integer> TURTLE_DAYS = GameRuleBuilder.forInteger(0).range(0, 100).category(GameRuleCategory.MISC)
+            .buildAndRegister(Naufraghi.id("turtle_days"));
     /** A tropical storm about every this many days (0 = never). */
     public static final GameRule<Integer> STORM_DAYS = GameRuleBuilder.forInteger(4).range(0, 100).category(GameRuleCategory.MISC)
             .buildAndRegister(Naufraghi.id("storm_days"));

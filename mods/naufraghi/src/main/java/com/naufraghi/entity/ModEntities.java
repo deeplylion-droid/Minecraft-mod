@@ -47,6 +47,8 @@ public final class ModEntities {
             EntityType.Builder.<Tobia>of(Tobia::new, MobCategory.MISC).sized(0.6F, 1.95F).eyeHeight(1.7F).clientTrackingRange(10).fireImmune());
     public static final EntityType<Flare> FLARE = register("flare",
             EntityType.Builder.<Flare>of(Flare::new, MobCategory.MISC).noLootTable().sized(0.3F, 0.3F).clientTrackingRange(16).updateInterval(2).fireImmune());
+    public static final EntityType<Whale> WHALE = register("whale",
+            EntityType.Builder.<Whale>of(Whale::new, MobCategory.MISC).noLootTable().sized(3.2F, 3.1F).clientTrackingRange(20).updateInterval(2).fireImmune());
     public static final EntityType<Debris> DEBRIS = register("debris",
             EntityType.Builder.<Debris>of(Debris::new, MobCategory.MISC).sized(0.8F, 0.5F).clientTrackingRange(10).updateInterval(2));
     public static final EntityType<HookEntity> HOOK = register("hook",
@@ -75,6 +77,9 @@ public final class ModEntities {
     public static final EntityType<Grave> GRAVE = register("grave",
             EntityType.Builder.<Grave>of(Grave::new, MobCategory.MISC).sized(0.8F, 1.45F).clientTrackingRange(10).updateInterval(10).fireImmune());
 
+    public static final EntityType<Hatchling> HATCHLING = register("hatchling",
+            EntityType.Builder.<Hatchling>of(Hatchling::new, MobCategory.CREATURE).noLootTable().sized(1.2F, 0.4F).clientTrackingRange(10));
+
     public static final EntityType<Crab> CRAB = register("crab",
             EntityType.Builder.<Crab>of(Crab::new, MobCategory.CREATURE).sized(0.8F, 0.45F).eyeHeight(0.4F).clientTrackingRange(8));
     public static final EntityType<Seagull> SEAGULL = register("seagull",
@@ -94,6 +99,7 @@ public final class ModEntities {
     public static void init() {
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(SHARK, Shark.createAttributes());
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(CRAB, Crab.createAttributes());
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(HATCHLING, Hatchling.createAttributes());
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(ANACONDA, Anaconda.createAttributes());
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(JELLYFISH, Jellyfish.createAttributes());
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(SEAGULL, Seagull.createAttributes());

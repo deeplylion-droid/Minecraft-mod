@@ -240,6 +240,60 @@ public final class QuestCommands {
                             + (book.stormWash > 0 ? ", relitti la mattina del giorno " + book.stormWash : "")), false);
                     return 1;
                 })));
+        root.then(Commands.literal("balena")
+                // the whale passes now, in front of who asks
+                .executes(c -> whale(c.getSource(), false))
+                .then(Commands.literal("piccolo").executes(c -> whale(c.getSource(), true)))
+                .then(Commands.literal("qui").then(Commands.argument("distanza", IntegerArgumentType.integer(4, 200))
+                        .executes(c -> whaleHere(c.getSource(), IntegerArgumentType.getInteger(c, "distanza"), false))
+                        .then(Commands.literal("piccolo").executes(c -> whaleHere(c.getSource(), IntegerArgumentType.getInteger(c, "distanza"), true)))))
+                .then(Commands.literal("salto").executes(c -> whaleAct(c.getSource(), com.naufraghi.whale.WhaleMotion.BREACH)))
+                .then(Commands.literal("soffio").executes(c -> whaleAct(c.getSource(), com.naufraghi.whale.WhaleMotion.BLOW)))
+                .then(Commands.literal("pinna").executes(c -> whaleAct(c.getSource(), com.naufraghi.whale.WhaleMotion.SLAP)))
+                .then(Commands.literal("coda").executes(c -> whaleAct(c.getSource(), com.naufraghi.whale.WhaleMotion.FLUKE)))
+                .then(Commands.literal("calma").executes(c -> {
+                    // for the videos and the tests: it only swims, until told what to do
+                    com.naufraghi.entity.Whale w = com.naufraghi.whale.Whales.passing();
+                    if (w != null) {
+                        w.calm();
+                    }
+                    c.getSource().sendSuccess(() -> Component.literal(w != null ? "La balena aspetta i tuoi comandi" : "Nessuna balena"), false);
+                    return w != null ? 1 : 0;
+                }))
+                .then(Commands.literal("sali").executes(c -> {
+                    com.naufraghi.entity.Whale w = com.naufraghi.whale.Whales.passing();
+                    boolean ok = w != null && w.grab(c.getSource().getPlayerOrException(), true);
+                    c.getSource().sendSuccess(() -> Component.literal(ok ? "Sei in groppa alla balena" : "Non ora (nessuna balena, o non è a galla)"), false);
+                    return ok ? 1 : 0;
+                }))
+                .then(Commands.literal("via").executes(c -> {
+                    com.naufraghi.entity.Whale w = com.naufraghi.whale.Whales.passing();
+                    if (w != null) {
+                        w.leave();
+                    }
+                    c.getSource().sendSuccess(() -> Component.literal(w != null ? "La balena se ne va" : "Nessuna balena"), false);
+                    return w != null ? 1 : 0;
+                }))
+                .then(Commands.literal("stato").executes(c -> {
+                    QuestBook book = QuestBook.get(c.getSource().getServer());
+                    com.naufraghi.entity.Whale w = com.naufraghi.whale.Whales.passing();
+                    String now = w == null ? "nessuna" : String.format(java.util.Locale.ROOT, "atto %d da %d tick, a %.0f %.0f %.0f, fatti %.0f blocchi su %.0f, in groppa %d%s",
+                            w.act(), (long) w.actAge(0.0F), w.getX(), w.getY(), w.getZ(), w.travelled, w.total, w.getPassengers().size(),
+                            w.calf() != null ? ", col piccolo" : "");
+                    c.getSource().sendSuccess(() -> Component.literal("Balena: " + now + "; prossima il giorno " + book.whaleDay + " alle " + book.whaleTime
+                            + ", viste " + book.whalesSeen), false);
+                    return 1;
+                })));
+        root.then(Commands.literal("tartarughe")
+                // a nest near who asks, and the eggs open at once
+                .executes(c -> turtles(c.getSource(), true))
+                // only the nest, as the turtle leaves it in the morning
+                .then(Commands.literal("nido").executes(c -> turtles(c.getSource(), false)))
+                .then(Commands.literal("stato").executes(c -> {
+                    String s = com.naufraghi.turtle.Hatching.status(c.getSource().getLevel());
+                    c.getSource().sendSuccess(() -> Component.literal(s), false);
+                    return 1;
+                })));
         root.then(Commands.literal("tabellone").executes(c -> {
             ServerPlayer p = c.getSource().getPlayerOrException();
             Vec3 look = p.getLookAngle();
@@ -247,6 +301,34 @@ public final class QuestCommands {
             float yaw = Math.round((p.getYRot() + 180.0F) / 90.0F) * 90.0F;
             return Structures.create("board", c.getSource().getLevel(), new Vec3(Math.floor(at.x) + 0.5, p.getY(), Math.floor(at.z) + 0.5), yaw) != null ? 1 : 0;
         }));
+    }
+
+    private static int turtles(CommandSourceStack source, boolean open) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.core.BlockPos nest = com.naufraghi.turtle.Hatching.force(source.getLevel(), source.getPlayerOrException(), open);
+        source.sendSuccess(() -> Component.literal(nest == null ? "Niente nido (una schiusa è già in corso, o qui vicino non c'è sabbia a pochi passi dal mare)"
+                : (open ? "Il nido si schiude a " : "Un nido a ") + nest.toShortString()), false);
+        return nest != null ? 1 : 0;
+    }
+
+    private static int whale(CommandSourceStack source, boolean calf) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerLevel level = source.getLevel();
+        boolean ok = com.naufraghi.whale.Whales.start(level, QuestBook.get(level.getServer()), calf, source.getPlayerOrException());
+        source.sendSuccess(() -> Component.literal(ok ? "Una balena passa al largo" : "C'è già una balena, o qui davanti non c'è abbastanza mare aperto"), false);
+        return ok ? 1 : 0;
+    }
+
+    private static int whaleHere(CommandSourceStack source, int distance, boolean calf) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerLevel level = source.getLevel();
+        boolean ok = com.naufraghi.whale.Whales.startHere(level, QuestBook.get(level.getServer()), source.getPlayerOrException(), distance, calf);
+        source.sendSuccess(() -> Component.literal(ok ? "Una balena passa a " + distance + " blocchi" : "C'è già una balena"), false);
+        return ok ? 1 : 0;
+    }
+
+    private static int whaleAct(CommandSourceStack source, int act) {
+        com.naufraghi.entity.Whale w = com.naufraghi.whale.Whales.passing();
+        boolean ok = w != null && w.perform(act);
+        source.sendSuccess(() -> Component.literal(ok ? "Fatto" : "Non ora (nessuna balena, o non sta nuotando a galla)"), false);
+        return ok ? 1 : 0;
     }
 
     private static int tobia(CommandSourceStack source, boolean again) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

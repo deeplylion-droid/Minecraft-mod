@@ -66,6 +66,21 @@ public final class QuestBook extends SavedData {
     /** Day of the next ship (0 = not drawn yet) and the time of day it comes. */
     public long shipDay;
     public int shipTime;
+    /** Day of the next whale (0 = not drawn yet), the time of day it comes, and how many have passed. */
+    public long whaleDay;
+    public int whaleTime;
+    public int whalesSeen;
+    /**
+     * The turtles: the day of the next nest (0 = not drawn yet), or of the one laid; whether a nest lies
+     * in the sand now and where; whether Tobia has said they are about to hatch; how many evenings and
+     * how many little ones got to the sea.
+     */
+    public long turtleDay;
+    public boolean turtleLaid;
+    private long turtleNest;
+    public boolean turtleWarned;
+    public int turtleNights;
+    public int turtlesSaved;
     /** Where the tide has left shells (so it does not heap them up). */
     private final List<Long> spots = new ArrayList<>();
 
@@ -106,6 +121,15 @@ public final class QuestBook extends SavedData {
         this.stormWash = t.getLongOr("storm_wash", 0);
         this.shipDay = t.getLongOr("ship_day", 0);
         this.shipTime = t.getIntOr("ship_time", 6000);
+        this.whaleDay = t.getLongOr("whale_day", 0);
+        this.whaleTime = t.getIntOr("whale_time", 6000);
+        this.whalesSeen = t.getIntOr("whales_seen", 0);
+        this.turtleDay = t.getLongOr("turtle_day", 0);
+        this.turtleLaid = t.getBooleanOr("turtle_laid", false);
+        this.turtleNest = t.getLongOr("turtle_nest", 0);
+        this.turtleWarned = t.getBooleanOr("turtle_warned", false);
+        this.turtleNights = t.getIntOr("turtle_nights", 0);
+        this.turtlesSaved = t.getIntOr("turtles_saved", 0);
         t.getLongArray("spots").ifPresent(a -> {
             for (long l : a) {
                 this.spots.add(l);
@@ -144,6 +168,15 @@ public final class QuestBook extends SavedData {
         t.putLong("storm_wash", this.stormWash);
         t.putLong("ship_day", this.shipDay);
         t.putInt("ship_time", this.shipTime);
+        t.putLong("whale_day", this.whaleDay);
+        t.putInt("whale_time", this.whaleTime);
+        t.putInt("whales_seen", this.whalesSeen);
+        t.putLong("turtle_day", this.turtleDay);
+        t.putBoolean("turtle_laid", this.turtleLaid);
+        t.putLong("turtle_nest", this.turtleNest);
+        t.putBoolean("turtle_warned", this.turtleWarned);
+        t.putInt("turtle_nights", this.turtleNights);
+        t.putInt("turtles_saved", this.turtlesSaved);
         long[] a = new long[this.spots.size()];
         for (int i = 0; i < a.length; i++) {
             a[i] = this.spots.get(i);
@@ -154,6 +187,14 @@ public final class QuestBook extends SavedData {
 
     public static QuestBook get(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(TYPE);
+    }
+
+    public @Nullable BlockPos turtleNest() {
+        return this.turtleLaid ? BlockPos.of(this.turtleNest) : null;
+    }
+
+    public void setTurtleNest(BlockPos pos) {
+        this.turtleNest = pos.asLong();
     }
 
     public @Nullable BlockPos camp() {
