@@ -1049,20 +1049,43 @@ public class Tobia extends PathfinderMob {
             if (!level.getBlockState(BlockPos.containing(from)).getCollisionShape(level, BlockPos.containing(from)).isEmpty()) {
                 from = this.position().add(0.0, seated ? 0.9 : 1.35, 0.0);
             }
-            Vec3 v;
-            if (near) {
-                Vec3 d = p.position().add(0, 0.9, 0).subtract(from);
-                double h = Math.sqrt(d.x * d.x + d.z * d.z);
-                double speed = 0.16 + Math.min(0.5, h * 0.035);
-                v = new Vec3(d.x / Math.max(0.1, h) * speed, 0.3 + Math.max(0.0, d.y) * 0.05, d.z / Math.max(0.1, h) * speed);
-            } else {
-                v = new Vec3(0, 0.25, 0);
-            }
+            Vec3 v = near ? tossVelocity(from, p.position()) : new Vec3(0, 0.25, 0);
             ItemEntity e = new ItemEntity(level, from.x, from.y, from.z, t.stack, v.x, v.y, v.z);
             e.setPickUpDelay(12);
             level.addFreshEntity(e);
             level.playSound(null, this.getX(), this.getY(), this.getZ(), net.minecraft.sounds.SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.7F, 0.8F);
         }
+    }
+
+    /**
+     * A lob that comes down at the feet. A thrown item falls 0.04 a tick and keeps 98% of its speed each
+     * tick in the air; on the sand it keeps 59% a tick and slides a little. How high it goes decides how
+     * long it flies, and in that time the distance it covers is the speed times the distance a speed of 1
+     * covers: so the speed is the distance over that. (The old fixed throw fell short beyond 7 blocks and
+     * never went further than 11: rewards thrown from afar landed on the sand in front of Tobia.)
+     */
+    static Vec3 tossVelocity(Vec3 from, Vec3 feet) {
+        Vec3 d = feet.subtract(from);
+        double h = Math.sqrt(d.x * d.x + d.z * d.z);
+        if (h < 0.4) {
+            return new Vec3(0.0, 0.25, 0.0);
+        }
+        double vy = 0.3 + Math.min(0.3, h * 0.012) + Math.max(0.0, d.y) * 0.08;
+        double y = 0.0, sy = vy, sx = 1.0, reach = 0.0;
+        for (int t = 0; t < 200; t++) {
+            sy -= 0.04;
+            y += sy;
+            reach += sx;
+            if (sy < 0.0 && y <= d.y) {
+                break;
+            }
+            sx *= 0.98;
+            sy *= 0.98;
+        }
+        // the slide once it lands
+        reach += sx * 0.588 / (1.0 - 0.588);
+        double speed = (h - 0.4) / reach;
+        return new Vec3(d.x / h * speed, vy, d.z / h * speed);
     }
 
     /** No further than the beard allows (the body turns the rest of the way). */
