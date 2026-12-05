@@ -451,7 +451,10 @@ public final class Ships {
             Vec3 d = at.subtract(p.position());
             double dist = d.length();
             Vec3 from = dist > 40.0 ? p.position().add(d.scale(40.0 / dist)) : at;
-            level.playSound(null, from.x, from.y + 4.0, from.z, sound, SoundSource.AMBIENT, 3.0F, 1.0F);
+            // only to this player: with level.playSound everybody nearby would hear one horn per player
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(
+                    net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound), SoundSource.AMBIENT,
+                    from.x, from.y + 4.0, from.z, 3.0F, 1.0F, level.getRandom().nextLong()));
         }
     }
 }

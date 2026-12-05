@@ -541,4 +541,17 @@ public class Seagull extends PathfinderMob {
     public boolean shouldRenderAtSqrDistance(double distance) {
         return distance < 128.0 * 128.0;
     }
+
+    @Override
+    protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putBoolean("Flying", this.flying());
+    }
+
+    @Override
+    protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+        super.readAdditionalSaveData(input);
+        // a gull saved while standing comes back standing, not hovering over the sand
+        this.setFlying(input.getBooleanOr("Flying", true));
+    }
 }

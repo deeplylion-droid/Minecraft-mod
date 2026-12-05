@@ -90,6 +90,8 @@ public class SeagullRenderer extends MobRenderer<Seagull, SeagullRenderer.State,
         private final ModelPart wingL;
         private final ModelPart tipR;
         private final ModelPart tipL;
+        /** The wing tips of the newer model rest rolled a quarter turn: they fold about another axis. */
+        private final boolean rolledTips;
         private final ModelPart legR;
         private final ModelPart legL;
         private final ModelPart body;
@@ -104,6 +106,7 @@ public class SeagullRenderer extends MobRenderer<Seagull, SeagullRenderer.State,
             this.wingL = bb.bone("wing_l");
             this.tipR = bb.bone("wingtip_r");
             this.tipL = bb.bone("wingtip_l");
+            this.rolledTips = Math.abs(this.tipR.getInitialPose().zRot()) > 1.0F;
             this.legR = bb.bone("leg_r");
             this.legL = bb.bone("leg_l");
         }
@@ -144,8 +147,14 @@ public class SeagullRenderer extends MobRenderer<Seagull, SeagullRenderer.State,
                 // wings folded along the body
                 rot(this.wingR, 0, -78.0F, -8.0F);
                 rot(this.wingL, 0, 78.0F, 8.0F);
-                rot(this.tipR, 0, 172.0F, 4.0F);
-                rot(this.tipL, 0, -172.0F, -4.0F);
+                if (this.rolledTips) {
+                    // the same fold as below, for tips that rest rolled -90 / +90 degrees
+                    rot(this.tipR, -172.0F, 0, 4.0F);
+                    rot(this.tipL, -172.0F, 0, -4.0F);
+                } else {
+                    rot(this.tipR, 0, 172.0F, 4.0F);
+                    rot(this.tipL, 0, -172.0F, -4.0F);
+                }
                 float walk = s.walkAnimationSpeed;
                 rot(this.legR, Mth.sin(s.walkAnimationPos * 1.6F) * 35.0F * walk, 0, 0);
                 rot(this.legL, -Mth.sin(s.walkAnimationPos * 1.6F) * 35.0F * walk, 0, 0);

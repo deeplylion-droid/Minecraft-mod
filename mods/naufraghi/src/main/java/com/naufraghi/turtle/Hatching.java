@@ -649,7 +649,7 @@ public final class Hatching {
         level.sendParticles(ParticleTypes.SPLASH, h.getX(), level.getSeaLevel() + 0.1, h.getZ(), 12, 0.2, 0.05, 0.2, 0.1);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, h.getX(), level.getSeaLevel() + 0.4, h.getZ(), 5, 0.25, 0.2, 0.25, 0.0);
         tell(level, h.position(), 64.0, score(r, level).copy().withStyle(ChatFormatting.AQUA), true);
-        log("one is in the sea ({} of {})", r.saved, r.born);
+        log("one is in the sea ({} of {}) {} s after hatching", r.saved, r.born, String.format(java.util.Locale.ROOT, "%.1f", h.tickCount / 20.0));
         if (!r.cheered) {
             r.cheered = true;
             Tobia t = tobia(level, r.nest);

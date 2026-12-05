@@ -20,8 +20,14 @@ import org.jspecify.annotations.Nullable;
  * The hatching ({@link Hatching}) tells it where the sea is and counts what becomes of it.
  */
 public class Hatchling extends Turtle {
-    /** How fast it crawls (times the turtle's own speed): about half a block a second on the sand. */
-    public static final double CRAWL = 1.4;
+    /**
+     * How fast it crawls (times the turtle's own speed). On the sand the turtle's move control
+     * settles at a speed s = 0.222 x CRAWL x 0.25 and it moves about 1.2 s squared blocks a tick:
+     * 3.4 is about 0.85 blocks a second (1.4 was 0.22: twelve blocks took most of a minute).
+     */
+    public static final double CRAWL = 3.4;
+    /** How fast it swims out once it is safe. */
+    public static final double SWIM = 3.8;
     /** In the water this long and it is safe. */
     public static final int SAFE_TICKS = 30;
     /** Safe, it swims out this long and is gone. */
@@ -115,7 +121,7 @@ public class Hatchling extends Turtle {
                 goal = sea.add(out.normalize().scale(14.0)).add(0.0, -1.5, 0.0);
             }
         }
-        boolean going = this.getNavigation().moveTo(goal.x, goal.y, goal.z, this.swum >= 0 ? 2.2 : CRAWL);
+        boolean going = this.getNavigation().moveTo(goal.x, goal.y, goal.z, this.swum >= 0 ? SWIM : CRAWL);
         if (!going) {
             // no way found (a hole, a ledge): it scrambles straight on
             Vec3 to = new Vec3(goal.x - this.getX(), 0.0, goal.z - this.getZ());

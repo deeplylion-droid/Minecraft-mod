@@ -1,6 +1,7 @@
 package com.naufraghi.server;
 
 import com.naufraghi.ModDamage;
+import com.naufraghi.ModSounds;
 import com.naufraghi.block.HangingCoconutBlock;
 import com.naufraghi.block.ModBlocks;
 import com.naufraghi.entity.Debris;
@@ -311,6 +312,8 @@ public final class Storm {
             if (hat.is(ModItems.STRAW_HAT) && exposed(level, p) && !p.isCrouching() && !p.isCreative() && strength > 0.6F && r.nextInt(4) == 0) {
                 p.setItemSlot(EquipmentSlot.HEAD, ItemStack.EMPTY);
                 fling(level, hat.copy(), p.getX(), p.getY() + p.getBbHeight() + 0.1, p.getZ(), wind, r, 0.55, 0.38);
+                level.playSound(null, p.getX(), p.getY() + p.getBbHeight(), p.getZ(), ModSounds.STRUCTURE_BLOWN,
+                        net.minecraft.sounds.SoundSource.PLAYERS, 0.6F, 1.3F);
                 p.sendSystemMessage(Component.translatable("naufraghi.storm.hat").withStyle(ChatFormatting.YELLOW), true);
                 log("hat of {}", p.getGameProfile().name());
             }
@@ -323,8 +326,8 @@ public final class Storm {
         for (Parasol parasol : seen) {
             if (parasol.isAlive() && strength > 0.6F && exposed(level, parasol) && r.nextInt(3) == 0) {
                 fling(level, parasol.item(), parasol.getX(), parasol.getY() + 1.6, parasol.getZ(), wind, r, 0.7, 0.5);
-                level.playSound(null, parasol.getX(), parasol.getY(), parasol.getZ(), net.minecraft.sounds.SoundEvents.WOOL_BREAK,
-                        net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 0.7F);
+                level.playSound(null, parasol.getX(), parasol.getY(), parasol.getZ(), ModSounds.STRUCTURE_BLOWN,
+                        net.minecraft.sounds.SoundSource.BLOCKS, 1.2F, 1.0F);
                 parasol.discard();
                 log("parasol blown away");
             }

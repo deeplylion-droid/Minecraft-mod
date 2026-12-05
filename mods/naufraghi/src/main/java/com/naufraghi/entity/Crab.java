@@ -26,9 +26,16 @@ import org.jspecify.annotations.Nullable;
  * you alone; hit it and it comes for you, claws up, and pinches.
  */
 public class Crab extends PathfinderMob {
+    /** How long a caught baby turtle keeps it busy (plus up to 3 seconds). */
+    public static final int EAT_TICKS = 120;
     // client: how much it turns to walk sideways (0 = forward, 1 = sideways), the claws' snap
     public float side = 1.0F;
     public float sideO = 1.0F;
+    /**
+     * Ticks left to eat the baby turtle it has just caught: it stays where it is and hunts no other
+     * (without this one crab sat by the nest and took every one as it came out, a second each).
+     */
+    private int eating;
 
     public Crab(EntityType<? extends Crab> type, Level level) {
         super(type, level);
@@ -54,7 +61,26 @@ public class Crab extends PathfinderMob {
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         // a baby turtle on the sand is a meal
         this.targetSelector.addGoal(2, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(this, Hatchling.class, 10, true, false,
-                (target, level) -> target instanceof Hatchling h && h.onLand()));
+                (target, level) -> this.eating <= 0 && target instanceof Hatchling h && h.onLand()));
+    }
+
+    @Override
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
+        if (this.eating > 0 && this.getTarget() != null && !(this.getTarget() instanceof Hatchling)) {
+            // somebody hit it while it was eating: it drops the meal and fights
+            this.eating = 0;
+        }
+        if (this.eating > 0) {
+            this.eating--;
+            this.setTarget(null);
+            this.getNavigation().stop();
+            // (the stroll has already set this tick's step: the move control waits instead)
+            this.getMoveControl().setWait();
+            if (this.eating % 14 == 0) {
+                this.playSound(ModSounds.CRAB_CLICK, 0.5F, 0.75F + this.random.nextFloat() * 0.2F);
+            }
+        }
     }
 
     @Override
@@ -64,6 +90,11 @@ public class Crab extends PathfinderMob {
         if (hurt) {
             this.playSound(ModSounds.CRAB_CLICK, 1.0F, 1.3F);
             this.setLastHurtMob(target);
+            if (target instanceof Hatchling && !target.isAlive()) {
+                // 6 to 9 seconds to eat it: the next ones get past
+                this.eating = EAT_TICKS + this.random.nextInt(60);
+                this.setTarget(null);
+            }
         }
         return hurt;
     }
