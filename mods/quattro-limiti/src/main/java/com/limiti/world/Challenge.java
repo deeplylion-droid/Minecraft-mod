@@ -421,7 +421,7 @@ public final class Challenge {
             Limiti.LOGGER.warn("The fortress at chunk {} could not be placed", best);
             return new long[]{Plan.NONE, Plan.NONE};
         }
-        Limiti.LOGGER.info("Fortress at chunk {} with the blaze spawner at {}", best, throne.toShortString());
+        Limiti.LOGGER.info("Fortress at chunk {} with the blaze spawner room at {}", best, throne.toShortString());
         return new long[]{best.pack(), throne.asLong()};
     }
 

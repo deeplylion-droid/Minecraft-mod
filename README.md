@@ -678,3 +678,45 @@ Regole (`/gamerule ...`): `naufraghi:sharks false` (niente squali), `naufraghi:t
 | Machete | 6 di danno |
 | Balena | lunga 14 blocchi, circa ogni 2 giorni, 4 posti in groppa |
 | Tartarughine | un nido circa ogni 3 giorni, 8 uova (12 dai 3 giocatori in su), 9-17 blocchi dal mare, corrono a circa 0,85 blocchi al secondo; un granchio che ne prende una si ferma 6-9 secondi a mangiarla |
+
+### Quattro Limiti (`mods/quattro-limiti/`)
+
+![La scelta del limite, i quattro limiti visti da fuori, il buio del cieco con l'eco, i gesti e la guida a icone verso il drago](docs/quattro-limiti-preview.png)
+
+Per **Fabric 26.3** (l'ultima versione di Minecraft): serve **Fabric API 0.163.0+26.3** e **Java 25**. Jar: `limiti-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server **e da tutti i giocatori**: chi entra senza la mod viene rimandato indietro con un messaggio. Va d'accordo con **Simple Voice Chat** (non è obbligatoria): se c'è, il muto non può parlare e il sordo non sente nessuno.
+
+**Lo scopo**: ognuno ha un limite, e insieme dovete **finire il gioco** (battere l'Enderdrago). A guidarvi c'è una **guida a icone**, senza scritte.
+
+- **Alla prima entrata si sceglie il limite** da una schermata che non si chiude: clic su una carta (o tasti **1-4**), poi *Conferma*; *Casuale* sceglie per te. Passando sopra una carta leggi cosa cambia. Finché ci sono limiti liberi, due giocatori non possono avere lo stesso (con più di 4 giocatori si ripetono). Mentre scegli non puoi essere ferito.
+- In chat compare per tutti "*Mario ha scelto: Muto*". L'icona del limite sta dopo il nome di ognuno (sopra la testa e nella lista Tab); la tua anche accanto alla barra degli oggetti.
+
+| Limite | Cosa cambia per te | Cosa vedono gli altri |
+|---|---|---|
+| **Cieco** | Vedi solo a 4 blocchi e mezzo, nel buio (niente cielo). Chi fa rumore (mostri, passi, amici che parlano in vocale) compare per un attimo come una sagoma bianca, anche dietro i muri. Il **bastone bianco** (tasto destro) apre il buio per qualche secondo. Non leggi la chat (puoi scriverci), niente F3, niente nomi degli oggetti; nell'inventario vedi solo le cose sotto il puntatore | Una benda sugli occhi; il bastone che spazza il terreno mentre cammini |
+| **Sordo** | Nessun suono: né il gioco, né la musica, né la chat vocale | Le cuffie sulle orecchie |
+| **Muto** | Niente chat (né /msg, /me, /say...), niente chat vocale, niente cartelli, libri o nomi all'incudine: parli con i **gesti** (tasto **Z**) | Un nastro sulla bocca; i gesti con le braccia e un'icona grande sopra la testa |
+| **Mani legate** | Niente scavare, costruire, craftare, usare oggetti, aprire l'inventario, i bauli e i forni, raccogliere da terra, salire scale a pioli e liane; in mano non hai niente. Puoi **dare calci** (clic sinistro, 1 cuore), aprire porte, cancelli e botole con la spalla, premere pulsanti e leve, dormire, salire su barche e carrelli. Gli amici **ti danno da mangiare** (tasto destro su di te con il cibo) e **ti vestono** (tasto destro con un pezzo d'armatura) | I polsi legati con la corda davanti alla pancia; il calcio al posto del pugno |
+
+- **Gesti** (tasto **Z**, per tutti): una ruota con *Sì*, *No*, *Vieni qui*, *Seguimi*, *Fermo!*, *Pericolo!*, *Guarda là*, *Faccio rumore*. Il gesto si fa con le braccia e sopra la testa compare la sua icona, per chi è entro 48 blocchi. **Guarda là** indica quello che stai guardando (fino a 160 blocchi): una colonna di luce del tuo colore e, se è un animale o un mostro, si illumina per 6 secondi. Con le mani legate i gesti si fanno con la testa e i piedi (*Fermo!* e *Pericolo!* no).
+- **La guida a icone** (in alto a sinistra, uguale per tutta la squadra): la strada in 11 icone (legno, piccone di pietra, ferro, ossidiana, fortezza del Nether, bacchette di Blaze, perle di ender, occhi di ender, roccaforte, End, drago), l'icona grande della tappa da fare con una barra che si riempie (per esempio 8 tronchi, 3 lingotti di ferro), una **bussola** in alto al centro che punta dove andare con la distanza, e **colonne di luce** nel mondo sopra il posto giusto (portale, fortezza, roccaforte, drago). Quando una tappa è fatta compaiono l'icona grande e i coriandoli; quando muore il drago, fuochi d'artificio per tutti. Il cieco non la vede: lo guidano gli altri.
+
+**Il mondo "Fino al Drago"**: un tipo di mondo che sembra normale ma accorcia la strada, così nel video non si perde tempo. Crealo con **Altre opzioni del mondo → Tipo di mondo → Fino al Drago** (su un server: `level-type=limiti\:fino_al_drago` nel `server.properties`, prima di creare il mondo).
+
+- Si nasce **in un villaggio**, girati verso un **portale in rovina** a 40-90 blocchi: il baule accanto ha sempre **10-12 blocchi di ossidiana e un acciarino** (più il solito oro).
+- Dove porta quel portale, a circa 50 blocchi nel Nether, c'è una **fortezza con il generatore di Blaze** (e nessun'altra fortezza o bastione lì intorno).
+- I **Blaze lasciano sempre una bacchetta** e gli **Enderman sempre una perla**.
+- La **roccaforte** è a circa 200 blocchi dal villaggio (gli occhi di ender volano lì) e il portale dell'End ha già **6 occhi su 12**: ne servono solo 6.
+- Nei mondi normali la mod funziona lo stesso (servono 12 occhi e la guida cerca da sola fortezza e roccaforte).
+
+| Numeri | |
+|---|---|
+| Vista del cieco | 4,5 blocchi; col bastone fino a 28 per circa 2 secondi, poi si richiude (si può ribattere dopo 2,5 secondi) |
+| Eco | chi fa rumore entro 32 blocchi resta visibile per quasi 2 secondi |
+| Calcio | 2 di danno (1 cuore) a colpo pieno, con spinta |
+| Gesti | visti entro 48 blocchi; *Guarda là* indica fino a 160 blocchi, la colonna di luce si vede entro 192 e dura 6 secondi |
+| Occhi di ender da portare | 6 nel mondo Fino al Drago, 12 negli altri |
+
+- **Oggetti**: **Bastone bianco** (`bastone` + `bastone` + `colorante bianco`): la mod lo dà al cieco quando sceglie e ogni volta che rinasce.
+- **Comando** `/limiti`: per tutti `/limiti` (chi ha cosa); da operatore `dai <giocatori> <cieco|sordo|muto|legato|nessuno>`, `scegli [giocatori]` (fa riscegliere), `tappa [numero|avanti|indietro]` (sposta la guida), `mondo` (dove stanno villaggio, portale, fortezza e roccaforte), `vai <villaggio|portale|fortezza|roccaforte|end>` (per le riprese).
+- **Gamerule**: `/gamerule limiti:unique false` (limiti ripetibili anche con meno di 4 giocatori), `/gamerule limiti:guide false` (spegne la guida).
+- In live: la mod non può spegnere il microfono su Discord, quindi chi è muto o sordo deve stare al gioco (con Simple Voice Chat invece ci pensa la mod).

@@ -190,7 +190,7 @@ public final class LimitiCommand {
             // the obsidian platform vanilla builds when you arrive through the portal
             EndPlatformFeature.createEndPlatform(level, pos, true);
         } else {
-            // the fortress is the blaze spawner and the stronghold the middle of the portal room: stand next to them
+            // fortress and stronghold are the middle of the blaze spawner room and of the portal room: stand there or close by
             pos = standNear(level, pos);
         }
         player.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, java.util.Set.of(), player.getYRot(), player.getXRot(), true);
