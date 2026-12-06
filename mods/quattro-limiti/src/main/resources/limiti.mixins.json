@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.limiti.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "AnvilMenuMixin",
+    "ChunkGeneratorMixin",
+    "CommandsMixin",
+    "EnderEyeItemMixin",
+    "ItemEntityMixin",
+    "LivingEntityMixin",
+    "PortalRoomMixin",
+    "ServerGamePacketListenerImplMixin",
+    "ServerPlayerAccessor",
+    "ServerPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "cane_tap": {
+    "sounds": [
+      "limiti:cane_tap1",
+      "limiti:cane_tap2",
+      "limiti:cane_tap3"
+    ],
+    "subtitle": "subtitles.limiti.cane_tap"
+  },
+  "sonar": {
+    "sounds": [
+      "limiti:sonar"
+    ],
+    "subtitle": "subtitles.limiti.sonar"
+  },
+  "clap": {
+    "sounds": [
+      "limiti:clap1",
+      "limiti:clap2"
+    ],
+    "subtitle": "subtitles.limiti.clap"
+  },
+  "stomp": {
+    "sounds": [
+      "limiti:stomp1",
+      "limiti:stomp2"
+    ],
+    "subtitle": "subtitles.limiti.stomp"
+  },
+  "kick": {
+    "sounds": [
+      "limiti:kick1",
+      "limiti:kick2"
+    ],
+    "subtitle": "subtitles.limiti.kick"
+  },
+  "ping": {
+    "sounds": [
+      {
+        "name": "limiti:ping",
+        "attenuation_distance": 48
+      }
+    ],
+    "subtitle": "subtitles.limiti.ping"
+  },
+  "victory": {
+    "sounds": [
+      "limiti:victory"
+    ],
+    "subtitle": "subtitles.limiti.victory"
+  }
+}

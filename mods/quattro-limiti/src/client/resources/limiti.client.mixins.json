@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.limiti.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AbstractContainerScreenMixin",
+    "AvatarRendererMixin",
+    "BossHealthOverlayAccessor",
+    "CameraMixin",
+    "ChatComponentMixin",
+    "DebugScreenOverlayMixin",
+    "FogRendererMixin",
+    "GameRendererMixin",
+    "MinecraftMixin",
+    "PlayerModelMixin",
+    "PlayerTabOverlayMixin",
+    "SoundEngineMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

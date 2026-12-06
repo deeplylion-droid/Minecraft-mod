@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "limiti",
+  "version": "${version}",
+  "name": "Quattro Limiti",
+  "description": "At the start everyone must choose a limit: blind, deaf, mute or with tied hands. Together you must beat the Ender Dragon, guided by icons instead of words. Includes the world type 'Fino al Drago' (village, ruined portal, fortress and stronghold close by).",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/limiti/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.limiti.Limiti"
+    ],
+    "client": [
+      "com.limiti.client.LimitiClient"
+    ],
+    "voicechat": [
+      "com.limiti.voice.LimitiVoicePlugin"
+    ]
+  },
+  "mixins": [
+    "limiti.mixins.json",
+    {
+      "config": "limiti.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "voicechat": "*"
+  }
+}

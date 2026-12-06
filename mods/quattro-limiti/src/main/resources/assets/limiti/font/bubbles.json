@@ -1,0 +1,26 @@
+{
+  "providers": [
+    {
+      "type": "reference",
+      "id": "minecraft:include/space"
+    },
+    {
+      "type": "bitmap",
+      "file": "limiti:font/limits.png",
+      "height": 24,
+      "ascent": 20,
+      "chars": [
+        "\ue000\ue001\ue002\ue003"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "limiti:font/gestures.png",
+      "height": 24,
+      "ascent": 20,
+      "chars": [
+        "\ue100\ue101\ue102\ue103\ue104\ue105\ue106\ue107"
+      ]
+    }
+  ]
+}
