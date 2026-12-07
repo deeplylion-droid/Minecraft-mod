@@ -19,9 +19,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * The two Christmas ores. They take the place of copper (Caramella, candy) and lapis (Polvere di Stelle,
- * stardust) in the world generation (data/minecraft/worldgen/feature/ore_copper_*.json and ore_lapis*.json
- * point to them), so they are exactly as common and as deep as those were.
+ * The two Christmas ores. Candy (Caramella) takes the place of copper in the world generation
+ * (data/minecraft/worldgen/feature/ore_copper_*.json point to it), so it is exactly as common and as deep as
+ * copper was; stardust (Polvere di Stelle) is a new ore in every overworld biome, between y -40 and 64
+ * (data/natale/worldgen, added in world.Spawns).
  */
 public final class ModBlocks {
     private ModBlocks() {

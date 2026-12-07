@@ -25,10 +25,13 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.entity.projectile.hurtingprojectile.AbstractHurtingProjectile;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.CollisionContext;
 
 /**
  * The Giant Reindeer's "fireball": a huge steaming poop. Where it lands: a splat (damage and a push), a
@@ -113,17 +116,26 @@ public class PoopBomb extends AbstractHurtingProjectile implements ItemSupplier 
         DamageSource source = level.damageSources().source(ModDamage.POOP, this, owner);
         Blast.blast(level, at, RADIUS, DAMAGE, 0.8, 1.0F, source, owner);
 
-        AreaEffectCloud cloud = new AreaEffectCloud(level, at.x, at.y, at.z);
+        // the stinking cloud lies on the ground under the splat: a poop that hits a player in the air or the side
+        // of a pillar left a thick brown "tree top" floating at that height for 20 seconds
+        Vec3 ground = at;
+        BlockHitResult below = level.clip(new ClipContext(at.add(0.0, 0.2, 0.0), at.add(0.0, -12.0, 0.0), ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE, CollisionContext.empty()));
+        if (below.getType() == HitResult.Type.BLOCK) {
+            ground = below.getLocation();
+        }
+        AreaEffectCloud cloud = new AreaEffectCloud(level, at.x, ground.y, at.z);
         if (owner != null) {
             cloud.setOwner(owner);
         }
-        cloud.setCustomParticle(new DustParticleOptions(0x6B4A22, 2.2F));
+        // smaller dust than before (2.2): it lives shorter and the cloud stays a stinking haze, not a solid blanket
+        cloud.setCustomParticle(new DustParticleOptions(0x6B4A22, 1.4F));
         cloud.setRadius(3.0F);
         cloud.setDuration(400);
         cloud.setRadiusPerTick((6.0F - 3.0F) / 400.0F);
         cloud.setPotionDurationScale(0.25F);
         cloud.addEffect(new MobEffectInstance(MobEffects.INSTANT_DAMAGE, 1, 0));
-        cloud.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200, 0));
+        cloud.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 200, 0, false, false, true));
         level.addFreshEntity(cloud);
 
         // a souvenir: magic fertilizer

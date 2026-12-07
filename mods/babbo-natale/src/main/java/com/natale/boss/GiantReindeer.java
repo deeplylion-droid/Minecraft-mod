@@ -6,6 +6,7 @@ import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.natale.entity.Gift;
 import com.natale.role.ModData;
+import com.natale.role.Role;
 import com.natale.server.NataleCommand;
 import com.natale.sound.ModSounds;
 import com.natale.util.Fx;
@@ -39,6 +40,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.AreaEffectCloud;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
 import net.minecraft.world.level.Level;
@@ -110,6 +112,15 @@ public final class GiantReindeer {
             return;
         }
         freeze(level);
+        // /kill removes the dragon at once (EnderDragon.kill: no death animation, dragonDeathTime never grows):
+        // the party comes all the same
+        for (Map.Entry<EnderDragon, State> e : STATES.entrySet()) {
+            EnderDragon gone = e.getKey();
+            if (!e.getValue().won && gone.level() == level && gone.getRemovalReason() == Entity.RemovalReason.KILLED) {
+                e.getValue().won = true;
+                victory(level.getServer(), gone);
+            }
+        }
         for (EnderDragon dragon : level.getDragons()) {
             State state = STATES.computeIfAbsent(dragon, d -> new State(level.getRandom()));
             if (dragon.isDeadOrDying()) {
@@ -202,7 +213,7 @@ public final class GiantReindeer {
     /** The perched reindeer's breath (from DragonSittingFlamingPhaseMixin): the purple fire becomes a blizzard. */
     public static void blizzard(ServerLevel level, EnderDragon dragon, AreaEffectCloud flame) {
         flame.setCustomParticle(ParticleTypes.SNOWFLAKE);
-        flame.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 1));
+        flame.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 1, false, false, true));
         startBlizzard(level, flame);
         Vec3 nose = dragon.head.position();
         level.playSound(null, nose.x, nose.y, nose.z, ModSounds.BOSS_ROAR, SoundSource.HOSTILE, 5.0F, 1.1F);
@@ -230,7 +241,7 @@ public final class GiantReindeer {
             cloud.setRadiusPerTick(1.5F / 160.0F);
             cloud.setCustomParticle(ParticleTypes.SNOWFLAKE);
             cloud.setPotionDurationScale(1.0F);
-            cloud.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 2));
+            cloud.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 2, false, false, true));
             level.addFreshEntity(cloud);
             startBlizzard(level, cloud);
         }
@@ -284,7 +295,9 @@ public final class GiantReindeer {
     private static void victory(MinecraftServer server, EnderDragon dragon) {
         ServerPlayer santa = null;
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            if (ModData.isSanta(p)) {
+            // the chosen role, also if Santa is watching in spectator mode or waiting to respawn
+            Role role = ModData.choice(p).get();
+            if (role != null && role.isSanta()) {
                 santa = p;
                 break;
             }
@@ -337,15 +350,24 @@ public final class GiantReindeer {
                 level.playSound(null, dragon.getX(), dragon.getY(), dragon.getZ(), ModSounds.BOSS_POOP, SoundSource.HOSTILE, 5.0F, 1.0F);
             }
             case "posati" -> dragon.getPhaseManager().setPhase(EnderDragonPhase.LANDING_APPROACH);
-            case "soffio" -> dragon.getPhaseManager().setPhase(EnderDragonPhase.SITTING_FLAMING);
+            case "soffio" -> {
+                if (dragon.getPhaseManager().getCurrentPhase().isSitting()) {
+                    dragon.getPhaseManager().setPhase(EnderDragonPhase.SITTING_FLAMING);
+                } else {
+                    // in the air it would kneel on nothing: it lands first, and breathes once a player is close
+                    dragon.getPhaseManager().setPhase(EnderDragonPhase.LANDING_APPROACH);
+                }
+            }
             case "stato" -> {
             }
             default -> throw UNKNOWN.create();
         }
         float perch = perch(dragon);
         String phase = dragon.getPhaseManager().getCurrentPhase().getPhase().toString();
-        source.sendSuccess(() -> Component.literal(String.format(Locale.ROOT, "Renna: %s, vita %.1f/%.1f, posata %.2f, %d bersagli, %s",
-                phase, dragon.getHealth(), dragon.getMaxHealth(), perch, targets.size(), dragon.blockPosition().toShortString())), false);
+        Vec3 head = dragon.head.position();
+        source.sendSuccess(() -> Component.literal(String.format(Locale.ROOT, "Renna: %s, vita %.1f/%.1f, posata %.2f, %d bersagli, %s, testa %.1f %.1f %.1f",
+                phase, dragon.getHealth(), dragon.getMaxHealth(), perch, targets.size(), dragon.blockPosition().toShortString(),
+                head.x, head.y, head.z)), false);
         return 1;
     }
 }

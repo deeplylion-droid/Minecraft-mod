@@ -720,3 +720,75 @@ Per **Fabric 26.3** (l'ultima versione di Minecraft): serve **Fabric API 0.163.0
 - **Comando** `/limiti`: per tutti `/limiti` (chi ha cosa); da operatore `dai <giocatori> <cieco|sordo|muto|legato|nessuno>`, `scegli [giocatori]` (fa riscegliere), `tappa [numero|avanti|indietro]` (sposta la guida), `mondo` (dove stanno villaggio, portale, fortezza e roccaforte), `vai <villaggio|portale|fortezza|roccaforte|end>` (per le riprese).
 - **Gamerule**: `/gamerule limiti:unique false` (limiti ripetibili anche con meno di 4 giocatori), `/gamerule limiti:guide false` (spegne la guida).
 - In live: la mod non può spegnere il microfono su Discord, quindi chi è muto o sordo deve stare al gioco (con Simple Voice Chat invece ci pensa la mod).
+
+### Babbo Natale (`mods/babbo-natale/`)
+
+![Babbo Natale e gli elfi nei vestiti 3D, la sculacciata, i regali, la slitta con le renne e la Renna Gigante al posto del drago](docs/babbo-natale-preview.png)
+
+Per **Fabric 26.3** (l'ultima versione di Minecraft): serve **Fabric API 0.163.0+26.3** e **Java 25**. Jar: `natale-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server **e da tutti i giocatori**: chi entra senza la mod viene rimandato indietro con un messaggio.
+
+**Lo scopo**: un giocatore è **Babbo Natale**, gli altri sono i suoi **elfi**, e insieme dovete **finire il gioco**: nell'End al posto dell'Ender Dragon c'è la **Renna Gigante**, che vola, fa la cacca dall'alto, lancia regali bomba e congela con la bufera.
+
+- **Alla prima entrata si sceglie il ruolo** da una schermata che non si chiude ("*Chi sei a Natale?*"): la carta grande di Babbo Natale (uno solo) o uno degli **8 elfi** (rosso, verde, blu, giallo, viola, arancione, rosa, azzurro: un colore a testa, con più di 9 giocatori i colori si ripetono). Clic sulla carta (o tasti **1-9**), poi *Scelgo*; *Casuale* sceglie per te. Mentre scegli non puoi essere ferito.
+- In chat compare per tutti "*Mario è Babbo Natale! Oh oh oh!*" o "*Luigi è l'Elfo Rosso. Al lavoro, nanerottolo!*". Il nome di ognuno ha il colore e l'icona del suo ruolo (sopra la testa, in chat, nella lista Tab).
+- I **vestiti sono in 3D** e si muovono: Babbo ha il cappello con la punta che ballonzola e il pompon, la barba lunga e i baffi, il cappotto con la cintura e le falde che seguono le gambe, il sacco sulla schiena, i guanti e gli stivali; gli elfi il cappello lungo col campanellino, la tunica a punte, le calzamaglie a righe e le scarpe arricciate. Nessun pezzo passa attraverso un altro, in nessuna posa (camminare, correre, accovacciarsi, sedersi, nuotare, tirare con l'arco...). In prima persona si vedono la manica rossa col guanto (Babbo) o la manica dell'elfo.
+
+| Ruolo | Corpo | Poteri |
+|---|---|---|
+| **Babbo Natale** | Grande (×1,1), **15 cuori**, difficile da spingere | **Sculacciata**: a mano vuota su un elfo. Impronta rossa sul sedere per un minuto, Velocità II e Rapidità II per 30 secondi ("torna a lavorare!") e l'elfo esce dalla lista dei cattivi. **Z: OH OH OH!** (ogni 30 s): gli elfi entro 32 blocchi prendono Forza, Velocità e Rigenerazione, i mostri entro 10 blocchi volano via deboli e lenti. Ha il **sacco dei regali** e la **lista dei cattivi** (se muore senza, li ritrova) |
+| **Elfi** | Piccoli (×0,8), un po' più veloci, scavano il 35% più in fretta, cadono più in alto senza farsi male | **Z: peto di brillantini** (ogni 8 s): ti lancia 4 blocchi in alto (niente danno da caduta) e chi è dietro di te prende la nausea (i mostri anche 1 cuore di danno). **Tasto destro sulla pancia di Babbo**: la pancia ballonzola e ti cura un po' |
+
+- **Il sacco dei regali** (solo Babbo, tasto destro): lancia un regalo incartato (6 carte diverse) dove guardi. Ne tiene 5, all'inizio 3, e ne compare uno nuovo **ogni minuto** finché Babbo lo porta. L'elfo lo apre (tasto destro o un pugno): coriandoli e **qualcosa di utile per la tappa a cui è arrivato il gruppo** (all'inizio ferro, cibo e torce; poi ossidiana e acciarino; nel Nether oro e pozioni di resistenza al fuoco; poi perle e bacchette di Blaze, occhi di ender; per l'End frecce, palline esplosive, mele d'oro, cioccolata calda...), a volte un secondo regalo, a volte uno scherzo ("*Patata della zia*", "*Cotechino di tre Natali fa*", "*Stivali puzzolenti dello zio*", calzini puzzolenti). Babbo non può aprire i regali del suo sacco.
+- **La lista dei cattivi** (solo Babbo): tasto destro su un elfo = lo scrivi nella lista per 10 minuti (o lo perdoni); tasto destro in aria = chi c'è nella lista. Chi picchia Babbo, un altro elfo o una renna ci finisce da solo: 5 minuti per ogni colpo, al massimo 15. Gli elfi cattivi hanno una **nuvoletta temporalesca** sopra la testa (pioggia e lampi), un pezzo di carbone accanto al nome e nei regali trovano **solo carbone**. Una sculacciata li rimette tra i buoni.
+- All'inizio Babbo ha il sacco, la lista e gli omini di pan di zenzero; gli elfi pan di zenzero e caramelle.
+
+**Le armi e gli oggetti** (ricette semplici: servono soprattutto le **caramelle**, che si trovano dove prima c'era il rame):
+
+| Oggetto | Ricetta | Cosa fa |
+|---|---|---|
+| **Bastone caramellato** | 2 caramelle in colonna sopra un bastone (come una spada) | Spada da **7** di danno. Tasto destro: l'uncino aggancia una creatura fino a 8 blocchi e la tira a te |
+| **Schiaccianoci** | asse, caramella, asse in alto; 2 bastoni sotto al centro | Martello da **9**, lento. Colpo critico (in salto) = **colpo basso**: chi lo prende resta stordito, con la nausea e debole per qualche secondo |
+| **Sparaneve** | ferro, ferro, blocco di neve in alto; caramella e bastone sotto | Tieni premuto il tasto destro: raffica di palle di neve dure (2 di danno a colpo, 4 ai Blaze, mezzo cuore ai giocatori), senza munizioni. Dopo 40 colpi si surriscalda per 3,5 secondi |
+| **Bacchetta stellata** | polvere di stelle a croce intorno a un lingotto d'oro, bastone sotto | Tasto destro: una stella cometa che insegue la creatura davanti a te (anche la testa della Renna Gigante), **10** di danno. Costa 1 polvere di stelle |
+| **Pallina esplosiva** (×4) | vetro + polvere da sparo + caramella | Lanciala: scoppia in schegge e brillantini, **10** di danno entro 3,5 blocchi (ai giocatori un terzo), non rompe i blocchi. Va anche nel distributore |
+| **Calzino puzzolente** (×2) | lana + carne marcia | Lancialo: una nuvola di puzza che dà nausea e debolezza |
+| **Sacco dei regali** | spago in alto; lana rossa, caramella, lana rossa; 3 lane rosse | (Solo Babbo) |
+| **Lista dei cattivi** | libro + sacca d'inchiostro + carbone | (Solo Babbo) |
+| **Slitta di Babbo Natale** | lana rossa ai due angoli in alto; 3 assi; 2 lingotti di ferro agli angoli in basso | Vedi sotto |
+| **Omino di pan di zenzero** (×2) | grano + zucchero + caramella | Cibo; a Babbo dà Rigenerazione II (è il suo preferito) |
+| **Panettone** | 3 grano + uovo + zucchero + caramella | Cibo che sazia tantissimo (10) |
+| **Cioccolata calda** | secchio di latte + semi di cacao + zucchero + ciotola | **Niente gelo per un minuto** (contro la bufera della Renna Gigante) |
+
+- **Minerali**: la **caramella** prende il posto del rame (stessi posti, stessa quantità; si fonde nel forno, la caramella si mangia e dà Velocità per 5 secondi); la **polvere di stelle** è un minerale nuovo in tutto il mondo, sotto y 64 (più in profondità c'è più spesso). Con 9 si fa il blocco.
+- **Renne**: vivono nei biomi innevati e nelle taighe. Si domano e si cavalcano come i cavalli (carote, mele, grano, bacche dolci, ma con le **caramelle** si domano molto prima), sono più veloci sulla neve e sul ghiaccio e saltano più in alto. Una su otto ha il **naso rosso che brilla** al buio. Ogni tanto fanno la **cacca di renna**, che è concime come la farina d'ossa.
+- **La slitta**: piazzala, porta fino a **4 renne al guinzaglio** e clicca la slitta per attaccarle (si vedono galoppare davanti con le redini). Ha **5 posti**: guida il primo che sale. Per volare serve la **polvere di stelle** (tasto destro con la polvere sulla slitta: 30 secondi di volo ciascuna, fino a 10 minuti): avanti e indietro, sinistra e destra per girare, **salto per salire, scatto per scendere**. Senza polvere plana giù piano; senza renne scivola solo in discesa. Con 4 renne vola a circa 20 blocchi al secondo.
+
+**La Renna Gigante** (al posto dell'Ender Dragon, stessa vita: 200):
+
+- Una renna di 9 blocchi con le corna piene di lucine, la coperta rossa e oro, il collare di campanelle e il sacco. **Galoppa nell'aria**; quando si posa sul portale **si inginocchia con la testa bassa**, così la testa (dove i colpi contano pieni: 7 a colpo col bastone caramellato) si raggiunge da terra. Non state appiccicati alla testa: come il drago vi dà una testata e vi respinge, e gli zoccoli davanti spingono via chi ci sta vicino; colpitela da un passo di distanza. La barra del boss dice "*Renna Gigante*".
+- **Cacca di renna** (al posto delle palle di fuoco): una cacca enorme che fuma, lanciata da sotto la coda con un arco alto. Dove cade: 6 di danno entro 4 blocchi con spinta, una nuvola marrone che fa male e dà la nausea, e la cacca **sullo schermo** di chi è vicino.
+- **Regali bomba**: ogni 12-20 secondi lancia dal sacco regali bomba verso 3 giocatori. A terra lampeggiano e ticchettano sempre più veloci: **tasto destro per disinnescarli** (e dentro c'è qualcosa: frecce, palline esplosive, cioccolata, polvere di stelle, a volte una mela d'oro). Se scoppiano: esplosione senza blocchi rotti.
+- **Bufera di gelo**: ogni 15-25 secondi una bufera di neve sotto i piedi di 2 giocatori, e quando è posata il suo soffio è una bufera. Chi ci resta dentro **si congela** (come nella neve polverosa: sempre più lento, poi fa male). La **cioccolata calda** protegge.
+- I cristalli dell'End sono **palline di Natale giganti** (sei colori) e i raggi che la curano sono **bastoncini di zucchero**.
+- Quando muore si rovescia, scalcia, gira su sé stessa e si dissolve in raggi dorati e coriandoli: per tutti "**BUON NATALE!**" e al posto dell'uovo del drago c'è il **Regalo d'Oro**.
+
+**Il mondo "Natale Veloce"**: un tipo di mondo che sembra normale ma accorcia la strada, per un video di 25 minuti. Crealo con **Altre opzioni del mondo → Tipo di mondo → Natale Veloce** (su un server: `level-type=natale\:natale_veloce` nel `server.properties`, prima di creare il mondo).
+
+- Si nasce **in un villaggio** (innevato, se ce n'è uno vicino), girati verso il portale. Nel villaggio c'è un **albero di Natale** addobbato alto 15 blocchi con **6 regali** sotto e un **branco di 5 renne** intorno.
+- A 40-90 blocchi c'è un **portale in rovina**: il baule accanto ha sempre **10-12 blocchi di ossidiana, un acciarino** e qualche caramella.
+- Dove porta quel portale, a meno di 80 blocchi nel Nether, c'è una **fortezza con il generatore di Blaze**. I **Blaze lasciano sempre una bacchetta** e gli **Enderman sempre una perla**.
+- La **roccaforte** è a 150-260 blocchi dal villaggio (gli occhi di ender volano lì) e il portale dell'End ha già **6 occhi su 12**.
+- Nei mondi normali la mod funziona lo stesso (senza i posti preparati).
+
+| Numeri | |
+|---|---|
+| Babbo Natale | 15 cuori, ×1,1, OH OH OH ogni 30 s (elfi entro 32 blocchi: Forza e Velocità per 20 s, Rigenerazione per 10 s) |
+| Elfi | ×0,8, +8% di velocità, scavano il 35% più in fretta; peto ogni 8 s, salto di 4 blocchi |
+| Sculacciata | Velocità II e Rapidità II per 30 s, impronta rossa per 1 minuto |
+| Regali | 3 nel sacco all'inizio, al massimo 5, uno nuovo ogni 60 s |
+| Lista dei cattivi | 10 minuti se ti scrive Babbo; 5 minuti per ogni colpo a qualcuno della squadra (al massimo 15) |
+| Danni delle armi | bastone caramellato 7, schiaccianoci 9, stella 10, pallina esplosiva 10, palla di neve 2 |
+| Slitta | 4 renne, 5 posti, 30 s di volo per polvere di stelle, circa 20 blocchi al secondo |
+| Renna Gigante | 200 di vita; cacca 6 di danno entro 4 blocchi; regali bomba ogni 12-20 s; bufera ogni 15-25 s |
+
+- **Comando** `/natale`: per tutti `/natale` (chi è chi); da operatore `ruolo <giocatori> <babbo|rosso|verde|blu|giallo|viola|arancione|rosa|azzurro|nessuno>`, `scegli [giocatori]` (fa riscegliere), `regalo [giocatori] [bomba]` (fa cadere un regalo, o un regalo bomba), `cattivo <giocatori> [minuti]`, `buono <giocatori>`, `sacco` (riempie il sacco), `renne <quante> [domate]` (un branco di renne), `mondo` (dove stanno i posti del mondo Natale Veloce), `vai <villaggio|albero|portale|fortezza|roccaforte|end>` (per le riprese), `renna <regali|bufera|cacca|posati|soffio|stato>` (fa fare subito una mossa alla Renna Gigante, o dice la sua vita).
