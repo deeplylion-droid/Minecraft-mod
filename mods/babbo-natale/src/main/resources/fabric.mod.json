@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "natale",
+  "version": "${version}",
+  "name": "Babbo Natale",
+  "description": "One player is Santa Claus, the others are his elves, all in 3D costumes. Spank the elves, give gifts, ride the reindeer sleigh, fight with Christmas weapons and beat the Giant Reindeer that takes the place of the Ender Dragon.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/natale/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.natale.Natale"
+    ],
+    "client": [
+      "com.natale.client.NataleClient"
+    ]
+  },
+  "mixins": [
+    "natale.mixins.json",
+    {
+      "config": "natale.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
