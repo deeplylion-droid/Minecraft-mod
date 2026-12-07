@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": "minecraft:string",
+    "W": "minecraft:red_wool",
+    "C": "natale:candy"
+  },
+  "pattern": [
+    " S ",
+    "WCW",
+    "WWW"
+  ],
+  "result": {
+    "id": "natale:gift_sack"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "natale:candy",
+    "#": "minecraft:stick"
+  },
+  "pattern": [
+    "C",
+    "C",
+    "#"
+  ],
+  "result": {
+    "id": "natale:candy_cane"
+  }
+}

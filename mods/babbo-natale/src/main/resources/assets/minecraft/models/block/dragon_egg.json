@@ -1,0 +1,360 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "natale:block/golden_gift",
+    "gift": "natale:block/golden_gift"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        10,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            6,
+            5
+          ],
+          "texture": "#gift"
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            6,
+            5
+          ],
+          "texture": "#gift"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            6,
+            5
+          ],
+          "texture": "#gift"
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            6,
+            5
+          ],
+          "texture": "#gift"
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            12,
+            6
+          ],
+          "texture": "#gift"
+        }
+      }
+    },
+    {
+      "from": [
+        1.5,
+        9,
+        1.5
+      ],
+      "to": [
+        14.5,
+        12,
+        14.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            6,
+            6.5,
+            7.5
+          ],
+          "texture": "#gift"
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            6.5,
+            7.5
+          ],
+          "texture": "#gift"
+        },
+        "south": {
+          "uv": [
+            0,
+            6,
+            6.5,
+            7.5
+          ],
+          "texture": "#gift"
+        },
+        "west": {
+          "uv": [
+            0,
+            6,
+            6.5,
+            7.5
+          ],
+          "texture": "#gift"
+        },
+        "up": {
+          "uv": [
+            0,
+            8,
+            6.5,
+            14.5
+          ],
+          "texture": "#gift"
+        },
+        "down": {
+          "uv": [
+            7,
+            8,
+            13.5,
+            14.5
+          ],
+          "texture": "#gift"
+        }
+      }
+    },
+    {
+      "from": [
+        3.6,
+        11.4,
+        7.1
+      ],
+      "to": [
+        8.0,
+        15.0,
+        8.9
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          12,
+          8
+        ],
+        "x": 0,
+        "y": 0,
+        "z": -25
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        }
+      }
+    },
+    {
+      "from": [
+        8.0,
+        11.4,
+        7.0
+      ],
+      "to": [
+        12.4,
+        15.0,
+        9.0
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          12,
+          8
+        ],
+        "x": 0,
+        "y": 0,
+        "z": 25
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        }
+      }
+    },
+    {
+      "from": [
+        6.9,
+        11.7,
+        6.8
+      ],
+      "to": [
+        9.1,
+        13.6,
+        9.2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "south": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "west": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "up": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            16,
+            4
+          ],
+          "texture": "#gift"
+        }
+      }
+    }
+  ]
+}

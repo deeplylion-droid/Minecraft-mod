@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:glass",
+    "minecraft:gunpowder",
+    "natale:candy"
+  ],
+  "result": {
+    "id": "natale:bauble_bomb",
+    "count": 4
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:sugar",
+    "natale:candy"
+  ],
+  "result": {
+    "id": "natale:gingerbread",
+    "count": 2
+  }
+}

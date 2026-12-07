@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "candy",
+  "ingredient": [
+    "natale:candy_ore",
+    "natale:deepslate_candy_ore"
+  ],
+  "result": {
+    "id": "natale:candy"
+  }
+}

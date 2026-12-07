@@ -1,0 +1,86 @@
+{
+  "entity.ender_dragon.ambient": {
+    "replace": true,
+    "subtitle": "subtitles.natale.boss_roar",
+    "sounds": [
+      {
+        "name": "natale:boss_roar1",
+        "attenuation_distance": 112
+      },
+      {
+        "name": "natale:boss_roar2",
+        "attenuation_distance": 112
+      }
+    ]
+  },
+  "entity.ender_dragon.growl": {
+    "replace": true,
+    "subtitle": "subtitles.natale.boss_roar",
+    "sounds": [
+      {
+        "name": "natale:boss_roar1",
+        "attenuation_distance": 112
+      },
+      {
+        "name": "natale:boss_roar2",
+        "attenuation_distance": 112
+      }
+    ]
+  },
+  "entity.ender_dragon.hurt": {
+    "replace": true,
+    "subtitle": "subtitles.natale.boss_hurt",
+    "sounds": [
+      {
+        "name": "natale:boss_hurt1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "natale:boss_hurt2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.ender_dragon.death": {
+    "replace": true,
+    "subtitle": "subtitles.natale.boss_death",
+    "sounds": [
+      {
+        "name": "natale:boss_death",
+        "attenuation_distance": 256
+      }
+    ]
+  },
+  "entity.ender_dragon.flap": {
+    "replace": true,
+    "subtitle": "subtitles.natale.boss_gallop",
+    "sounds": [
+      {
+        "name": "natale:boss_gallop1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "natale:boss_gallop2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "natale:boss_gallop3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "entity.ender_dragon.shoot": {
+    "replace": true,
+    "subtitle": "subtitles.natale.boss_poop",
+    "sounds": [
+      {
+        "name": "natale:boss_poop1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "natale:boss_poop2",
+        "attenuation_distance": 64
+      }
+    ]
+  }
+}

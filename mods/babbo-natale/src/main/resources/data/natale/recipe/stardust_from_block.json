@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "natale:stardust_block"
+  ],
+  "result": {
+    "id": "natale:stardust",
+    "count": 9
+  }
+}

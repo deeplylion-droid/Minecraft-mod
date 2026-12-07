@@ -3,7 +3,12 @@
   "minVersion": "0.8",
   "package": "com.natale.client.mixin",
   "compatibilityLevel": "JAVA_25",
-  "client": [],
+  "client": [
+    "AvatarRendererMixin",
+    "GameRendererMixin",
+    "InventoryScreenMixin",
+    "PlayerModelMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

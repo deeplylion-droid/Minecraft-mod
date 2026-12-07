@@ -1,0 +1,213 @@
+{
+ "meta": {
+  "format_version": "4.10",
+  "model_format": "bedrock",
+  "box_uv": false
+ },
+ "name": "elf_marks",
+ "resolution": {
+  "width": 12,
+  "height": 12
+ },
+ "elements": [
+  {
+   "name": "handprint_right",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "from": [
+    0.3,
+    9.7,
+    3.1
+   ],
+   "to": [
+    3.8,
+    13.7,
+    3.1
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    2.05,
+    11.7,
+    3.1
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      12,
+      0,
+      0,
+      12
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "9936b04f-2ba7-5cff-bdef-1e063d90cc91"
+  },
+  {
+   "name": "handprint_left",
+   "box_uv": false,
+   "rescale": false,
+   "locked": false,
+   "from": [
+    -3.8,
+    9.7,
+    3.1
+   ],
+   "to": [
+    -0.3,
+    13.7,
+    3.1
+   ],
+   "autouv": 0,
+   "color": 0,
+   "origin": [
+    -2.05,
+    11.7,
+    3.1
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      12,
+      12
+     ],
+     "texture": 0
+    }
+   },
+   "type": "cube",
+   "uuid": "afeed0ee-5a42-58f1-a913-f34c32bb6366"
+  }
+ ],
+ "outliner": [
+  {
+   "name": "elf_marks",
+   "origin": [
+    0,
+    24,
+    0
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": 0,
+   "uuid": "0123222a-72db-5c25-8090-bf970991f129",
+   "export": true,
+   "mirror_uv": false,
+   "isOpen": true,
+   "locked": false,
+   "visibility": true,
+   "autouv": 0,
+   "children": [
+    {
+     "name": "skirt_fr",
+     "origin": [
+      0,
+      14.4,
+      -2.775
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "color": 0,
+     "uuid": "38093fb4-51cf-5d71-a8db-ab90f9ab647d",
+     "export": true,
+     "mirror_uv": false,
+     "isOpen": true,
+     "locked": false,
+     "visibility": true,
+     "autouv": 0,
+     "children": []
+    },
+    {
+     "name": "skirt_br",
+     "origin": [
+      0,
+      14.4,
+      2.775
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "color": 0,
+     "uuid": "415d3d40-4aeb-560e-8d09-887599d769db",
+     "export": true,
+     "mirror_uv": false,
+     "isOpen": true,
+     "locked": false,
+     "visibility": true,
+     "autouv": 0,
+     "children": [
+      "9936b04f-2ba7-5cff-bdef-1e063d90cc91"
+     ]
+    },
+    {
+     "name": "skirt_fl",
+     "origin": [
+      0,
+      14.4,
+      -2.775
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "color": 0,
+     "uuid": "b465f8a4-8ebd-5271-b21d-4fbcee46a472",
+     "export": true,
+     "mirror_uv": false,
+     "isOpen": true,
+     "locked": false,
+     "visibility": true,
+     "autouv": 0,
+     "children": []
+    },
+    {
+     "name": "skirt_bl",
+     "origin": [
+      0,
+      14.4,
+      2.775
+     ],
+     "rotation": [
+      0,
+      0,
+      0
+     ],
+     "color": 0,
+     "uuid": "31ab5a7b-60cf-5ce8-affd-93aac3442307",
+     "export": true,
+     "mirror_uv": false,
+     "isOpen": true,
+     "locked": false,
+     "visibility": true,
+     "autouv": 0,
+     "children": [
+      "afeed0ee-5a42-58f1-a913-f34c32bb6366"
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "handprint.png",
+   "mode": "bitmap",
+   "id": "0",
+   "uuid": "efbedc25-7808-51f9-b3cc-53741adfcf25",
+   "relative_path": "../textures/entity/handprint.png"
+  }
+ ],
+ "animations": []
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "#minecraft:planks",
+    "C": "natale:candy",
+    "#": "minecraft:stick"
+  },
+  "pattern": [
+    "PCP",
+    " # ",
+    " # "
+  ],
+  "result": {
+    "id": "natale:nutcracker"
+  }
+}

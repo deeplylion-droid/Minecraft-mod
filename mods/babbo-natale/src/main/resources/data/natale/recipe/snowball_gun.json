@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:snow_block",
+    "C": "natale:candy",
+    "#": "minecraft:stick"
+  },
+  "pattern": [
+    "IIS",
+    " C#"
+  ],
+  "result": {
+    "id": "natale:snowball_gun"
+  }
+}

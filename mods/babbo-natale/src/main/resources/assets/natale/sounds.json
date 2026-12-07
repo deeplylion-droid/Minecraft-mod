@@ -1,0 +1,333 @@
+{
+  "bauble_explode": {
+    "subtitle": "subtitles.natale.bauble_explode",
+    "sounds": [
+      {
+        "name": "natale:bauble_explode1",
+        "attenuation_distance": 28
+      },
+      {
+        "name": "natale:bauble_explode2",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "belly_poke": {
+    "subtitle": "subtitles.natale.belly_poke",
+    "sounds": [
+      "natale:belly_poke1",
+      "natale:belly_poke2"
+    ]
+  },
+  "blizzard": {
+    "subtitle": "subtitles.natale.blizzard",
+    "sounds": [
+      {
+        "name": "natale:blizzard1",
+        "attenuation_distance": 40
+      },
+      {
+        "name": "natale:blizzard2",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "boss_death": {
+    "subtitle": "subtitles.natale.boss_death",
+    "sounds": [
+      {
+        "name": "natale:boss_death",
+        "attenuation_distance": 112
+      }
+    ]
+  },
+  "boss_gallop": {
+    "subtitle": "subtitles.natale.boss_gallop",
+    "sounds": [
+      {
+        "name": "natale:boss_gallop1",
+        "attenuation_distance": 56,
+        "volume": 0.7
+      },
+      {
+        "name": "natale:boss_gallop2",
+        "attenuation_distance": 56,
+        "volume": 0.7
+      },
+      {
+        "name": "natale:boss_gallop3",
+        "attenuation_distance": 56,
+        "volume": 0.7
+      }
+    ]
+  },
+  "boss_hurt": {
+    "subtitle": "subtitles.natale.boss_hurt",
+    "sounds": [
+      {
+        "name": "natale:boss_hurt1",
+        "attenuation_distance": 56
+      },
+      {
+        "name": "natale:boss_hurt2",
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "boss_poop": {
+    "subtitle": "subtitles.natale.boss_poop",
+    "sounds": [
+      {
+        "name": "natale:boss_poop1",
+        "attenuation_distance": 28
+      },
+      {
+        "name": "natale:boss_poop2",
+        "attenuation_distance": 28
+      }
+    ]
+  },
+  "boss_roar": {
+    "subtitle": "subtitles.natale.boss_roar",
+    "sounds": [
+      {
+        "name": "natale:boss_roar1",
+        "attenuation_distance": 112
+      },
+      {
+        "name": "natale:boss_roar2",
+        "attenuation_distance": 112
+      }
+    ]
+  },
+  "cane_hook": {
+    "subtitle": "subtitles.natale.cane_hook",
+    "sounds": [
+      "natale:cane_hook1",
+      "natale:cane_hook2"
+    ]
+  },
+  "elf_fart": {
+    "subtitle": "subtitles.natale.elf_fart",
+    "sounds": [
+      "natale:elf_fart1",
+      "natale:elf_fart2",
+      "natale:elf_fart3",
+      "natale:elf_fart4"
+    ]
+  },
+  "elf_yelp": {
+    "subtitle": "subtitles.natale.elf_yelp",
+    "sounds": [
+      "natale:elf_yelp1",
+      "natale:elf_yelp2",
+      "natale:elf_yelp3"
+    ]
+  },
+  "fart_jump": {
+    "subtitle": "subtitles.natale.fart_jump",
+    "sounds": [
+      "natale:fart_jump1",
+      "natale:fart_jump2",
+      "natale:fart_jump3"
+    ]
+  },
+  "freeze": {
+    "subtitle": "subtitles.natale.freeze",
+    "sounds": [
+      "natale:freeze"
+    ]
+  },
+  "gift_coal": {
+    "subtitle": "subtitles.natale.gift_coal",
+    "sounds": [
+      "natale:gift_coal"
+    ]
+  },
+  "gift_land": {
+    "subtitle": "subtitles.natale.gift_land",
+    "sounds": [
+      "natale:gift_land1",
+      "natale:gift_land2"
+    ]
+  },
+  "gift_open": {
+    "subtitle": "subtitles.natale.gift_open",
+    "sounds": [
+      "natale:gift_open1",
+      "natale:gift_open2"
+    ]
+  },
+  "gift_throw": {
+    "subtitle": "subtitles.natale.gift_throw",
+    "sounds": [
+      "natale:gift_throw1",
+      "natale:gift_throw2"
+    ]
+  },
+  "gift_tick": {
+    "subtitle": "subtitles.natale.gift_tick",
+    "sounds": [
+      "natale:gift_tick"
+    ]
+  },
+  "ho_ho_ho": {
+    "subtitle": "subtitles.natale.ho_ho_ho",
+    "sounds": [
+      {
+        "name": "natale:ho_ho_ho1",
+        "attenuation_distance": 56
+      },
+      {
+        "name": "natale:ho_ho_ho2",
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "naughty": {
+    "subtitle": "subtitles.natale.naughty",
+    "sounds": [
+      "natale:naughty"
+    ]
+  },
+  "nut_crack": {
+    "subtitle": "subtitles.natale.nut_crack",
+    "sounds": [
+      "natale:nut_crack1",
+      "natale:nut_crack2"
+    ]
+  },
+  "nut_crit": {
+    "subtitle": "subtitles.natale.nut_crit",
+    "sounds": [
+      "natale:nut_crit"
+    ]
+  },
+  "poop_splat": {
+    "subtitle": "subtitles.natale.poop_splat",
+    "sounds": [
+      "natale:poop_splat1",
+      "natale:poop_splat2"
+    ]
+  },
+  "reindeer_ambient": {
+    "subtitle": "subtitles.natale.reindeer_ambient",
+    "sounds": [
+      "natale:reindeer_ambient1",
+      "natale:reindeer_ambient2",
+      "natale:reindeer_ambient3"
+    ]
+  },
+  "reindeer_death": {
+    "subtitle": "subtitles.natale.reindeer_death",
+    "sounds": [
+      "natale:reindeer_death"
+    ]
+  },
+  "reindeer_hurt": {
+    "subtitle": "subtitles.natale.reindeer_hurt",
+    "sounds": [
+      "natale:reindeer_hurt1",
+      "natale:reindeer_hurt2"
+    ]
+  },
+  "sack_ding": {
+    "subtitle": "subtitles.natale.sack_ding",
+    "sounds": [
+      "natale:sack_ding"
+    ]
+  },
+  "sleigh_bells": {
+    "subtitle": "subtitles.natale.sleigh_bells",
+    "sounds": [
+      {
+        "name": "natale:sleigh_bells",
+        "attenuation_distance": 40,
+        "volume": 0.7
+      }
+    ]
+  },
+  "sleigh_boost": {
+    "subtitle": "subtitles.natale.sleigh_boost",
+    "sounds": [
+      {
+        "name": "natale:sleigh_boost",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "slurp": {
+    "subtitle": "subtitles.natale.slurp",
+    "sounds": [
+      "natale:slurp"
+    ]
+  },
+  "snow_hit": {
+    "subtitle": "subtitles.natale.snow_hit",
+    "sounds": [
+      "natale:snow_hit1",
+      "natale:snow_hit2"
+    ]
+  },
+  "snow_overheat": {
+    "subtitle": "subtitles.natale.snow_overheat",
+    "sounds": [
+      "natale:snow_overheat"
+    ]
+  },
+  "snow_shot": {
+    "subtitle": "subtitles.natale.snow_shot",
+    "sounds": [
+      "natale:snow_shot1",
+      "natale:snow_shot2",
+      "natale:snow_shot3"
+    ]
+  },
+  "spank": {
+    "subtitle": "subtitles.natale.spank",
+    "sounds": [
+      "natale:spank1",
+      "natale:spank2",
+      "natale:spank3"
+    ]
+  },
+  "star_hit": {
+    "subtitle": "subtitles.natale.star_hit",
+    "sounds": [
+      "natale:star_hit1",
+      "natale:star_hit2"
+    ]
+  },
+  "star_shot": {
+    "subtitle": "subtitles.natale.star_shot",
+    "sounds": [
+      "natale:star_shot1",
+      "natale:star_shot2"
+    ]
+  },
+  "stink": {
+    "subtitle": "subtitles.natale.stink",
+    "sounds": [
+      {
+        "name": "natale:stink",
+        "volume": 0.5
+      }
+    ]
+  },
+  "throw_whoosh": {
+    "subtitle": "subtitles.natale.throw_whoosh",
+    "sounds": [
+      "natale:throw_whoosh1",
+      "natale:throw_whoosh2"
+    ]
+  },
+  "victory": {
+    "subtitle": "subtitles.natale.victory",
+    "sounds": [
+      {
+        "name": "natale:victory",
+        "attenuation_distance": 128
+      }
+    ]
+  }
+}

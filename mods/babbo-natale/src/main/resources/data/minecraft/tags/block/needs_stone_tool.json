@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "natale:candy_ore",
+    "natale:deepslate_candy_ore",
+    "natale:stardust_ore",
+    "natale:deepslate_stardust_ore"
+  ]
+}

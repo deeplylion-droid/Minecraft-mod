@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "W": "minecraft:red_wool",
+    "P": "#minecraft:planks",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "W W",
+    "PPP",
+    "I I"
+  ],
+  "result": {
+    "id": "natale:sleigh"
+  }
+}
