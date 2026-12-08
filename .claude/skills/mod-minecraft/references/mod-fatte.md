@@ -120,7 +120,8 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Alla rinascita Fabric copia gli attachment nel suo listener di `AFTER_RESPAWN`, che può girare dopo il tuo: leggi i dati dal giocatore vecchio (il bastone del cieco non tornava).
   - `getHeight` su un chunk non generato dà il fondo del mondo (y -64): genera il chunk prima.
   - Le prime prove "a occhio" vanno fatte con le misure vere: il buio del cieco a 2 blocchi era tutto nero sullo schermo.
-- **Stato**: provata con server e due client veri (cinque giri); non ancora provata in gioco dall'utente; non verificati l'audio (nel sandbox non si sente) e la voce di Simple Voice Chat con microfoni veri (il plugin si carica su server e client).
+- **Cosa ne ha detto**: l'ha usata per registrare un video con la sfida del drago: "molto bella, bella anche l'HUD, con tutto quanto, la riutilizzerai come anche il mondo, un po' per tutte le sfide che facciamo stile vanilla. Se hai il dubbio chiedi." Da allora la guida e il mondo veloce vanno in ogni sfida stile vanilla (`references/sfide-vanilla.md`).
+- **Stato**: provata con server e due client veri (cinque giri) e usata dall'utente in un video, senza problemi segnalati. Nel sandbox non si potevano verificare l'audio e la voce di Simple Voice Chat con microfoni veri (il plugin si carica su server e client).
 
 ## Babbo Natale (Fabric 26.3)
 

@@ -13,12 +13,14 @@ File di supporto (leggili quando servono, non tutti subito):
 - `references/api-1.21.1-e-forge-1.20.1.md` - le due toolchain più vecchie, per aggiornare quelle mod.
 - `references/test-in-gioco.md` - come provo le mod: server dedicato + due client veri headless, input veri con `xdotool`, mod di test che scatta screenshot. I file pronti sono in `harness/` (Fabric 26.3) e `harness/forge/` (Forge 1.20.1).
 - `references/asset.md` - come genero texture, suoni, icone, modelli e immagini di anteprima. Script di esempio in `scripts/`.
+- `references/sfide-vanilla.md` - la guida a icone e il mondo veloce da rimettere in ogni sfida stile vanilla: quali file copiare e cosa cambiare.
 
 ## L'utente
 
 - Scrive in **italiano**, spesso dal **telefono**: rispondi in italiano, breve, parole semplici, niente gergo. I numeri importanti in una tabellina.
 - Gioca con gli amici (live con circa 8 persone, video YouTube): vuole mod **d'impatto**, che si vedano e si sentano, divertenti o spaventose, che funzionino in **multiplayer**.
 - Misura il lavoro su come la userà. Dopo Babbo Natale (pensata per **un solo video** di 25 minuti) ha scritto: "Forse hai un po strafatto con questa mod...considera che noi la useremo per un solo video". Per una mod da un video solo: poche cose d'impatto fatte bene e consegna veloce; più contenuti e più giri di prova solo per le mod da serie o da tante live.
+- **Sfide stile vanilla** (finire il gioco o battere il drago con qualcosa in più: limiti, ruoli, squadre): metti sempre la **guida a icone** (l'HUD con tappe, bussola e colonne di luce) e il **mondo veloce** di Quattro Limiti. Dopo aver registrato il video ha scritto: "molto bella, bella anche l'HUD, con tutto quanto, la riutilizzerai come anche il mondo, un po' per tutte le sfide che facciamo stile vanilla. Se hai il dubbio chiedi." Se non sei sicuro che una mod sia una sfida così, chiedi con una domanda a opzioni. Come copiarli: `references/sfide-vanilla.md`.
 - Nella richiesta mette spesso un numero preciso ("10 blocchi di diametro", "40 cuori", "one shotta l'Ender Dragon", "filo di 6 blocchi"): sono requisiti, non esempi. Verificali con una prova vera e scrivili nella sezione della mod in `CLAUDE.md`, così chi viene dopo non li rompe.
 - Corregge subito se sbagli strada (es. "Fermo non 1.20, 26.3"): fermati, cambia, non discutere. Il `CLAUDE.md` dice Forge 1.20.1 come default, ma **le ultime tre mod sono tutte Fabric 26.3** e l'utente mi ha corretto quando ho usato 1.20.1: se la versione non è detta, chiedila con una domanda a opzioni (consigliata 26.3). Quando la dice lui, segui quella (la Frusta Imperiale l'ha chiesta per Forge 1.20.1).
 - Gusti: nell'horror vuole cose enigmatiche, alla *The Broken Script*, non bambinesche (un boss rosa con cuore e forbici "faceva schifo"). Per mostri e boss usa la skill `monster` (`.claude/skills/monster`): tre bozze con render, sceglie lui.
@@ -44,7 +46,7 @@ File di supporto (leggili quando servono, non tutti subito):
 
 1. **Capisci la richiesta.** Rileggi i numeri e le parole chiave dell'utente. Chiedi solo quello che cambia il lavoro (versione, una scelta di design vera). Per mostri e boss: skill `monster`.
 2. **Lista dei compiti** (4-6 passi): struttura, logica del server, grafica del client, asset, prove, documentazione e consegna.
-3. **Struttura**: copia la mod più recente della **stessa toolchain** (per 26.3: `mods/chiappe-colossali/`, la più piccola) con `settings.gradle`, `build.gradle`, `gradle.properties`, e per 26.3 anche `gradlew`, `gradlew.bat` e `gradle/wrapper/`. Cambia `mod_id`, `mod_name`, `maven_group`, `mod_version=1.0.0`, `fabric.mod.json`, il pacchetto Java (`com.<modid>`).
+3. **Struttura**: copia la mod più recente della **stessa toolchain** (per 26.3: `mods/chiappe-colossali/`, la più piccola) con `settings.gradle`, `build.gradle`, `gradle.properties`, e per 26.3 anche `gradlew`, `gradlew.bat` e `gradle/wrapper/`. Cambia `mod_id`, `mod_name`, `maven_group`, `mod_version=1.0.0`, `fabric.mod.json`, il pacchetto Java (`com.<modid>`). Se è una sfida stile vanilla, copia subito anche la guida e il mondo veloce (`references/sfide-vanilla.md`).
 4. **Codice**, nell'ordine in cui conviene:
    - la matematica pura in classi senza Minecraft (dimensioni, danni, traiettorie, tempi): si prova da sola e si cambia in un punto (es. `Butt`, `YoyoMotion`, `ScareTimeline`);
    - il server decide tutto (danni, stato, sincronizzazione con attachment e pacchetti); il client disegna e anima;
