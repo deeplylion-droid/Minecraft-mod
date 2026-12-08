@@ -683,9 +683,9 @@ Regole (`/gamerule ...`): `naufraghi:sharks false` (niente squali), `naufraghi:t
 
 ![La scelta del limite, i quattro limiti visti da fuori, il buio del cieco con l'eco, i gesti e la guida a icone verso il drago](docs/quattro-limiti-preview.png)
 
-Per **Fabric 26.3** (l'ultima versione di Minecraft): serve **Fabric API 0.163.0+26.3** e **Java 25**. Jar: `limiti-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server **e da tutti i giocatori**: chi entra senza la mod viene rimandato indietro con un messaggio. Va d'accordo con **Simple Voice Chat** (non è obbligatoria): se c'è, il muto non può parlare e il sordo non sente nessuno.
+Per **Fabric 26.3** (l'ultima versione di Minecraft): serve **Fabric API 0.163.0+26.3** e **Java 25**. Jar: `limiti-1.1.0.jar` nelle [Releases](../../releases). Va installata sul server **e da tutti i giocatori**: chi entra senza la mod viene rimandato indietro con un messaggio. Va d'accordo con **Simple Voice Chat** (non è obbligatoria): se c'è, il muto non può parlare e il sordo non sente nessuno.
 
-**Lo scopo**: ognuno ha un limite, e insieme dovete **finire il gioco** (battere l'Enderdrago). A guidarvi c'è una **guida a icone**, senza scritte.
+**Lo scopo**: ognuno ha un limite, e insieme dovete **finire il gioco** (battere l'Enderdrago) oppure, nel mondo **Fino al Warden**, **sconfiggere il Warden** nella città antica. A guidarvi c'è una **guida a icone**, senza scritte.
 
 - **Alla prima entrata si sceglie il limite** da una schermata che non si chiude: clic su una carta (o tasti **1-4**), poi *Conferma*; *Casuale* sceglie per te. Passando sopra una carta leggi cosa cambia. Finché ci sono limiti liberi, due giocatori non possono avere lo stesso (con più di 4 giocatori si ripetono). Mentre scegli non puoi essere ferito.
 - In chat compare per tutti "*Mario ha scelto: Muto*". L'icona del limite sta dopo il nome di ognuno (sopra la testa e nella lista Tab); la tua anche accanto alla barra degli oggetti.
@@ -708,6 +708,16 @@ Per **Fabric 26.3** (l'ultima versione di Minecraft): serve **Fabric API 0.163.0
 - La **roccaforte** è a circa 200 blocchi dal villaggio (gli occhi di ender volano lì) e il portale dell'End ha già **6 occhi su 12**: ne servono solo 6.
 - Nei mondi normali la mod funziona lo stesso (servono 12 occhi e la guida cerca da sola fortezza e roccaforte).
 
+![Il mondo Fino al Warden: il villaggio, l'ingresso della discesa, la scala nel tunnel, il campo con i letti, la città antica e la vittoria](docs/quattro-limiti-warden.png)
+
+**Il mondo "Fino al Warden"** (dalla 1.1.0): la stessa sfida, ma il nemico finale è il **Warden vero** di Minecraft, in un percorso pensato per una partita di circa 20 minuti. Crealo con **Altre opzioni del mondo → Tipo di mondo → Fino al Warden** (su un server: `level-type=limiti\:fino_al_warden` nel `server.properties`, prima di creare il mondo). Al primo avvio il server prepara il percorso in qualche secondo: entrate quando è pronto. Il mondo del drago resta com'era.
+
+- Si nasce **in un villaggio**, girati verso l'**ingresso della discesa** (a 40-90 blocchi): una piazzola di pietra con due lanterne e un baule con torce, bistecche e pane.
+- Da lì una **scala larga 3** scende fino in fondo al mondo (y -48): prima in una trincea con le staccionate, poi in un tunnel chiuso e illuminato, con un pianerottolo ogni 24 gradini. Nel muro del pianerottolo di mezzo c'è l'**armeria**: archi Potenza III, frecce, una spada di diamante Affilatezza II, scudi.
+- In fondo c'è il **campo**: 4 **letti** (cliccatene uno per rinascere lì), due bauli con **16 TNT**, acciarini, **6 mele d'oro**, frecce, un arco e da mangiare, un banco da lavoro, lanterne e **tappeti dappertutto** (sulla lana i passi non fanno vibrazioni: il Warden non vi sente).
+- Dal campo una **breccia** porta dentro la **città antica**. Intorno a scala e campo non ci sono sensori né urlatori, e lì sotto non nascono mostri; nella città invece sì: fate piano. Ogni urlatore che fate strillare alza il livello di avvertimento: al quarto **arriva il Warden** (500 di vita).
+- **La guida** in questo mondo ha 9 icone: legno, piccone di pietra, ferro, **discesa** (la barra dice quanto siete scesi), **campo** (tutti con il punto di rinascita nel campo), **TNT** (12), **città antica**, **urlatore** (la barra è il livello di avvertimento) e **Warden** (la barra è il danno che gli avete fatto). Colonne di luce su ingresso, campo, baule della TNT, città e Warden.
+
 | Numeri | |
 |---|---|
 | Vista del cieco | 4,5 blocchi; col bastone fino a 28 per circa 2 secondi, poi si richiude (si può ribattere dopo 2,5 secondi) |
@@ -715,9 +725,10 @@ Per **Fabric 26.3** (l'ultima versione di Minecraft): serve **Fabric API 0.163.0
 | Calcio | 2 di danno (1 cuore) a colpo pieno, con spinta |
 | Gesti | visti entro 48 blocchi; *Guarda là* indica fino a 160 blocchi, la colonna di luce si vede entro 192 e dura 6 secondi |
 | Occhi di ender da portare | 6 nel mondo Fino al Drago, 12 negli altri |
+| Fino al Warden | una scala di più di cento gradini fino a y -48; 12 TNT per la tappa; il Warden arriva al 4° avvertimento e ha 500 di vita |
 
 - **Oggetti**: **Bastone bianco** (`bastone` + `bastone` + `colorante bianco`): la mod lo dà al cieco quando sceglie e ogni volta che rinasce.
-- **Comando** `/limiti`: per tutti `/limiti` (chi ha cosa); da operatore `dai <giocatori> <cieco|sordo|muto|legato|nessuno>`, `scegli [giocatori]` (fa riscegliere), `tappa [numero|avanti|indietro]` (sposta la guida), `mondo` (dove stanno villaggio, portale, fortezza e roccaforte), `vai <villaggio|portale|fortezza|roccaforte|end>` (per le riprese).
+- **Comando** `/limiti`: per tutti `/limiti` (chi ha cosa); da operatore `dai <giocatori> <cieco|sordo|muto|legato|nessuno>`, `scegli [giocatori]` (fa riscegliere), `tappa [numero|avanti|indietro]` (sposta la guida), `mondo` (dove stanno villaggio, portale, fortezza e roccaforte; nel mondo del Warden villaggio, discesa, campo, breccia e città), `vai <villaggio|portale|fortezza|roccaforte|end>` o, nel mondo del Warden, `vai <villaggio|discesa|campo|breccia|citta>` (per le riprese).
 - **Gamerule**: `/gamerule limiti:unique false` (limiti ripetibili anche con meno di 4 giocatori), `/gamerule limiti:guide false` (spegne la guida).
 - In live: la mod non può spegnere il microfono su Discord, quindi chi è muto o sordo deve stare al gioco (con Simple Voice Chat invece ci pensa la mod).
 

@@ -15,7 +15,7 @@ In ordine di tempo. Per ognuna: cosa ha chiesto l'utente, cosa c'è, cosa è eme
 | Infezione Zombie | `mods/infezione-zombie/` | `infezione` | Forge 1.20.1 | 1.0.1 |
 | Punizioni Medievali | `mods/punizioni-medievali/` | `punizioni` | Fabric 26.3 | 1.5.0 |
 | Naufraghi | `mods/naufraghi/` | `naufraghi` | Fabric 26.3 | 1.3.1 |
-| Quattro Limiti | `mods/quattro-limiti/` | `limiti` | Fabric 26.3 | 1.0.0 |
+| Quattro Limiti | `mods/quattro-limiti/` | `limiti` | Fabric 26.3 | 1.1.0 |
 | Babbo Natale | `mods/babbo-natale/` | `natale` | Fabric 26.3 | 1.0.0 |
 
 C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: modelli horror low-poly in Blockbench con tre bozze, texture, glow, animazioni e anteprime.
@@ -122,6 +122,7 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Le prime prove "a occhio" vanno fatte con le misure vere: il buio del cieco a 2 blocchi era tutto nero sullo schermo.
 - **Cosa ne ha detto**: l'ha usata per registrare un video con la sfida del drago: "molto bella, bella anche l'HUD, con tutto quanto, la riutilizzerai come anche il mondo, un po' per tutte le sfide che facciamo stile vanilla. Se hai il dubbio chiedi." Da allora la guida e il mondo veloce vanno in ogni sfida stile vanilla (`references/sfide-vanilla.md`).
 - **Stato**: provata con server e due client veri (cinque giri) e usata dall'utente in un video, senza problemi segnalati. Nel sandbox non si potevano verificare l'audio e la voce di Simple Voice Chat con microfoni veri (il plugin si carica su server e client).
+- **1.1.0, "Fino al Warden"**: "Me la puoi improntare a sconfiggere il warden? Nuovo mondo che si genera con percorso apposta, sempre da 20 minuti circa". Scelte a opzioni: un tipo di mondo in più dentro Quattro Limiti (stessi limiti, stessa guida; il mondo del drago resta uguale), il Warden vero con aiuti (bauli con TNT, mele d'oro e armi, letti vicino alla città), niente per la voce. È venuto fuori: un percorso costruito da codice (villaggio → scala larga 3 di più di cento gradini → campo con letti, bauli e tappeti → breccia nella città antica), una guida a 9 tappe (`guide/Route.WARDEN`). Cosa ho imparato: le strutture si possono "provare" senza piazzarle (`Structure.generate` restituisce i pezzi) per scegliere il chunk giusto prima di forzarle; in pacifico gli urlatori non chiamano il Warden e `/summon` di un mostro fallisce; nelle prove due giocatori teletrasportati nello stesso punto si rubano i clic. Provata con server e due client (tre giri); non ancora giocata dall'utente.
 
 ## Babbo Natale (Fabric 26.3)
 

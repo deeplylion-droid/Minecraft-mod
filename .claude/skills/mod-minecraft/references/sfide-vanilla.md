@@ -70,6 +70,8 @@ In `GuideClient.shown()` e `celebration` togli i controlli di Quattro Limiti (`M
 
 Se la sfida finisce con un altro boss, cambia la tappa `DRAGON`: icona, `reached` e la colonna sopra il boss. Un drago rivestito, come la Renna Gigante di Babbo Natale, resta il drago vanilla, e la tappa va bene così.
 
+**Un percorso diverso** (dalla 1.1.0 di Quattro Limiti): la guida conosce più percorsi (`guide/Route`: `DRAGON` con le 11 tappe, `WARDEN` con 9). `Guide.route(server)` sceglie il percorso dal tipo di mondo; `Journey` tiene un bit per posizione nel percorso; `GuideState` e `Celebrate` portano il numero del percorso e il client disegna le sue icone (`GuideClient.route()`). Per una sfida con un altro finale (il Warden, il Wither, un raid...) aggiungi le tappe in `Step` (icona, colore, `max`, `progress`, `reached`), un `Route` con il loro ordine e le colonne in `targets`; per il mondo, `world/WardenWorld` mostra come costruire un percorso da codice (scala, campo, breccia) e come scegliere e forzare una struttura vicina.
+
 ## Attenzione
 
 - Ogni mod ha il **suo** tipo di mondo, con noise settings che hanno il suo `mod_id`. Il mondo si riconosce dall'id delle noise settings (`isFastGenerator`), così due mod con il mondo veloce nella stessa istanza non si pestano i piedi.

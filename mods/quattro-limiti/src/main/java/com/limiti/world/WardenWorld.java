@@ -295,20 +295,23 @@ public final class WardenWorld {
         Holder<Structure> city = structures.getOrThrow(BuiltinStructures.ANCIENT_CITY);
         ChunkPos spawnChunk = ChunkPos.containing(spawn);
         List<Choice> choices = new ArrayList<>();
-        for (int axis : axes(center, spawn, over.getSeed())) {
-            int sites = 0;
-            for (int r : RADII) {
-                Descent d = site(over, generator, randomState, center, axis, r, village);
-                if (d == null) {
-                    continue;
+        // first only entrances you can walk to from the village without swimming, then any
+        for (int pass = 0; pass < 2 && choices.isEmpty(); pass++) {
+            for (int axis : axes(center, spawn, over.getSeed())) {
+                int sites = 0;
+                for (int r : RADII) {
+                    Descent d = site(over, generator, randomState, center, axis, r, village, pass == 0);
+                    if (d == null) {
+                        continue;
+                    }
+                    choices.addAll(cities(over, generator, randomState, city, d, spawnChunk));
+                    if (!choices.isEmpty() || ++sites >= 2) {
+                        break;
+                    }
                 }
-                choices.addAll(cities(over, generator, randomState, city, d, spawnChunk));
-                if (!choices.isEmpty() || ++sites >= 2) {
+                if (!choices.isEmpty()) {
                     break;
                 }
-            }
-            if (!choices.isEmpty()) {
-                break;
             }
         }
         choices.sort(Comparator.comparingInt(Choice::score));
@@ -404,9 +407,12 @@ public final class WardenWorld {
                 generator.getBaseHeight(pos.getX(), pos.getZ(), Heightmap.Types.OCEAN_FLOOR_WG, over, randomState)};
     }
 
-    /** An entrance {@code r} blocks from the village along {@code axis}, on dry and flat enough land, or null. */
+    /**
+     * An entrance {@code r} blocks from the village along {@code axis}, on dry and flat enough land, or null.
+     * With {@code dryWay} the way from the village to it must be dry too (no sea, river or lake to swim).
+     */
     private static Descent site(ServerLevel over, ChunkGenerator generator, RandomState randomState, BlockPos village, int axis, int r,
-            List<BoundingBox> houses) {
+            List<BoundingBox> houses, boolean dryWay) {
         Direction dir = Descent.direction(axis);
         int x = village.getX() + dir.getStepX() * r;
         int z = village.getZ() + dir.getStepZ() * r;
@@ -435,6 +441,17 @@ public final class WardenWorld {
             for (int l = -2; l <= 2; l += 2) {
                 h = heights(generator, over, randomState, d.at(s, l, 0));
                 if (h[0] != h[1] || h[1] - 1 < d.floor(s)) {
+                    return null;
+                }
+            }
+        }
+        if (dryWay) {
+            int steps = Math.max(1, r / 4);
+            for (int i = 2; i < steps; i++) {
+                int px = village.getX() + (x - village.getX()) * i / steps;
+                int pz = village.getZ() + (z - village.getZ()) * i / steps;
+                h = heights(generator, over, randomState, new BlockPos(px, 0, pz));
+                if (h[0] != h[1]) {
                     return null;
                 }
             }
