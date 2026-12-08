@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "limiti:fino_al_drago"
+    "limiti:fino_al_drago",
+    "limiti:fino_al_warden"
   ]
 }

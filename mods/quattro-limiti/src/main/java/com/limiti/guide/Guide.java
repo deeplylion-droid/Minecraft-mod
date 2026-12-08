@@ -5,11 +5,14 @@ import com.limiti.mixin.ServerPlayerAccessor;
 import com.limiti.net.Net;
 import com.limiti.server.ModRules;
 import com.limiti.world.Challenge;
+import com.limiti.world.Descent;
 import com.limiti.world.Plan;
+import com.limiti.world.WardenWorld;
 import com.mojang.datafixers.util.Pair;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -24,6 +27,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -32,6 +37,7 @@ import net.minecraft.world.level.dimension.end.EnderDragonFight;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -40,10 +46,11 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * The visual guide to the dragon, shared by the whole team: every second it looks at what the
- * players carry and where they are, ticks off the steps (a step stays done, and doing a later one
- * also ticks off the earlier ones), and tells every client the step to do, how much is missing and
- * where to go (a beam in the world and a compass at the top of the screen).
+ * The visual guide, shared by the whole team: every second it looks at what the players carry and
+ * where they are, ticks off the steps of the world's {@link Route} (to the dragon, or to the Warden in
+ * the "Fino al Warden" world; a step stays done, and doing a later one also ticks off the earlier
+ * ones), and tells every client the step to do, how much is missing and where to go (a beam in the
+ * world and a compass at the top of the screen).
  */
 public final class Guide {
     private Guide() {
@@ -63,6 +70,15 @@ public final class Guide {
             }
         });
         ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register(Guide::changedLevel);
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+            if (entity instanceof Warden && entity.level() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD) {
+                MinecraftServer server = level.getServer();
+                if (WardenWorld.isWarden(server)) {
+                    save(server, journey(server).withWardenDown(true));
+                    update(server, true);
+                }
+            }
+        });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             last = null;
             searchedFortress = -100000;
@@ -104,12 +120,18 @@ public final class Guide {
         update(server, true);
     }
 
+    /** The steps of this world: to the Warden in the "Fino al Warden" world, to the dragon everywhere else. */
+    public static Route route(MinecraftServer server) {
+        return WardenWorld.isWarden(server) ? Route.WARDEN : Route.DRAGON;
+    }
+
     /** How many eyes of ender the team has to bring (the special world's portal already has half). */
     public static int eyesNeeded(MinecraftServer server) {
         return Challenge.isChallenge(server) ? 6 : 12;
     }
 
     public static void update(MinecraftServer server, boolean force) {
+        Route route = route(server);
         Journey journey = journey(server);
         List<ServerPlayer> players = new ArrayList<>();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
@@ -121,9 +143,9 @@ public final class Guide {
         int eyes = eyesNeeded(server);
         int old = journey.done();
         int done = old;
-        for (Step step : Step.ALL) {
-            if ((done & bit(step)) == 0 && reached(step, server, players, count, eyes)) {
-                done |= bit(step);
+        for (int i = 0; i < route.size(); i++) {
+            if ((done & (1 << i)) == 0 && reached(route.step(i), server, journey, players, count, eyes)) {
+                done |= 1 << i;
             }
         }
         if (done != 0) {
@@ -137,19 +159,19 @@ public final class Guide {
             int fresh = done & ~old;
             int step = 31 - Integer.numberOfLeadingZeros(fresh);
             if (on) {
-                celebrate(server, step == Step.DRAGON.ordinal() ? Step.VICTORY : step);
+                celebrate(server, route, step >= route.size() - 1 ? route.victory() : step);
             }
         }
-        journey = locate(server, journey, players);
-        int current = journey.current();
+        journey = locate(server, journey, players, route);
+        int current = journey.current(route);
         int progress = 0;
         int max = 1;
-        Step step = Step.byOrdinal(current);
+        Step step = route.step(current);
         if (step != null) {
-            max = max(step, server, eyes);
-            progress = Math.min(max, progress(step, count, eyes));
+            max = max(step, server, players, eyes);
+            progress = Math.max(0, Math.min(max, progress(step, server, players, count, eyes)));
         }
-        Net.GuideState state = new Net.GuideState(done, current, progress, max, targets(server, journey, current), on);
+        Net.GuideState state = new Net.GuideState(route.ordinal(), done, current, progress, max, targets(server, journey, route, current, players), on);
         if (force || !state.equals(last)) {
             last = state;
             for (ServerPlayer p : server.getPlayerList().getPlayers()) {
@@ -162,17 +184,15 @@ public final class Guide {
 
     /** Sets the step to do by hand (command): everything before it is done, the rest not. */
     public static void setCurrent(MinecraftServer server, int current) {
-        int c = Math.max(0, Math.min(Step.VICTORY, current));
-        save(server, journey(server).withDone((1 << c) - 1));
+        Route route = route(server);
+        int c = Math.max(0, Math.min(route.victory(), current));
+        Journey journey = journey(server);
+        save(server, journey.withDone((1 << c) - 1).withWardenDown(c >= route.victory() && journey.wardenDown()));
         update(server, true);
     }
 
-    private static int bit(Step step) {
-        return 1 << step.ordinal();
-    }
-
-    private static void celebrate(MinecraftServer server, int step) {
-        Net.Celebrate packet = new Net.Celebrate(step);
+    private static void celebrate(MinecraftServer server, Route route, int step) {
+        Net.Celebrate packet = new Net.Celebrate(route.ordinal(), step);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (ServerPlayNetworking.canSend(p, Net.Celebrate.TYPE)) {
                 ServerPlayNetworking.send(p, packet);
@@ -180,14 +200,59 @@ public final class Guide {
         }
     }
 
-    private static int max(Step step, MinecraftServer server, int eyes) {
+    private static int max(Step step, MinecraftServer server, List<ServerPlayer> players, int eyes) {
         return switch (step) {
             case WOOD -> 8;
             case STONE -> 4;
             case IRON -> 3;
             case NETHER -> Challenge.isChallenge(server) ? 1 : 10;
             case BLAZE, PEARLS, EYES -> eyes;
+            case DESCENT -> 10;
+            case CAMP -> Math.max(1, players.size());
+            case TNT -> TNT_NEEDED;
+            case SHRIEK -> 4;
+            case WARDEN -> WARDEN_HEALTH;
             default -> 1;
+        };
+    }
+
+    /** TNT the team should carry from the camp (the chest has 16). */
+    private static final int TNT_NEEDED = 12;
+    private static final int WARDEN_HEALTH = 500;
+    /** A Warden counts for the guide if it is this close to the middle of the city. */
+    private static final double WARDEN_RANGE = 160.0;
+
+    private static int progress(Step step, MinecraftServer server, List<ServerPlayer> players, Count c, int eyes) {
+        return switch (step) {
+            case DESCENT -> {
+                Descent d = WardenWorld.descent(server);
+                double deepest = 0.0;
+                if (d != null) {
+                    for (ServerPlayer p : players) {
+                        if (p.level().dimension() == Level.OVERWORLD) {
+                            deepest = Math.max(deepest, d.depth(p.blockPosition()));
+                        }
+                    }
+                }
+                yield (int) Math.floor(deepest * 10.0);
+            }
+            case CAMP -> campers(server, players);
+            case TNT -> c.of(Items.TNT);
+            case SHRIEK -> {
+                int warning = 0;
+                for (ServerPlayer p : players) {
+                    warning = Math.max(warning, p.getWardenSpawnTracker().getWarningLevel());
+                }
+                yield warning;
+            }
+            case WARDEN -> {
+                float lowest = WARDEN_HEALTH;
+                for (Warden w : wardens(server)) {
+                    lowest = Math.min(lowest, w.getHealth());
+                }
+                yield (int) Math.floor(WARDEN_HEALTH - lowest);
+            }
+            default -> progress(step, c, eyes);
         };
     }
 
@@ -204,7 +269,7 @@ public final class Guide {
         };
     }
 
-    private static boolean reached(Step step, MinecraftServer server, List<ServerPlayer> players, Count c, int eyes) {
+    private static boolean reached(Step step, MinecraftServer server, Journey journey, List<ServerPlayer> players, Count c, int eyes) {
         return switch (step) {
             case WOOD -> wood(c) >= 8;
             case STONE -> stonePick(c);
@@ -219,7 +284,52 @@ public final class Guide {
                 EnderDragonFight fight = end == null ? null : end.getDragonFight();
                 yield fight != null && fight.hasPreviouslyKilledDragon();
             }
+            case DESCENT -> {
+                Descent d = WardenWorld.descent(server);
+                yield d != null && players.stream().anyMatch(p -> p.level().dimension() == Level.OVERWORLD && d.atBottom(p.blockPosition()));
+            }
+            case CAMP -> !players.isEmpty() && campers(server, players) >= players.size();
+            case TNT -> c.of(Items.TNT) >= TNT_NEEDED;
+            case CITY -> players.stream().anyMatch(p -> inside(p, Level.OVERWORLD, BuiltinStructures.ANCIENT_CITY));
+            case SHRIEK -> journey.wardenDown() || !wardens(server).isEmpty();
+            case WARDEN -> journey.wardenDown();
         };
+    }
+
+    /** How many players have their bed in the camp. */
+    private static int campers(MinecraftServer server, List<ServerPlayer> players) {
+        Descent d = WardenWorld.descent(server);
+        if (d == null) {
+            return 0;
+        }
+        int n = 0;
+        for (ServerPlayer p : players) {
+            ServerPlayer.RespawnConfig respawn = p.getRespawnConfig();
+            if (respawn != null && respawn.respawnData().dimension() == Level.OVERWORLD && d.inCamp(respawn.respawnData().pos())) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /** The live Wardens near the city (or near the players, if there is no planned city). */
+    private static List<Warden> wardens(MinecraftServer server) {
+        ServerLevel over = server.overworld();
+        BlockPos city = WardenWorld.city(server);
+        List<Warden> list = new ArrayList<>();
+        if (city != null) {
+            list.addAll(over.getEntities(EntityTypes.WARDEN, AABB.ofSize(Vec3.atCenterOf(city), WARDEN_RANGE * 2, 256.0, WARDEN_RANGE * 2),
+                    Warden::isAlive));
+        } else {
+            for (ServerPlayer p : over.players()) {
+                for (Warden w : over.getEntities(EntityTypes.WARDEN, p.getBoundingBox().inflate(64.0), Warden::isAlive)) {
+                    if (!list.contains(w)) {
+                        list.add(w);
+                    }
+                }
+            }
+        }
+        return list;
     }
 
     private static int wood(Count c) {
@@ -250,11 +360,11 @@ public final class Guide {
     }
 
     /** In a normal world, finds the fortress and the stronghold when the team needs them. */
-    private static Journey locate(MinecraftServer server, Journey journey, List<ServerPlayer> players) {
-        if (Challenge.isChallenge(server)) {
+    private static Journey locate(MinecraftServer server, Journey journey, List<ServerPlayer> players, Route route) {
+        if (route != Route.DRAGON || Challenge.isChallenge(server)) {
             return journey;
         }
-        int current = journey.current();
+        int current = journey.current(route);
         long now = server.overworld().getGameTime();
         if ((current == Step.FORTRESS.ordinal() || current == Step.BLAZE.ordinal()) && journey.fortress() == Journey.NONE
                 && now - searchedFortress > 1200) {
@@ -292,10 +402,14 @@ public final class Guide {
         return journey;
     }
 
-    private static List<Net.Target> targets(MinecraftServer server, Journey journey, int current) {
+    private static List<Net.Target> targets(MinecraftServer server, Journey journey, Route route, int current, List<ServerPlayer> players) {
         List<Net.Target> list = new ArrayList<>();
-        Step step = Step.byOrdinal(current);
+        Step step = route.step(current);
         if (step == null) {
+            return list;
+        }
+        if (route == Route.WARDEN) {
+            wardenTargets(server, step, players, list);
             return list;
         }
         Plan plan = Challenge.plan(server);
@@ -322,6 +436,51 @@ public final class Guide {
             }
         }
         return list;
+    }
+
+    /** Where to go on the way to the Warden. */
+    private static void wardenTargets(MinecraftServer server, Step step, List<ServerPlayer> players, List<Net.Target> list) {
+        Descent d = WardenWorld.descent(server);
+        BlockPos city = WardenWorld.city(server);
+        switch (step) {
+            case DESCENT -> {
+                if (d != null) {
+                    boolean inside = players.stream().anyMatch(p -> p.level().dimension() == Level.OVERWORLD && d.inTunnel(p.blockPosition()));
+                    add(list, 0, (inside ? d.campCenter() : d.entrance()).asLong());
+                }
+            }
+            case CAMP -> {
+                if (d != null) {
+                    add(list, 0, d.campCenter().asLong());
+                }
+            }
+            case TNT -> {
+                if (d != null) {
+                    add(list, 0, d.campChest().asLong());
+                }
+            }
+            case CITY, SHRIEK -> {
+                if (city != null) {
+                    add(list, 0, city.asLong());
+                }
+            }
+            case WARDEN -> {
+                List<Warden> wardens = wardens(server);
+                if (!wardens.isEmpty()) {
+                    Warden w = wardens.get(0);
+                    for (Warden other : wardens) {
+                        if (other.getHealth() < w.getHealth()) {
+                            w = other;
+                        }
+                    }
+                    add(list, 0, w.blockPosition().asLong());
+                } else if (city != null) {
+                    add(list, 0, city.asLong());
+                }
+            }
+            default -> {
+            }
+        }
     }
 
     private static void add(List<Net.Target> list, int dim, long packed) {

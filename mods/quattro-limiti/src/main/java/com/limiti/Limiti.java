@@ -12,6 +12,7 @@ import com.limiti.server.ModRules;
 import com.limiti.server.Speech;
 import com.limiti.sound.ModSounds;
 import com.limiti.world.Challenge;
+import com.limiti.world.WardenWorld;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -43,6 +44,7 @@ public class Limiti implements ModInitializer {
         Gestures.init();
         Guide.init();
         Challenge.init();
+        WardenWorld.init();
         LimitiCommand.init();
     }
 }

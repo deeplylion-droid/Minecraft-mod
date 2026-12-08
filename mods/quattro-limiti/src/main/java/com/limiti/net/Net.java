@@ -103,14 +103,16 @@ public final class Net {
     }
 
     /**
-     * Server to clients: the state of the guide. {@code done} has a bit per finished step,
-     * {@code current} is the step to do (or the number of steps when all are done), {@code progress}
-     * out of {@code max} for the steps that count things.
+     * Server to clients: the state of the guide. {@code route} is the {@link com.limiti.guide.Route} of
+     * this world (dragon or Warden), {@code done} has a bit per finished step (bit = position in the
+     * route), {@code current} is the position of the step to do (or the number of steps when all are
+     * done), {@code progress} out of {@code max} for the steps that count things.
      */
-    public record GuideState(int done, int current, int progress, int max, List<Target> targets, boolean on)
+    public record GuideState(int route, int done, int current, int progress, int max, List<Target> targets, boolean on)
             implements CustomPacketPayload {
         public static final Type<GuideState> TYPE = new Type<>(Limiti.id("guide"));
         public static final StreamCodec<ByteBuf, GuideState> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, GuideState::route,
                 ByteBufCodecs.VAR_INT, GuideState::done,
                 ByteBufCodecs.VAR_INT, GuideState::current,
                 ByteBufCodecs.VAR_INT, GuideState::progress,
@@ -125,10 +127,16 @@ public final class Net {
         }
     }
 
-    /** Server to clients: a step was just finished (or, with the number of steps, the dragon is dead). */
-    public record Celebrate(int step) implements CustomPacketPayload {
+    /**
+     * Server to clients: the step at position {@code step} of the route was just finished (or, with the
+     * number of steps of the route, the last enemy is dead).
+     */
+    public record Celebrate(int route, int step) implements CustomPacketPayload {
         public static final Type<Celebrate> TYPE = new Type<>(Limiti.id("celebrate"));
-        public static final StreamCodec<ByteBuf, Celebrate> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Celebrate::step, Celebrate::new);
+        public static final StreamCodec<ByteBuf, Celebrate> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Celebrate::route,
+                ByteBufCodecs.VAR_INT, Celebrate::step,
+                Celebrate::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {

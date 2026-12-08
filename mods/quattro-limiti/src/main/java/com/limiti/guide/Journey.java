@@ -4,53 +4,60 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 /**
- * The team's progress, saved on the overworld. {@code done} has a bit per finished step; the
- * positions are packed block positions ({@link #NONE} = unknown): portals the team used and the
- * structures found for a normal world (the special world has its own plan).
+ * The team's progress, saved on the overworld. {@code done} has a bit per finished step (the bit is
+ * the step's position in the world's {@link Route}); the positions are packed block positions
+ * ({@link #NONE} = unknown): portals the team used and the structures found for a normal world (the
+ * special worlds have their own plan). {@code wardenDown} is set when a Warden dies in the
+ * "Fino al Warden" world.
  */
-public record Journey(int done, long overPortal, long netherPortal, long fortress, long stronghold) {
+public record Journey(int done, long overPortal, long netherPortal, long fortress, long stronghold, boolean wardenDown) {
     public static final long NONE = Long.MIN_VALUE;
-    public static final Journey EMPTY = new Journey(0, NONE, NONE, NONE, NONE);
+    public static final Journey EMPTY = new Journey(0, NONE, NONE, NONE, NONE, false);
 
     public static final Codec<Journey> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.INT.optionalFieldOf("done", 0).forGetter(Journey::done),
             Codec.LONG.optionalFieldOf("over_portal", NONE).forGetter(Journey::overPortal),
             Codec.LONG.optionalFieldOf("nether_portal", NONE).forGetter(Journey::netherPortal),
             Codec.LONG.optionalFieldOf("fortress", NONE).forGetter(Journey::fortress),
-            Codec.LONG.optionalFieldOf("stronghold", NONE).forGetter(Journey::stronghold)
+            Codec.LONG.optionalFieldOf("stronghold", NONE).forGetter(Journey::stronghold),
+            Codec.BOOL.optionalFieldOf("warden_down", false).forGetter(Journey::wardenDown)
     ).apply(i, Journey::new));
 
-    public boolean isDone(Step step) {
-        return (this.done & (1 << step.ordinal())) != 0;
+    public boolean isDone(int position) {
+        return (this.done & (1 << position)) != 0;
     }
 
-    /** The first step not done yet ({@link Step#VICTORY} when they are all done). */
-    public int current() {
-        for (Step step : Step.ALL) {
-            if (!isDone(step)) {
-                return step.ordinal();
+    /** The first step of the route not done yet ({@link Route#victory()} when they are all done). */
+    public int current(Route route) {
+        for (int i = 0; i < route.size(); i++) {
+            if (!isDone(i)) {
+                return i;
             }
         }
-        return Step.VICTORY;
+        return route.victory();
     }
 
     public Journey withDone(int done) {
-        return new Journey(done, this.overPortal, this.netherPortal, this.fortress, this.stronghold);
+        return new Journey(done, this.overPortal, this.netherPortal, this.fortress, this.stronghold, this.wardenDown);
     }
 
     public Journey withOverPortal(long pos) {
-        return new Journey(this.done, pos, this.netherPortal, this.fortress, this.stronghold);
+        return new Journey(this.done, pos, this.netherPortal, this.fortress, this.stronghold, this.wardenDown);
     }
 
     public Journey withNetherPortal(long pos) {
-        return new Journey(this.done, this.overPortal, pos, this.fortress, this.stronghold);
+        return new Journey(this.done, this.overPortal, pos, this.fortress, this.stronghold, this.wardenDown);
     }
 
     public Journey withFortress(long pos) {
-        return new Journey(this.done, this.overPortal, this.netherPortal, pos, this.stronghold);
+        return new Journey(this.done, this.overPortal, this.netherPortal, pos, this.stronghold, this.wardenDown);
     }
 
     public Journey withStronghold(long pos) {
-        return new Journey(this.done, this.overPortal, this.netherPortal, this.fortress, pos);
+        return new Journey(this.done, this.overPortal, this.netherPortal, this.fortress, pos, this.wardenDown);
+    }
+
+    public Journey withWardenDown(boolean down) {
+        return new Journey(this.done, this.overPortal, this.netherPortal, this.fortress, this.stronghold, down);
     }
 }

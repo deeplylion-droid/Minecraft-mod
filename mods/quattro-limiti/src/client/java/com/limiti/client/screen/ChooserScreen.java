@@ -2,6 +2,8 @@ package com.limiti.client.screen;
 
 import com.limiti.Limiti;
 import com.limiti.client.Me;
+import com.limiti.client.guide.GuideClient;
+import com.limiti.guide.Route;
 import com.limiti.limit.Limit;
 import com.limiti.net.Net;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -183,7 +185,8 @@ public class ChooserScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
         g.centeredText(this.font, this.title, this.width / 2, 8, 0xFFFFFFFF);
-        g.centeredText(this.font, Component.translatable("limiti.chooser.subtitle"), this.width / 2, 20, 0xFFB0B0B0);
+        g.centeredText(this.font, Component.translatable(GuideClient.route() == Route.WARDEN ? "limiti.chooser.subtitle.warden" : "limiti.chooser.subtitle"),
+                this.width / 2, 20, 0xFFB0B0B0);
         Limit hovered = this.cardAt(mouseX, mouseY);
         for (Limit l : Limit.values()) {
             int x = this.gridX + l.ordinal() * this.cardW;

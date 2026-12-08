@@ -68,7 +68,7 @@ public class LimitiClient implements ClientModInitializer {
         });
         ClientPlayNetworking.registerGlobalReceiver(Net.Ping.TYPE, (payload, context) -> Pings.receive(payload));
         ClientPlayNetworking.registerGlobalReceiver(Net.GuideState.TYPE, (payload, context) -> GuideClient.receive(payload));
-        ClientPlayNetworking.registerGlobalReceiver(Net.Celebrate.TYPE, (payload, context) -> GuideClient.celebrate(payload.step()));
+        ClientPlayNetworking.registerGlobalReceiver(Net.Celebrate.TYPE, (payload, context) -> GuideClient.celebrate(payload.route(), payload.step()));
         ClientPlayNetworking.registerGlobalReceiver(Net.Roster.TYPE, (payload, context) -> ClientHooks.setRoster(payload.limits()));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             pendingChooser = null;

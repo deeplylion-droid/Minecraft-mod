@@ -10,6 +10,7 @@
     "EnderEyeItemMixin",
     "ItemEntityMixin",
     "LivingEntityMixin",
+    "NoiseBasedChunkGeneratorMixin",
     "PortalRoomMixin",
     "ServerGamePacketListenerImplMixin",
     "ServerPlayerAccessor",

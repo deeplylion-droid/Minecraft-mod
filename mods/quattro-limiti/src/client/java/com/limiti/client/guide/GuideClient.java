@@ -3,6 +3,7 @@ package com.limiti.client.guide;
 import com.limiti.Limiti;
 import com.limiti.client.Me;
 import com.limiti.client.mixin.BossHealthOverlayAccessor;
+import com.limiti.guide.Route;
 import com.limiti.guide.Step;
 import com.limiti.limit.Limit;
 import com.limiti.net.Net;
@@ -34,9 +35,9 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * The guide to the dragon, with no words: a row of icons (one per step: done, to do now, still to
- * come), the big icon of the step to do with a bar that fills up, a compass arrow and a column of
- * light where to go, and a celebration when a step is done.
+ * The guide to the dragon (or to the Warden), with no words: a row of icons (one per step of the
+ * world's route: done, to do now, still to come), the big icon of the step to do with a bar that
+ * fills up, a compass arrow and a column of light where to go, and a celebration when a step is done.
  */
 public final class GuideClient {
     private GuideClient() {
@@ -50,6 +51,7 @@ public final class GuideClient {
     private static Net.GuideState state;
     private static ItemStack[] icons;
     private static int celebrating = -1;
+    private static Route celebratingRoute = Route.DRAGON;
     private static int celebrateAge;
     private static int fireworks;
     private static int ticks;
@@ -65,14 +67,19 @@ public final class GuideClient {
         fireworks = 0;
     }
 
-    private static ItemStack icon(int step) {
+    private static ItemStack icon(Step step) {
         if (icons == null) {
             icons = new ItemStack[Step.ALL.length];
             for (Step s : Step.ALL) {
                 icons[s.ordinal()] = new ItemStack(s.icon);
             }
         }
-        return icons[step];
+        return icons[step.ordinal()];
+    }
+
+    /** The route of this world (dragon or Warden), as the server said. */
+    public static Route route() {
+        return state == null ? Route.DRAGON : Route.byId(state.route());
     }
 
     /** Is the guide shown to the local player? */
@@ -82,15 +89,16 @@ public final class GuideClient {
 
     // ------------------------------------------------------------------ celebration
 
-    public static void celebrate(int step) {
+    public static void celebrate(int route, int step) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         if (player == null) {
             return;
         }
+        celebratingRoute = Route.byId(route);
         celebrating = step;
         celebrateAge = 0;
-        if (step >= Step.VICTORY) {
+        if (step >= celebratingRoute.victory()) {
             fireworks = 240;
             mc.getSoundManager().play(SimpleSoundInstance.forUI(ModSounds.VICTORY, 1.0F, 1.0F));
         } else {
@@ -136,7 +144,8 @@ public final class GuideClient {
         Minecraft mc = Minecraft.getInstance();
         int done = state.done();
         int current = state.current();
-        int n = Step.ALL.length;
+        Route route = route();
+        int n = route.size();
 
         // the path: one small icon per step
         int x0 = 6;
@@ -152,13 +161,13 @@ public final class GuideClient {
             }
             if (isCurrent) {
                 float pulse = 0.5F + 0.5F * Mth.sin(time * 0.25F);
-                int c = 0xFF000000 | Step.ALL[i].color;
+                int c = 0xFF000000 | route.step(i).color;
                 g.outline(x - 2, y0 - 2, 16, 16, ARGB.color((int) (120 + 135 * pulse), c));
             }
             g.pose().pushMatrix();
             g.pose().translate(x, y0);
             g.pose().scale(0.75F, 0.75F);
-            g.item(icon(i), 0, 0);
+            g.item(icon(route.step(i)), 0, 0);
             g.pose().popMatrix();
             if (!isDone && !isCurrent) {
                 g.fill(x, y0, x + 12, y0 + 12, 0xB0000000);
@@ -169,17 +178,17 @@ public final class GuideClient {
         }
 
         if (current >= n) {
-            // the dragon is dead: the trophy
+            // the dragon (or the Warden) is dead: the trophy
             g.pose().pushMatrix();
             g.pose().translate(x0, y0 + 20);
             g.pose().scale(2.0F, 2.0F);
-            g.item(icon(Step.DRAGON.ordinal()), 0, 0);
+            g.item(icon(route.last()), 0, 0);
             g.pose().popMatrix();
             return;
         }
 
         // the step to do now: a big icon that breathes, and its bar
-        Step step = Step.ALL[current];
+        Step step = route.step(current);
         int color = 0xFF000000 | step.color;
         int bx = x0;
         int by = y0 + 20;
@@ -189,7 +198,7 @@ public final class GuideClient {
         g.pose().pushMatrix();
         g.pose().translate(bx + 16, by + 16);
         g.pose().scale(2.0F * breathe, 2.0F * breathe);
-        g.item(icon(current), -8, -8);
+        g.item(icon(step), -8, -8);
         g.pose().popMatrix();
         int max = state.max();
         if (max > 0) {
@@ -232,7 +241,7 @@ public final class GuideClient {
             if (dist < 4.0) {
                 float s = 1.0F + 0.25F * Mth.sin(time * 0.4F);
                 g.pose().scale(s, s);
-                g.item(icon(current), -8, -8);
+                g.item(icon(step), -8, -8);
             } else {
                 g.pose().rotate(rel * Mth.DEG_TO_RAD);
                 g.blit(RenderPipelines.GUI_TEXTURED, ARROW, -12, -12, 0, 0, 24, 24, 32, 32, 32, 32, color);
@@ -250,12 +259,13 @@ public final class GuideClient {
             return;
         }
         float age = celebrateAge + delta.getGameTimeDeltaPartialTick(false);
-        int step = Math.min(celebrating, Step.ALL.length - 1);
+        Route route = celebratingRoute;
+        Step step = route.step(Math.min(celebrating, route.size() - 1));
         float pop = age < 6 ? age / 6.0F * 1.3F : age < 12 ? Mth.lerp((age - 6) / 6.0F, 1.3F, 1.0F) : 1.0F;
         float alpha = age > 70 ? Math.max(0.0F, 1.0F - (age - 70) / 20.0F) : 1.0F;
         int cx = g.guiWidth() / 2;
         int cy = g.guiHeight() / 2 - 40;
-        int color = Step.ALL[step].color;
+        int color = step.color;
         // rays
         g.pose().pushMatrix();
         g.pose().translate(cx, cy);
@@ -270,7 +280,7 @@ public final class GuideClient {
         g.pose().scale(4.0F * pop, 4.0F * pop);
         g.item(icon(step), -8, -8);
         g.pose().popMatrix();
-        if (celebrating < Step.VICTORY) {
+        if (celebrating < route.victory()) {
             g.pose().pushMatrix();
             g.pose().translate(cx + 22 * pop, cy + 22 * pop);
             g.pose().scale(2.0F * pop, 2.0F * pop);
@@ -317,7 +327,7 @@ public final class GuideClient {
 
     /** The columns of light on the places of the current step. */
     public static void submit(LevelRenderContext context) {
-        if (!shown() || state.current() >= Step.ALL.length) {
+        if (!shown() || state.current() >= route().size()) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
@@ -327,7 +337,7 @@ public final class GuideClient {
         }
         float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         Vec3 camera = context.levelState().cameraRenderState.pos;
-        int color = 0xFF000000 | Step.ALL[state.current()].color;
+        int color = 0xFF000000 | route().step(state.current()).color;
         for (Vec3 t : targets(level)) {
             beam(context.poseStack(), context, camera, t, color, level.getGameTime() + partial, 1.0F, 320);
         }

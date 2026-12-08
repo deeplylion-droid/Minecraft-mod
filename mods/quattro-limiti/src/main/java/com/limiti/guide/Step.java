@@ -4,8 +4,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
 /**
- * The steps to the dragon, in order. Each one is shown as an item icon (nothing written): the icon
- * is also what the team has to collect, and the bar under it counts it.
+ * The steps of the guide. Each one is shown as an item icon (nothing written): the icon is also what
+ * the team has to collect, and the bar under it counts it. Which steps a world uses, and in which
+ * order, is its {@link Route} (the first eleven are the way to the dragon, in order).
  */
 public enum Step {
     WOOD(Items.OAK_LOG, 0xB8874A),
@@ -18,11 +19,16 @@ public enum Step {
     EYES(Items.ENDER_EYE, 0x70E870),
     STRONGHOLD(Items.END_PORTAL_FRAME, 0x60D0C0),
     END(Items.END_STONE, 0xF4F0A8),
-    DRAGON(Items.DRAGON_HEAD, 0xE070FF);
+    DRAGON(Items.DRAGON_HEAD, 0xE070FF),
+    // the way to the Warden ("Fino al Warden" world)
+    DESCENT(Items.COBBLED_DEEPSLATE_STAIRS, 0x9AA4C8),
+    CAMP(Items.BED.red(), 0xFF4848),
+    TNT(Items.TNT, 0xFF7A2E),
+    CITY(Items.SCULK, 0x2FC8D8),
+    SHRIEK(Items.SCULK_SHRIEKER, 0x7CF0E4),
+    WARDEN(Items.WARDEN_SPAWN_EGG, 0x3FE8FF);
 
     public static final Step[] ALL = values();
-    /** {@code current} when the dragon is dead. */
-    public static final int VICTORY = ALL.length;
 
     public final Item icon;
     /** Colour of its light beams and of its bar. */

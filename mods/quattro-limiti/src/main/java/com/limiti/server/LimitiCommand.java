@@ -2,11 +2,14 @@ package com.limiti.server;
 
 import com.limiti.guide.Guide;
 import com.limiti.guide.Journey;
-import com.limiti.guide.Step;
+import com.limiti.guide.Route;
 import com.limiti.limit.Limit;
 import com.limiti.limit.ModData;
 import com.limiti.world.Challenge;
+import com.limiti.world.Descent;
 import com.limiti.world.Plan;
+import com.limiti.world.WardenPlan;
+import com.limiti.world.WardenWorld;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -47,8 +50,10 @@ public final class LimitiCommand {
 
     private static final List<String> LIMITS = List.of("cieco", "sordo", "muto", "legato", "nessuno");
     private static final List<String> PLACES = List.of("villaggio", "portale", "fortezza", "roccaforte", "end");
+    private static final List<String> WARDEN_PLACES = List.of("villaggio", "discesa", "campo", "breccia", "citta");
     private static final SuggestionProvider<CommandSourceStack> LIMIT_NAMES = (c, b) -> SharedSuggestionProvider.suggest(LIMITS, b);
-    private static final SuggestionProvider<CommandSourceStack> PLACE_NAMES = (c, b) -> SharedSuggestionProvider.suggest(PLACES, b);
+    private static final SuggestionProvider<CommandSourceStack> PLACE_NAMES = (c, b) -> SharedSuggestionProvider.suggest(
+            WardenWorld.isWarden(c.getSource().getServer()) ? WARDEN_PLACES : PLACES, b);
     private static final SimpleCommandExceptionType UNKNOWN = new SimpleCommandExceptionType(Component.translatable("limiti.command.unknown"));
     private static final SimpleCommandExceptionType NOWHERE = new SimpleCommandExceptionType(Component.translatable("limiti.command.nowhere"));
 
@@ -71,9 +76,9 @@ public final class LimitiCommand {
                                 .executes(c -> reopen(c.getSource(), EntityArgument.getPlayers(c, "giocatori")))))
                 .then(Commands.literal("tappa").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(c -> step(c.getSource(), Integer.MIN_VALUE))
-                        .then(Commands.literal("avanti").executes(c -> step(c.getSource(), Guide.journey(c.getSource().getServer()).current() + 1)))
-                        .then(Commands.literal("indietro").executes(c -> step(c.getSource(), Guide.journey(c.getSource().getServer()).current() - 1)))
-                        .then(Commands.argument("numero", IntegerArgumentType.integer(0, Step.VICTORY))
+                        .then(Commands.literal("avanti").executes(c -> step(c.getSource(), current(c.getSource().getServer()) + 1)))
+                        .then(Commands.literal("indietro").executes(c -> step(c.getSource(), current(c.getSource().getServer()) - 1)))
+                        .then(Commands.argument("numero", IntegerArgumentType.integer(0, Route.DRAGON.victory()))
                                 .executes(c -> step(c.getSource(), IntegerArgumentType.getInteger(c, "numero")))))
                 .then(Commands.literal("mondo").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(c -> world(c.getSource())))
@@ -119,18 +124,34 @@ public final class LimitiCommand {
         return players.size();
     }
 
+    private static int current(MinecraftServer server) {
+        return Guide.journey(server).current(Guide.route(server));
+    }
+
     private static int step(CommandSourceStack source, int step) {
         MinecraftServer server = source.getServer();
         if (step != Integer.MIN_VALUE) {
             Guide.setCurrent(server, step);
         }
-        int current = Guide.journey(server).current();
-        source.sendSuccess(() -> Component.translatable("limiti.command.step", current, Step.VICTORY), true);
+        int current = current(server);
+        int victory = Guide.route(server).victory();
+        source.sendSuccess(() -> Component.translatable("limiti.command.step", current, victory), true);
         return current;
     }
 
     private static int world(CommandSourceStack source) {
         MinecraftServer server = source.getServer();
+        WardenPlan warden = WardenWorld.plan(server);
+        if (warden != null) {
+            Descent d = WardenWorld.descent(server);
+            source.sendSuccess(() -> Component.translatable("limiti.command.world.warden").withStyle(ChatFormatting.GOLD), false);
+            line(source, "villaggio", warden.village());
+            line(source, "discesa", d == null ? Plan.NONE : d.entrance().asLong());
+            line(source, "campo", d == null ? Plan.NONE : d.campCenter().asLong());
+            line(source, "breccia", d == null ? Plan.NONE : d.at(warden.breachEnd(), 0, Descent.FLOOR + 1).asLong());
+            line(source, "citta", warden.city());
+            return 1;
+        }
         Plan plan = Challenge.plan(server);
         if (plan == null) {
             source.sendSuccess(() -> Component.translatable("limiti.command.normal_world").withStyle(ChatFormatting.GRAY), false);
@@ -152,6 +173,9 @@ public final class LimitiCommand {
     private static int go(CommandSourceStack source, String where) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
         MinecraftServer server = source.getServer();
+        if (WardenWorld.isWarden(server)) {
+            return goWarden(player, server, where.toLowerCase(Locale.ROOT));
+        }
         Plan plan = Challenge.plan(server);
         Journey journey = Guide.journey(server);
         ServerLevel level;
@@ -194,6 +218,52 @@ public final class LimitiCommand {
             pos = standNear(level, pos);
         }
         player.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, java.util.Set.of(), player.getYRot(), player.getXRot(), true);
+        return 1;
+    }
+
+    /** {@code vai} in the "Fino al Warden" world: the village, the top of the stairs, the camp, the breach, the city. */
+    private static int goWarden(ServerPlayer player, MinecraftServer server, String where) throws CommandSyntaxException {
+        WardenPlan plan = WardenWorld.plan(server);
+        Descent d = WardenWorld.descent(server);
+        ServerLevel level = server.overworld();
+        BlockPos pos;
+        float yaw = player.getYRot();
+        switch (where) {
+            case "villaggio" -> {
+                BlockPos home = BlockPos.of(plan.village());
+                level.getChunk(home);
+                pos = new BlockPos(home.getX(), level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, home.getX(), home.getZ()), home.getZ());
+            }
+            case "discesa" -> {
+                if (d == null) {
+                    throw NOWHERE.create();
+                }
+                pos = d.at(-2, 0, d.top + 1);
+                yaw = d.forward().toYRot();
+            }
+            case "campo" -> {
+                if (d == null) {
+                    throw NOWHERE.create();
+                }
+                pos = d.at(d.campStart + 1, 0, Descent.FLOOR + 1);
+                yaw = d.forward().toYRot();
+            }
+            case "breccia" -> {
+                if (d == null) {
+                    throw NOWHERE.create();
+                }
+                pos = standNear(level, d.at(plan.breachEnd() - 1, 0, Descent.FLOOR + 1));
+                yaw = d.forward().toYRot();
+            }
+            case "citta" -> {
+                if (plan.city() == WardenPlan.NONE) {
+                    throw NOWHERE.create();
+                }
+                pos = standNear(level, BlockPos.of(plan.city()));
+            }
+            default -> throw UNKNOWN.create();
+        }
+        player.teleportTo(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, java.util.Set.of(), yaw, player.getXRot(), true);
         return 1;
     }
 
