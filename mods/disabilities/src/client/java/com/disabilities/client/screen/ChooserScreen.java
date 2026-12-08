@@ -22,13 +22,19 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * The mandatory choice: 21 cards, pick two that go together and that nobody else has. Cannot be
- * closed: it comes back until the server confirms.
+ * The mandatory choice: 27 cards, pick from {@code min} to {@code max} (2-4 unless the operators
+ * changed the rules) that go together and that nobody else has. Cannot be closed: it comes back until
+ * the server confirms.
  */
 public class ChooserScreen extends Screen {
-    private static final int COLUMNS = 7;
+    private static final int COLUMNS = 9;
+    private static final int ROWS = 3;
 
     private int taken;
+    private int min;
+    private int max;
+    /** Last time a click was refused because the hand was full (for the red counter). */
+    private long fullAt;
     private final List<Condition> selected = new ArrayList<>();
     private boolean waiting;
     private Button confirm;
@@ -42,16 +48,23 @@ public class ChooserScreen extends Screen {
     private int gridY;
     private int infoY;
 
-    public ChooserScreen(int taken) {
+    public ChooserScreen(int taken, int min, int max) {
         super(Component.translatable("disabilities.chooser.title"));
         this.taken = taken;
+        this.min = Math.max(1, min);
+        this.max = Math.max(this.min, max);
     }
 
-    /** The server refused (someone took one of them meanwhile): new list, choose again. */
-    public void update(int taken) {
+    /** The server refused (someone took one of them meanwhile) or the rules changed: new list, choose again. */
+    public void update(int taken, int min, int max) {
         this.taken = taken;
+        this.min = Math.max(1, min);
+        this.max = Math.max(this.min, max);
         this.waiting = false;
         this.selected.removeIf(c -> (taken & c.bit()) != 0);
+        while (this.selected.size() > this.max) {
+            this.selected.remove(this.selected.size() - 1);
+        }
         this.updateButtons();
     }
 
@@ -61,12 +74,12 @@ public class ChooserScreen extends Screen {
 
     @Override
     protected void init() {
-        this.cardW = Math.max(46, Math.min(72, (this.width - 16) / COLUMNS));
+        this.cardW = Math.max(40, Math.min(64, (this.width - 12) / COLUMNS));
         this.gridY = 29;
-        this.cardH = Math.max(34, Math.min(50, (this.height - this.gridY - 4 - 54 - 28) / 3));
+        this.cardH = Math.max(34, Math.min(50, (this.height - this.gridY - 4 - 54 - 28) / ROWS));
         int gridW = this.cardW * COLUMNS;
         this.gridX = (this.width - gridW) / 2;
-        this.infoY = this.gridY + this.cardH * 3 + 3;
+        this.infoY = this.gridY + this.cardH * ROWS + 3;
         int buttonY = this.height - 26;
         this.random = this.addRenderableWidget(Button.builder(Component.translatable("disabilities.chooser.random"), b -> this.pickRandom())
                 .bounds(this.width / 2 - 154, buttonY, 100, 20).build());
@@ -79,11 +92,24 @@ public class ChooserScreen extends Screen {
         if (this.confirm == null) {
             return;
         }
-        boolean ready = this.selected.size() == Condition.PER_PLAYER;
+        int n = this.selected.size();
+        boolean ready = n >= this.min && n <= this.max;
         this.confirm.active = ready && !this.waiting;
         this.random.active = !this.waiting;
-        this.confirm.setMessage(this.waiting ? Component.translatable("disabilities.chooser.waiting")
-                : Component.translatable("disabilities.chooser.confirm", this.selected.size(), Condition.PER_PLAYER));
+        Component label;
+        if (this.waiting) {
+            label = Component.translatable("disabilities.chooser.waiting");
+        } else if (n < this.min) {
+            label = Component.translatable(this.min - n == 1 ? "disabilities.chooser.need_one" : "disabilities.chooser.need", this.min - n);
+        } else {
+            label = Component.translatable("disabilities.chooser.confirm", n);
+        }
+        this.confirm.setMessage(label);
+    }
+
+    private Component rangeText() {
+        return this.min == this.max ? Component.translatable("disabilities.chooser.exactly", this.min)
+                : Component.translatable("disabilities.chooser.range", this.min, this.max);
     }
 
     private boolean blockedBySelection(Condition c) {
@@ -107,38 +133,78 @@ public class ChooserScreen extends Screen {
             this.updateButtons();
             return;
         }
-        this.selected.removeIf(s -> !s.compatibleWith(c));
-        while (this.selected.size() >= Condition.PER_PLAYER) {
-            this.selected.remove(0);
+        // a card that does not go with one already chosen replaces it
+        int replaced = 0;
+        for (Condition s : this.selected) {
+            if (!s.compatibleWith(c)) {
+                replaced++;
+            }
         }
+        if (this.selected.size() - replaced >= this.max) {
+            this.fullAt = System.currentTimeMillis();
+            this.shown = c;
+            return;
+        }
+        this.selected.removeIf(s -> !s.compatibleWith(c));
         this.selected.add(c);
         this.shown = c;
         this.updateButtons();
     }
 
+    private int maskOf(List<Condition> list) {
+        int mask = 0;
+        for (Condition c : list) {
+            mask |= c.bit();
+        }
+        return mask;
+    }
+
+    /**
+     * Fewer than the minimum chosen: adds random ones that go with them up to the minimum. Otherwise:
+     * a new random hand with the same number of cards.
+     */
     private void pickRandom() {
-        List<Integer> pairs = new ArrayList<>();
-        for (int pair : Condition.validPairs()) {
-            if ((pair & this.taken) == 0) {
-                pairs.add(pair);
+        Random random = new Random();
+        int free = Condition.allMask() & ~this.taken;
+        int mask = -1;
+        if (this.selected.size() < this.min) {
+            int allowed = 0;
+            for (Condition c : Condition.values()) {
+                if ((free & c.bit()) != 0 && !this.selected.contains(c) && !this.blockedBySelection(c)) {
+                    allowed |= c.bit();
+                }
+            }
+            int more = Condition.randomSet(allowed, this.min - this.selected.size(), random);
+            if (more >= 0) {
+                mask = more | this.maskOf(this.selected);
             }
         }
-        if (pairs.isEmpty()) {
+        if (mask < 0) {
+            int count = Math.max(this.min, Math.min(this.max, this.selected.size()));
+            mask = Condition.randomSet(free, count, random);
+        }
+        if (mask < 0) {
             return;
         }
-        int pair = pairs.get(new Random().nextInt(pairs.size()));
-        this.selected.clear();
-        for (Condition c : Condition.values()) {
-            if ((pair & c.bit()) != 0) {
-                this.selected.add(c);
+        List<Condition> keep = new ArrayList<>();
+        for (Condition c : this.selected) {
+            if ((mask & c.bit()) != 0) {
+                keep.add(c);
             }
         }
-        this.shown = this.selected.get(0);
+        for (Condition c : Condition.values()) {
+            if ((mask & c.bit()) != 0 && !keep.contains(c)) {
+                keep.add(c);
+            }
+        }
+        this.selected.clear();
+        this.selected.addAll(keep);
+        this.shown = this.selected.get(this.selected.size() - 1);
         this.updateButtons();
     }
 
     private void confirm() {
-        if (this.selected.size() != Condition.PER_PLAYER || this.waiting) {
+        if (this.selected.size() < this.min || this.selected.size() > this.max || this.waiting) {
             return;
         }
         int mask = 0;
@@ -163,7 +229,7 @@ public class ChooserScreen extends Screen {
         }
         int col = (int) ((mx - this.gridX) / this.cardW);
         int row = (int) ((my - this.gridY) / this.cardH);
-        if (col >= COLUMNS || row >= 3) {
+        if (col >= COLUMNS || row >= ROWS) {
             return null;
         }
         return Condition.byOrdinal(row * COLUMNS + col);
@@ -203,7 +269,10 @@ public class ChooserScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float a) {
-        g.centeredText(this.font, this.title, this.width / 2, 6, 0xFFFFFFFF);
+        boolean full = System.currentTimeMillis() - this.fullAt < 1500;
+        Component title = this.title.copy().append(Component.literal("  ")).append(this.rangeText().copy()
+                .withStyle(s -> s.withColor(full ? 0xFF5050 : 0xFFD24A)));
+        g.centeredText(this.font, title, this.width / 2, 6, 0xFFFFFFFF);
         g.centeredText(this.font, Component.translatable("disabilities.chooser.subtitle"), this.width / 2, 17, 0xFFB0B0B0);
 
         Condition hovered = this.cardAt(mouseX, mouseY);
@@ -223,6 +292,8 @@ public class ChooserScreen extends Screen {
         }
         if (hovered != null && this.isTaken(hovered)) {
             g.setTooltipForNextFrame(this.font, Component.translatable("disabilities.chooser.taken_tip"), mouseX, mouseY);
+        } else if (hovered != null && full && !this.selected.contains(hovered)) {
+            g.setTooltipForNextFrame(this.font, Component.translatable("disabilities.chooser.full", this.max), mouseX, mouseY);
         } else if (hovered != null && this.blockedBySelection(hovered) && !this.selected.contains(hovered)) {
             Condition other = this.selected.stream().filter(s -> !s.compatibleWith(hovered)).findFirst().orElse(null);
             if (other != null) {
@@ -247,7 +318,8 @@ public class ChooserScreen extends Screen {
         } else {
             g.outline(x, y, w, h, 0xFF2A2A30);
         }
-        float alpha = taken ? 0.25F : blocked ? 0.45F : 1.0F;
+        boolean full = !selected && !taken && !blocked && this.selected.size() >= this.max;
+        float alpha = taken ? 0.25F : blocked ? 0.45F : full ? 0.6F : 1.0F;
         int iconSize = h >= 46 ? 32 : h >= 38 ? 24 : 20;
         int ix = x + (w - iconSize) / 2;
         int iy = y + 3;

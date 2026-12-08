@@ -42,9 +42,10 @@ public final class ModData {
         return status(entity).asleep(entity.level().getGameTime());
     }
 
+    /** Asleep, frozen (Parkinson) or stuck with the back (kyphosis): no walking, no hands. */
     public static boolean frozen(Entity entity) {
         long now = entity.level().getGameTime();
         Status s = status(entity);
-        return s.asleep(now) || s.frozen(now);
+        return s.asleep(now) || s.frozen(now) || s.spasm(now);
     }
 }

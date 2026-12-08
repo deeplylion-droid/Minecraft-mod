@@ -28,8 +28,9 @@ import java.util.UUID;
 
 /**
  * The mandatory choice: a player who has not picked yet gets the chooser screen as soon as they
- * join, and cannot be hurt until they pick. The server checks every choice (valid pair, not taken
- * by someone else when the "unique" rule is on), then tells everybody.
+ * join, and cannot be hurt until they pick. The server checks every choice (from min_picks to
+ * max_picks conditions that go together, not taken by someone else when the "unique" rule is on),
+ * then tells everybody.
  */
 public final class Chooser {
     private Chooser() {
@@ -95,17 +96,29 @@ public final class Chooser {
 
     public static void open(ServerPlayer player) {
         if (ServerPlayNetworking.canSend(player, Net.OpenChooser.TYPE)) {
-            ServerPlayNetworking.send(player, new Net.OpenChooser(takenFor(player)));
+            MinecraftServer server = player.level().getServer();
+            int taken = takenFor(player);
+            if (taken == 0 && server.getGameRules().get(ModRules.UNIQUE) && taken(server).maskExcept(player.getUUID()) != 0) {
+                player.sendSystemMessage(Component.translatable("disabilities.chooser.all_taken").withStyle(ChatFormatting.GOLD));
+            }
+            ServerPlayNetworking.send(player, new Net.OpenChooser(taken, ModRules.minPicks(server), ModRules.maxPicks(server)));
         }
     }
 
-    /** Conditions this player cannot pick because someone else has them (0 if the rule is off). */
+    /**
+     * Conditions this player cannot pick because someone else has them (0 if the rule is off, or if
+     * the free ones are not enough for a valid choice any more: then everything is allowed).
+     */
     public static int takenFor(ServerPlayer player) {
         MinecraftServer server = player.level().getServer();
         if (!server.getGameRules().get(ModRules.UNIQUE)) {
             return 0;
         }
-        return taken(server).maskExcept(player.getUUID());
+        int taken = taken(server).maskExcept(player.getUUID());
+        if (!Condition.canPick(Condition.allMask() & ~taken, ModRules.minPicks(server))) {
+            return 0;
+        }
+        return taken;
     }
 
     public static Taken taken(MinecraftServer server) {
@@ -117,8 +130,22 @@ public final class Chooser {
         Taken after = before.with(id, name, mask);
         if (!after.equals(before)) {
             server.overworld().setAttached(ModData.TAKEN, after);
+            refreshChoosers(server, id);
         }
         broadcastRoster(server);
+    }
+
+    /**
+     * Someone's conditions changed: whoever is still choosing sees at once the cards just taken (or
+     * freed), instead of finding out when they confirm. With 8 players picking up to 4 each at the
+     * same time it happens often.
+     */
+    private static void refreshChoosers(MinecraftServer server, UUID changed) {
+        for (ServerPlayer other : server.getPlayerList().getPlayers()) {
+            if (!other.getUUID().equals(changed) && isChoosing(other) && ServerPlayNetworking.canSend(other, Net.OpenChooser.TYPE)) {
+                ServerPlayNetworking.send(other, new Net.OpenChooser(takenFor(other), ModRules.minPicks(server), ModRules.maxPicks(server)));
+            }
+        }
     }
 
     /** Sends everyone's conditions to every client (tab list badges). */
@@ -139,7 +166,8 @@ public final class Chooser {
         if (!isChoosing(player)) {
             return;
         }
-        if (!Picks.isValidChoice(mask)) {
+        MinecraftServer server = player.level().getServer();
+        if (!Picks.isValidChoice(mask, ModRules.minPicks(server), ModRules.maxPicks(server))) {
             open(player);
             return;
         }

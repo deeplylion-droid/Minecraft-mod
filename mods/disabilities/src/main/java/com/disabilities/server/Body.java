@@ -32,7 +32,14 @@ public final class Body {
     private static final List<Holder<Attribute>> TOUCHED = List.of(Attributes.MOVEMENT_SPEED, Attributes.JUMP_STRENGTH,
             Attributes.SCALE, Attributes.BLOCK_INTERACTION_RANGE, Attributes.ENTITY_INTERACTION_RANGE, Attributes.BLOCK_BREAK_SPEED,
             Attributes.ATTACK_SPEED, Attributes.FALL_DAMAGE_MULTIPLIER, Attributes.SAFE_FALL_DISTANCE, Attributes.KNOCKBACK_RESISTANCE,
-            Attributes.WAYPOINT_RECEIVE_RANGE);
+            Attributes.WAYPOINT_RECEIVE_RANGE, Attributes.STEP_HEIGHT);
+
+    /**
+     * Gigantism: how much bigger. 1.33 = 2.4 blocks tall: under doors and in 2-high tunnels you have
+     * to crouch (1.5 x 1.33 = 1.995 blocks, vanilla crouches by itself under a 2-high ceiling); any
+     * bigger and a giant could not go through a door at all.
+     */
+    public static final double GIANT_SCALE = 1.33;
 
     private static final class Sum {
         double add;
@@ -62,6 +69,15 @@ public final class Body {
                     add(sums, Attributes.BLOCK_INTERACTION_RANGE, -1.25);
                     add(sums, Attributes.ENTITY_INTERACTION_RANGE, -0.75);
                 }
+                case GIGANTISM -> {
+                    mul(sums, Attributes.SCALE, GIANT_SCALE);
+                    add(sums, Attributes.BLOCK_INTERACTION_RANGE, 1.5);
+                    add(sums, Attributes.ENTITY_INTERACTION_RANGE, 1.0);
+                    add(sums, Attributes.STEP_HEIGHT, 0.5);
+                    add(sums, Attributes.KNOCKBACK_RESISTANCE, 0.5);
+                    add(sums, Attributes.FALL_DAMAGE_MULTIPLIER, 0.5);
+                }
+                case KYPHOSIS -> mul(sums, Attributes.MOVEMENT_SPEED, 0.9);
                 case OBESITY -> {
                     mul(sums, Attributes.MOVEMENT_SPEED, 0.82);
                     mul(sums, Attributes.JUMP_STRENGTH, 0.92);
@@ -74,9 +90,14 @@ public final class Body {
             }
         }
         // episodes
-        if (status.asleep(now) || status.frozen(now)) {
+        if (status.asleep(now) || status.frozen(now) || status.spasm(now)) {
             mul(sums, Attributes.MOVEMENT_SPEED, 0.0);
             mul(sums, Attributes.JUMP_STRENGTH, 0.0);
+        }
+        if (status.inPain(now)) {
+            mul(sums, Attributes.MOVEMENT_SPEED, 0.45);
+            mul(sums, Attributes.BLOCK_BREAK_SPEED, 0.3);
+            mul(sums, Attributes.ATTACK_SPEED, 0.5);
         }
         if (status.winded(now)) {
             mul(sums, Attributes.MOVEMENT_SPEED, 0.85);

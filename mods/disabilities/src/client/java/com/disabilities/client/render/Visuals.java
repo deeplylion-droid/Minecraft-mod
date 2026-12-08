@@ -25,8 +25,19 @@ public final class Visuals {
     /** Ticks since the gesture started. */
     public float gestureTime;
     public Component bubble;
-    /** 0 = left, 1 = right: the arm a one-armed player is missing (the off-hand side). */
+    /** 0 = left, 1 = right: the arm a one-armed player is missing (the off-hand side), also the alien hand. */
     public boolean missingLeftArm = true;
+    /** Hyperacusis: hands on the ears. */
+    public boolean pain;
+    /** Kyphosis: the back is stuck. */
+    public boolean spasm;
+    /** Gigantism: just hit the head on the ceiling. */
+    public boolean bonked;
+    /** Alien hand: what it is doing ({@code HandAction} ordinal, -1 = nothing) and for how many ticks. */
+    public int handAction = -1;
+    public float handTime;
+    /** Health, 0-1 (the analgesic player's wounds). */
+    public float health = 1.0F;
 
     public boolean has(Condition condition) {
         return (this.mask & condition.bit()) != 0;

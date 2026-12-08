@@ -15,6 +15,7 @@ import net.minecraft.client.renderer.LevelTargetBundle;
 import net.minecraft.client.renderer.PostChain;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -31,6 +32,8 @@ public abstract class GameRendererMixin {
     private static final Identifier DISABILITIES_TEARS = Disabilities.id("tears");
     @Unique
     private static final Identifier DISABILITIES_GRAYSCALE = Disabilities.id("grayscale");
+    @Unique
+    private static final Identifier DISABILITIES_STRABISMUS = Disabilities.id("strabismus");
     @Unique
     private static boolean disabilities$grayscaleFailed;
 
@@ -54,6 +57,9 @@ public abstract class GameRendererMixin {
         if (Fx.tears(0.0F) > 0.3F) {
             self.getRequestedPostEffects().add(DISABILITIES_TEARS);
         }
+        if (Me.has(Condition.STRABISMUS)) {
+            self.getRequestedPostEffects().add(DISABILITIES_STRABISMUS);
+        }
     }
 
     /** Achromatopsia: black and white over everything, inventory included (after the GUI is drawn). */
@@ -73,12 +79,25 @@ public abstract class GameRendererMixin {
         }
     }
 
-    /** Camera roll: vertigo, stumbles, sneezes. */
+    /**
+     * Camera roll: vertigo, stumbles, sneezes. Shake: a giant's steps and landings, slaps. An
+     * analgesic player's view does not jerk when they are hit.
+     */
     @Inject(method = "bobHurt", at = @At("HEAD"))
     private void disabilities$roll(CameraRenderState cameraState, PoseStack poseStack, CallbackInfo ci) {
-        float roll = Fx.roll(cameraState.cameraEntityPartialTicks);
+        float partial = cameraState.cameraEntityPartialTicks;
+        float roll = Fx.roll(partial);
         if (roll != 0.0F) {
             poseStack.rotateDegrees(Axis.ZP, roll);
+        }
+        float shake = Fx.shake(partial) * this.minecraft.options.screenEffectScale().get().floatValue();
+        if (shake > 0.0F) {
+            float t = Fx.time(partial);
+            poseStack.translate(Mth.sin(t * 3.1F) * 0.09F * shake, Mth.cos(t * 2.7F) * 0.09F * shake, 0.0F);
+            poseStack.rotateDegrees(Axis.ZP, Mth.sin(t * 2.3F) * 2.5F * shake);
+        }
+        if (Me.has(Condition.ANALGESIA)) {
+            cameraState.entityRenderState.hurtTime = -1.0F;
         }
     }
 }

@@ -98,6 +98,9 @@ Per la mod che provi aggiungi comandi suoi in `run()` (es. per le chiappe `aim <
 - **Spinte e salti**: `track 40`, poi `hold A space`, e calcola dal log l'altezza massima (es. salto normale 1,25 blocchi).
 - **Schermate**: apri con il tasto vero, `screen` per sapere dove sono i bottoni, `guiclick` sulle coordinate, controlla nel log cosa è successo (in Disabilità 1.0.0 un test via riflessione passava, i clic veri no).
 - **Visivo**: `orbit` per inquadrare sempre allo stesso modo, una foto per ogni livello o stato; `burst` per le animazioni (premi il tasto dopo aver avviato il burst). Guarda anche l'inventario (`key A e`), la prima persona, la terza persona davanti e dietro, di giorno e di notte se conta.
+  - `orbit` guarda un punto 1 blocco sopra i piedi del bersaglio e mette gli occhi di chi fotografa a `altezza` sopra quel punto: con il bersaglio a terra **l'altezza deve essere almeno 0,65** (1 + altezza − 1,62 ≥ 0), se no chi fotografa finisce coi piedi dentro l'erba, scende di un blocco e il bersaglio esce dall'inquadratura in alto con la testa tagliata (Disabilità 1.1.0: metà delle foto da rifare). Per un giocatore intero con il fumetto sopra la testa: distanza 3-3,5, altezza 0,75.
+  - Due scritture di fila sullo stesso `ftest_cmd.txt` (es. `burstnow A` e subito `cmd A ...`) si perdono: la seconda sostituisce la prima prima che il client la legga. Metti le righe nella stessa chiamata (`do_ A "burst x 8 4" "cmd ..."`) o manda il comando dall'altro giocatore.
+  - Per una foto con tutti e due i giocatori: `cam front` su uno dei due (terza persona davanti) con l'altro accanto.
 - **Boss**: mondo piatto, boss fermo con `NoAI` e un comando di debug della mod per forzare ogni attacco (`/filo boss attacco <nome>`).
 
 ## 6. Guardare i risultati

@@ -22,6 +22,8 @@ import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
@@ -45,7 +47,7 @@ public class DisabilitiesClient implements ClientModInitializer {
             new KeyMapping("key.disabilities.gestures", InputConstants.Type.KEYBOARD, InputConstants.KEY_G, CATEGORY));
 
     /** The chooser the server asked for, opened as soon as nothing else is on screen. */
-    private static int pendingChooser = -1;
+    private static Net.OpenChooser pendingChooser;
     /** Last known conditions of each player, to refresh their size when they change. */
     private static final Map<Integer, Integer> SEEN = new HashMap<>();
 
@@ -55,9 +57,9 @@ public class DisabilitiesClient implements ClientModInitializer {
 
         ClientPlayNetworking.registerGlobalReceiver(Net.OpenChooser.TYPE, (payload, context) -> {
             if (context.client().gui.screen() instanceof ChooserScreen chooser) {
-                chooser.update(payload.taken());
+                chooser.update(payload.taken(), payload.min(), payload.max());
             } else {
-                pendingChooser = payload.taken();
+                pendingChooser = payload;
             }
         });
         ClientPlayNetworking.registerGlobalReceiver(Net.ShowGesture.TYPE, (payload, context) -> {
@@ -72,7 +74,7 @@ public class DisabilitiesClient implements ClientModInitializer {
                 Fx.onEpisode(EpisodeKind.byOrdinal(payload.kind()), payload.arg()));
         ClientPlayNetworking.registerGlobalReceiver(Net.Roster.TYPE, (payload, context) -> ClientHooks.setRoster(payload.masks()));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
-            pendingChooser = -1;
+            pendingChooser = null;
             SEEN.clear();
             Bubbles.clear();
             Fx.reset();
@@ -112,6 +114,15 @@ public class DisabilitiesClient implements ClientModInitializer {
         });
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(Accessories.ID, Accessories.INSTANCE);
         FirstPersonAids.init();
+
+        // analgesia: you cannot tell how hurt you are
+        HudElementRegistry.replaceElement(VanillaHudElements.HEALTH_BAR, vanilla -> (graphics, delta) -> {
+            if (Me.has(Condition.ANALGESIA)) {
+                Overlays.unknownHearts(graphics, delta);
+            } else {
+                vanilla.extractRenderState(graphics, delta);
+            }
+        });
     }
 
     private static void muteHint() {
@@ -127,11 +138,11 @@ public class DisabilitiesClient implements ClientModInitializer {
         }
         // the chooser cannot be avoided: it comes back whenever no other screen is open
         if (!ModData.picks(player).settled()) {
-            if (pendingChooser >= 0 && mc.gui.screen() == null) {
-                mc.gui.setScreen(new ChooserScreen(pendingChooser));
+            if (pendingChooser != null && mc.gui.screen() == null) {
+                mc.gui.setScreen(new ChooserScreen(pendingChooser.taken(), pendingChooser.min(), pendingChooser.max()));
             }
         } else {
-            pendingChooser = -1;
+            pendingChooser = null;
         }
         // players whose conditions changed get their size recomputed (wheelchair)
         for (Player p : mc.level.players()) {

@@ -3,6 +3,7 @@ package com.disabilities.client;
 import com.disabilities.client.render.PaleSkins;
 import com.disabilities.client.render.Visuals;
 import com.disabilities.condition.Condition;
+import com.disabilities.condition.HandAction;
 import com.disabilities.condition.ModData;
 import com.disabilities.condition.Picks;
 import com.disabilities.condition.Status;
@@ -13,6 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Avatar;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
@@ -59,6 +61,16 @@ public final class ClientHooks {
         v.time = state.ageInTicks;
         v.seed = player.getUUID().getMostSignificantBits();
         v.missingLeftArm = player.getMainArm() == HumanoidArm.RIGHT;
+        v.pain = status.inPain(now);
+        v.spasm = status.spasm(now);
+        v.bonked = status.bonked(now);
+        int hand = status.hand(now);
+        HandAction action = HandAction.byOrdinal(hand);
+        if (action != null) {
+            v.handAction = hand;
+            v.handTime = Math.max(0.0F, action.duration - (status.handUntil() - now) + partial);
+        }
+        v.health = player.getMaxHealth() > 0.0F ? Mth.clamp(player.getHealth() / player.getMaxHealth(), 0.0F, 1.0F) : 1.0F;
         Bubbles.Gesturing gesturing = Bubbles.gesturing(player.getId());
         if (gesturing != null) {
             v.gesture = gesturing.gesture();
@@ -76,6 +88,11 @@ public final class ClientHooks {
 
         if (v.has(Condition.WHEELCHAIR)) {
             state.isCrouching = false;
+        }
+        // kyphosis: always bent over, as low as a crouch (the hitbox is too)
+        if (v.has(Condition.KYPHOSIS) && state.pose == net.minecraft.world.entity.Pose.STANDING && !state.isPassenger
+                && !state.isFallFlying && state.swimAmount <= 0.0F) {
+            state.isCrouching = true;
         }
         if (v.has(Condition.ALBINISM)) {
             state.skin = PaleSkins.pale(state.skin);

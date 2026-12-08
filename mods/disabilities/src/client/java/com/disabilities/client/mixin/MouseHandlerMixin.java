@@ -1,5 +1,6 @@
 package com.disabilities.client.mixin;
 
+import com.disabilities.condition.Condition;
 import com.disabilities.client.Fx;
 import com.disabilities.client.Me;
 import net.minecraft.client.Minecraft;
@@ -22,6 +23,14 @@ public abstract class MouseHandlerMixin {
     private void disabilities$tremor(CallbackInfo ci) {
         if (this.minecraft.player != null && this.minecraft.level != null) {
             Fx.tremor(this.minecraft, this.minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(false));
+        }
+    }
+
+    /** Kyphosis: a bent back does not let you look up. */
+    @Inject(method = "turnPlayer", at = @At("TAIL"))
+    private void disabilities$hunched(double mousea, CallbackInfo ci) {
+        if (this.minecraft.player != null && Me.has(Condition.KYPHOSIS)) {
+            Fx.clampPitch(this.minecraft.player);
         }
     }
 

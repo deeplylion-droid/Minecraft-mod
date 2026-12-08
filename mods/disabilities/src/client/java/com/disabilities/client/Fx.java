@@ -2,10 +2,13 @@ package com.disabilities.client;
 
 import com.disabilities.condition.Condition;
 import com.disabilities.net.EpisodeKind;
+import com.disabilities.net.Net;
 import com.disabilities.sound.ModSounds;
 import com.disabilities.util.Noise;
 import net.minecraft.client.Minecraft;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
@@ -22,7 +25,8 @@ import java.util.Map;
 
 /**
  * What the local player's own conditions do to their screen and controls, tick by tick: the blind
- * fog and the cane, camera lurches, tremor, vertigo, tears, tics.
+ * fog and the cane, camera lurches, tremor, vertigo, tears, tics, a giant's steps and bumps, ears
+ * that hurt with noise, the alien hand, a stuck back.
  */
 public final class Fx {
     private Fx() {
@@ -57,6 +61,31 @@ public final class Fx {
     // Parkinson tremor offsets currently added to the aim
     private static float tremorYaw;
     private static float tremorPitch;
+
+    // ---------------------------------------------------------------- the newer conditions
+
+    /** Screen shake (giant's steps and landings, slaps), 0-1. */
+    private static float shake;
+    private static float shakeO;
+    private static int bonkTicks;
+    private static int slapFlash;
+    private static int spasmFlash;
+    /** Alien hand over the eyes: ticks left and total. */
+    private static int cover;
+    private static int coverTotal;
+    /** Hyperacusis: ticks of pain left (sounds muffled, ringing). */
+    private static int earPain;
+    /** Hyperacusis: how much noise there is around, decays every tick. */
+    private static float noise;
+    private static float noiseO;
+    private static int noiseCooldown;
+    private static double stride;
+    private static long lastBonkSent;
+
+    /** Hyperacusis: this much noise hurts. */
+    public static final float NOISE_PAIN = 3.0F;
+    /** Kyphosis: how far up a bent back lets you look, in degrees (negative = up). */
+    public static final float KYPHOSIS_PITCH = -25.0F;
 
     public static void tick(Minecraft mc) {
         LocalPlayer player = mc.player;
@@ -108,6 +137,47 @@ public final class Fx {
         }
         fearO = fear;
         fear += (vertigoTarget(player) - fear) * 0.08F;
+
+        shakeO = shake;
+        shake *= 0.82F;
+        if (shake < 0.01F) {
+            shake = 0.0F;
+        }
+        if (bonkTicks > 0) {
+            bonkTicks--;
+        }
+        if (slapFlash > 0) {
+            slapFlash--;
+        }
+        if (spasmFlash > 0) {
+            spasmFlash--;
+        }
+        if (cover > 0) {
+            cover--;
+        }
+        if (earPain > 0) {
+            earPain--;
+        }
+        noiseO = noise;
+        noise *= 0.9F;
+        if (noiseCooldown > 0) {
+            noiseCooldown--;
+        }
+        if (Me.has(Condition.HYPERACUSIS)) {
+            if (noise >= NOISE_PAIN && noiseCooldown == 0 && earPain == 0 && !Me.asleep()) {
+                noiseCooldown = 200;
+                noise = NOISE_PAIN * 0.5F;
+                ClientPlayNetworking.send(Net.Noise.INSTANCE);
+            }
+        } else {
+            noise = 0.0F;
+        }
+        if (Me.has(Condition.GIGANTISM)) {
+            giant(player);
+        }
+        if (Me.has(Condition.KYPHOSIS)) {
+            clampPitch(player);
+        }
 
         boolean deaf = Me.has(Condition.DEAF);
         if (deaf && !wasDeaf) {
@@ -214,7 +284,151 @@ public final class Fx {
                 burnFlash = 8;
                 kickRoll += (random.nextBoolean() ? 1 : -1) * 2.0F;
             }
+            case QUAKE -> {
+                float k = Mth.clamp(arg / 100.0F, 0.0F, 1.0F);
+                shake = Math.max(shake, k);
+                kickRoll += (random.nextBoolean() ? 1 : -1) * 3.0F * k;
+            }
+            case BONK -> {
+                bonkTicks = 40;
+                shake = Math.max(shake, 0.35F);
+                kickRoll += (random.nextBoolean() ? 1 : -1) * 5.0F;
+                player.turn(0.0, 12.0F / 0.15F);
+            }
+            case SPASM -> {
+                spasmFlash = 12;
+                kickRoll += (random.nextBoolean() ? 1 : -1) * 6.0F;
+                player.turn(0.0, 14.0F / 0.15F);
+            }
+            case SLAP -> {
+                slapFlash = 9;
+                shake = Math.max(shake, 0.3F);
+                kickRoll += arg * 12.0F;
+                player.turn(arg * 32.0F / 0.15F, 4.0F / 0.15F);
+            }
+            case YANK -> {
+                kickRoll += arg * 8.0F;
+                kickFov += 0.1F;
+            }
+            case COVER -> {
+                cover = arg;
+                coverTotal = Math.max(1, arg);
+            }
+            case EARS -> {
+                earPain = 70;
+                shake = Math.max(shake, 0.25F);
+                mc.getSoundManager().play(SimpleSoundInstance.forUI(ModSounds.TINNITUS, 1.0F, 0.7F));
+            }
         }
+    }
+
+    /** Gigantism: your own heavy steps shake the camera; hitting your head on the ceiling. */
+    private static void giant(LocalPlayer player) {
+        if (player.onGround() && !player.isInWater() && !player.isPassenger() && !player.isCrouching()) {
+            double dx = player.getX() - player.xo;
+            double dz = player.getZ() - player.zo;
+            stride += Math.sqrt(dx * dx + dz * dz);
+            if (stride > 1.9) {
+                stride = 0.0;
+                shake = Math.max(shake, 0.12F);
+            }
+        }
+        long now = player.level().getGameTime();
+        if (player.verticalCollision && !player.verticalCollisionBelow && !player.getAbilities().flying && now - lastBonkSent > 15) {
+            lastBonkSent = now;
+            ClientPlayNetworking.send(Net.Bonk.INSTANCE);
+        }
+    }
+
+    /** Kyphosis: a bent back does not let you look up. */
+    public static void clampPitch(LocalPlayer player) {
+        if (player.getXRot() < KYPHOSIS_PITCH) {
+            player.setXRot(KYPHOSIS_PITCH);
+            player.xRotO = Math.max(player.xRotO, KYPHOSIS_PITCH);
+        }
+    }
+
+    /**
+     * Hyperacusis: every sound adds to the noise around you, loud ones a lot. The noise fades in a
+     * few ticks, so only sounds close together add up. With the falloff (1 - (d/range)^2) and pain at
+     * NOISE_PAIN 3, on their own: an explosion or a thunder hurts within about 25 blocks, a bell, a
+     * roar or a horn within about 13, a note block or breaking glass never (two or three close
+     * together do), and so does a fight (hurt sounds) of five or six blows in a second.
+     */
+    public static void onNoise(SoundInstance sound) {
+        LocalPlayer player = Me.player();
+        if (player == null || !Me.has(Condition.HYPERACUSIS) || earPain > 0) {
+            return;
+        }
+        String path = sound.getIdentifier().getPath();
+        float weight;
+        float range;
+        if (BOOM.matcher(path).find()) {
+            weight = 5.0F;
+            range = 40.0F;
+        } else if (LOUD.matcher(path).find()) {
+            weight = 3.6F;
+            range = 32.0F;
+        } else if (SHARP.matcher(path).find()) {
+            weight = 2.0F;
+            range = 20.0F;
+        } else {
+            weight = path.contains("hurt") || path.contains("death") ? 0.5F : 0.2F;
+            range = 12.0F;
+        }
+        float dist = sound.isRelative() ? 0.0F : (float) Math.sqrt(player.distanceToSqr(sound.getX(), sound.getY(), sound.getZ()));
+        if (dist >= range) {
+            return;
+        }
+        float near = dist / range;
+        noise += weight * (1.0F - near * near);
+    }
+
+    private static final java.util.regex.Pattern BOOM = java.util.regex.Pattern.compile(
+            "explode|explosion|thunder|lightning_bolt|sonic_boom|large_blast|wither\\.spawn|ender_dragon\\.death|totem\\.use");
+    private static final java.util.regex.Pattern LOUD = java.util.regex.Pattern.compile(
+            "bell\\.use|goat_horn|roar|scream|shrieker\\.shriek|wither\\.(shoot|break)|dragon\\.growl|ghast\\.(shoot|scream)|firework_rocket\\.blast"
+                    + "|warden\\.emerge|raid|anvil\\.land|elder_guardian\\.curse");
+    private static final java.util.regex.Pattern SHARP = java.util.regex.Pattern.compile(
+            "note_block|bell\\.resonate|anvil\\.(place|use)|glass\\.break|tnt\\.primed|creeper\\.primed|breeze\\.wind|ghast\\.warn"
+                    + "|goat\\.ram_impact|iron_golem\\.attack|piston");
+
+    public static float noise(float partial) {
+        return Mth.lerp(partial, noiseO, noise);
+    }
+
+    public static boolean earPain() {
+        return earPain > 0;
+    }
+
+    public static float earPainLevel(float partial) {
+        return earPain <= 0 ? 0.0F : Math.min(1.0F, (earPain - partial) / 20.0F);
+    }
+
+    public static float shake(float partial) {
+        return Mth.lerp(partial, shakeO, shake);
+    }
+
+    public static float bonk(float partial) {
+        return bonkTicks <= 0 ? 0.0F : Math.min(1.0F, (bonkTicks - partial) / 12.0F);
+    }
+
+    public static float slapFlash(float partial) {
+        return slapFlash <= 0 ? 0.0F : (slapFlash - partial) / 9.0F;
+    }
+
+    public static float spasmFlash(float partial) {
+        return spasmFlash <= 0 ? 0.0F : (spasmFlash - partial) / 12.0F;
+    }
+
+    /** Alien hand over the eyes: 0 = not there, 1 = fully covering. */
+    public static float cover(float partial) {
+        if (cover <= 0) {
+            return 0.0F;
+        }
+        float left = cover - partial;
+        float done = coverTotal - left;
+        return Mth.clamp(Math.min(done / 4.0F, left / 6.0F), 0.0F, 1.0F);
     }
 
     /** A swing of the arm that everybody sees (like a click in the air). */
@@ -344,5 +558,10 @@ public final class Fx {
         spinLeft = 0.0F;
         fear = fearO = 0.0F;
         tremorYaw = tremorPitch = 0.0F;
+        shake = shakeO = 0.0F;
+        bonkTicks = slapFlash = spasmFlash = cover = earPain = noiseCooldown = 0;
+        noise = noiseO = 0.0F;
+        stride = 0.0;
+        lastBonkSent = 0;
     }
 }

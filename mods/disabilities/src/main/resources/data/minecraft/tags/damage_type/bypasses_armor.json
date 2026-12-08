@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "disabilities:bleeding",
-    "disabilities:sunburn"
+    "disabilities:sunburn",
+    "disabilities:slap"
   ]
 }

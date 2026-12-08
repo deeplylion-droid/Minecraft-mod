@@ -8,7 +8,7 @@ In ordine di tempo. Per ognuna: cosa ha chiesto l'utente, cosa c'è, cosa è eme
 | Yo-Yo Arcobaleno | `mods/rainbow-yoyo/` | `rainbowyoyo` | Forge 1.20.1 | 1.0.0 |
 | Sotto la Bedrock | `mods/below-bedrock/` | `belowbedrock` | Fabric 1.21.1 | 1.1.0 |
 | Jumpscare! | `mods/jumpscares/` | `jumpscares` | Fabric 1.21.1 | 1.0.0 |
-| Disabilità | `mods/disabilities/` | `disabilities` | Fabric 26.3 | 1.0.1 |
+| Disabilità | `mods/disabilities/` | `disabilities` | Fabric 26.3 | 1.1.0 |
 | Filo Rosso | `mods/filo-rosso/` | `filorosso` | Fabric 26.3 | 1.1.0 |
 | Chiappe Colossali | `mods/chiappe-colossali/` | `chiappe` | Fabric 26.3 | 1.0.0 |
 | Frusta Imperiale | `mods/frusta-imperiale/` | `frusta` | Forge 1.20.1 | 1.0.1 |
@@ -49,9 +49,10 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
 ## Disabilità (Fabric 26.3)
 
 - **Richiesta**: per una live in vanilla con 8 amici, sull'ultima versione: alla prima entrata si devono **scegliere obbligatoriamente due disabilità** tra una ventina, il più possibile **impattanti e visibili** per chi le ha e per chi guarda.
-- 21 disabilità (cieco col bastone, sedia a rotelle, Parkinson, narcolessia, Tourette, muto con gesti, dislessia, albino...), accessori 3D visti dagli altri, effetti sullo schermo, `/disabilita`.
+- 21 disabilità nella 1.0 (27 dalla 1.1.0: cieco col bastone, sedia a rotelle, Parkinson, narcolessia, Tourette, muto con gesti, dislessia, albino...), accessori 3D visti dagli altri, effetti sullo schermo, `/disabilita`.
 - **1.0.1**: nella 1.0.0 le carte della scelta non si cliccavano (solo *Casuale*): in 26.3 il tasto sinistro del mouse vale 1, non 0. Da allora le schermate si provano con clic veri.
 - Crash dell'utente all'avvio (driver NVIDIA in OpenGL): risolto con Vulkan. **Usata in live** con gli amici.
+- **1.1.0**: l'utente ha chiesto "6 disabilità nuove, rispettando gli standard di varietà e visibilità delle precedenti" e di poterne scegliere "anche 3/4" (scelta a opzioni: "da 2 a 4", con le gamerule per cambiarlo). Nuove: gigantismo (2,4 blocchi, porte solo accovacciato, terremoto quando atterra), strabismo (vede doppio, un colpo su quattro a vuoto), iperacusia (i rumori forti fanno male: mani sulle orecchie), cifosi (curvo con la gobba, non guarda in alto, schiena che si blocca), mano aliena (schiaffi, pugni, furti, occhi coperti), analgesia ("? ? ?" al posto dei cuori, gli altri vedono le ferite). Regola seguita: ogni disabilità ha un effetto per chi ce l'ha **e** uno ben visibile per gli altri (accessorio, posa o fumetto). Provata con server e due client in tre giri; le prove hanno trovato tre errori veri: lo shader della visione doppia che buttava fuori dal server (`#moj_import`), il furto che diceva "ha rubato Aria", e le esplosioni che non facevano male all'iperacusia oltre 5 blocchi. Non ancora provata in gioco dall'utente.
 
 ## Filo Rosso (Fabric 26.3)
 

@@ -27,6 +27,14 @@ public final class ModSounds {
     public static final SoundEvent TIC_SNIFF = register("tic_sniff");
     public static final SoundEvent TIC_GRUNT = register("tic_grunt");
 
+    public static final SoundEvent GIANT_STEP = register("giant_step");
+    public static final SoundEvent GIANT_LAND = register("giant_land");
+    public static final SoundEvent BONK = register("bonk");
+    public static final SoundEvent TINNITUS = register("tinnitus");
+    public static final SoundEvent BACK_CRACK = register("back_crack");
+    public static final SoundEvent SLAP = register("slap");
+    public static final SoundEvent WHOOSH = register("whoosh");
+
     public static final SoundEvent[] VOCAL_TICS = {TIC_HM, TIC_WHISTLE, TIC_HEY, TIC_CLICK, TIC_SNIFF, TIC_GRUNT};
 
     private static SoundEvent register(String name) {

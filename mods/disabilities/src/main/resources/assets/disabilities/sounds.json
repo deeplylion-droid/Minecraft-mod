@@ -91,5 +91,53 @@
       "disabilities:tic_grunt"
     ],
     "subtitle": "subtitles.disabilities.tic"
+  },
+  "giant_step": {
+    "sounds": [
+      "disabilities:giant_step1",
+      "disabilities:giant_step2",
+      "disabilities:giant_step3"
+    ],
+    "subtitle": "subtitles.disabilities.giant_step"
+  },
+  "giant_land": {
+    "sounds": [
+      {
+        "name": "disabilities:giant_land",
+        "attenuation_distance": 32
+      }
+    ],
+    "subtitle": "subtitles.disabilities.giant_land"
+  },
+  "bonk": {
+    "sounds": [
+      "disabilities:bonk"
+    ],
+    "subtitle": "subtitles.disabilities.bonk"
+  },
+  "tinnitus": {
+    "sounds": [
+      "disabilities:tinnitus"
+    ],
+    "subtitle": "subtitles.disabilities.tinnitus"
+  },
+  "back_crack": {
+    "sounds": [
+      "disabilities:back_crack"
+    ],
+    "subtitle": "subtitles.disabilities.back_crack"
+  },
+  "slap": {
+    "sounds": [
+      "disabilities:slap1",
+      "disabilities:slap2"
+    ],
+    "subtitle": "subtitles.disabilities.slap"
+  },
+  "whoosh": {
+    "sounds": [
+      "disabilities:whoosh"
+    ],
+    "subtitle": "subtitles.disabilities.whoosh"
   }
 }

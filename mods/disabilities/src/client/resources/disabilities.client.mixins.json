@@ -19,6 +19,7 @@
     "PlayerModelMixin",
     "PlayerTabOverlayMixin",
     "RecipeBookComponentMixin",
+    "ScreenEffectRendererMixin",
     "SoundEngineMixin"
   ],
   "injectors": {

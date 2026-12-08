@@ -1,6 +1,7 @@
 package com.disabilities.client.render;
 
 import com.disabilities.condition.Condition;
+import com.disabilities.condition.HandAction;
 import com.disabilities.gesture.Gesture;
 import com.disabilities.util.Noise;
 import net.minecraft.client.model.HumanoidModel;
@@ -13,7 +14,8 @@ import net.minecraft.world.entity.Pose;
 /**
  * Changes the player model's pose for the conditions everybody can see: sitting in the wheelchair,
  * the crutch gait and the missing leg, the missing arm, a big body, tremors, gestures, a hand
- * scratching a confused head, panting, a hand pressed on a wound.
+ * scratching a confused head, panting, a hand pressed on a wound, a bent back, hands on the ears,
+ * the alien hand doing what it wants.
  */
 public final class Poses {
     private Poses() {
@@ -159,9 +161,137 @@ public final class Poses {
             m.head.zRot += 0.18F;
         }
 
+        if (v.has(Condition.KYPHOSIS) && !special) {
+            // on top of the crouch the renderer already does: more bent, head pushed forward
+            m.body.xRot += 0.2F;
+            m.rightLeg.z += 1.9F;
+            m.leftLeg.z += 1.9F;
+            m.head.z -= 2.0F;
+            m.head.y += 0.6F;
+            if (rightFree) {
+                m.rightArm.xRot += 0.2F;
+            }
+            if (leftFree) {
+                m.leftArm.xRot += 0.2F;
+            }
+            if (v.spasm) {
+                // stuck: a hand pressed on the lower back, head thrown back
+                boolean left = leftFree || !rightFree;
+                ModelPart arm = left ? m.leftArm : m.rightArm;
+                arm.xRot = 0.95F;
+                arm.yRot = 0.0F;
+                arm.zRot = (left ? -1 : 1) * 0.12F;
+                m.head.xRot -= 0.35F;
+                m.body.xRot += 0.06F * Mth.sin(t * 2.1F);
+            }
+        }
+
+        if (v.pain && !special) {
+            // the noise hurts: hands on the head, head shaking
+            float shiver = Mth.sin(t * 2.3F) * 0.06F;
+            if (rightFree || v.has(Condition.ALIEN_HAND) && !v.missingLeftArm) {
+                m.rightArm.xRot = -2.85F + shiver;
+                m.rightArm.yRot = 0.0F;
+                m.rightArm.zRot = 0.4F;
+            }
+            if (leftFree || v.has(Condition.ALIEN_HAND) && v.missingLeftArm) {
+                m.leftArm.xRot = -2.85F - shiver;
+                m.leftArm.yRot = 0.0F;
+                m.leftArm.zRot = -0.4F;
+            }
+            m.head.xRot += 0.3F;
+            m.head.yRot += Mth.sin(t * 1.6F) * 0.22F;
+        }
+
+        if (v.bonked && rightFree && !special) {
+            // rubbing the top of the head
+            m.rightArm.xRot = -2.95F;
+            m.rightArm.yRot = -0.25F;
+            m.rightArm.zRot = 0.55F + Mth.sin(t * 1.9F) * 0.15F;
+            m.head.xRot += 0.2F;
+        }
+
+        if (v.has(Condition.ALIEN_HAND) && !special && !v.has(Condition.ONE_ARM)) {
+            alienHand(m, v, v.missingLeftArm ? leftFree : rightFree, t);
+        }
+
         if (v.gesture != null && !special) {
             gesture(m, s, v, rightFree, leftFree);
         }
+    }
+
+    /** 0 before {@code a}, 1 after {@code b}, smooth in between. */
+    private static float seg(float h, float a, float b) {
+        float x = Mth.clamp((h - a) / (b - a), 0.0F, 1.0F);
+        return x * x * (3.0F - 2.0F * x);
+    }
+
+    private static void aim(ModelPart arm, float k, float xRot, float yRot, float zRot) {
+        arm.xRot = Mth.lerp(k, arm.xRot, xRot);
+        arm.yRot = Mth.lerp(k, arm.yRot, yRot);
+        arm.zRot = Mth.lerp(k, arm.zRot, zRot);
+    }
+
+    /**
+     * The alien hand (the off-hand side): it wanders by itself, and every so often it slaps, throws,
+     * punches, steals, waves, pulls or covers the eyes. Each action is a few key poses in a row.
+     */
+    private static void alienHand(PlayerModel m, Visuals v, boolean free, float t) {
+        ModelPart arm = v.missingLeftArm ? m.leftArm : m.rightArm;
+        float out = v.missingLeftArm ? -1.0F : 1.0F;
+        HandAction action = HandAction.byOrdinal(v.handAction);
+        if (action == null) {
+            if (free) {
+                arm.xRot += Mth.sin(t * 0.05F) * 0.3F + Mth.sin(t * 0.13F + 1.0F) * 0.15F;
+                arm.yRot += Mth.sin(t * 0.09F + 2.0F) * 0.25F;
+                arm.zRot += out * (0.12F + 0.1F * Mth.sin(t * 0.07F));
+            }
+            return;
+        }
+        float h = v.handTime;
+        float back = 1.0F - seg(h, action.duration - 8.0F, action.duration);
+        float rx = arm.xRot;
+        float ry = arm.yRot;
+        float rz = arm.zRot;
+        switch (action) {
+            case SLAP -> {
+                aim(arm, seg(h, 0, 5), -1.2F, 0.0F, out * 1.4F);
+                aim(arm, seg(h, 5, 7), -1.75F, -out * 0.95F, out * 0.15F);
+                float hit = seg(h, 7, 8) * (1.0F - seg(h, 9, 16));
+                m.head.yRot += out * 0.55F * hit;
+                m.head.zRot += out * 0.15F * hit;
+            }
+            case THROW -> {
+                aim(arm, seg(h, 0, 5), -0.9F, -out * 0.75F, 0.0F);
+                aim(arm, seg(h, 5, 9), -2.95F, 0.0F, out * 0.1F);
+                aim(arm, seg(h, 9, 11), -1.2F, 0.0F, 0.0F);
+            }
+            case PUNCH -> {
+                aim(arm, seg(h, 0, 4), 0.55F, 0.0F, out * 0.1F);
+                aim(arm, seg(h, 4, 6), -1.6F, -out * 0.15F, 0.0F);
+            }
+            case STEAL -> {
+                aim(arm, seg(h, 0, 6), -1.5F, -out * 0.3F, 0.0F);
+                aim(arm, seg(h, 8, 13), -0.45F, -out * 0.85F, 0.0F);
+            }
+            case WAVE -> {
+                aim(arm, seg(h, 0, 5), -2.7F, 0.0F, out * 0.3F);
+                arm.zRot += out * Mth.sin(h * 0.9F) * 0.35F * seg(h, 4, 7);
+            }
+            case PULL -> {
+                aim(arm, seg(h, 0, 5), -1.5F, 0.0F, out * 0.45F);
+                arm.xRot += Mth.sin(h * 2.7F) * 0.06F * seg(h, 5, 7);
+                m.body.yRot += out * -0.25F * seg(h, 4, 6);
+            }
+            case COVER -> {
+                aim(arm, seg(h, 0, 6), -1.95F, -out * 0.78F, 0.0F);
+                arm.xRot += Mth.sin(h * 1.3F) * 0.04F;
+            }
+        }
+        // back to where it was at the end
+        arm.xRot = Mth.lerp(back, rx, arm.xRot);
+        arm.yRot = Mth.lerp(back, ry, arm.yRot);
+        arm.zRot = Mth.lerp(back, rz, arm.zRot);
     }
 
     private static void gesture(PlayerModel m, AvatarRenderState s, Visuals v, boolean rightFree, boolean leftFree) {

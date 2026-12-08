@@ -1,11 +1,14 @@
 package com.disabilities.server;
 
 import com.disabilities.condition.Condition;
+import com.disabilities.condition.HandAction;
 import com.disabilities.condition.ModData;
 import com.disabilities.condition.Picks;
 import com.disabilities.condition.Taken;
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
@@ -37,7 +40,10 @@ public final class DisabilityCommand {
     private static final SuggestionProvider<CommandSourceStack> CONDITIONS = (c, b) ->
             SharedSuggestionProvider.suggest(Arrays.stream(Condition.values()).map(x -> x.command), b);
     private static final List<String> EVENTS = List.of("sonno", "tic", "starnuto", "inciampo", "blocco", "dimenticanza", "ferita",
-            "sveglia", "fiato");
+            "sveglia", "fiato", "botta", "tonfo", "dolore", "schiena", "mano", "schiaffo", "lancio", "pugno", "furto", "saluto",
+            "strattone", "occhi");
+    /** Argument names of /disabilita assegna, one per condition. */
+    private static final String[] SLOTS = {"prima", "seconda", "terza", "quarta", "quinta", "sesta"};
     private static final SuggestionProvider<CommandSourceStack> EVENT_NAMES = (c, b) -> SharedSuggestionProvider.suggest(EVENTS, b);
 
     public static void init() {
@@ -57,14 +63,14 @@ public final class DisabilityCommand {
                                 .executes(c -> reopen(c.getSource(), EntityArgument.getPlayers(c, "giocatori")))))
                 .then(Commands.literal("assegna").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("giocatori", EntityArgument.players())
-                                .then(Commands.argument("prima", StringArgumentType.word()).suggests(CONDITIONS)
-                                        .then(Commands.argument("seconda", StringArgumentType.word()).suggests(CONDITIONS)
-                                                .executes(c -> assign(c.getSource(), EntityArgument.getPlayers(c, "giocatori"),
-                                                        condition(c, "prima"), condition(c, "seconda")))))))
+                                .then(assignChain(0))))
                 .then(Commands.literal("casuale").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        .executes(c -> random(c.getSource(), List.of(c.getSource().getPlayerOrException())))
+                        .executes(c -> random(c.getSource(), List.of(c.getSource().getPlayerOrException()), 0))
                         .then(Commands.argument("giocatori", EntityArgument.players())
-                                .executes(c -> random(c.getSource(), EntityArgument.getPlayers(c, "giocatori")))))
+                                .executes(c -> random(c.getSource(), EntityArgument.getPlayers(c, "giocatori"), 0))
+                                .then(Commands.argument("quante", IntegerArgumentType.integer(1, Condition.MOST))
+                                        .executes(c -> random(c.getSource(), EntityArgument.getPlayers(c, "giocatori"),
+                                                IntegerArgumentType.getInteger(c, "quante"))))))
                 .then(Commands.literal("togli").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("giocatori", EntityArgument.players())
                                 .executes(c -> remove(c.getSource(), EntityArgument.getPlayers(c, "giocatori")))))
@@ -75,6 +81,24 @@ public final class DisabilityCommand {
                                 .then(Commands.argument("giocatori", EntityArgument.players())
                                         .executes(c -> event(c.getSource(), StringArgumentType.getString(c, "tipo"),
                                                 EntityArgument.getPlayers(c, "giocatori")))))));
+    }
+
+    /** prima [seconda [terza ...]]: any number of conditions from 1 to {@link Condition#MOST}. */
+    private static RequiredArgumentBuilder<CommandSourceStack, String> assignChain(int index) {
+        RequiredArgumentBuilder<CommandSourceStack, String> arg = Commands.argument(SLOTS[index], StringArgumentType.word()).suggests(CONDITIONS)
+                .executes(c -> assign(c.getSource(), EntityArgument.getPlayers(c, "giocatori"), conditions(c, index + 1)));
+        if (index + 1 < SLOTS.length) {
+            arg.then(assignChain(index + 1));
+        }
+        return arg;
+    }
+
+    private static List<Condition> conditions(CommandContext<CommandSourceStack> c, int count) throws CommandSyntaxException {
+        List<Condition> out = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            out.add(condition(c, SLOTS[i]));
+        }
+        return out;
     }
 
     private static Condition condition(CommandContext<CommandSourceStack> c, String name) throws CommandSyntaxException {
@@ -160,32 +184,44 @@ public final class DisabilityCommand {
         return players.size();
     }
 
-    private static int assign(CommandSourceStack source, Collection<ServerPlayer> players, Condition a, Condition b) throws CommandSyntaxException {
-        if (!a.compatibleWith(b)) {
-            throw new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(
-                    Component.translatable("disabilities.command.incompatible", a.displayName(), b.displayName())).create();
+    private static int assign(CommandSourceStack source, Collection<ServerPlayer> players, List<Condition> list) throws CommandSyntaxException {
+        int mask = 0;
+        for (int i = 0; i < list.size(); i++) {
+            Condition a = list.get(i);
+            for (int j = 0; j < i; j++) {
+                Condition b = list.get(j);
+                if (a == b) {
+                    throw new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(
+                            Component.translatable("disabilities.command.twice", a.displayName())).create();
+                }
+                if (!a.compatibleWith(b)) {
+                    throw new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(
+                            Component.translatable("disabilities.command.incompatible", b.displayName(), a.displayName())).create();
+                }
+            }
+            mask |= a.bit();
         }
         for (ServerPlayer player : players) {
-            Chooser.assign(player, a.bit() | b.bit(), true);
+            Chooser.assign(player, mask, true);
         }
         return players.size();
     }
 
-    private static int random(CommandSourceStack source, Collection<ServerPlayer> players) {
+    /** {@code count} 0 = the smallest number the rules allow. */
+    private static int random(CommandSourceStack source, Collection<ServerPlayer> players, int count) {
         int done = 0;
+        int n = count > 0 ? count : ModRules.minPicks(source.getServer());
         for (ServerPlayer player : players) {
             int taken = Chooser.takenFor(player);
-            List<Integer> pairs = new ArrayList<>();
-            for (int pair : Condition.validPairs()) {
-                if ((pair & taken) == 0) {
-                    pairs.add(pair);
-                }
+            int mask = Condition.randomSet(Condition.allMask() & ~taken, n, new java.util.Random(player.getRandom().nextLong()));
+            if (mask < 0) {
+                mask = Condition.randomSet(Condition.allMask(), n, new java.util.Random(player.getRandom().nextLong()));
             }
-            if (pairs.isEmpty()) {
+            if (mask < 0) {
                 source.sendFailure(Component.translatable("disabilities.command.no_free", player.getDisplayName()));
                 continue;
             }
-            Chooser.assign(player, pairs.get(player.getRandom().nextInt(pairs.size())), true);
+            Chooser.assign(player, mask, true);
             done++;
         }
         return done;
@@ -215,6 +251,18 @@ public final class DisabilityCommand {
                 case "dimenticanza" -> Ailments.forgetInventory(player);
                 case "ferita" -> player.hurtServer(player.level(), player.level().damageSources().generic(), 2.0F);
                 case "fiato" -> player.setAirSupply(0);
+                case "botta" -> Ailments.bonkNow(player);
+                case "tonfo" -> Ailments.land(player, 3.0);
+                case "dolore" -> Ailments.earPainNow(player);
+                case "schiena" -> Ailments.spasm(player, 70);
+                case "mano" -> Ailments.alienHand(player, null);
+                case "schiaffo" -> Ailments.alienHand(player, HandAction.SLAP);
+                case "lancio" -> Ailments.alienHand(player, HandAction.THROW);
+                case "pugno" -> Ailments.alienHand(player, HandAction.PUNCH);
+                case "furto" -> Ailments.alienHand(player, HandAction.STEAL);
+                case "saluto" -> Ailments.alienHand(player, HandAction.WAVE);
+                case "strattone" -> Ailments.alienHand(player, HandAction.PULL);
+                case "occhi" -> Ailments.alienHand(player, HandAction.COVER);
                 default -> {
                 }
             }

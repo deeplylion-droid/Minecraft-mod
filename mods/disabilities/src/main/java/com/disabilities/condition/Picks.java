@@ -66,19 +66,9 @@ public record Picks(int mask, boolean settled) {
         return mask;
     }
 
-    /** True if the mask is a valid pick: exactly {@link Condition#PER_PLAYER} conditions that go together. */
-    public static boolean isValidChoice(int mask) {
-        List<Condition> list = list(mask);
-        if (list.size() != Condition.PER_PLAYER) {
-            return false;
-        }
-        for (int i = 0; i < list.size(); i++) {
-            for (int j = i + 1; j < list.size(); j++) {
-                if (!list.get(i).compatibleWith(list.get(j))) {
-                    return false;
-                }
-            }
-        }
-        return true;
+    /** True if the mask is a valid pick: between {@code min} and {@code max} conditions that go together. */
+    public static boolean isValidChoice(int mask, int min, int max) {
+        int count = Integer.bitCount(mask & Condition.allMask());
+        return mask == (mask & Condition.allMask()) && count >= min && count <= max && Condition.compatible(mask);
     }
 }

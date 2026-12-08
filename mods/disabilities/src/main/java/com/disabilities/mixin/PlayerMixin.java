@@ -49,9 +49,16 @@ public abstract class PlayerMixin {
         cir.setReturnValue(cir.getReturnValue().copy().append(Component.literal(" ")).append(Chooser.badge(glyphs.toString())));
     }
 
-    /** Obesity: twice as hungry. */
+    /** Obesity: twice as hungry. Gigantism: a big body needs half as much again. */
     @ModifyVariable(method = "causeFoodExhaustion", at = @At("HEAD"), argsOnly = true)
     private float disabilities$hungry(float amount) {
-        return ModData.has((Player) (Object) this, Condition.OBESITY) ? amount * 2.0F : amount;
+        Player player = (Player) (Object) this;
+        if (ModData.has(player, Condition.OBESITY)) {
+            amount *= 2.0F;
+        }
+        if (ModData.has(player, Condition.GIGANTISM)) {
+            amount *= 1.5F;
+        }
+        return amount;
     }
 }

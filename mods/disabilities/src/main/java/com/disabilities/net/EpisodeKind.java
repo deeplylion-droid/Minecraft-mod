@@ -17,7 +17,21 @@ public enum EpisodeKind {
     /** Amnesia: the inventory was shuffled. */
     FORGOT,
     /** Albinism: the sun burns. */
-    SUNBURN;
+    SUNBURN,
+    /** A giant landed nearby: the ground shakes ({@code arg} = strength, 0-100). */
+    QUAKE,
+    /** Gigantism: head against the ceiling. */
+    BONK,
+    /** Kyphosis: the back gets stuck. */
+    SPASM,
+    /** Alien hand: a slap in your own face. */
+    SLAP,
+    /** Alien hand: it drags you along. */
+    YANK,
+    /** Alien hand: it covers your eyes ({@code arg} = ticks). */
+    COVER,
+    /** Hyperacusis: a noise that hurts (also when started by a command). */
+    EARS;
 
     public static EpisodeKind byOrdinal(int ordinal) {
         EpisodeKind[] all = values();

@@ -12,4 +12,8 @@ public final class ModDamage {
 
     public static final ResourceKey<DamageType> BLEEDING = ResourceKey.create(Registries.DAMAGE_TYPE, Disabilities.id("bleeding"));
     public static final ResourceKey<DamageType> SUNBURN = ResourceKey.create(Registries.DAMAGE_TYPE, Disabilities.id("sunburn"));
+    /** Gigantism: head against the ceiling. */
+    public static final ResourceKey<DamageType> BONK = ResourceKey.create(Registries.DAMAGE_TYPE, Disabilities.id("bonk"));
+    /** Alien hand: slapped by your own hand. */
+    public static final ResourceKey<DamageType> SLAP = ResourceKey.create(Registries.DAMAGE_TYPE, Disabilities.id("slap"));
 }
