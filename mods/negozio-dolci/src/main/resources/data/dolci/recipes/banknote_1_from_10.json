@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "dolci:banknote_10"
+    }
+  ],
+  "result": {
+    "item": "dolci:banknote_1",
+    "count": 10
+  }
+}

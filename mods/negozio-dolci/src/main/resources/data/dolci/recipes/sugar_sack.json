@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "TST",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:string"
+    },
+    "S": {
+      "item": "minecraft:sugar"
+    }
+  },
+  "result": {
+    "item": "dolci:sugar_sack",
+    "count": 1
+  }
+}

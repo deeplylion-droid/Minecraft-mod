@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "dolci:sugar_sack"
+    }
+  ],
+  "result": {
+    "item": "minecraft:sugar",
+    "count": 7
+  }
+}

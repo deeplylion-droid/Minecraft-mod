@@ -1,0 +1,184 @@
+{
+  "register_ching": {
+    "sounds": [
+      "dolci:register_ching"
+    ],
+    "subtitle": "subtitles.dolci.register_ching"
+  },
+  "register_drawer": {
+    "sounds": [
+      "dolci:register_drawer"
+    ],
+    "subtitle": "subtitles.dolci.register_drawer"
+  },
+  "banknotes": {
+    "sounds": [
+      "dolci:banknotes"
+    ],
+    "subtitle": "subtitles.dolci.banknotes"
+  },
+  "boing": {
+    "sounds": [
+      "dolci:boing1",
+      "dolci:boing2"
+    ],
+    "subtitle": "subtitles.dolci.boing"
+  },
+  "zoom": {
+    "sounds": [
+      "dolci:zoom"
+    ],
+    "subtitle": "subtitles.dolci.zoom"
+  },
+  "inflate": {
+    "sounds": [
+      "dolci:inflate"
+    ],
+    "subtitle": "subtitles.dolci.inflate"
+  },
+  "deflate": {
+    "sounds": [
+      "dolci:deflate"
+    ],
+    "subtitle": "subtitles.dolci.deflate"
+  },
+  "fire_breath": {
+    "sounds": [
+      "dolci:fire_breath1",
+      "dolci:fire_breath2"
+    ],
+    "subtitle": "subtitles.dolci.fire_breath"
+  },
+  "shrink": {
+    "sounds": [
+      {
+        "name": "dolci:shrink",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.dolci.shrink"
+  },
+  "grow": {
+    "sounds": [
+      {
+        "name": "dolci:grow",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.dolci.grow"
+  },
+  "disco_loop": {
+    "sounds": [
+      "dolci:disco_loop"
+    ],
+    "subtitle": "subtitles.dolci.disco_loop"
+  },
+  "stomach": {
+    "sounds": [
+      "dolci:stomach"
+    ],
+    "subtitle": "subtitles.dolci.stomach"
+  },
+  "burp": {
+    "sounds": [
+      "dolci:burp"
+    ],
+    "subtitle": "subtitles.dolci.burp"
+  },
+  "bleah": {
+    "sounds": [
+      "dolci:bleah"
+    ],
+    "subtitle": "subtitles.dolci.bleah"
+  },
+  "love": {
+    "sounds": [
+      "dolci:love"
+    ],
+    "subtitle": "subtitles.dolci.love"
+  },
+  "stamp": {
+    "sounds": [
+      "dolci:stamp"
+    ],
+    "subtitle": "subtitles.dolci.stamp"
+  },
+  "tear": {
+    "sounds": [
+      "dolci:tear"
+    ],
+    "subtitle": "subtitles.dolci.tear"
+  },
+  "whistle": {
+    "sounds": [
+      {
+        "name": "dolci:whistle",
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.dolci.whistle"
+  },
+  "fanfare": {
+    "sounds": [
+      "dolci:fanfare"
+    ],
+    "subtitle": "subtitles.dolci.fanfare"
+  },
+  "rival_jingle": {
+    "sounds": [
+      "dolci:rival_jingle"
+    ],
+    "subtitle": "subtitles.dolci.rival_jingle"
+  },
+  "machine_loop": {
+    "sounds": [
+      "dolci:machine_loop"
+    ],
+    "subtitle": "subtitles.dolci.machine_loop"
+  },
+  "candy_pop": {
+    "sounds": [
+      "dolci:candy_pop"
+    ],
+    "subtitle": "subtitles.dolci.candy_pop"
+  },
+  "bubble": {
+    "sounds": [
+      "dolci:bubble"
+    ],
+    "subtitle": "subtitles.dolci.bubble"
+  },
+  "remote_click": {
+    "sounds": [
+      "dolci:remote_click"
+    ],
+    "subtitle": "subtitles.dolci.remote_click"
+  },
+  "faint": {
+    "sounds": [
+      {
+        "name": "dolci:faint",
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.dolci.faint"
+  },
+  "dizzy_loop": {
+    "sounds": [
+      "dolci:dizzy_loop"
+    ],
+    "subtitle": "subtitles.dolci.dizzy_loop"
+  },
+  "poof": {
+    "sounds": [
+      "dolci:poof"
+    ],
+    "subtitle": "subtitles.dolci.poof"
+  },
+  "money_rain": {
+    "sounds": [
+      "dolci:money_rain"
+    ],
+    "subtitle": "subtitles.dolci.money_rain"
+  }
+}

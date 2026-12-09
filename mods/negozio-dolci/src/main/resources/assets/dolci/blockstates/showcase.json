@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "dolci:block/showcase"
+  },
+  "facing=east": {
+   "model": "dolci:block/showcase",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "dolci:block/showcase",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "dolci:block/showcase",
+   "y": 270
+  }
+ }
+}

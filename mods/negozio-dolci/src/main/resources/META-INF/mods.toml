@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL="https://github.com/deeplylion-droid/minecraft-mod/issues"
+
+[[mods]]
+modId="dolci"
+version="${file.jarVersion}"
+displayName="Negozio di Dolci"
+authors="deeplylion-droid"
+logoFile="dolci_logo.png"
+description='''
+Props for a role-played sweet shop: eight sweets with silly ten-second effects (for players and villagers), banknotes and a cash register that shows the total, villager customers with names and characters from an editable file who ask for things with speech bubbles, the director's remote that starts the plot twists (a queue, a sick customer, the health inspector, a thief, a very rich customer, a rival shop), and shop furniture.
+'''
+
+[[dependencies.dolci]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.dolci]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"

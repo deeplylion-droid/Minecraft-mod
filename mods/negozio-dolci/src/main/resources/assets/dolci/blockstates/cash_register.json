@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "dolci:block/cash_register"
+  },
+  "facing=east": {
+   "model": "dolci:block/cash_register",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "dolci:block/cash_register",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "dolci:block/cash_register",
+   "y": 270
+  }
+ }
+}

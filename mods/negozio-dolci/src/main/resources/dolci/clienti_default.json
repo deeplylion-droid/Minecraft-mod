@@ -1,0 +1,282 @@
+{
+  "_leggimi": [
+    "I CLIENTI DEL NEGOZIO DI DOLCI. Modifica questo file e salvalo: la mod lo rilegge da sola, senza riavviare.",
+    "prezzi: quanto paga un cliente per ogni dolce, in euro di scena (banconote da 1, 10 e 100).",
+    "clienti: chi arriva quando il regista chiama la fila o un cliente. Per ognuno:",
+    "  nome: il nome che compare sopra la testa.",
+    "  carattere: allegro, brontolone, timido, goloso, tirchio, elegante, distratto, romantico (decide le frasi e la mancia).",
+    "  bioma: il vestito del villager: plains, desert, jungle, savanna, snow, swamp, taiga.",
+    "  lavoro: none, armorer, butcher, cartographer, cleric, farmer, fisherman, fletcher, leatherworker, librarian, mason, nitwit, shepherd, toolsmith, weaponsmith.",
+    "  accessori: occhiali, baffi, cappello, sciarpa, fiocco, barba.",
+    "  richieste: la frase del fumetto e il dolce che lo rende contento: gelatina, caramella, zucchero_filato, peperoncino, fungo, lecca_lecca, bigne, cuore (oppure qualsiasi).",
+    "  frasi: (facoltativo) frasi solo sue, con le stesse chiavi dei caratteri; quelle che mancano si prendono dal carattere.",
+    "speciali: i personaggi del telecomando del regista (ispettore, ladro, ricco, malato, rivale).",
+    "richieste: le frasi per chi non ha richieste sue. frasi_effetto: cosa dice un cliente quando gli parte l'effetto del dolce.",
+    "caratteri: le frasi di ogni carattere: saluto, attesa (in fila), contento (dolce giusto), sbagliato (dolce sbagliato), addio, ahia (se lo colpisci).",
+    "Nelle frasi puoi scrivere {nome} (il cliente), {dolce}, {prezzo}, {venditore} (chi gli ha dato il dolce) e {negozio} (il negozio rivale)."
+  ],
+
+  "prezzi": {
+    "gelatina": 3,
+    "caramella": 4,
+    "zucchero_filato": 5,
+    "peperoncino": 6,
+    "fungo": 7,
+    "lecca_lecca": 5,
+    "bigne": 1,
+    "cuore": 10
+  },
+
+  "clienti": [
+    {
+      "nome": "Nonna Pina", "carattere": "allegro", "bioma": "plains", "lavoro": "cleric", "accessori": ["occhiali", "fiocco"],
+      "richieste": [
+        {"frase": "Vorrei qualcosa di morbido, ho la dentiera...", "dolce": "zucchero_filato"},
+        {"frase": "Un dolcetto per i miei nipotini, qualcosa di colorato!", "dolce": "lecca_lecca"}
+      ],
+      "frasi": {"contento": ["Buonissimo! Come quelli di una volta!", "Ne voglio altri dieci, per i nipotini!"]}
+    },
+    {
+      "nome": "Rino Mugugno", "carattere": "brontolone", "bioma": "plains", "lavoro": "mason", "accessori": ["baffi"],
+      "richieste": [
+        {"frase": "Il solito. E fate in fretta.", "dolce": "caramella"},
+        {"frase": "Datemi qualcosa che non faccia schifo, se esiste.", "dolce": "qualsiasi"}
+      ]
+    },
+    {
+      "nome": "Lucia", "carattere": "timido", "bioma": "taiga", "lavoro": "librarian", "accessori": ["occhiali"],
+      "richieste": [
+        {"frase": "Ehm... scusi... avreste qualcosa di... piccolo?", "dolce": "fungo"},
+        {"frase": "Mi basta... una cosa qualsiasi...", "dolce": "qualsiasi"}
+      ]
+    },
+    {
+      "nome": "Tonino Pappalardo", "carattere": "goloso", "bioma": "savanna", "lavoro": "butcher", "accessori": [],
+      "richieste": [
+        {"frase": "Il dolce più grosso che avete!", "dolce": "zucchero_filato"},
+        {"frase": "Qualcosa di dolce, dolcissimo, DOLCISSIMO!", "dolce": "qualsiasi"},
+        {"frase": "Due di tutto! Anzi, tre!", "dolce": "qualsiasi"}
+      ]
+    },
+    {
+      "nome": "Zio Settimio", "carattere": "tirchio", "bioma": "desert", "lavoro": "nitwit", "accessori": ["barba"],
+      "richieste": [
+        {"frase": "Cosa avete in offerta?", "dolce": "bigne"},
+        {"frase": "Il dolce più economico. Anzi, me lo regalate?", "dolce": "bigne"}
+      ]
+    },
+    {
+      "nome": "Contessa Ottavia", "carattere": "elegante", "bioma": "plains", "lavoro": "cartographer", "accessori": ["cappello", "fiocco"],
+      "richieste": [
+        {"frase": "Desidero qualcosa di raffinato. Al cioccolato, possibilmente.", "dolce": "cuore"},
+        {"frase": "Qualcosa di leggero, come una nuvola.", "dolce": "zucchero_filato"}
+      ]
+    },
+    {
+      "nome": "Professor Smemorati", "carattere": "distratto", "bioma": "snow", "lavoro": "librarian", "accessori": ["occhiali", "barba"],
+      "richieste": [
+        {"frase": "Vorrei... ehm... cosa volevo? Ah sì: qualcosa di colorato!", "dolce": "lecca_lecca"},
+        {"frase": "Una gelatina... o era una caramella? Facciamo una gelatina.", "dolce": "gelatina"}
+      ]
+    },
+    {
+      "nome": "Romeo", "carattere": "romantico", "bioma": "jungle", "lavoro": "fisherman", "accessori": ["cappello"],
+      "richieste": [
+        {"frase": "Un regalo per la mia amata: qualcosa che parli d'amore.", "dolce": "cuore"},
+        {"frase": "Qualcosa di dolce come lei...", "dolce": "cuore"}
+      ]
+    },
+    {
+      "nome": "Carmela", "carattere": "allegro", "bioma": "swamp", "lavoro": "farmer", "accessori": ["sciarpa"],
+      "richieste": [
+        {"frase": "Ho bisogno di energia, oggi ho mille cose da fare!", "dolce": "caramella"},
+        {"frase": "Qualcosa che salti, per mio figlio!", "dolce": "gelatina"}
+      ]
+    },
+    {
+      "nome": "Bruno", "carattere": "allegro", "bioma": "plains", "lavoro": "weaponsmith", "accessori": ["baffi"],
+      "richieste": [
+        {"frase": "Voglio qualcosa di piccante! Più piccante c'è, meglio è!", "dolce": "peperoncino"},
+        {"frase": "Qualcosa che scotti, ma forte forte!", "dolce": "peperoncino"}
+      ]
+    },
+    {
+      "nome": "Ginetta", "carattere": "timido", "bioma": "taiga", "lavoro": "shepherd", "accessori": ["fiocco"],
+      "richieste": [
+        {"frase": "Avete qualcosa che... rimbalza? Le gelatine mi piacciono tanto...", "dolce": "gelatina"}
+      ]
+    },
+    {
+      "nome": "Dario", "carattere": "allegro", "bioma": "savanna", "lavoro": "leatherworker", "accessori": ["cappello"],
+      "richieste": [
+        {"frase": "Stasera c'è la festa: datemi qualcosa per ballare!", "dolce": "lecca_lecca"},
+        {"frase": "Qualcosa di forte, che mi dia la carica!", "dolce": "caramella"}
+      ]
+    },
+    {
+      "nome": "Signora Rina", "carattere": "brontolone", "bioma": "desert", "lavoro": "cleric", "accessori": ["occhiali", "sciarpa"],
+      "richieste": [
+        {"frase": "Mio nipote vuole qualcosa che lo faccia volare. Ma che domande!", "dolce": "zucchero_filato"},
+        {"frase": "Una cosa piccola. Non ho tutta la giornata.", "dolce": "fungo"}
+      ]
+    },
+    {
+      "nome": "Nando", "carattere": "distratto", "bioma": "swamp", "lavoro": "toolsmith", "accessori": ["barba"],
+      "richieste": [
+        {"frase": "Mi manda mia moglie... ha detto... boh. Fate voi!", "dolce": "qualsiasi"}
+      ]
+    },
+    {
+      "nome": "Pierino", "carattere": "goloso", "bioma": "jungle", "lavoro": "fletcher", "accessori": [],
+      "richieste": [
+        {"frase": "Il dolce più strano che avete!", "dolce": "qualsiasi"},
+        {"frase": "Qualcosa di piccante, ma piccantissimo!", "dolce": "peperoncino"}
+      ]
+    },
+    {
+      "nome": "Mirella", "carattere": "elegante", "bioma": "snow", "lavoro": "armorer", "accessori": ["sciarpa", "occhiali"],
+      "richieste": [
+        {"frase": "Qualcosa di leggero, sono a dieta... ma non troppo.", "dolce": "zucchero_filato"},
+        {"frase": "Del cioccolato. Del buon cioccolato.", "dolce": "cuore"}
+      ]
+    }
+  ],
+
+  "speciali": {
+    "ispettore": {
+      "nome": "Ispettore Rigoni", "carattere": "brontolone", "bioma": "plains", "lavoro": "none",
+      "frasi": {
+        "arrivo": ["Ufficio d'Igiene. Controllo a sorpresa!", "Nessuno si muova: ispezione!"],
+        "ispeziona": ["Mmh... qui c'è polvere.", "Questo non è a norma!", "E il certificato dov'è?", "Troppo zucchero. Molto sospetto.", "Scadenza? Quale scadenza?"],
+        "sigillo": ["Sigillato!", "Sequestrato!", "Questo lo sigillo."],
+        "chiusura": ["Negozio chiuso per ordine dell'Ufficio d'Igiene!"],
+        "addio": ["Arrivederci. E pulite!"]
+      }
+    },
+    "ladro": {
+      "nome": "Mano Lesta", "carattere": "allegro", "bioma": "plains", "lavoro": "none",
+      "frasi": {
+        "arrivo": ["Permesso, permesso...", "Fate passare, ho fretta!"],
+        "furto": ["Questa la prendo io!", "Grazie per l'incasso!"],
+        "fuga": ["Ah ah ah!", "Non mi prenderete mai!", "Prendimi se ci riesci!"],
+        "sfotto": ["Siete troppo lenti!", "Marameo!", "Venite a prendermi!", "Cucù!"],
+        "preso": ["Mannaggia!", "Va bene, va bene, ve la ridò!"],
+        "addio": ["Ci rivedremo!"]
+      }
+    },
+    "ricco": {
+      "nome": "Conte Pecunia", "carattere": "elegante", "bioma": "plains", "lavoro": "none",
+      "frasi": {
+        "arrivo": ["Fate largo, fate largo!", "È arrivato il Conte Pecunia!"],
+        "richiesta": ["Voglio il dolce più costoso!", "Datemi tutto quello che avete!", "Ancora! Ne voglio ancora!", "Un altro! Pago io!"],
+        "paga": ["Tenete il resto!", "Spiccioli, per me.", "I soldi non sono un problema!"],
+        "addio": ["Arrivederci, poveracci!", "Tornerò con il mio maggiordomo!"]
+      }
+    },
+    "malato": {
+      "nome": "Signor Tossetti", "carattere": "timido", "bioma": "taiga", "lavoro": "none",
+      "richieste": [{"frase": "Etciù! Avete qualcosa per il mal di pancia?", "dolce": "qualsiasi"}],
+      "frasi": {
+        "male": ["Mi sento male...", "Ohi ohi... la pancia...", "Mi gira tutto...", "Aiuto..."],
+        "svenuto": ["Ugh...", "Mamma mia..."],
+        "grazie": ["Grazie... che figuraccia!", "Che è successo? Dove sono?"]
+      }
+    },
+    "rivale": {
+      "nome": "Gigi", "negozio": "DOLCI DI GIGI", "carattere": "allegro", "bioma": "plains", "lavoro": "none",
+      "frasi": {
+        "apertura": ["Grande apertura! {negozio}!", "Il nuovo negozio del quartiere!"],
+        "richiamo": ["{negozio}, i migliori del quartiere!", "Da noi costa tutto la metà!", "Venite, venite! Assaggi gratis!", "Quelli di fronte? Roba scaduta!", "Dolci freschi, mica come quelli lì!"]
+      }
+    }
+  },
+
+  "richieste": {
+    "gelatina": ["Vorrei qualcosa di gommoso.", "Avete delle gelatine?", "Qualcosa che rimbalza, per favore!"],
+    "caramella": ["Mi serve un po' di energia!", "Una caramella, ho fretta!", "Qualcosa che mi svegli!"],
+    "zucchero_filato": ["Qualcosa di morbido come una nuvola.", "Vorrei qualcosa di leggero leggero.", "Avete lo zucchero filato?"],
+    "peperoncino": ["Voglio qualcosa di piccante!", "Qualcosa che scotti, per favore!", "Avete qualcosa di forte? Ma forte forte!"],
+    "fungo": ["Qualcosa di piccolo piccolo.", "Un dolcetto mini, per favore.", "Avete qualcosa di... piccolino?"],
+    "lecca_lecca": ["Qualcosa di colorato!", "Un lecca-lecca, per favore!", "Qualcosa per far festa!"],
+    "bigne": ["Cosa avete in offerta?", "Il dolce più economico, grazie.", "Un bignè, ma che costi poco!"],
+    "cuore": ["Qualcosa di romantico.", "Un regalo per la mia fidanzata.", "Avete del cioccolato?"]
+  },
+
+  "frasi_effetto": {
+    "gelatina": ["Boing! Boing!", "Non riesco a smettere di saltare!", "Guardate come volo!"],
+    "caramella": ["Devo correreeee!", "Non mi fermo più!", "Troppa energiaaa!"],
+    "zucchero_filato": ["Mi sento leggero leggero...", "Aiuto, volo!", "Sono un palloncino!"],
+    "peperoncino": ["PICCAAANTE!", "Acqua! Acqua!", "Brucia! Brucia tutto!"],
+    "fungo": ["Perché è diventato tutto enorme?", "Ehi! Quaggiù!", "Sono piccolo piccolo!"],
+    "lecca_lecca": ["Non riesco a smettere di ballare!", "Musica, maestro!", "Che ritmo!"],
+    "bigne": ["Mi sento strano...", "Bleah... era scaduto!", "Mi gira lo stomaco..."],
+    "cuore": ["{venditore}, ti amo!", "Che occhi che hai, {venditore}...", "Sei bellissimo, {venditore}!"]
+  },
+
+  "caratteri": {
+    "allegro": {
+      "saluto": ["Buongiorno a tutti!", "Che bel negozio!"],
+      "attesa": ["Che fila!", "Che profumino!", "Non vedo l'ora!"],
+      "contento": ["Buonissimo!", "Ne voglio altri dieci!", "Il più buono del quartiere!"],
+      "sbagliato": ["Non era quello che volevo... ma va bene!", "Ops, avevo chiesto altro... pazienza!"],
+      "addio": ["Arrivederci!", "Tornerò presto!"],
+      "ahia": ["Ehi! Ma che fa?"]
+    },
+    "brontolone": {
+      "saluto": ["Mah.", "Speriamo bene..."],
+      "attesa": ["Quanto ci vuole?", "Ai miei tempi si faceva prima!", "Che servizio lento..."],
+      "contento": ["Mah. Non è male.", "Poteva andare peggio.", "Buono. Ma non ditelo a nessuno."],
+      "sbagliato": ["Ma io avevo chiesto un'altra cosa!", "Non sapete nemmeno ascoltare!"],
+      "addio": ["Non tornerò mai più. Forse.", "Bah!"],
+      "ahia": ["Maleducato!"]
+    },
+    "timido": {
+      "saluto": ["B-buongiorno..."],
+      "attesa": ["...", "Scusate...", "Non c'è fretta..."],
+      "contento": ["È... buonissimo...", "Grazie mille...!"],
+      "sbagliato": ["Oh... non importa..."],
+      "addio": ["Grazie... arrivederci..."],
+      "ahia": ["Ahi..."]
+    },
+    "goloso": {
+      "saluto": ["Ho una fame!", "Che profumo!"],
+      "attesa": ["Ho fame!", "Sbrigatevi, sto morendo di fame!", "Mmmh, che profumo..."],
+      "contento": ["Buonissimo! Ne voglio altri dieci!", "Gnam gnam gnam!", "Il paradiso!"],
+      "sbagliato": ["Non era quello... ma lo mangio lo stesso!"],
+      "addio": ["Torno domani! E dopodomani!"],
+      "ahia": ["Ahia! Mi è andato di traverso!"]
+    },
+    "tirchio": {
+      "saluto": ["Quanto costa tutto?"],
+      "attesa": ["Speriamo ci siano sconti...", "Costerà troppo..."],
+      "contento": ["Buono. Ma costa troppo.", "Per {prezzo} poteva essere più grande."],
+      "sbagliato": ["E per questo devo pure pagare?"],
+      "addio": ["Arrivederci, ladri!"],
+      "ahia": ["Ahia! Me lo ripagate!"]
+    },
+    "elegante": {
+      "saluto": ["Buongiorno, carissimi."],
+      "attesa": ["Che attesa sgradevole.", "Spero che sia di qualità."],
+      "contento": ["Squisito!", "Delizioso, davvero delizioso!", "Degno di un re!"],
+      "sbagliato": ["Avevo chiesto altro, ma... che sia."],
+      "addio": ["Arrivederci, tenete il resto!"],
+      "ahia": ["Ma come si permette!"]
+    },
+    "distratto": {
+      "saluto": ["Ah, ma questo è un negozio di dolci?"],
+      "attesa": ["Cosa ero venuto a fare?", "Che giorno è oggi?"],
+      "contento": ["Buono! Cos'era?", "Buonissimo! Ma l'ho pagato?"],
+      "sbagliato": ["Oh, non era questo? Non me lo ricordo."],
+      "addio": ["Arrivederci! Ehm... dov'è l'uscita?"],
+      "ahia": ["Eh? Chi è stato?"]
+    },
+    "romantico": {
+      "saluto": ["Che giornata meravigliosa!"],
+      "attesa": ["L'amore sa aspettare...", "Che bel posto per un appuntamento..."],
+      "contento": ["Dolce come l'amore!", "Questo sì che scalda il cuore!"],
+      "sbagliato": ["Non era quello... ma lo mangerò pensando a lei."],
+      "addio": ["Addio, dolci amici!"],
+      "ahia": ["Mi hai spezzato il cuore!"]
+    }
+  }
+}

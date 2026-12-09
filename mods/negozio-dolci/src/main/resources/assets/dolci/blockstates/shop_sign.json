@@ -1,0 +1,9 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "dolci:block/shop_sign"
+   }
+  }
+ ]
+}

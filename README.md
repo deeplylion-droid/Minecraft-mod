@@ -811,3 +811,60 @@ Per **Fabric 26.3** (l'ultima versione di Minecraft): serve **Fabric API 0.163.0
 | Renna Gigante | 200 di vita; cacca 6 di danno entro 4 blocchi; regali bomba ogni 12-20 s; bufera ogni 15-25 s |
 
 - **Comando** `/natale`: per tutti `/natale` (chi è chi); da operatore `ruolo <giocatori> <babbo|rosso|verde|blu|giallo|viola|arancione|rosa|azzurro|nessuno>`, `scegli [giocatori]` (fa riscegliere), `regalo [giocatori] [bomba]` (fa cadere un regalo, o un regalo bomba), `cattivo <giocatori> [minuti]`, `buono <giocatori>`, `sacco` (riempie il sacco), `renne <quante> [domate]` (un branco di renne), `mondo` (dove stanno i posti del mondo Natale Veloce), `vai <villaggio|albero|portale|fortezza|roccaforte|end>` (per le riprese), `renna <regali|bufera|cacca|posati|soffio|stato>` (fa fare subito una mossa alla Renna Gigante, o dice la sua vita).
+
+### Negozio di Dolci (`mods/negozio-dolci/`)
+
+![Il negozio con l'insegna, i clienti in fila con i fumetti, la cassa col totale, i dolci con i loro effetti e i colpi di scena del regista](docs/negozio-dolci-preview.png)
+
+Attrezzi di scena per una puntata recitata: i giocatori aprono un **negozio di dolci** nel quartiere. Per **Forge 1.20.1** (47.x). Jar: `dolci-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori.
+
+La mod **non è un gioco**: niente punteggi, niente timer, niente scritte sullo schermo e niente comandi in chat mentre si registra. Tutto si fa con gli oggetti; il negozio lo costruite voi.
+
+**Gli 8 dolci** (ricette senza forma, al banco da lavoro). Si mangiano anche a pancia piena e l'effetto dura **10 secondi**, sui giocatori e sui villager:
+
+| Dolce | Ricetta | Cosa fa | Prezzo |
+|---|---|---|---|
+| **Gelatina Saltellante** (×2) | palla di slime + zucchero | Si salta altissimo (i villager rimbalzano da soli, boing!) | 3 € |
+| **Caramella Turbo** (×2) | 2 zucchero + polvere di redstone | Si corre come matti (i villager sfrecciano a zig-zag) | 4 € |
+| **Zucchero Filato** | bastone + 2 zucchero + colorante rosa (o dalla macchina) | Ci si gonfia e si sale come un palloncino... poi *pfffff* e si schizza in giro sgonfiandosi | 5 € |
+| **Peperoncino Candito** (×2) | bacche dolci + zucchero + carbone | Si sputano fiamme a sbuffi (non brucia niente: è uno spettacolo) | 6 € |
+| **Fungo Mini** (×2) | fungo rosso + zucchero | Si diventa minuscoli | 7 € |
+| **Lecca-lecca Disco** (×2) | bastone + zucchero + polvere di luminite | Si balla e non ci si riesce a fermare | 5 € |
+| **Bignè Scaduto** (×2) | grano + uovo + carne marcia | Faccia verde, nausea, due rigurgiti | 1 € |
+| **Cuore di Cioccolato** (×2) | 2 semi di cacao + zucchero + papavero | Ci si innamora di chi te l'ha dato: occhi a cuore, cuoricini, e il villager lo segue | 10 € |
+
+**Vendere**: **tasto destro su un villager** (anche quelli normali del villaggio) o su un cliente **con un dolce in mano**. Da dietro il bancone basta anche il tasto destro sulla **cassa**: il dolce va al cliente che ci sta davanti. Lo prende, **paga** (le banconote volano nelle mani di chi gliel'ha dato: solo lui le può raccogliere), lo **mangia**, dice qualcosa in un **fumetto** sopra la testa ("*Buonissimo!*", "*Ne voglio altri dieci!*") e gli parte l'effetto; poco dopo un secondo fumetto ("*Mi sento strano...*").
+
+**Soldi di scena**: banconote da **1, 10 e 100 €** (carta + colorante lime, azzurro o viola + pepita d'oro, ne fanno 4). Una da 100 si cambia in 10 da 10, una da 10 in 10 da 1.
+
+- **Cassa** (ricetta: bottone di pietra, carta, bottone di pietra / lingotto di ferro, redstone, lingotto di ferro): mettila sul bancone **stando dietro**, dove starà chi vende: il davanti guarda i clienti, e il totale si legge sul cartellino in cima, dalla parte dei clienti.
+  - Tasto destro **con le banconote**: le metti dentro (ding!). **Accovacciato**: tutte quelle che hai.
+  - Tasto destro **a mano vuota**: si apre il cassetto e leggi il totale. **Accovacciato a mano vuota**: prendi tutto (in banconote).
+  - Se rompi la cassa i soldi restano dentro l'oggetto. La cassa è anche il **centro di ogni scena**: i clienti si mettono in fila davanti a lei, entrando dalla porta di legno più vicina (o dalla strada davanti, se non c'è una porta).
+
+**I clienti** hanno un nome, un vestito, un carattere e degli accessori (occhiali, baffi, cappello, sciarpa, fiocco, barba), entrano dalla porta, si mettono in fila e **chiedono cosa vogliono con un fumetto** ("*Vorrei qualcosa di piccante!*"). Se gli dai il dolce che volevano sono contenti, se no si lamentano ma pagano lo stesso (quelli eleganti arrotondano sempre alla decina: è la mancia). Dopo l'effetto salutano e se ne vanno. Un clic (tasto destro senza dolce) su un cliente in fila gli fa ripetere la richiesta.
+
+- Sono scritti nel file **`config/dolci-clienti.json`** (sul server, o nella cartella del gioco in giocatore singolo), che nasce alla prima partenza con 16 clienti (Nonna Pina, Rino Mugugno, la Contessa Ottavia, il Professor Smemorati...) e i personaggi dei colpi di scena. Si cambia con un editor di testo **anche a gioco aperto**: la mod lo rilegge da sola. Dentro ci sono i nomi, i caratteri (allegro, brontolone, timido, goloso, tirchio, elegante, distratto, romantico), vestito e lavoro del villager, accessori, le richieste con il dolce giusto, le frasi di ogni carattere e i **prezzi**. Le istruzioni sono in cima al file, in italiano.
+
+**Il Telecomando del Regista** (ricetta: 2 lingotti di ferro + redstone + bottone di pietra): **il primo che lo usa diventa il regista** e da lì in poi funziona solo per lui (agli altri dice di chi è). Tasto destro: si apre la tastiera dei colpi di scena (anche se stai guardando un villager, un cliente, una porta o la cassa), poi clic o tasti **1-9**; il colpo parte **subito e senza scritte sullo schermo**, così la ripresa resta pulita. Serve una cassa entro 64 blocchi.
+
+| Tasto | Colpo di scena |
+|---|---|
+| 1 **Fila di clienti** | Arrivano 4 clienti uno dopo l'altro e si mettono in fila |
+| 2 **Un cliente** | Arriva un cliente |
+| 3 **Cliente che sta male** | Con sciarpa e termometro: in fila diventa verde, barcolla e **sviene**. Un clic (tasto destro) lo rialza: ringrazia e se ne va |
+| 4 **Ispettore** | Controlla cassa, vetrine, macchina e sacchi, ci batte sopra **i sigilli** e chiude la porta col **nastro**. Finché ci sono i sigilli non si usa niente; si strappano con un pugno |
+| 5 **Ladro** | Mascherato: **prende la cassa e scappa** ridendo, e quando gli arrivate vicino riparte. Con la cassa in braccio è più lento di chi corre (scatto): **chi lo colpisce gli fa cadere la cassa**, con i soldi dentro |
+| 6 **Cliente ricchissimo** | Arriva con la fanfara, compra **5 dolci** e paga ogni volta 100-300 € con una pioggia di banconote |
+| 7 **Negozio rivale** | Davanti al negozio si monta il banco di "Gigi" con il suo venditore, che chiama la gente e vi prende in giro. A pugni si sfascia |
+| 8 **Tutti a casa** | Tutti salutano e se ne vanno; il banco rivale chiude |
+| 9 **Riavvolgi** (due clic) | Toglie subito clienti, personaggi, sigilli e banco rivale, per rifare la scena; una cassa rubata torna al suo posto |
+
+**Arredo**:
+
+- **Insegna del Negozio** (ricetta: spago, niente, spago / 3 assi / asse, colorante rosa, asse): mettila su un muro e cliccala: scrivi il nome (fino a 24 lettere), scegli lo **stile** (confetto rosa, menta, cioccolato, limone, neon, bastoncino di zucchero) e accendi le **lucine**. La tavola si allarga con la scritta, fino a 4 blocchi.
+- **Vetrina** (vetro intorno, assi sotto): tasto destro con un oggetto per esporlo (fino a 6), a mano vuota riprendi l'ultimo.
+- **Macchina dello Zucchero Filato** (ferro, zucchero, ferro / colorante rosa, calderone, colorante rosa / ferro, niente, ferro): tasto destro con lo **zucchero**: il piatto gira, ronza e la nuvola rosa cresce; dopo 6 secondi un clic (a mano vuota o con un bastoncino) e hai lo **zucchero filato**. Accovacciato a mano vuota la accendi e spegni senza zucchero (per le riprese).
+- **Sacco di Zucchero** (spago, zucchero, spago / 6 zucchero): fino a **3 sacchi** nello stesso blocco; un sacco torna in 7 zucchero.
+
+- **Comando** `/dolci` (da operatore, per preparare il set: durante le riprese non serve): `scena <fila|cliente|malato|ispettore|ladro|ricco|rivale|via|riavvolgi>`, `regista [giocatore|nessuno]` (chi è il regista, o cambiarlo), `dolce <chi> <dolce>` (fa partire l'effetto senza mangiare), `clienti` (quanti clienti ci sono nel file).

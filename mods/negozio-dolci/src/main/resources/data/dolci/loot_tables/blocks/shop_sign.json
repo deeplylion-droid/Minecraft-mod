@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "bonus_rolls": 0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dolci:shop_sign",
+          "functions": [
+            {
+              "function": "minecraft:copy_nbt",
+              "source": "block_entity",
+              "ops": [
+                {
+                  "source": "Text",
+                  "target": "BlockEntityTag.Text",
+                  "op": "replace"
+                },
+                {
+                  "source": "Style",
+                  "target": "BlockEntityTag.Style",
+                  "op": "replace"
+                },
+                {
+                  "source": "Bulbs",
+                  "target": "BlockEntityTag.Bulbs",
+                  "op": "replace"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

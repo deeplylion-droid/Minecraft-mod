@@ -1,6 +1,6 @@
 ---
 name: mod-minecraft
-description: Come lavorare alle mod Minecraft del repository deeplylion-droid/Minecraft-mod nel modo in cui Claude le ha fatte finora con questo utente - le mod già fatte (Würstel Gigante, Yo-Yo Arcobaleno, Sotto la Bedrock, Jumpscare!, Disabilità, Filo Rosso, Chiappe Colossali, Frusta Imperiale, Infezione Zombie, Punizioni Medievali, Naufraghi, Quattro Limiti, Babbo Natale), le tre toolchain (Forge 1.20.1, Fabric 1.21.1, Fabric 26.3) e le API di 26.3, le prove con un server e due client veri, texture/suoni/modelli generati, documentazione, Release e consegna del jar. Usare sempre quando si crea una mod nuova, si aggiorna o si corregge una mod, la si prova, si prepara una Release, si manda un jar o si risponde a domande su queste mod (ricette, comandi, come funziona), anche se l'utente non nomina la skill.
+description: Come lavorare alle mod Minecraft del repository deeplylion-droid/Minecraft-mod nel modo in cui Claude le ha fatte finora con questo utente - le mod già fatte (Würstel Gigante, Yo-Yo Arcobaleno, Sotto la Bedrock, Jumpscare!, Disabilità, Filo Rosso, Chiappe Colossali, Frusta Imperiale, Infezione Zombie, Punizioni Medievali, Naufraghi, Quattro Limiti, Babbo Natale, Negozio di Dolci), le tre toolchain (Forge 1.20.1, Fabric 1.21.1, Fabric 26.3) e le API di 26.3, le prove con un server e due client veri, texture/suoni/modelli generati, documentazione, Release e consegna del jar. Usare sempre quando si crea una mod nuova, si aggiorna o si corregge una mod, la si prova, si prepara una Release, si manda un jar o si risponde a domande su queste mod (ricette, comandi, come funziona), anche se l'utente non nomina la skill.
 ---
 
 # Mod Minecraft per deeplylion-droid
@@ -64,7 +64,7 @@ Per **aggiornare** una mod: leggi la sua sezione nel `CLAUDE.md`, correggi, ripr
 
 | | Forge 1.20.1 | Fabric 1.21.1 | Fabric 26.3 |
 |---|---|---|---|
-| Mod | Würstel (radice), Yo-Yo, Frusta Imperiale, Infezione Zombie | Sotto la Bedrock, Jumpscare! | Disabilità, Filo Rosso, Chiappe Colossali, Punizioni Medievali, Naufraghi, Quattro Limiti, Babbo Natale |
+| Mod | Würstel (radice), Yo-Yo, Frusta Imperiale, Infezione Zombie, Negozio di Dolci | Sotto la Bedrock, Jumpscare! | Disabilità, Filo Rosso, Chiappe Colossali, Punizioni Medievali, Naufraghi, Quattro Limiti, Babbo Natale |
 | Java | 17 | 21 | 25 |
 | Gradle | wrapper della radice (8.8) | wrapper della radice | **wrapper suo** nella cartella (9.8.1) |
 | Plugin | ForgeGradle `[6.0,6.2)`, Forge 47.2.0, mappature `official` | Loom 1.7.4, mappature Mojang | Loom 1.19.1 (`net.fabricmc.fabric-loom`), niente mappature (non offuscato) |
