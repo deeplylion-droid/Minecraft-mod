@@ -991,5 +991,353 @@
       }
     ],
     "subtitle": "subtitles.naufraghi.whale_slap"
+  },
+  "wreck_crash": {
+    "sounds": [
+      {
+        "name": "minecraft:random/explode1",
+        "pitch": 0.5,
+        "volume": 1.0,
+        "attenuation_distance": 160
+      },
+      {
+        "name": "minecraft:random/explode2",
+        "pitch": 0.5,
+        "volume": 1.0,
+        "attenuation_distance": 160
+      },
+      {
+        "name": "minecraft:random/explode3",
+        "pitch": 0.5,
+        "volume": 1.0,
+        "attenuation_distance": 160
+      },
+      {
+        "name": "minecraft:random/explode4",
+        "pitch": 0.5,
+        "volume": 1.0,
+        "attenuation_distance": 160
+      },
+      {
+        "name": "minecraft:mob/zombie/woodbreak",
+        "pitch": 0.5,
+        "attenuation_distance": 160
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.wreck_crash"
+  },
+  "wreck_crunch": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/zombie/woodbreak",
+        "pitch": 0.6,
+        "attenuation_distance": 96
+      },
+      {
+        "name": "minecraft:block/heavy_core/break1",
+        "pitch": 0.5,
+        "attenuation_distance": 96
+      },
+      {
+        "name": "minecraft:block/heavy_core/break2",
+        "pitch": 0.5,
+        "attenuation_distance": 96
+      },
+      {
+        "name": "minecraft:block/heavy_core/break3",
+        "pitch": 0.5,
+        "attenuation_distance": 96
+      },
+      {
+        "name": "minecraft:block/heavy_core/break4",
+        "pitch": 0.5,
+        "attenuation_distance": 96
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.wreck_crunch"
+  },
+  "wreck_creak": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/creaking/creaking_sway1",
+        "pitch": 0.55,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/creaking/creaking_sway2",
+        "pitch": 0.55,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/creaking/creaking_sway3",
+        "pitch": 0.55,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:mob/creaking/creaking_sway4",
+        "pitch": 0.55,
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.wreck_creak"
+  },
+  "wreck_locked": {
+    "sounds": [
+      {
+        "name": "minecraft:block/chest/close_locked",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.wreck_locked"
+  },
+  "wreck_pry": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/zombie/woodbreak",
+        "pitch": 1.3,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/axe/strip1",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:item/axe/strip2",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:item/axe/strip3",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:item/axe/strip4",
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.wreck_pry"
+  },
+  "wreck_unlock": {
+    "sounds": [
+      {
+        "name": "minecraft:block/iron_door/open1",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/iron_door/open2",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/iron_door/open3",
+        "pitch": 1.2,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/iron_door/open4",
+        "pitch": 1.2,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.wreck_unlock"
+  },
+  "wreck_patch": {
+    "sounds": [
+      {
+        "name": "minecraft:dig/wood1",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:dig/wood2",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:dig/wood3",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:dig/wood4",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.wreck_patch"
+  },
+  "wreck_rivet": {
+    "sounds": [
+      {
+        "name": "minecraft:random/anvil_land",
+        "pitch": 1.8,
+        "volume": 0.35
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.wreck_rivet"
+  },
+  "wreck_lights": {
+    "sounds": [
+      {
+        "name": "minecraft:block/copper_bulb/toggle",
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.wreck_lights"
+  },
+  "pump_stroke": {
+    "sounds": [
+      {
+        "name": "minecraft:block/grindstone/grindstone1",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/grindstone/grindstone2",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/grindstone/grindstone3",
+        "pitch": 0.6,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.pump_stroke"
+  },
+  "pump_gush": {
+    "sounds": [
+      {
+        "name": "minecraft:item/bucket/empty1",
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:item/bucket/empty2",
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:item/bucket/empty3",
+        "pitch": 0.85
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.pump_gush"
+  },
+  "pump_fit": {
+    "sounds": [
+      {
+        "name": "minecraft:block/iron_trapdoor/open1",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/iron_trapdoor/open2",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/iron_trapdoor/open3",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/iron_trapdoor/open4",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.pump_fit"
+  },
+  "tar_collect": {
+    "sounds": [
+      {
+        "name": "minecraft:block/honeyblock/slide1",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block/honeyblock/slide2",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block/honeyblock/slide3",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block/honeyblock/slide4",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block/mud/step1",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/mud/step2",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/mud/step3",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/mud/step4",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/mud/step5",
+        "pitch": 0.6,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/mud/step6",
+        "pitch": 0.6,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.tar_collect"
+  },
+  "tar_bubble": {
+    "sounds": [
+      {
+        "name": "minecraft:liquid/lavapop",
+        "pitch": 0.6,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.tar_bubble"
+  },
+  "fumarole_hiss": {
+    "sounds": [
+      {
+        "name": "minecraft:random/fizz",
+        "pitch": 0.5,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:liquid/lavapop",
+        "pitch": 0.4,
+        "volume": 0.4
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.fumarole_hiss"
+  },
+  "drawing": {
+    "sounds": [
+      {
+        "name": "minecraft:item/brush/brushing_generic1",
+        "pitch": 1.3,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/brush/brushing_generic2",
+        "pitch": 1.3,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/brush/brushing_generic3",
+        "pitch": 1.3,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:item/brush/brushing_generic4",
+        "pitch": 1.3,
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.drawing"
   }
 }

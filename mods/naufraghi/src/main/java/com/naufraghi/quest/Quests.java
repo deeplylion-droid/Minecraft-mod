@@ -128,7 +128,16 @@ public final class Quests {
             case Chapters.Built built -> progress = built(level, book, built.types());
             case Chapters.RaftSail sail -> progress = raftWithSail(level) ? 1 : 0;
             case Chapters.PyreReady pyre -> progress = pyreReady(level, book) ? 1 : 0;
-            case Chapters.Rescue rescue -> progress = book.rescued ? 1 : 0;
+            case Chapters.Rescue rescue -> progress = book.rescued || com.naufraghi.wreck.WreckData.get(level.getServer()).placed ? 1 : 0;
+            case Chapters.WreckStep w -> {
+                com.naufraghi.wreck.WreckData d = com.naufraghi.wreck.WreckData.get(level.getServer());
+                progress = switch (w.step()) {
+                    case 0 -> d.boarded ? 1 : 0;
+                    case 1 -> d.cabinOpen ? 1 : 0;
+                    case 2 -> d.patchedCount();
+                    default -> d.drained;
+                };
+            }
             default -> {
                 return;
             }
@@ -144,7 +153,7 @@ public final class Quests {
                 if (more) {
                     Tobia t = Tobia.find(level);
                     if (t != null) {
-                        t.say("naufraghi.tobia.progress", 60, Tobia.NOD, String.valueOf(progress), String.valueOf(c.count()));
+                        t.sign(com.naufraghi.tobia.Pictos.progress(progress, c.count()), 60, Tobia.NOD);
                     }
                 }
                 sync(level.getServer());
@@ -225,7 +234,7 @@ public final class Quests {
                 stack.shrink(take);
                 book.progress += take;
                 book.setDirty();
-                delivered(level, player, tobia, where, book.progress, c.count());
+                delivered(level, player, tobia, where, book.progress, c.count(), c.icon());
                 if (book.progress >= c.count()) {
                     if (c.id().equals("pearls")) {
                         book.trophies |= TROPHY_PEARL;
@@ -244,7 +253,7 @@ public final class Quests {
                 stack.shrink(take);
                 book.dailyProgress += take;
                 book.setDirty();
-                delivered(level, player, tobia, where, book.dailyProgress, d.count());
+                delivered(level, player, tobia, where, book.dailyProgress, d.count(), d.icon());
                 if (book.dailyProgress >= d.count()) {
                     completeDaily(level, book, player, tobia, where);
                 }
@@ -255,12 +264,12 @@ public final class Quests {
         return false;
     }
 
-    private static void delivered(ServerLevel level, ServerPlayer player, @Nullable Tobia tobia, Vec3 where, int progress, int count) {
+    private static void delivered(ServerLevel level, ServerPlayer player, @Nullable Tobia tobia, Vec3 where, int progress, int count, @Nullable Item icon) {
         level.playSound(null, where.x, where.y, where.z, ModSounds.QUEST_TICK, SoundSource.PLAYERS, 0.9F, 0.9F + 0.5F * progress / Math.max(1, count));
         player.sendOverlayMessage(Component.translatable("naufraghi.quest.delivered", progress, count).withStyle(ChatFormatting.GOLD));
         if (tobia != null && progress < count) {
             tobia.listenTo(player);
-            tobia.say("naufraghi.tobia.more", 50, Tobia.NOD, String.valueOf(count - progress));
+            tobia.sign(com.naufraghi.tobia.Pictos.more(icon, count - progress), 50, Tobia.NOD);
         }
     }
 
@@ -271,7 +280,7 @@ public final class Quests {
             player.sendOverlayMessage(Component.translatable("naufraghi.shell.already", stack.getHoverName()));
             if (tobia != null) {
                 tobia.listenTo(player);
-                tobia.say("naufraghi.tobia.shell.already", 60, Tobia.TALK);
+                tobia.sign(com.naufraghi.tobia.Pictos.shellAlready(kind), 60, Tobia.TALK);
             }
             return;
         }
@@ -288,7 +297,7 @@ public final class Quests {
                 Component.translatable("naufraghi.shell.pinned", player.getDisplayName(), name, count, ShellKind.COUNT).withStyle(ChatFormatting.GRAY), false);
         if (tobia != null) {
             tobia.listenTo(player);
-            tobia.say("naufraghi.tobia.shell." + kind.tier.name().toLowerCase(java.util.Locale.ROOT), 70, Tobia.TALK, "@" + kind.item().getDescriptionId());
+            tobia.sign(com.naufraghi.tobia.Pictos.shell(kind), 70, kind.tier == ShellKind.Tier.LEGENDARY ? Tobia.WAVE : Tobia.TALK);
         }
         // a whole row: a reward
         int row = kind.row();
@@ -303,7 +312,7 @@ public final class Quests {
             give(level, book, rewards, tobia, player, where);
             if (tobia != null) {
                 tobia.cheer(60);
-                tobia.say("naufraghi.tobia.shell.row" + (row + 1), 90, Tobia.TALK);
+                tobia.sign(com.naufraghi.tobia.Pictos.reward(rewards), 80, Tobia.TALK);
             }
         }
         if (book.shells == ShellKind.FULL && (book.rows & 8) == 0) {
@@ -318,7 +327,7 @@ public final class Quests {
             }
             if (tobia != null) {
                 tobia.cheer(160);
-                tobia.say("naufraghi.tobia.shell.complete", 140, Tobia.TALK);
+                tobia.sign(com.naufraghi.tobia.Pictos.collection(), 110, Tobia.WAVE);
             }
         }
         Chapter c = Chapters.current(book);
@@ -362,7 +371,7 @@ public final class Quests {
                 tobia.listenTo(by);
             }
             tobia.cheer(50);
-            tobia.say("naufraghi.tobia.done." + c.id(), 110, Tobia.TALK);
+            tobia.sign(com.naufraghi.tobia.Pictos.done(c), 90, Tobia.TALK);
         }
         level.getServer().getPlayerList().broadcastSystemMessage(Component.translatable("naufraghi.quest.completed",
                 Component.translatable("naufraghi.chapter." + c.id() + ".title")).withStyle(ChatFormatting.GOLD), false);
@@ -381,7 +390,7 @@ public final class Quests {
         Tobia tobia = Tobia.find(level);
         if (tobia != null) {
             level.playSound(null, tobia.getX(), tobia.getY(), tobia.getZ(), ModSounds.QUEST_NEW, SoundSource.PLAYERS, 1.0F, 1.0F);
-            tobia.announce(c != null ? "naufraghi.tobia.ask." + c.id() : "naufraghi.tobia.ask.none", 130);
+            tobia.announceSign(com.naufraghi.tobia.Pictos.ask(c), 110, Tobia.TALK);
         }
         sync(level.getServer());
         if (c != null) {
@@ -399,14 +408,14 @@ public final class Quests {
         Daily d = Chapters.daily(book);
         if (turn % 3 == 0 || (turn % 3 == 1 && (d == null || book.dailyDone))) {
             if (book.completedAt >= 0 && c != null) {
-                tobia.say("naufraghi.tobia.done." + c.id(), 100, Tobia.TALK);
+                tobia.sign(com.naufraghi.tobia.Pictos.done(c), 90, Tobia.TALK);
             } else {
-                tobia.say(c != null ? "naufraghi.tobia.ask." + c.id() : "naufraghi.tobia.ask.none", 130, Tobia.TALK);
+                tobia.sign(com.naufraghi.tobia.Pictos.ask(c), 110, Tobia.TALK);
             }
         } else if (turn % 3 == 1) {
-            tobia.say("naufraghi.tobia.daily." + d.id(), 110, Tobia.TALK);
+            tobia.sign(com.naufraghi.tobia.Pictos.daily(d), 90, Tobia.TALK);
         } else {
-            tobia.say("naufraghi.tobia.chat." + (1 + player.getRandom().nextInt(Tobia.CHATS)), 130, Tobia.TALK);
+            tobia.sign(com.naufraghi.tobia.Pictos.chat(player.getRandom(), com.naufraghi.wreck.WreckData.get(player.level().getServer()).placed), 100, Tobia.TALK);
         }
     }
 
@@ -430,7 +439,7 @@ public final class Quests {
         book.setDirty();
         Tobia tobia = Tobia.find(level);
         if (tobia != null) {
-            tobia.announce("naufraghi.tobia.daily." + Chapters.DAILIES.get(book.daily).id(), 120);
+            tobia.announceSign(com.naufraghi.tobia.Pictos.daily(Chapters.DAILIES.get(book.daily)), 100, Tobia.TALK);
         }
         sync(level.getServer());
     }
@@ -461,7 +470,7 @@ public final class Quests {
         give(level, book, rewards, tobia, player, where);
         if (tobia != null) {
             tobia.listenTo(player);
-            tobia.say("naufraghi.tobia.daily.done", 90, Tobia.TALK);
+            tobia.sign(com.naufraghi.tobia.Pictos.dailyDone(rewards), 80, Tobia.TALK);
         }
     }
 
@@ -483,7 +492,7 @@ public final class Quests {
         give(level, book, List.of(reward), tobia, player, where);
         sound(level, where, ModSounds.QUEST_TICK, 1.0F);
         if (tobia != null) {
-            tobia.say(pay != null ? "naufraghi.tobia.whale.ambergris" : "naufraghi.tobia.whale.ambergris_pearls", 120, Tobia.NOD);
+            tobia.sign(com.naufraghi.tobia.Pictos.ambergris(reward), 90, Tobia.NOD);
         } else {
             player.sendOverlayMessage(Component.translatable("naufraghi.whale.ambergris_paid", reward.getHoverName()));
         }
@@ -531,8 +540,8 @@ public final class Quests {
         sync(level.getServer());
         Tobia tobia = Tobia.find(level);
         if (tobia != null && tobia.distanceToSqr(entity) < 48.0 * 48.0) {
-            tobia.announce(shark ? "naufraghi.tobia.event.shark" : anaconda ? "naufraghi.tobia.event.anaconda" : "naufraghi.tobia.event.death", 110,
-                    player ? entity.getName().getString() : "");
+            tobia.announceSign(shark ? com.naufraghi.tobia.Pictos.sharkDead() : anaconda ? com.naufraghi.tobia.Pictos.anacondaDead() : com.naufraghi.tobia.Pictos.death(), 90,
+                    player ? Tobia.SAD : Tobia.WAVE);
         }
     }
 
@@ -542,7 +551,7 @@ public final class Quests {
         QuestBook b = QuestBook.get(server);
         return new Net.QuestState(b.chapter, b.progress, b.completedAt >= 0, b.shells, b.rows, b.daily, b.dailyProgress, b.dailyDone,
                 (int) Days.day(server.overworld()), b.trophies, b.sharks, b.anacondas, b.deaths, b.rescued,
-                server.overworld().getGameTime() - b.lastPinnedAt < 40 ? b.lastPinned : -1, Math.min(b.stories, Stories.COUNT));
+                server.overworld().getGameTime() - b.lastPinnedAt < 40 ? b.lastPinned : -1, Drawings.givenCount(b));
     }
 
     public static void sync(MinecraftServer server) {

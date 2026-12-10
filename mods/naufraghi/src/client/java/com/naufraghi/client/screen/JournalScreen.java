@@ -3,7 +3,6 @@ package com.naufraghi.client.screen;
 import com.naufraghi.client.quest.ClientQuests;
 import com.naufraghi.pile.PileRecipe;
 import com.naufraghi.pile.PileRecipes;
-import com.naufraghi.quest.Stories;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -28,10 +27,7 @@ public class JournalScreen extends Screen {
     private static final int INK = 0xFF3B2A1A;
     private static final int INK_SOFT = 0xFF6E5638;
     private static final String[] TIPS = {"intro", "tobia", "shells", "thirst", "sun", "coconut", "camp", "raft", "shark", "anaconda", "weapons",
-            "sea", "whale", "turtles", "seabed", "monkeys", "monkey_friend", "storm", "race", "volley", "night", "graves", "rescue", "stories"};
-    /** Rows of a story on its first page (under the title) and on the following ones. */
-    private static final int STORY_ROWS_FIRST = 14;
-    private static final int STORY_ROWS = 17;
+            "sea", "whale", "turtles", "seabed", "monkeys", "monkey_friend", "storm", "race", "volley", "night", "graves", "rescue", "drawings"};
     /** Rows of advice on a page, under its title. */
     private static final int TIP_ROWS = 14;
 
@@ -41,41 +37,6 @@ public class JournalScreen extends Screen {
 
     public JournalScreen() {
         super(Component.translatable("item.naufraghi.journal"));
-    }
-
-    // the told stories, laid out in pages: the rows of each page, its story and whether it is the story's first or last page
-    private final List<List<FormattedCharSequence>> storyRows = new ArrayList<>();
-    private final List<Integer> storyOf = new ArrayList<>();
-    private final List<Boolean> storyFirst = new ArrayList<>();
-    private final List<Boolean> storyLast = new ArrayList<>();
-    private int storiesLaidOut = -1;
-
-    private void layoutStories() {
-        int told = Math.max(0, Math.min(ClientQuests.state.stories(), Stories.COUNT));
-        if (told == this.storiesLaidOut) {
-            return;
-        }
-        this.storiesLaidOut = told;
-        this.storyRows.clear();
-        this.storyOf.clear();
-        this.storyFirst.clear();
-        this.storyLast.clear();
-        int w = PAGE_W - 22;
-        for (int story = 0; story < told; story++) {
-            List<FormattedCharSequence> rows = new ArrayList<>();
-            for (int line = 0; line < Stories.LINES; line++) {
-                rows.addAll(this.font.split(Component.translatable(Stories.line(story, line)), w));
-            }
-            int at = 0;
-            while (at < rows.size()) {
-                int end = Math.min(rows.size(), at + (at == 0 ? STORY_ROWS_FIRST : STORY_ROWS));
-                this.storyRows.add(new ArrayList<>(rows.subList(at, end)));
-                this.storyOf.add(story);
-                this.storyFirst.add(at == 0);
-                this.storyLast.add(end == rows.size());
-                at = end;
-            }
-        }
     }
 
     // the advice, laid out in pages too: a long one goes on over the next page
@@ -105,8 +66,7 @@ public class JournalScreen extends Screen {
 
     private int pages() {
         this.layoutTips();
-        this.layoutStories();
-        return this.tipRows.size() + this.storyRows.size() + PileRecipes.ALL.size();
+        return this.tipRows.size() + PileRecipes.ALL.size();
     }
 
     private int spreads() {
@@ -201,32 +161,14 @@ public class JournalScreen extends Screen {
                 g.text(this.font, row, x, y, INK, false);
                 y += 10;
             }
-            if (id.equals("stories") && this.tipLast.get(page)) {
-                g.text(this.font, Component.translatable("naufraghi.journal.stories.count", Math.min(ClientQuests.state.stories(), Stories.COUNT),
-                        Stories.COUNT), x, y + 6, INK_SOFT, false);
+            if (id.equals("drawings") && this.tipLast.get(page)) {
+                g.text(this.font, Component.translatable("naufraghi.journal.drawings.count", ClientQuests.state.stories(),
+                        com.naufraghi.quest.Drawings.count()), x, y + 6, INK_SOFT, false);
             }
             return;
         }
         page -= this.tipRows.size();
-        if (page < this.storyRows.size()) {
-            int story = this.storyOf.get(page);
-            if (this.storyFirst.get(page)) {
-                g.text(this.font, Component.translatable("naufraghi.journal.stories.title"), x, y, INK_SOFT, false);
-                g.text(this.font, Component.translatable(Stories.title(story)), x, y + 11, INK, false);
-                g.fill(x, y + 22, x + w, y + 23, INK_SOFT);
-                y += 27;
-            }
-            for (FormattedCharSequence row : this.storyRows.get(page)) {
-                g.text(this.font, row, x, y, INK, false);
-                y += 9;
-            }
-            if (this.storyLast.get(page) && y + 14 < (this.height - PAGE_H) / 2 - 8 + PAGE_H - 14) {
-                Component by = Component.translatable("naufraghi.journal.story.by");
-                g.text(this.font, by, x + w - this.font.width(by), y + 5, INK_SOFT, false);
-            }
-            return;
-        }
-        PileRecipe r = PileRecipes.ALL.get(page - this.storyRows.size());
+        PileRecipe r = PileRecipes.ALL.get(page);
         // big icon, name
         g.pose().pushMatrix();
         g.pose().translate(x, y);

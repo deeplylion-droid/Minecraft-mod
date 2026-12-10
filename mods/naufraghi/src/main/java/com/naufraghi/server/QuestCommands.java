@@ -23,22 +23,29 @@ public final class QuestCommands {
     private QuestCommands() {
     }
 
-    private static int story(CommandSourceStack source, int which) {
+    /** Tobia draws (the next drawing, or the one asked for) as soon as there is a fire near the board with somebody beside it. */
+    private static int drawing(CommandSourceStack source, String which) {
         Tobia t = Tobia.find(source.getLevel());
         if (t == null) {
             source.sendFailure(Component.literal("Tobia non c'è"));
             return 0;
         }
         QuestBook book = QuestBook.get(source.getServer());
-        if (which > 0) {
-            book.stories = which - 1;
+        int i = -1;
+        if (which != null) {
+            i = com.naufraghi.quest.Drawings.byId(which);
+            if (i < 0) {
+                source.sendFailure(Component.literal("I disegni sono: " + String.join(", ", com.naufraghi.quest.Drawings.IDS)));
+                return 0;
+            }
         }
         book.storyDay = -1;
         book.setDirty();
-        Quests.sync(source.getServer());
-        t.tellStory();
-        int next = Math.floorMod(book.stories, com.naufraghi.quest.Stories.COUNT) + 1;
-        source.sendSuccess(() -> Component.literal("Tobia racconta la storia " + next + " appena c'è un fuoco acceso con qualcuno vicino"), false);
+        t.tellStory(i);
+        int next = i >= 0 ? i : com.naufraghi.quest.Drawings.next(book);
+        String what = next >= 0 ? com.naufraghi.quest.Drawings.IDS[next] : "niente (per ora li ha fatti tutti)";
+        source.sendSuccess(() -> Component.literal("Tobia disegna: " + what + ", appena c'è un fuoco acceso con qualcuno vicino ("
+                + com.naufraghi.quest.Drawings.givenCount(book) + " disegni su " + com.naufraghi.quest.Drawings.count() + " già fatti)"), false);
         return 1;
     }
 
@@ -53,13 +60,24 @@ public final class QuestCommands {
                     if (t == null) {
                         return 0;
                     }
-                    t.say(StringArgumentType.getString(c, "chiave"), 100, Tobia.TALK);
+                    // a bubble of pictograms: the text as it is (glyphs and numbers)
+                    t.sign(StringArgumentType.getString(c, "chiave"), 100, Tobia.TALK);
                     return 1;
                 })))
-                // his next story (or the one asked for) as soon as there is a fire near the board with somebody beside it
-                .then(Commands.literal("storia").executes(c -> story(c.getSource(), 0))
-                        .then(Commands.argument("quale", IntegerArgumentType.integer(1, com.naufraghi.quest.Stories.COUNT))
-                                .executes(c -> story(c.getSource(), IntegerArgumentType.getInteger(c, "quale")))))
+                // his next drawing (or the one asked for) as soon as there is a fire near the board with somebody beside it
+                .then(Commands.literal("disegno").executes(c -> drawing(c.getSource(), null))
+                        .then(Commands.argument("quale", StringArgumentType.word())
+                                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(com.naufraghi.quest.Drawings.IDS, b))
+                                .executes(c -> drawing(c.getSource(), StringArgumentType.getString(c, "quale")))))
+                .then(Commands.literal("storia").executes(c -> drawing(c.getSource(), null)))
+                // the drawings again from the first (the maps already given stay as they are)
+                .then(Commands.literal("disegni").then(Commands.literal("azzera").executes(c -> {
+                    QuestBook book = QuestBook.get(c.getSource().getServer());
+                    book.drawings = 0;
+                    book.setDirty();
+                    c.getSource().sendSuccess(() -> Component.literal("Tobia ricomincia dal primo disegno"), false);
+                    return 1;
+                })))
                 .then(Commands.literal("festa").executes(c -> {
                     Tobia t = Tobia.find(c.getSource().getLevel());
                     if (t == null) {
@@ -87,7 +105,7 @@ public final class QuestCommands {
                     Tobia t = Tobia.find(c.getSource().getLevel());
                     Chapters.Chapter ch = Chapters.current(book);
                     if (t != null) {
-                        t.say(ch != null ? "naufraghi.tobia.ask." + ch.id() : "naufraghi.tobia.ask.none", 130, Tobia.TALK);
+                        t.sign(com.naufraghi.tobia.Pictos.ask(ch), 110, Tobia.TALK);
                     }
                     return 1;
                 }))
@@ -157,12 +175,132 @@ public final class QuestCommands {
                             (double) c.getSource().getLevel().getSeaLevel() + 4.0, com.naufraghi.rescue.Ships.position(c.getSource().getLevel().getGameTime(), 0.0F).z)), false);
                     return 1;
                 }))
+                .then(Commands.literal("vista").executes(c -> {
+                    // the ship passing now sees the signal (and runs aground)
+                    boolean ok = com.naufraghi.rescue.Ships.seeNow(c.getSource().getLevel());
+                    c.getSource().sendSuccess(() -> Component.literal(ok ? "La nave vi ha visti" : "Nessuna nave che passa"), false);
+                    return ok ? 1 : 0;
+                }))
                 .then(Commands.literal("ancora").executes(c -> {
                     // rescued or not, the ships pass again
                     QuestBook book = QuestBook.get(c.getSource().getServer());
                     book.rescued = false;
                     book.shipDay = 0;
                     book.setDirty();
+                    return 1;
+                })));
+        root.then(Commands.literal("relitto")
+                .then(Commands.literal("qui").then(Commands.argument("distanza", IntegerArgumentType.integer(0, 300)).executes(c -> {
+                    // the wreck with its middle this far in front, its bow pointing back at you
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    ServerLevel level = c.getSource().getLevel();
+                    com.naufraghi.wreck.WreckData d = com.naufraghi.wreck.WreckData.get(level.getServer());
+                    if (d.placed) {
+                        c.getSource().sendFailure(Component.literal("Il relitto c'è già, a " + d.origin().toShortString()));
+                        return 0;
+                    }
+                    Vec3 look = p.getLookAngle().multiply(1.0, 0.0, 1.0).normalize();
+                    Vec3 at = p.position().add(look.scale(IntegerArgumentType.getInteger(c, "distanza")));
+                    net.minecraft.world.level.block.Rotation rot = com.naufraghi.wreck.Wreck.rotationFor(
+                            net.minecraft.core.Direction.getApproximateNearest(-look.x, 0.0, -look.z));
+                    double score = com.naufraghi.wreck.Wreck.score(level, at, rot);
+                    boolean ok = com.naufraghi.wreck.Wreck.place(level, at, rot);
+                    c.getSource().sendSuccess(() -> Component.literal(ok ? "Relitto messo (punteggio del posto "
+                            + String.format(java.util.Locale.ROOT, "%.1f", score) + ")" : "Manca la struttura del relitto"), false);
+                    return ok ? 1 : 0;
+                })))
+                .then(Commands.literal("vai").executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    if (!com.naufraghi.wreck.WreckData.get(c.getSource().getServer()).placed) {
+                        c.getSource().sendFailure(Component.literal("Non c'è nessun relitto"));
+                        return 0;
+                    }
+                    Vec3 at = com.naufraghi.wreck.Wreck.deck(c.getSource().getLevel());
+                    p.teleportTo(at.x, at.y, at.z);
+                    return 1;
+                }))
+                .then(Commands.literal("toppe").executes(c -> {
+                    com.naufraghi.wreck.Wreck.patchAll(c.getSource().getLevel());
+                    return 1;
+                }))
+                .then(Commands.literal("svuota").executes(c -> {
+                    com.naufraghi.wreck.Wreck.drainAll(c.getSource().getLevel());
+                    return 1;
+                }))
+                .then(Commands.literal("a").then(Commands.argument("posto", StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(WRECK_SPOTS, b))
+                        .executes(c -> wreckSpot(c.getSource(), StringArgumentType.getString(c, "posto")))))
+                .then(Commands.literal("stato").executes(c -> {
+                    com.naufraghi.wreck.WreckData d = com.naufraghi.wreck.WreckData.get(c.getSource().getServer());
+                    int[] in = com.naufraghi.wreck.Wreck.integrity(c.getSource().getServer().overworld());
+                    c.getSource().sendSuccess(() -> Component.literal(!d.placed ? "Nessun relitto" + (d.crashRot >= 0 ? " (una nave sta arrivando)" : "")
+                            : "Relitto: origine " + d.origin().toShortString() + ", rotazione " + d.rot() + ", giorno " + d.placedDay
+                            + ", a bordo " + d.boarded + ", cabina " + d.cabinOpen + ", bloccati " + Integer.toBinaryString(d.jammed)
+                            + ", toppe " + d.patchedCount() + "/" + com.naufraghi.wreck.WreckLayout.BREACH.length + ", leva " + d.handleFitted
+                            + ", acqua tolta " + d.drained + "/" + com.naufraghi.wreck.Wreck.LAYERS + " (+" + d.strokes + " colpi), luci spente " + d.lightsOff + ", scafo " + in[0] + "/" + in[1] + ", celle bagnate " + in[2]), false);
+                    return 1;
+                })));
+        root.then(Commands.literal("isole")
+                .executes(c -> {
+                    for (String line : com.naufraghi.world.Islands.get(c.getSource().getServer()).status()) {
+                        c.getSource().sendSuccess(() -> Component.literal(line), false);
+                    }
+                    return 1;
+                })
+                .then(Commands.literal("vai").then(Commands.argument("isola", StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[] {"mangrovie", "scogliera", "vulcano"}, b))
+                        .executes(c -> {
+                            ServerPlayer p = c.getSource().getPlayerOrException();
+                            com.naufraghi.world.Islands.Kind k = com.naufraghi.world.Islands.Kind.byId(StringArgumentType.getString(c, "isola"));
+                            if (k == null) {
+                                c.getSource().sendFailure(Component.literal("Le isole sono: mangrovie, scogliera, vulcano"));
+                                return 0;
+                            }
+                            Vec3 at = com.naufraghi.world.Islands.get(c.getSource().getServer()).visit(c.getSource().getServer().overworld(), k);
+                            if (at == null) {
+                                c.getSource().sendFailure(Component.literal("Il posto di quell'isola non è ancora deciso"));
+                                return 0;
+                            }
+                            p.teleportTo(at.x, at.y, at.z);
+                            return 1;
+                        })))
+                .then(Commands.literal("grotta").executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    Vec3 at = com.naufraghi.world.Islands.get(c.getSource().getServer()).caveMouth(c.getSource().getServer().overworld());
+                    if (at == null) {
+                        c.getSource().sendFailure(Component.literal("La scogliera non c'è ancora"));
+                        return 0;
+                    }
+                    p.teleportTo(at.x, at.y, at.z);
+                    return 1;
+                }))
+                .then(Commands.literal("gola").executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    Vec3[] g = com.naufraghi.world.Islands.get(c.getSource().getServer()).gully(c.getSource().getServer().overworld());
+                    if (g == null) {
+                        c.getSource().sendFailure(Component.literal("La scogliera non c'è ancora"));
+                        return 0;
+                    }
+                    // at the foot, looking up the gully
+                    float yaw = (float) (net.minecraft.util.Mth.atan2(g[1].z - g[0].z, g[1].x - g[0].x) * net.minecraft.util.Mth.RAD_TO_DEG) - 90.0F;
+                    p.teleportTo(c.getSource().getLevel(), g[0].x, g[0].y, g[0].z, java.util.Set.of(), yaw, -10.0F, false);
+                    c.getSource().sendSuccess(() -> Component.literal("Gola: piede " + (int) g[0].x + " " + (int) g[0].y + " " + (int) g[0].z
+                            + ", cima " + (int) g[1].x + " " + (int) g[1].y + " " + (int) g[1].z), false);
+                    return 1;
+                }))
+                .then(Commands.literal("carta").executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    ItemStack chart = com.naufraghi.world.Islands.chart(c.getSource().getServer().overworld());
+                    if (chart.isEmpty()) {
+                        c.getSource().sendFailure(Component.literal("La carta nautica non c'è ancora"));
+                        return 0;
+                    }
+                    p.getInventory().placeItemBackInInventory(chart, net.minecraft.util.Prediction.SERVER_ONLY);
+                    return 1;
+                }))
+                .then(Commands.literal("costruisci").executes(c -> {
+                    com.naufraghi.world.Islands.get(c.getSource().getServer()).hurry();
+                    c.getSource().sendSuccess(() -> Component.literal("Le isole si alzano anche con qualcuno vicino"), false);
                     return 1;
                 })));
         root.then(Commands.literal("intro").then(Commands.argument("chi", net.minecraft.commands.arguments.EntityArgument.players()).executes(c -> {
@@ -329,6 +467,52 @@ public final class QuestCommands {
         boolean ok = w != null && w.perform(act);
         source.sendSuccess(() -> Component.literal(ok ? "Fatto" : "Non ora (nessuna balena, o non sta nuotando a galla)"), false);
         return ok ? 1 : 0;
+    }
+
+    private static final String[] WRECK_SPOTS = {"falla", "chiave", "maniglia", "porta", "cabina", "pompa", "baule", "carta", "piede", "timone", "radio"};
+
+    /** For the tests: next to one of the wreck's special places, looking at it. */
+    private static int wreckSpot(CommandSourceStack source, String name) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = source.getPlayerOrException();
+        ServerLevel level = source.getServer().overworld();
+        int[] t = switch (name) {
+            case "falla" -> com.naufraghi.wreck.WreckLayout.BREACH[0];
+            case "chiave" -> com.naufraghi.wreck.WreckLayout.KEY_LOCKER[0];
+            case "maniglia" -> com.naufraghi.wreck.WreckLayout.HANDLE_LOCKER[0];
+            case "porta" -> com.naufraghi.wreck.WreckLayout.BREAK_DOOR[0];
+            case "cabina" -> com.naufraghi.wreck.WreckLayout.CABIN_DOOR[0];
+            case "pompa" -> com.naufraghi.wreck.WreckLayout.PUMP[0];
+            case "baule" -> com.naufraghi.wreck.WreckLayout.CAPTAIN_CHEST[0];
+            case "carta" -> com.naufraghi.wreck.WreckLayout.CHART_FRAME[0];
+            case "piede" -> com.naufraghi.wreck.WreckLayout.CROWBAR_FRAME[0];
+            case "timone" -> com.naufraghi.wreck.WreckLayout.WHEEL[0];
+            case "radio" -> com.naufraghi.wreck.WreckLayout.RADIO[0];
+            default -> {
+                // a hole of the bow by its number (falla0..falla5)
+                if (name.startsWith("falla")) {
+                    try {
+                        int i = Integer.parseInt(name.substring(5));
+                        yield i >= 0 && i < com.naufraghi.wreck.WreckLayout.BREACH.length ? com.naufraghi.wreck.WreckLayout.BREACH[i] : null;
+                    } catch (NumberFormatException e) {
+                        yield null;
+                    }
+                }
+                yield null;
+            }
+        };
+        if (t == null) {
+            source.sendFailure(Component.literal("Posti: " + String.join(", ", WRECK_SPOTS) + ", falla0..falla5"));
+            return 0;
+        }
+        double[] at = com.naufraghi.wreck.Wreck.standNear(level, t);
+        if (at == null) {
+            source.sendFailure(Component.literal(com.naufraghi.wreck.WreckData.get(source.getServer()).placed ? "Nessun posto libero vicino a " + name
+                    : "Non c'è nessun relitto"));
+            return 0;
+        }
+        p.teleportTo(level, at[0], at[1], at[2], java.util.Set.of(), (float) at[3], (float) at[4], false);
+        source.sendSuccess(() -> Component.literal("Relitto " + name + ": " + (int) Math.floor(at[0]) + " " + (int) at[1] + " " + (int) Math.floor(at[2])), false);
+        return 1;
     }
 
     private static int tobia(CommandSourceStack source, boolean again) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

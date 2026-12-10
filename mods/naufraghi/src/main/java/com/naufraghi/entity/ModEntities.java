@@ -91,6 +91,11 @@ public final class ModEntities {
             EntityType.Builder.<ThrownCoconut>of(ThrownCoconut::new, MobCategory.MISC).noLootTable().sized(0.3F, 0.3F).clientTrackingRange(4)
                     .updateInterval(10));
 
+    /** The wreck's bilge pump, bolted to the deck. */
+    public static final EntityType<BilgePump> BILGE_PUMP = register("bilge_pump",
+            EntityType.Builder.<BilgePump>of(BilgePump::new, MobCategory.MISC).noLootTable().sized(0.9F, 1.5F).clientTrackingRange(10)
+                    .updateInterval(20).fireImmune());
+
     private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Naufraghi.id(name));
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));

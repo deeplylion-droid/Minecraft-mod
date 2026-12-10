@@ -56,6 +56,9 @@ public final class QuestBook extends SavedData {
     /** Tobia's stories round the fire: how many he has told, and the day of the last one. */
     public int stories;
     public long storyDay = -1;
+    /** Tobia's drawings (2.0, instead of the stories): which ones he has given (bits), and the map of each. */
+    public int drawings;
+    public final int[] drawingMaps = new int[32];
     // ------------------------------------------------------------------ the sea's calendar
     public long tideDay = -1;
     public long ghostDay = -1;
@@ -93,6 +96,17 @@ public final class QuestBook extends SavedData {
 
     private QuestBook(CompoundTag t) {
         this.chapter = t.getIntOr("chapter", 0);
+        // since 2.0 the chapter is saved by name too: a list that changes keeps the group where it was
+        // ("after:<id>" when all were done: chapters added later after that one still come)
+        String id = t.getStringOr("chapter_id", "");
+        boolean legacy = id.isEmpty();
+        if (!legacy) {
+            Chapters.init();
+            int at = id.startsWith("after:") ? Chapters.indexOf(id.substring(6)) + 1 : Chapters.indexOf(id);
+            if (at >= 0) {
+                this.chapter = at;
+            }
+        }
         this.progress = t.getIntOr("progress", 0);
         this.completedAt = t.getLongOr("completed_at", -1);
         this.shells = t.getIntOr("shells", 0);
@@ -113,8 +127,18 @@ public final class QuestBook extends SavedData {
         this.shipsSeen = t.getIntOr("ships_seen", 0);
         this.rescued = t.getBooleanOr("rescued", false);
         this.rescuedDay = t.getLongOr("rescued_day", 0);
+        if (legacy && this.rescued) {
+            // a world of 1.x where the ship took everybody home: in 2.0 the ship comes again (and runs aground)
+            Chapters.init();
+            this.rescued = false;
+            this.chapter = Math.max(0, Chapters.indexOf("rescue"));
+            this.progress = 0;
+            this.completedAt = -1;
+        }
         this.stories = t.getIntOr("stories", 0);
         this.storyDay = t.getLongOr("story_day", -1);
+        this.drawings = t.getIntOr("drawings", 0);
+        t.getIntArray("drawing_maps").ifPresent(a -> System.arraycopy(a, 0, this.drawingMaps, 0, Math.min(a.length, this.drawingMaps.length)));
         this.tideDay = t.getLongOr("tide_day", -1);
         this.ghostDay = t.getLongOr("ghost_day", -1);
         this.stormDay = t.getLongOr("storm_day", 0);
@@ -140,6 +164,12 @@ public final class QuestBook extends SavedData {
     private CompoundTag save() {
         CompoundTag t = new CompoundTag();
         t.putInt("chapter", this.chapter);
+        Chapters.init();
+        if (this.chapter >= 0 && this.chapter < Chapters.ALL.size()) {
+            t.putString("chapter_id", Chapters.ALL.get(this.chapter).id());
+        } else if (!Chapters.ALL.isEmpty()) {
+            t.putString("chapter_id", "after:" + Chapters.ALL.get(Chapters.ALL.size() - 1).id());
+        }
         t.putInt("progress", this.progress);
         t.putLong("completed_at", this.completedAt);
         t.putInt("shells", this.shells);
@@ -162,6 +192,8 @@ public final class QuestBook extends SavedData {
         t.putLong("rescued_day", this.rescuedDay);
         t.putInt("stories", this.stories);
         t.putLong("story_day", this.storyDay);
+        t.putInt("drawings", this.drawings);
+        t.putIntArray("drawing_maps", this.drawingMaps);
         t.putLong("tide_day", this.tideDay);
         t.putLong("ghost_day", this.ghostDay);
         t.putLong("storm_day", this.stormDay);

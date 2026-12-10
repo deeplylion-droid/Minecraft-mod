@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "waterlogged=false": {
+   "model": "naufraghi:block/hull_breach"
+  },
+  "waterlogged=true": {
+   "model": "naufraghi:block/hull_breach"
+  }
+ }
+}

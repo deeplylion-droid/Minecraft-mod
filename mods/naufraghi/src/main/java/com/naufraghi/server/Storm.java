@@ -179,7 +179,7 @@ public final class Storm {
             nextShout = now + 500 + r.nextInt(400);
             Tobia t = Tobia.find(level);
             if (t != null && !t.speaking() && age > 200) {
-                t.say("naufraghi.tobia.storm.shout." + (1 + r.nextInt(SHOUTS)), 90, Tobia.ANGRY);
+                t.sign(com.naufraghi.tobia.Pictos.stormShout(r.nextInt(SHOUTS)), 70, Tobia.ANGRY);
             }
         }
     }
@@ -226,7 +226,7 @@ public final class Storm {
         }
         Tobia t = Tobia.find(level);
         if (t != null) {
-            t.announce("naufraghi.tobia.storm.warn", 170);
+            t.announceSign(com.naufraghi.tobia.Pictos.stormWarn(), 110, Tobia.POINT);
         }
     }
 
@@ -257,7 +257,7 @@ public final class Storm {
         }
         Tobia t = Tobia.find(level);
         if (t != null) {
-            t.announce("naufraghi.tobia.storm.start", 130);
+            t.announceSign(com.naufraghi.tobia.Pictos.stormStart(), 90, Tobia.ANGRY);
         }
         send(level);
     }
@@ -280,7 +280,7 @@ public final class Storm {
         }
         Tobia t = Tobia.find(level);
         if (t != null) {
-            t.announce("naufraghi.tobia.storm.end", 130);
+            t.announceSign(com.naufraghi.tobia.Pictos.stormEnd(), 80, Tobia.TALK);
         }
     }
 
@@ -443,7 +443,7 @@ public final class Storm {
         if (first) {
             Tobia t = Tobia.find(level);
             if (t != null) {
-                t.announce("naufraghi.tobia.storm.morning", 150);
+                t.announceSign(com.naufraghi.tobia.Pictos.stormMorning(), 90, Tobia.POINT);
             }
         }
     }

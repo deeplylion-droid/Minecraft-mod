@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "naufraghi:block/sulfur_crust_top",
+  "side": "naufraghi:block/sulfur_crust_side",
+  "bottom": "minecraft:block/tuff"
+ }
+}

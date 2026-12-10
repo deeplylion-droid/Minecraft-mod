@@ -3,9 +3,9 @@ package com.naufraghi.entity;
 import com.naufraghi.ModSounds;
 import com.naufraghi.net.Net;
 import com.naufraghi.quest.Chapters;
+import com.naufraghi.quest.Drawings;
 import com.naufraghi.quest.QuestBook;
 import com.naufraghi.quest.Quests;
-import com.naufraghi.quest.Stories;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -70,6 +70,10 @@ public class Tobia extends PathfinderMob {
     public static final int ANGRY = 5;
     public static final int NOD = 6;
     public static final int SAD = 7;
+    /** Drawing on a sheet on his knees (a pose of the renderer, no clip of its own). */
+    public static final int DRAW = 8;
+    /** How long a drawing takes him. */
+    private static final int DRAW_TICKS = 260;
     // the whole body
     public static final int STAND = 0;
     public static final int SIT = 1;
@@ -145,6 +149,8 @@ public class Tobia extends PathfinderMob {
     private int storyCheck = 100;
     /** Asked for by command: whatever the hour (for a while). */
     private long storyForced = -1;
+    /** The drawing asked for by the command (-1: the next one). */
+    private int forcedDrawing = -1;
 
     // client: blends between the stances
     public float sit;
@@ -451,7 +457,8 @@ public class Tobia extends PathfinderMob {
             if (near.distanceToSqr(this) < 6.0 * 6.0 && (last == null || now - last > 20 * 60 * 6 || last > now)) {
                 this.greeted.put(near.getUUID(), now);
                 this.listener = near.getUUID();
-                this.say("naufraghi.tobia.greet." + (1 + this.random.nextInt(GREETS)), 70, WAVE, near.getName().getString());
+                long tod = level.getOverworldClockTime() % 24000L;
+                this.sign(com.naufraghi.tobia.Pictos.greet(this.random, tod > 13000L && tod < 23000L), 60, WAVE);
                 return;
             }
         }
@@ -523,7 +530,7 @@ public class Tobia extends PathfinderMob {
             if (!book.met && this.arriveTicks % 110 == 5) {
                 this.listener = target.getUUID();
                 level.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.TOBIA_HEY, SoundSource.NEUTRAL, 4.0F, 1.0F);
-                this.speak(level, new Line("naufraghi.tobia.hail." + (1 + this.random.nextInt(3)), 45, WAVE, List.of(), false));
+                this.speak(level, new Line(com.naufraghi.tobia.Signs.KEY, 45, WAVE, List.of(com.naufraghi.tobia.Pictos.hail(this.random)), false));
             }
             if (this.arriveTicks > 20 * 50 || d > 56.0) {
                 // lost on the way: he turns up closer
@@ -543,14 +550,14 @@ public class Tobia extends PathfinderMob {
         if (!book.met) {
             book.met = true;
             book.setDirty();
-            this.say("naufraghi.tobia.intro.1", 90, WAVE);
-            this.say("naufraghi.tobia.intro.2", 120, TALK);
-            this.say("naufraghi.tobia.intro.3", 120, TALK);
-            this.say("naufraghi.tobia.intro.4", 110, TALK);
+            // no words: a big wave, a laugh, and he gets to work
+            this.sign(com.naufraghi.tobia.Signs.of(com.naufraghi.tobia.Glyphs.HAND, com.naufraghi.tobia.Glyphs.EXCLAIM,
+                    com.naufraghi.tobia.Glyphs.EXCLAIM), 70, WAVE);
+            this.sign(com.naufraghi.tobia.Signs.of(com.naufraghi.tobia.Glyphs.GROUP, com.naufraghi.tobia.Glyphs.SMILE), 60, NOD);
             this.plantPending = true;
         } else if (book.camp() == null) {
             // the camp moves: the board goes up again here
-            this.say("naufraghi.tobia.board.here", 70, NOD);
+            this.sign(com.naufraghi.tobia.Pictos.boardHere(), 60, NOD);
             this.plantPending = true;
         }
     }
@@ -580,7 +587,7 @@ public class Tobia extends PathfinderMob {
         this.boardMissing += 40;
         if (this.boardMissing > 600) {
             this.boardMissing = 0;
-            this.say("naufraghi.tobia.board.lost", 80, SAD);
+            this.sign(com.naufraghi.tobia.Pictos.boardLost(), 70, SAD);
             this.plantPending = true;
         }
     }
@@ -670,16 +677,17 @@ public class Tobia extends PathfinderMob {
     private void afterBoard(ServerLevel level, QuestBook book) {
         Chapters.init();
         Chapters.Chapter c = Chapters.current(book);
-        this.say("naufraghi.tobia.board", 120, POINT);
-        this.lines.add(new Line(c != null ? "naufraghi.tobia.ask." + c.id() : "naufraghi.tobia.ask.none", 130, TALK, List.of(), true));
+        this.sign(com.naufraghi.tobia.Pictos.board(), 80, POINT);
+        this.sign(com.naufraghi.tobia.Pictos.ask(c), 110, TALK);
         Quests.sync(level.getServer());
     }
 
     // ------------------------------------------------------------------ stories round the fire
 
     /**
-     * In the evening, a fire near the board with somebody beside it: he walks there, sits down and
-     * tells a story, a line at a time. True while he is busy with it.
+     * In the evening, a fire near the board with somebody beside it: he walks there, sits down and draws
+     * something on a sheet of paper, now and then looking up at them, then gives it to whoever sits
+     * nearest (see {@link Drawings}). True while he is busy with it.
      */
     private boolean story(ServerLevel level, QuestBook book, BlockPos camp, long time, long now) {
         if (this.storyFire == null) {
@@ -693,13 +701,20 @@ public class Tobia extends PathfinderMob {
                 this.storyCheck = 100;
                 return false;
             }
+            int drawing = forced && this.forcedDrawing >= 0 ? this.forcedDrawing : Drawings.next(book);
+            if (drawing < 0) {
+                // nothing left to draw for now
+                this.storyCheck = 1200;
+                return false;
+            }
             BlockPos fire = findFire(level, camp);
             if (fire == null || audience(level, fire, STORY_NEAR).isEmpty()) {
                 return false;
             }
             this.storyFire = fire;
             this.storyForced = -1;
-            this.storyIndex = Math.floorMod(book.stories, Stories.COUNT);
+            this.forcedDrawing = -1;
+            this.storyIndex = drawing;
             this.storyLine = -1;
             this.storyWalk = 0;
             this.storySeat = this.seat(level, fire);
@@ -707,9 +722,9 @@ public class Tobia extends PathfinderMob {
                 this.setStance(STAND);
             }
             this.sitTicks = 0;
-            this.say("naufraghi.story.call", 70, WAVE);
+            this.sign(com.naufraghi.tobia.Pictos.fireside(), 70, WAVE);
             if (Shark.DEBUG) {
-                com.naufraghi.Naufraghi.LOGGER.info("[tobia] story {} at the fire {}", Stories.IDS[this.storyIndex], fire.toShortString());
+                com.naufraghi.Naufraghi.LOGGER.info("[tobia] drawing {} at the fire {}", Drawings.IDS[drawing], fire.toShortString());
             }
             return true;
         }
@@ -741,7 +756,7 @@ public class Tobia extends PathfinderMob {
             this.storyPause = 24;
             return true;
         }
-        // telling it
+        // drawing (storyLine counts the ticks he has spent on it)
         this.getNavigation().stop();
         if (this.stance() != SIT) {
             this.setStance(SIT);
@@ -749,9 +764,9 @@ public class Tobia extends PathfinderMob {
         this.sitTicks = 0;
         List<ServerPlayer> listeners = audience(level, fire, STORY_STAY);
         if (listeners.isEmpty() || !lit) {
-            // the same story, another evening
+            // the same drawing, another evening
             if (!listeners.isEmpty() || level.getNearestPlayer(this, 24.0) != null) {
-                this.say(lit ? "naufraghi.story.alone" : "naufraghi.story.out", 90, SAD);
+                this.sign(com.naufraghi.tobia.Pictos.drawingStopped(lit), 90, SAD);
             }
             this.endStory(2400);
             return true;
@@ -761,24 +776,42 @@ public class Tobia extends PathfinderMob {
             this.getLookControl().setLookAt(centre.x, centre.y + 0.4, centre.z, 20.0F, 30.0F);
             return true;
         }
-        if (this.storyLine < Stories.LINES) {
-            int line = this.storyLine++;
-            // a look at each of them in turn
-            this.listener = listeners.get(line % listeners.size()).getUUID();
-            this.say(Stories.line(this.storyIndex, line), Stories.ticks(this.storyIndex, line), Stories.gesture(this.storyIndex, line));
-            this.storyPause = 8;
-            level.sendParticles(net.minecraft.core.particles.ParticleTypes.LAVA, centre.x, centre.y + 0.5, centre.z, 2, 0.15, 0.1, 0.15, 0.0);
-            level.playSound(null, centre.x, centre.y, centre.z, net.minecraft.sounds.SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 1.0F,
-                    0.8F + this.random.nextFloat() * 0.3F);
+        int t = this.storyLine;
+        if (t == 0 || this.overlay() != DRAW) {
+            this.setOverlay(DRAW);
+        }
+        this.overlayTicks = DRAW_TICKS - t + 6;
+        if (t < DRAW_TICKS) {
+            this.storyLine++;
+            ServerPlayer model = listeners.get((t / 70) % listeners.size());
+            if (t % 70 >= 52) {
+                // a look up at one of them (or at whatever he is drawing)
+                this.listener = model.getUUID();
+                this.getLookControl().setLookAt(model, 30.0F, 30.0F);
+            } else {
+                // down at the paper on his knees
+                float yaw = this.yBodyRot * Mth.DEG_TO_RAD;
+                this.getLookControl().setLookAt(this.getX() - Math.sin(yaw) * 0.7, this.getY() + 0.35, this.getZ() + Math.cos(yaw) * 0.7, 30.0F, 40.0F);
+                if (t % 9 == 0) {
+                    level.playSound(null, this.getX(), this.getY() + 0.8, this.getZ(), ModSounds.DRAWING, SoundSource.NEUTRAL, 0.7F,
+                            0.85F + this.random.nextFloat() * 0.3F);
+                }
+            }
+            if (t % 50 == 25) {
+                level.sendParticles(net.minecraft.core.particles.ParticleTypes.LAVA, centre.x, centre.y + 0.5, centre.z, 1, 0.15, 0.1, 0.15, 0.0);
+                level.playSound(null, centre.x, centre.y, centre.z, net.minecraft.sounds.SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 1.0F,
+                        0.8F + this.random.nextFloat() * 0.3F);
+            }
             return true;
         }
-        this.finishStory(level, book, listeners);
+        this.finishDrawing(level, book, listeners);
         return true;
     }
 
-    /** By command: he tells his next story as soon as there is a fire with somebody beside it, whatever the hour. */
-    public void tellStory() {
+    /** By command: he draws (the next one, or the one asked for) as soon as there is a fire with somebody beside it, whatever the hour. */
+    public void tellStory(int drawing) {
         this.endStory(0);
+        this.forcedDrawing = drawing;
         this.storyForced = this.level().getGameTime();
     }
 
@@ -787,83 +820,37 @@ public class Tobia extends PathfinderMob {
         this.storySeat = null;
         this.storyLine = -1;
         this.storyCheck = again;
+        if (this.overlay() == DRAW) {
+            this.setOverlay(NONE);
+        }
     }
 
-    private void finishStory(ServerLevel level, QuestBook book, List<ServerPlayer> listeners) {
-        int story = this.storyIndex;
-        boolean first = book.stories < Stories.COUNT;
+    private void finishDrawing(ServerLevel level, QuestBook book, List<ServerPlayer> listeners) {
+        int drawing = this.storyIndex;
         ServerPlayer near = listeners.get(0);
         for (ServerPlayer p : listeners) {
             if (p.distanceToSqr(this) < near.distanceToSqr(this)) {
                 near = p;
             }
         }
-        if (first) {
-            this.listener = near.getUUID();
-            this.say(Stories.gift(story), 80, NOD);
-            // some gifts are one each, some are one for the lot (to whoever sits nearest)
-            boolean each = story == 0 || story == 2 || story == 3 || story == 5 || story == 6;
-            int delay = 26;
-            for (ServerPlayer p : each ? listeners : List.of(near)) {
-                this.throwTo(p, this.gift(level, book, story), delay);
-                delay += 14;
-            }
+        this.listener = near.getUUID();
+        this.setOverlay(NONE);
+        ItemStack paper = Drawings.item(level, book, drawing);
+        if (!paper.isEmpty()) {
+            // a last look, a nod, and the sheet goes to whoever sits nearest
+            this.sign(com.naufraghi.tobia.Pictos.drawingDone(), 50, NOD);
+            this.throwTo(near, paper, 30);
         }
-        book.stories++;
+        Drawings.give(book, drawing);
         book.storyDay = com.naufraghi.server.Days.day(level);
         book.setDirty();
         Quests.sync(level.getServer());
-        int heard = Math.min(book.stories, Stories.COUNT);
-        for (ServerPlayer p : listeners) {
-            if (first) {
-                p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("naufraghi.story.learned",
-                        net.minecraft.network.chat.Component.translatable(Stories.title(story)), heard, Stories.COUNT)
-                        .withStyle(net.minecraft.ChatFormatting.GOLD));
-                if (book.stories == Stories.COUNT) {
-                    p.sendSystemMessage(net.minecraft.network.chat.Component.translatable("naufraghi.story.all")
-                            .withStyle(net.minecraft.ChatFormatting.GOLD));
-                }
-            }
-            level.playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 0.9F);
-        }
+        level.playSound(null, this.getX(), this.getY() + 0.8, this.getZ(), net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 1.0F, 0.9F);
         if (Shark.DEBUG) {
-            com.naufraghi.Naufraghi.LOGGER.info("[tobia] story {} told to {} ({} in all)", Stories.IDS[story], listeners.size(), book.stories);
+            com.naufraghi.Naufraghi.LOGGER.info("[tobia] drawing {} given to {} ({} of {})", Drawings.IDS[drawing], near.getScoreboardName(),
+                    Drawings.givenCount(book), Drawings.count());
         }
         this.endStory(200);
-    }
-
-    /** What he gives away after a story. */
-    private ItemStack gift(ServerLevel level, QuestBook book, int story) {
-        switch (story) {
-            case 0:
-                return new ItemStack(com.naufraghi.item.ModItems.SALTED_FISH, 2);
-            case 1:
-                return new ItemStack(com.naufraghi.item.ModItems.FLARE);
-            case 2:
-                return new ItemStack(com.naufraghi.item.ModItems.ALOE_LEAF, 2);
-            case 3:
-                return new ItemStack(com.naufraghi.item.ModItems.BANANA, 3);
-            case 4: {
-                ItemStack map = com.naufraghi.item.TreasureMaps.create(level, this.blockPosition());
-                return map.isEmpty() ? new ItemStack(com.naufraghi.item.ModItems.MESSAGE_BOTTLE) : map;
-            }
-            case 5:
-                return new ItemStack(com.naufraghi.block.ModBlocks.JELLYFISH_LANTERN.asItem());
-            case 6:
-                return new ItemStack(com.naufraghi.item.ModItems.ROPE, 2);
-            default: {
-                // a shell the board still lacks, from the bottom of his pocket
-                List<com.naufraghi.shell.ShellKind> missing = new ArrayList<>();
-                for (com.naufraghi.shell.ShellKind k : com.naufraghi.shell.ShellKind.ALL) {
-                    if (!book.has(k) && k != com.naufraghi.shell.ShellKind.STORM && k != com.naufraghi.shell.ShellKind.GHOST
-                            && k != com.naufraghi.shell.ShellKind.GOLDEN) {
-                        missing.add(k);
-                    }
-                }
-                return missing.isEmpty() ? new ItemStack(com.naufraghi.item.ModItems.PEARL)
-                        : new ItemStack(missing.get(this.random.nextInt(missing.size())).item());
-            }
-        }
     }
 
     /** A burning fire near the board: the nearest lit campfire, else a grill with something on it. */
@@ -942,6 +929,22 @@ public class Tobia extends PathfinderMob {
         }
     }
 
+    /** A bubble of pictograms (see {@link com.naufraghi.tobia.Signs}), after the ones he is showing. He does not talk. */
+    public void sign(String signs, int ticks, int overlay) {
+        this.lines.add(new Line(com.naufraghi.tobia.Signs.KEY, ticks, overlay, List.of(signs), false));
+        while (this.lines.size() > 6) {
+            this.lines.poll();
+        }
+    }
+
+    /** Pictograms he will show as soon as somebody is near. */
+    public void announceSign(String signs, int ticks, int overlay) {
+        this.announcements.add(new Line(com.naufraghi.tobia.Signs.KEY, ticks, overlay, List.of(signs), false));
+        while (this.announcements.size() > 4) {
+            this.announcements.poll();
+        }
+    }
+
     /** Something he will say as soon as somebody is within earshot. */
     public void announce(String key, int ticks, String... args) {
         this.announcements.add(new Line(key, ticks, TALK, List.of(args), true));
@@ -983,7 +986,7 @@ public class Tobia extends PathfinderMob {
         this.listener = player.getUUID();
         this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.TOBIA_WHISTLE, SoundSource.NEUTRAL, 5.0F, 1.0F);
         if (!this.speaking()) {
-            this.say("naufraghi.tobia.horn", 50, WAVE);
+            this.sign(com.naufraghi.tobia.Pictos.horn(), 50, WAVE);
         }
     }
 
@@ -1004,6 +1007,13 @@ public class Tobia extends PathfinderMob {
             this.playSound(ModSounds.TOBIA_ANGRY, 1.0F, 1.0F);
         } else if (overlay == SAD) {
             this.playSound(ModSounds.TOBIA_SAD, 1.0F, 1.0F);
+        } else if (com.naufraghi.tobia.Signs.KEY.equals(l.key)) {
+            // no words: a call, a grunt of approval, now and then a "hmm"
+            if (overlay == WAVE || overlay == POINT) {
+                this.playSound(ModSounds.TOBIA_HEY, 1.0F, 0.95F + this.random.nextFloat() * 0.1F);
+            } else if (overlay == NOD || this.random.nextInt(3) == 0) {
+                this.playSound(ModSounds.TOBIA_HMM, 0.9F, 0.92F + this.random.nextFloat() * 0.16F);
+            }
         }
     }
 
@@ -1109,7 +1119,7 @@ public class Tobia extends PathfinderMob {
             this.sitTicks = 0;
             this.awakeTicks = 600;
             this.listener = sp.getUUID();
-            this.say("naufraghi.tobia.woken", 60, NONE);
+            this.sign(com.naufraghi.tobia.Pictos.woken(), 50, NONE);
             return InteractionResult.SUCCESS;
         }
         this.awakeTicks = Math.max(this.awakeTicks, 300);
@@ -1145,7 +1155,7 @@ public class Tobia extends PathfinderMob {
             this.lines.clear();
             if (this.hits >= 3) {
                 this.hits = 0;
-                this.say("naufraghi.tobia.hit.3", 70, ANGRY);
+                this.sign(com.naufraghi.tobia.Pictos.hit(2), 60, ANGRY);
                 // a rap of the stick: half a heart and a good shove
                 Vec3 d = p.position().subtract(this.position());
                 d = new Vec3(d.x, 0, d.z);
@@ -1156,7 +1166,7 @@ public class Tobia extends PathfinderMob {
                 level.playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.NEUTRAL, 1.0F, 0.8F);
             } else {
                 this.playSound(ModSounds.TOBIA_OUCH, 1.0F, 1.0F);
-                this.say("naufraghi.tobia.hit." + this.hits, 55, this.hits == 2 ? ANGRY : NONE);
+                this.sign(com.naufraghi.tobia.Pictos.hit(this.hits - 1), 50, this.hits == 2 ? ANGRY : NONE);
             }
         }
         return false;

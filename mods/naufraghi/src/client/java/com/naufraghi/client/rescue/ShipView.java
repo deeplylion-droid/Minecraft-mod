@@ -53,9 +53,10 @@ public final class ShipView {
         float k = switch (state.phase()) {
             case Ships.NOTICED -> t * t * (3.0F - 2.0F * t);
             case Ships.LEAVING -> t * t;
+            case Ships.CRASHING -> Ships.crashEase(t);
             default -> t;
         };
-        float turn = Mth.clamp(t / 0.45F, 0.0F, 1.0F);
+        float turn = Mth.clamp(t / (state.phase() == Ships.CRASHING ? 0.25F : 0.45F), 0.0F, 1.0F);
         turn = turn * turn * (3.0F - 2.0F * turn);
         return new double[]{Mth.lerp(k, state.ax(), state.bx()), Mth.lerp(k, state.az(), state.bz()),
                 state.yaw0() + Mth.wrapDegrees(state.yaw1() - state.yaw0()) * turn};
@@ -91,9 +92,20 @@ public final class ShipView {
         poseStack.pushPose();
         poseStack.translate(d.x * k, d.y * k, d.z * k);
         poseStack.rotateDegrees(Axis.YP, 180.0F - (float) at[2]);
-        poseStack.rotateDegrees(Axis.ZP, Mth.sin(now * 0.035F) * 1.2F);
-        poseStack.rotateDegrees(Axis.XP, Mth.sin(now * 0.027F + 1.0F) * 0.6F);
-        float s = 4.0F * k;
+        float roll = Mth.sin(now * 0.035F) * 1.2F;
+        float pitch = Mth.sin(now * 0.027F + 1.0F) * 0.6F;
+        float grow = 4.0F;
+        if (state.phase() == Ships.CRASHING) {
+            // it grows to the size of the wreck's blocks as it comes, and heels over in the last seconds
+            float t = progress(now);
+            grow = Mth.lerp(t * t, 4.0F, Ships.WRECK_SCALE);
+            float last = Mth.clamp((t - 0.85F) / 0.15F, 0.0F, 1.0F);
+            roll += last * last * 5.0F;
+            pitch += last * 2.5F + Mth.sin(now * 0.9F) * last * 0.6F;
+        }
+        poseStack.rotateDegrees(Axis.ZP, roll);
+        poseStack.rotateDegrees(Axis.XP, pitch);
+        float s = grow * k;
         poseStack.scale(s, s, s);
         poseStack.scale(-1.0F, -1.0F, 1.0F);
         poseStack.translate(0.0F, -1.501F, 0.0F);

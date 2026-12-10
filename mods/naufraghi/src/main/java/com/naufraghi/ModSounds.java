@@ -148,6 +148,24 @@ public final class ModSounds {
     public static final SoundEvent GRAVE_PLACE = register("grave_place");
     public static final SoundEvent GRAVE_TAKE = register("grave_take");
 
+    // the wreck and the islands (2.0): vanilla recordings, see SOUNDS.md
+    public static final SoundEvent WRECK_CRASH = register("wreck_crash");
+    public static final SoundEvent WRECK_CRUNCH = register("wreck_crunch");
+    public static final SoundEvent WRECK_CREAK = register("wreck_creak");
+    public static final SoundEvent WRECK_LOCKED = register("wreck_locked");
+    public static final SoundEvent WRECK_PRY = register("wreck_pry");
+    public static final SoundEvent WRECK_UNLOCK = register("wreck_unlock");
+    public static final SoundEvent WRECK_PATCH = register("wreck_patch");
+    public static final SoundEvent WRECK_RIVET = register("wreck_rivet");
+    public static final SoundEvent WRECK_LIGHTS = register("wreck_lights");
+    public static final SoundEvent PUMP_STROKE = register("pump_stroke");
+    public static final SoundEvent PUMP_GUSH = register("pump_gush");
+    public static final SoundEvent PUMP_FIT = register("pump_fit");
+    public static final SoundEvent TAR_COLLECT = register("tar_collect");
+    public static final SoundEvent TAR_BUBBLE = register("tar_bubble");
+    public static final SoundEvent FUMAROLE_HISS = register("fumarole_hiss");
+    public static final SoundEvent DRAWING = register("drawing");
+
     private static SoundEvent register(String name) {
         Identifier id = Naufraghi.id(name);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));

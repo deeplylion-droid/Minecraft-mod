@@ -181,7 +181,7 @@ public final class Hatching {
             tell(level, Vec3.atCenterOf(nest), 96.0, Component.translatable("naufraghi.turtles.gone").withStyle(ChatFormatting.RED), false);
             Tobia t = tobia(level, nest);
             if (t != null) {
-                t.announce("naufraghi.tobia.event.turtle_gone", 130);
+                t.announceSign(com.naufraghi.tobia.Pictos.turtleGone(), 90, Tobia.SAD);
             }
             return;
         }
@@ -195,7 +195,7 @@ public final class Hatching {
             Tobia t = tobia(level, nest);
             if (t != null) {
                 t.pointAt(Vec3.atCenterOf(nest), 100);
-                t.announce("naufraghi.tobia.event.turtle_soon", 130);
+                t.announceSign(com.naufraghi.tobia.Pictos.turtleSoon(), 100, Tobia.POINT);
             }
         }
         if (!forced && today && time < SUNSET) {
@@ -217,7 +217,7 @@ public final class Hatching {
             book.setDirty();
             Tobia t = tobia(level, nest);
             if (t != null) {
-                t.announce("naufraghi.tobia.event.turtle_missed", 130);
+                t.announceSign(com.naufraghi.tobia.Pictos.turtleMissed(), 90, Tobia.SAD);
             }
         }
     }
@@ -377,7 +377,7 @@ public final class Hatching {
             Tobia t = tobia(level, nest.pos());
             if (t != null) {
                 t.pointAt(Vec3.atCenterOf(nest.pos()), 120);
-                t.announce("naufraghi.tobia.event.turtle_nest", 160);
+                t.announceSign(com.naufraghi.tobia.Pictos.turtleNest(), 120, Tobia.POINT);
             }
         }
         return nest.pos();
@@ -478,7 +478,7 @@ public final class Hatching {
         Tobia t = tobia(level, nest);
         if (t != null) {
             t.pointAt(at, 140);
-            t.say("naufraghi.tobia.event.turtle_now", 120, Tobia.POINT);
+            t.sign(com.naufraghi.tobia.Pictos.turtleNow(), 100, Tobia.POINT);
         }
         // the crabs have smelled them too
         RandomSource r = level.getRandom();
@@ -654,7 +654,7 @@ public final class Hatching {
             r.cheered = true;
             Tobia t = tobia(level, r.nest);
             if (t != null) {
-                t.say("naufraghi.tobia.turtle.go", 90, Tobia.WAVE);
+                t.sign(com.naufraghi.tobia.Pictos.turtleGo(), 60, Tobia.WAVE);
             }
         }
     }
@@ -685,7 +685,7 @@ public final class Hatching {
             r.cursed = true;
             Tobia t = tobia(level, r.nest);
             if (t != null) {
-                t.say("naufraghi.tobia.turtle.gull", 90, Tobia.ANGRY);
+                t.sign(com.naufraghi.tobia.Pictos.turtleGull(), 60, Tobia.ANGRY);
             }
         }
     }
@@ -783,7 +783,7 @@ public final class Hatching {
             if (r.saved > 0) {
                 t.cheer(60);
             }
-            t.say("naufraghi.tobia.event.turtle_" + grade, 140, r.saved == 0 ? Tobia.SAD : Tobia.NOD);
+            t.sign(com.naufraghi.tobia.Pictos.turtleResult(r.saved, total), 100, r.saved == 0 ? Tobia.SAD : Tobia.NOD);
         }
     }
 }

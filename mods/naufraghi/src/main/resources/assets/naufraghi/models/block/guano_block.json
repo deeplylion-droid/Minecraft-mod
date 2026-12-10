@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "naufraghi:block/guano_block_top",
+  "side": "naufraghi:block/guano_block_side",
+  "bottom": "minecraft:block/stone"
+ }
+}

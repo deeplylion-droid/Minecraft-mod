@@ -59,6 +59,10 @@ public final class ThirstLogic {
             if (p.isOnFire()) {
                 rate *= 4.0F;
             }
+            // the volcano's ash and hot rock dry you out, day and night
+            if (com.naufraghi.world.Islands.onVolcano(level, p.blockPosition())) {
+                rate *= 1.4F;
+            }
             // burnt skin makes you thirstier
             rate *= SunburnLogic.thirstFactor(p);
             if (sun && com.naufraghi.entity.Parasol.shades(p)) {

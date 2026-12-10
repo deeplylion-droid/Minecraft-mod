@@ -230,6 +230,40 @@ public final class Net {
         }
     }
 
+    /** Shakes the camera of the receiving player (the wreck's crash, a blast). */
+    public record Shake(float strength, int ticks) implements CustomPacketPayload {
+        public static final Type<Shake> TYPE = new Type<>(Naufraghi.id("shake"));
+        public static final StreamCodec<ByteBuf, Shake> CODEC = StreamCodec.composite(ByteBufCodecs.FLOAT, Shake::strength,
+                ByteBufCodecs.VAR_INT, Shake::ticks, Shake::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** What the clients need to know of the wreck: where it is and what has been opened or fixed. */
+    public record WreckState(boolean placed, long origin, int rotation, int jammed, boolean cabinOpen, int patched, int drained, boolean handle)
+            implements CustomPacketPayload {
+        public static final Type<WreckState> TYPE = new Type<>(Naufraghi.id("wreck_state"));
+        public static final StreamCodec<ByteBuf, WreckState> CODEC = StreamCodec.of((buf, v) -> {
+            buf.writeBoolean(v.placed);
+            buf.writeLong(v.origin);
+            ByteBufCodecs.VAR_INT.encode(buf, v.rotation);
+            ByteBufCodecs.VAR_INT.encode(buf, v.jammed);
+            buf.writeBoolean(v.cabinOpen);
+            ByteBufCodecs.VAR_INT.encode(buf, v.patched);
+            ByteBufCodecs.VAR_INT.encode(buf, v.drained);
+            buf.writeBoolean(v.handle);
+        }, buf -> new WreckState(buf.readBoolean(), buf.readLong(), ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf),
+                buf.readBoolean(), ByteBufCodecs.VAR_INT.decode(buf), ByteBufCodecs.VAR_INT.decode(buf), buf.readBoolean()));
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     /** Sends to a player only if their client has the mod. */
     public static void send(net.minecraft.server.level.ServerPlayer player, CustomPacketPayload payload) {
         if (net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(player, payload.type())) {
@@ -259,6 +293,8 @@ public final class Net {
         PayloadTypeRegistry.clientboundPlay().register(SharkNear.TYPE, SharkNear.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SharkBite.TYPE, SharkBite.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(RaftShake.TYPE, RaftShake.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(Shake.TYPE, Shake.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(WreckState.TYPE, WreckState.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(Struggle.TYPE, Struggle.CODEC);
         net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Struggle.TYPE, (payload, context) -> {
             if (context.player().getVehicle() instanceof com.naufraghi.entity.Anaconda a) {

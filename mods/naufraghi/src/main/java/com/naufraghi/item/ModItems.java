@@ -217,6 +217,47 @@ public final class ModItems {
     public static final Item SEA_URCHIN = register("sea_urchin", Item::new, new Item.Properties()
             .food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6F).build()));
 
+    // ------------------------------------------------------------------ the wreck
+    /** A ship's crowbar: pries open what the wreck keeps jammed shut; a heavy weapon too (5 damage). */
+    public static final Item CROWBAR = register("crowbar", Item::new, new Item.Properties().sword(ToolMaterial.IRON, 2.0F, -2.8F)
+            .rarity(Rarity.UNCOMMON));
+    /** The key of the captain's cabin. */
+    public static final Item BRASS_KEY = register("brass_key", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    /** The handle of the bilge pump. */
+    public static final Item PUMP_HANDLE = register("pump_handle", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    /** Natural tar from the mangrove pits: what keeps the sea out of a patched hull. */
+    public static final Item TAR = register("tar", Item::new, new Item.Properties().stacksTo(16));
+    /** Iron rivets from the ship's stores. */
+    public static final Item RIVETS = register("rivets", Item::new, new Item.Properties());
+    /** Rusty plating torn off the wreck: melt it down for iron. */
+    public static final Item SCRAP = register("scrap", Item::new, new Item.Properties());
+    /** Planks, tar and rivets: press it on a hole in the hull. */
+    public static final Item HULL_PATCH = register("hull_patch", Item::new, new Item.Properties().stacksTo(16));
+    /** Yellow crystals from the volcano. */
+    public static final Item SULFUR = register("sulfur", Item::new, new Item.Properties());
+    /** What the sea birds leave on the cliffs: grows crops like bone meal. */
+    public static final Item GUANO = register("guano", net.minecraft.world.item.BoneMealItem::new, new Item.Properties());
+    /** A tin from the ship's galley: still good, if you don't look at the date. */
+    public static final Item TINNED_FOOD = register("tinned_food", Item::new, new Item.Properties()
+            .food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.8F).build()));
+    /** The captain's rum: a little water, a lot of courage, and the world spins. */
+    public static final Item RUM = register("rum", Item::new, new Item.Properties().stacksTo(16)
+            .component(net.minecraft.core.component.DataComponents.CONSUMABLE, Consumables.defaultDrink()
+                    .onConsume(new ThirstEffect(2))
+                    .onConsume(new ApplyStatusEffectsConsumeEffect(List.of(new MobEffectInstance(MobEffects.STRENGTH, 900, 0),
+                            new MobEffectInstance(MobEffects.NAUSEA, 240, 0))))
+                    .build())
+            .usingConvertsTo(Items.GLASS_BOTTLE));
+    /** A clean bandage from the ship's medicine chest: stops bleeding and poison, heals a little. */
+    public static final Item BANDAGE = register("bandage", Item::new, new Item.Properties().stacksTo(16)
+            .component(net.minecraft.core.component.DataComponents.CONSUMABLE, Consumable.builder().consumeSeconds(1.6F)
+                    .animation(net.minecraft.world.item.ItemUseAnimation.BRUSH).sound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_LEATHER)
+                    .hasConsumeParticles(false)
+                    .onConsume(new net.minecraft.world.item.consume_effects.RemoveStatusEffectsConsumeEffect(
+                            net.minecraft.core.HolderSet.direct(MobEffects.POISON, com.naufraghi.effect.ModEffects.BLEEDING)))
+                    .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 1)))
+                    .build()));
+
     // ------------------------------------------------------------------ others
     public static final Item JOURNAL = register("journal", Item::new, new Item.Properties().stacksTo(1));
     public static final Item MESSAGE_BOTTLE = register("message_bottle", MessageBottleItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));

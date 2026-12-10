@@ -39,6 +39,7 @@ public final class ServerEvents {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             com.naufraghi.quest.Quests.sync(handler.player);
             com.naufraghi.rescue.Ships.sync(handler.player);
+            com.naufraghi.wreck.Wreck.sync(handler.player);
         });
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) ->
                 com.naufraghi.quest.Quests.onDeath(entity));
@@ -56,6 +57,8 @@ public final class ServerEvents {
             com.naufraghi.shell.Tide.tick(server.overworld());
             Sleep.tick(server.overworld());
             com.naufraghi.rescue.Ships.tick(server.overworld());
+            com.naufraghi.wreck.Wreck.tick(server.overworld());
+            com.naufraghi.world.Islands.tick(server.overworld());
             com.naufraghi.whale.Whales.tick(server.overworld());
             try {
                 com.naufraghi.turtle.Hatching.tick(server.overworld());

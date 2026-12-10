@@ -277,7 +277,7 @@ public final class Whales {
         Tobia t = tobia(level, whale);
         if (t != null) {
             t.pointAt(whale.position(), 160);
-            t.say(first ? "naufraghi.tobia.whale.first" : calf ? "naufraghi.tobia.whale.calf" : "naufraghi.tobia.whale.see", 130, Tobia.POINT);
+            t.sign(com.naufraghi.tobia.Pictos.whaleSeen(calf), 100, Tobia.POINT);
         }
     }
 
@@ -290,7 +290,7 @@ public final class Whales {
         Tobia t = tobia(level, whale);
         if (t != null) {
             t.pointAt(whale.position(), 80);
-            t.say("naufraghi.tobia.whale.breach", 100, Tobia.WAVE);
+            t.sign(com.naufraghi.tobia.Pictos.whaleBreach(), 80, Tobia.WAVE);
         }
     }
 
@@ -298,7 +298,7 @@ public final class Whales {
         Tobia t = tobia(level, whale);
         if (t != null && whale.getPassengers().size() == 1) {
             t.pointAt(whale.position(), 100);
-            t.say("naufraghi.tobia.whale.ride", 110, Tobia.POINT, player.getGameProfile().name());
+            t.sign(com.naufraghi.tobia.Pictos.whaleRide(), 80, Tobia.POINT);
         }
     }
 
@@ -327,7 +327,8 @@ public final class Whales {
         }
         Tobia t = tobia(level, whale);
         if (t != null) {
-            t.say("naufraghi.tobia.whale.thrown", 110, Tobia.WAVE);
+            t.sign(com.naufraghi.tobia.Pictos.whaleThrown(), 80, Tobia.WAVE);
+            t.playSound(com.naufraghi.ModSounds.TOBIA_LAUGH, 1.2F, 1.0F);
         }
     }
 
@@ -337,7 +338,7 @@ public final class Whales {
         }
         Tobia t = tobia(level, whale);
         if (t != null) {
-            t.say("naufraghi.tobia.whale.hurt", 110, Tobia.ANGRY);
+            t.sign(com.naufraghi.tobia.Pictos.whaleHurt(), 80, Tobia.ANGRY);
         }
     }
 
@@ -348,7 +349,7 @@ public final class Whales {
         }
         Tobia t = tobia(level, whale);
         if (t != null) {
-            t.say("naufraghi.tobia.whale.gone", 110, Tobia.NOD);
+            t.sign(com.naufraghi.tobia.Pictos.whaleGone(), 80, Tobia.NOD);
         }
     }
 

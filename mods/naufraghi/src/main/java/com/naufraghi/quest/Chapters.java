@@ -43,8 +43,12 @@ public final class Chapters {
     public record PyreReady() implements Goal {
     }
 
-    /** The ship has taken you away. */
+    /** A ship has seen the signal (in 2.0 it runs aground: the wreck is there). */
     public record Rescue() implements Goal {
+    }
+
+    /** A step aboard the wreck: 0 set foot on it, 1 the captain's cabin open, 2 holes patched, 3 layers of water pumped out. */
+    public record WreckStep(int step) implements Goal {
     }
 
     public record Reward(Item item, int count) {
@@ -114,6 +118,11 @@ public final class Chapters {
         chapter("pyre", new PyreReady(), 1, ModItems.PYRE,
                 r(ModItems.FLARE, 1));
         chapter("rescue", new Rescue(), 1, Items.SPYGLASS);
+        // 2.0: the wreck on the reef
+        chapter("aboard", new WreckStep(0), 1, Items.LADDER);
+        chapter("cabin", new WreckStep(1), 1, ModItems.BRASS_KEY);
+        chapter("breach", new WreckStep(2), com.naufraghi.wreck.WreckLayout.BREACH.length, ModItems.HULL_PATCH);
+        chapter("pump", new WreckStep(3), com.naufraghi.wreck.Wreck.LAYERS, ModItems.PUMP_HANDLE);
 
         daily("crab", 2, ModItems.COOKED_CRAB);
         daily("aloe", 3, ModItems.ALOE_LEAF);
@@ -128,6 +137,16 @@ public final class Chapters {
         daily("feathers", 2, Items.FEATHER);
         daily("rags", 3, ModItems.RAGS);
         daily("coconuts", 5, coconut);
+    }
+
+    /** The index of a chapter by its id (-1 if there is none). */
+    public static int indexOf(String id) {
+        for (int i = 0; i < ALL.size(); i++) {
+            if (ALL.get(i).id().equals(id)) {
+                return i;
+            }
+        }
+        return id.equals("end") ? ALL.size() : -1;
     }
 
     public static Chapter current(QuestBook book) {

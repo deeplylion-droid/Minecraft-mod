@@ -130,6 +130,31 @@ public final class ModBlocks {
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollision().instabreak().sound(SoundType.CORAL_BLOCK)
                     .pushReaction(PushReaction.POPPED), false);
 
+    // ------------------------------------------------------------------ the wreck and the three islands
+    /** A hole in the wreck's plating below the waterline (waterlogged): seal it with a hull patch. */
+    public static final Block HULL_BREACH = block("hull_breach", HullBreachBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion()
+                    .sound(SoundType.COPPER).pushReaction(PushReaction.IMMOVEABLE), false);
+    /** The breach once patched: tarred planks riveted over the hole. */
+    public static final Block HULL_PATCH_BLOCK = block("hull_patch_block", Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.WOOD).pushReaction(PushReaction.IMMOVEABLE), false);
+    /** Natural tar in the mangrove swamp: scoop it with a coconut shell or a bottle. */
+    public static final Block TAR_PIT = block("tar_pit", TarPitBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.MUD).speedFactor(0.4F).jumpFactor(0.6F).randomTicks().pushReaction(PushReaction.IMMOVEABLE), true);
+    /** Sulfur crusted on the volcano's rock: mine it with a pickaxe. */
+    public static final Block SULFUR_CRUST = block("sulfur_crust", Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(1.2F, 3.0F).requiresCorrectToolForDrops()
+                    .sound(SoundType.TUFF).instrument(NoteBlockInstrument.BASEDRUM), true);
+    /** A steaming vent on the volcano: hot underfoot. */
+    public static final Block FUMAROLE = block("fumarole", FumaroleBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_YELLOW).strength(-1.0F, 3600000.0F).noLootTable()
+                    .sound(SoundType.TUFF).lightLevel(s -> 3).pushReaction(PushReaction.IMMOVEABLE), true);
+    /** Sea birds' droppings crusted on the cliff ledges: dig them for guano. */
+    public static final Block GUANO_BLOCK = block("guano_block", Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.6F).sound(SoundType.GRAVEL), true);
+
     private static Block block(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties, boolean item) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Naufraghi.id(name));
         Block block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));

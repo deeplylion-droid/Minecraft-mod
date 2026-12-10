@@ -75,6 +75,7 @@ public class NaufraghiClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.JELLYFISH, com.naufraghi.client.critter.JellyfishRenderer::new);
         EntityRendererRegistry.register(ModEntities.GIANT_CLAM, com.naufraghi.client.critter.ClamRenderer::new);
         EntityRendererRegistry.register(ModEntities.GRAVE, com.naufraghi.client.render.GraveRenderer::new);
+        EntityRendererRegistry.register(ModEntities.BILGE_PUMP, com.naufraghi.client.render.BilgePumpRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(Net.SeaState.TYPE, (payload, context) -> ClientSea.receive(payload));
         ClientPlayNetworking.registerGlobalReceiver(Net.QuestState.TYPE, (payload, context) -> com.naufraghi.client.quest.ClientQuests.receive(payload));
         ClientPlayNetworking.registerGlobalReceiver(Net.Bubble.TYPE, (payload, context) -> com.naufraghi.client.tobia.Bubbles.receive(payload));
@@ -91,6 +92,8 @@ public class NaufraghiClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(Net.SharkNear.TYPE, (payload, context) -> com.naufraghi.client.fx.ScreenFx.tension());
         ClientPlayNetworking.registerGlobalReceiver(Net.SharkBite.TYPE, (payload, context) -> com.naufraghi.client.fx.ScreenFx.bitten());
         ClientPlayNetworking.registerGlobalReceiver(Net.RaftShake.TYPE, (payload, context) -> com.naufraghi.client.fx.ScreenFx.shake(1.6F, 12));
+        ClientPlayNetworking.registerGlobalReceiver(Net.Shake.TYPE, (payload, context) -> com.naufraghi.client.fx.ScreenFx.shake(payload.strength(), payload.ticks()));
+        ClientPlayNetworking.registerGlobalReceiver(Net.WreckState.TYPE, (payload, context) -> com.naufraghi.wreck.Wreck.receive(payload));
         net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, level, hand) -> {
             if (level.isClientSide() && player.getItemInHand(hand).is(com.naufraghi.item.ModItems.JOURNAL)) {
                 net.minecraft.client.Minecraft.getInstance().gui.setScreen(new com.naufraghi.client.screen.JournalScreen());

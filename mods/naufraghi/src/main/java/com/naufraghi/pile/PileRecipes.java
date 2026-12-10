@@ -97,6 +97,9 @@ public final class PileRecipes {
         structure("volley_net", "volley_net", ModItems.VOLLEY_NET, PileRecipe.Where.LAND, p(2, ModBlocks.PALM_LOG.asItem(), ModBlocks.DRIFTWOOD.asItem()),
                 p(3, ModItems.ROPE), p(4, Items.STICK));
         item("volley_ball", ModItems.VOLLEY_BALL, 1, p(2, ModItems.RAGS), p(2, ModItems.FIBER), p(1, Items.COAL, Items.CHARCOAL));
+        // 2.0: the wreck
+        item("hull_patch", ModItems.HULL_PATCH, 1, p(2, ModBlocks.PALM_PLANKS.asItem(), Items.OAK_PLANKS, Items.SPRUCE_PLANKS, Items.JUNGLE_PLANKS,
+                Items.MANGROVE_PLANKS, Items.DARK_OAK_PLANKS, Items.ACACIA_PLANKS, Items.BIRCH_PLANKS), p(1, ModItems.TAR), p(1, ModItems.RIVETS));
     }
 
     public static PileRecipe byId(String id) {

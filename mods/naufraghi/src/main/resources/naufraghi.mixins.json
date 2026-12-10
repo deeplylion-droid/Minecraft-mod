@@ -11,7 +11,9 @@
     "LevelMixin",
     "ServerLevelMixin",
     "LivingEntityMixin",
-    "LightningBoltMixin"
+    "LightningBoltMixin",
+    "ServerExplosionMixin",
+    "FireBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1
