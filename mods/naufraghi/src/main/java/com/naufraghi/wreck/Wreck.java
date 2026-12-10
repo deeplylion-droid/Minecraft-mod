@@ -367,6 +367,82 @@ public final class Wreck {
         return 10.0 - Math.abs(Mth.clamp(depth, 6.0, 24.0) - depth) - Math.max(0.0, depth - 18.0) * 0.15;
     }
 
+    /**
+     * True if the hull fits here this way round: open sea for all its length (a block more all round), and
+     * not over one of the islands or the underwater skirt of one (planned, built or put by command).
+     */
+    public static boolean fits(ServerLevel level, Vec3 centre, Rotation rot) {
+        if (com.naufraghi.world.Islands.near(level.getServer(), centre.x, centre.z, MID_X + 1.0)) {
+            return false;
+        }
+        BlockPos origin = originFor(level, centre, rot);
+        for (int x = -1; x <= WreckLayout.SIZE_X; x += 2) {
+            int hw = WreckLayout.HALF_WIDTH[Mth.clamp(x, 0, WreckLayout.SIZE_X - 1)];
+            if (hw < 0) {
+                continue;
+            }
+            for (int z = WreckLayout.CENTRE_Z - hw - 1; z <= WreckLayout.CENTRE_Z + hw + 1; z++) {
+                BlockPos w = WreckMask.toWorld(origin, rot, x, 0, z);
+                if (!wet(level, w.getX(), w.getZ())) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * The way round for a wreck put by command ({@code /place structure naufraghi:relitto}) with its middle
+     * on {@code centre}: of those that fit, the one that shows its side to {@code viewer} (if there is one),
+     * then the one in the best depth. Null if it fits no way round.
+     */
+    public static @org.jspecify.annotations.Nullable Rotation fitFor(ServerLevel level, Vec3 centre, @org.jspecify.annotations.Nullable Vec3 viewer) {
+        Rotation best = null;
+        double bestScore = Double.NEGATIVE_INFINITY;
+        for (Rotation rot : Rotation.values()) {
+            if (!fits(level, centre, rot)) {
+                continue;
+            }
+            double s = Math.max(score(level, centre, rot), -100.0);
+            if (viewer != null) {
+                Vec3 bow = com.naufraghi.rescue.Ships.bowVector(rot);
+                Vec3 to = new Vec3(viewer.x - centre.x, 0.0, viewer.z - centre.z);
+                if (to.lengthSqr() > 1.0) {
+                    // the more broadside to whoever put it there, the better (they see all of it)
+                    s += 1000.0 * (1.0 - Math.abs(bow.dot(to.normalize())));
+                }
+            }
+            if (s > bestScore) {
+                bestScore = s;
+                best = rot;
+            }
+        }
+        return best;
+    }
+
+    /** The middle of the hull, at the deck's foot (null while there is no wreck). */
+    public static @org.jspecify.annotations.Nullable Vec3 middle(Level level) {
+        View v = view(level);
+        return v.placed() ? WreckMask.toWorld(v.origin(), v.rotation(), MID_X + 0.5, WreckLayout.WATERLINE + 1, WreckLayout.CENTRE_Z + 0.5) : null;
+    }
+
+    /**
+     * A wreck put by command: it becomes the world's wreck. A ship on its way to run aground is gone (there
+     * is one wreck); an old wreck stays where it lay, just planks now (nothing in it is protected or stuck
+     * any more, and its pump is rusted solid), and everything starts again on the new one.
+     */
+    public static boolean placeByCommand(ServerLevel level, Vec3 centre, Rotation rot) {
+        WreckData d = WreckData.get(level.getServer());
+        boolean again = d.placed;
+        com.naufraghi.rescue.Ships.abandon(level);
+        if (!place(level, centre, rot)) {
+            return false;
+        }
+        Naufraghi.LOGGER.info("The wreck was put at {} by command{}", BlockPos.containing(centre).toShortString(), again ? " (the old one is just planks now)" : "");
+        com.naufraghi.quest.Quests.sync(level.getServer());
+        return true;
+    }
+
     /** The crash: the reef, the ship's blocks, the things aboard. False if the template is missing. */
     public static boolean place(ServerLevel level, Vec3 centre, Rotation rot) {
         StructureTemplate template = level.getStructureTemplateManager().get(TEMPLATE).orElse(null);
@@ -414,6 +490,8 @@ public final class Wreck {
         boolean placed = template.placeInWorld(level, origin, origin, settings, random, Block.UPDATE_CLIENTS);
         WreckData d = WreckData.get(level.getServer());
         d.place(origin, rot, level.getGameTime(), Days.day(level));
+        // the captain's chart is drawn again with the wreck where it lies now
+        com.naufraghi.world.Islands.get(level.getServer()).forgetWreck();
         stock(level, d);
         crashFx(level, d);
         sync(level.getServer());

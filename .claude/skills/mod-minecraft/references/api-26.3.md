@@ -17,6 +17,7 @@ Le mod 26.3 del repository sono `mods/chiappe-colossali/` (la più piccola: è i
 12. Trappole
 12b. Dimensioni, oggetti da indossare, descrizioni
 12c. Simple Voice Chat, mondo con strutture pianificate, limiti del giocatore
+12d. Strutture da mettere con `/place structure`
 13. Cose non ancora usate nel repository
 
 ## 1. Toolchain e file del progetto
@@ -522,6 +523,13 @@ Altri bersagli di mixin che funzionano:
 - **Contorno luminoso solo per un giocatore** (eco del cieco, creatura indicata): mixin RETURN su `Minecraft.shouldEntityAppearGlowing(Entity)`; senza squadra il contorno è bianco. Si vede attraverso i muri.
 - **Sentire i suoni sul client**: mixin HEAD su `SoundEngine.play(Lnet/minecraft/client/resources/sounds/SoundInstance;)Lnet/minecraft/client/sounds/SoundEngine$PlayResult;` (cancellabile: il sordo), con `getX/Y/Z` del suono. I passi degli altri giocatori arrivano dal server circa ogni 1,7 blocchi camminati, quindi anche quelli passano da lì.
 - **Nebbia**: mixin RETURN su `FogRenderer.setupFog` e cambia `fog.environmentalStart/End` e `renderDistanceStart/End` (Disabilità e Quattro Limiti); il cielo si toglie dalla camera (`Camera.extractRenderState` TAIL). Il nero totale a 2 blocchi è troppo: si vede solo nero; 4,5 blocchi con la nebbia che comincia a un quinto mostrano i piedi e chi ti sta davanti.
+
+## 12d. Strutture da mettere con `/place structure` (Naufraghi 2.0.1)
+- **Una struttura che esiste solo per il comando**: un `StructureType` suo (`Registry.register(BuiltInRegistries.STRUCTURE_TYPE, id, () -> CODEC)`, codec con `settingsCodec(i)` più i campi propri), un tipo di pezzo (`Registry.register(BuiltInRegistries.STRUCTURE_PIECE, id, (StructurePieceType.ContextlessType) Piece::new)`, il pezzo salva i suoi campi in `addAdditionalSaveData` e li rilegge nel costruttore dal `CompoundTag`) e un file `data/<mod>/worldgen/structure/<nome>.json` con `"type": "<mod>:<tipo>"`, `"biomes": []`, `"spawn_overrides": {}`, `"step": "surface_structures"`. **Senza un `structure_set`** il mondo non la genera mai, ma `/place structure <mod>:<nome>` la mostra con Tab e la mette (`world/PlacedStructure.java`).
+- **Il comando dà solo il chunk**: `PlaceCommand.placeStructure` chiama `structure.generate(..., ChunkPos.containing(pos), 0, level, b -> true)` e la posizione esatta si perde. Per averla (e per sapere chi l'ha chiesta) un `@WrapMethod(method = "placeStructure")` di MixinExtras su `PlaceCommand` tiene la richiesta in un `ThreadLocal` per tutta la chiamata (`mixin/PlaceCommandMixin`); `findGenerationPoint` senza richiesta restituisce `Optional.empty()`, così niente altro può farla partire. Nel `GenerationContext` del comando `heightAccessor()` è il `ServerLevel`.
+- Se `findGenerationPoint` è vuoto il comando dice solo "Piazzamento della struttura non riuscito": il motivo va detto prima con `source.sendFailure(...)` (rosso, come gli errori del comando).
+- Il comando controlla che il riquadro della struttura sia in chunk caricati (`checkLoaded`) e chiama `postProcess` di ogni pezzo una volta per ogni chunk che il pezzo tocca: con un pezzo di un blocco solo (`new BoundingBox(pos)`) `postProcess` viene chiamato una volta, e lì il `WorldGenLevel` è il `ServerLevel` stesso, quindi si può costruire con il codice che la mod ha già (`setBlock` anche fuori dal chunk, o lavoro sparso nei tick dopo come le isole).
+- La struttura non viene salvata: `/locate` non la trova e il mondo non se ne ricorda. Quello che serve (dov'è, a che punto è) va in un `SavedData` della mod.
 
 ## 13. Cose non ancora usate nel repository (verifica nei sorgenti)
 

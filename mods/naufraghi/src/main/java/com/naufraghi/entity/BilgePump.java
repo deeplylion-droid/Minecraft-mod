@@ -6,6 +6,7 @@ import com.naufraghi.tobia.Glyphs;
 import com.naufraghi.tobia.Signs;
 import com.naufraghi.wreck.Wreck;
 import com.naufraghi.wreck.WreckData;
+import com.naufraghi.wreck.WreckLayout;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -72,10 +73,19 @@ public class BilgePump extends Entity {
         return this.position().add(look.x * SPOUT_FORWARD, SPOUT_UP, look.z * SPOUT_FORWARD);
     }
 
+    /**
+     * The pump of the wreck the world has now. A wreck put again by command ({@code /place structure
+     * naufraghi:relitto}) takes the place of the old one: the old one's pump stays where it was, useless.
+     */
+    private boolean current(ServerLevel level) {
+        Wreck.View v = Wreck.view(level);
+        return v.placed() && v.centre(WreckLayout.PUMP[0]).distanceToSqr(this.position()) < 2.25;
+    }
+
     @Override
     public void tick() {
         super.tick();
-        if (this.level() instanceof ServerLevel level && this.tickCount % 100 == 1) {
+        if (this.level() instanceof ServerLevel level && this.tickCount % 100 == 1 && this.current(level)) {
             boolean fitted = WreckData.get(level.getServer()).handleFitted;
             if (fitted != this.handle()) {
                 this.entityData.set(HANDLE, fitted);
@@ -92,6 +102,12 @@ public class BilgePump extends Entity {
             return InteractionResult.SUCCESS;
         }
         ItemStack held = sp.getItemInHand(hand);
+        if (!this.current(level)) {
+            // the pump of an old wreck: rusted solid
+            sp.sendOverlayMessage(Signs.component(Signs.of(Glyphs.CROSS)));
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 0.6F, 0.7F);
+            return InteractionResult.SUCCESS;
+        }
         if (!this.handle()) {
             if (held.is(ModItems.PUMP_HANDLE)) {
                 held.consume(1, sp);

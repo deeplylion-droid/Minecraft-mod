@@ -1122,5 +1122,10 @@
   "item.naufraghi.drawing": "Tobia's drawing",
   "naufraghi.journal.drawings.title": "Tobia's drawings",
   "naufraghi.journal.drawings": "Tobia does not talk, but he draws. In the evening, if there is a fire burning near the board and somebody beside it, he comes to sit down, draws something on a sheet of paper and gives it to whoever is nearest: one an evening. What it means is up to you. Drawings can be copied at a cartography table.",
-  "naufraghi.journal.drawings.count": "Drawings received: %s of %s"
+  "naufraghi.journal.drawings.count": "Drawings received: %s of %s",
+  "naufraghi.place.overworld": "The islands and the wreck can only be put in the Overworld.",
+  "naufraghi.place.wreck_water": "The wreck does not fit here: it needs open sea for all its length (62 blocks), away from the islands. Try further out.",
+  "naufraghi.place.island_wreck": "Here the island would bury the wreck: put it at least %s blocks from the wreck.",
+  "naufraghi.place.island_rising": "The island is rising from the sea: it takes a few seconds.",
+  "naufraghi.place.moved_out": "An island is rising here: you were moved out to sea."
 }

@@ -55,9 +55,11 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
@@ -150,6 +152,34 @@ public final class Islands extends SavedData {
 
     // ---------------------------------------------------------------- saved state
 
+    /**
+     * One island to raise: one of the three of the plan, or one more put somewhere by command
+     * ({@code /place structure naufraghi:isola_...}, see {@link PlacedStructure}). One is built at a time.
+     */
+    private static final class Job {
+        final Kind kind;
+        /** Put by command: its own seed, built at once, never waits for the players to go away. */
+        final boolean extra;
+        long centre = NO_POS;
+        /** The shape's seed (only for the extra ones: the three of the plan take theirs from the world's). */
+        long seed;
+        int stage;
+        /** The tar pools and the hut of the mangroves (for the chart and the teleports of the test commands). */
+        final long[] tar = {NO_POS, NO_POS, NO_POS, NO_POS};
+        long hut = NO_POS;
+        /** Our ticket is on its chunks (not saved: tickets die with the server). */
+        boolean held;
+
+        Job(Kind kind, boolean extra) {
+            this.kind = kind;
+            this.extra = extra;
+        }
+
+        BlockPos centre() {
+            return BlockPos.of(this.centre);
+        }
+    }
+
     private long home = NO_POS;
     private long seed;
     private boolean planned;
@@ -157,19 +187,18 @@ public final class Islands extends SavedData {
     private int planTry;
     private double planBest = -9.0;
     private long planBestAt = NO_POS;
-    private final long[] centre = {NO_POS, NO_POS, NO_POS};
-    private final int[] stage = new int[3];
+    /** The three islands of the plan, in the order of {@link Kind}. */
+    private final Job[] plan = {new Job(Kind.MANGROVES, false), new Job(Kind.CLIFFS, false), new Job(Kind.VOLCANO, false)};
+    /** The islands put by command, in the order they were asked for. */
+    private final List<Job> extras = new ArrayList<>();
+    /** Where the island being built is: the column it is at, then the step of its details. */
     private int cursor;
     private int detail;
     private int chart = -1;
     private int painted;
     private boolean wreckDrawn;
-    /** The tar pools and the hut (for the chart and the teleports of the test commands). */
-    private final long[] tar = {NO_POS, NO_POS, NO_POS, NO_POS};
-    private long hut = NO_POS;
 
     // not saved
-    private final boolean[] held = new boolean[3];
     private int waited;
     private boolean hurry;
     private int @Nullable [] heights;
@@ -187,18 +216,36 @@ public final class Islands extends SavedData {
         this.planBest = t.getDoubleOr("plan_best", -9.0);
         this.planBestAt = t.getLongOr("plan_best_at", NO_POS);
         for (int i = 0; i < 3; i++) {
-            this.centre[i] = t.getLongOr("centre" + i, NO_POS);
-            this.stage[i] = t.getIntOr("stage" + i, 0);
+            this.plan[i].centre = t.getLongOr("centre" + i, NO_POS);
+            this.plan[i].stage = t.getIntOr("stage" + i, 0);
         }
         this.cursor = t.getIntOr("cursor", 0);
         this.detail = t.getIntOr("detail", 0);
         this.chart = t.getIntOr("chart", -1);
         this.painted = t.getIntOr("painted", 0);
         this.wreckDrawn = t.getBooleanOr("wreck_drawn", false);
-        for (int i = 0; i < this.tar.length; i++) {
-            this.tar[i] = t.getLongOr("tar" + i, NO_POS);
+        Job mangroves = this.plan[Kind.MANGROVES.ordinal()];
+        for (int i = 0; i < mangroves.tar.length; i++) {
+            mangroves.tar[i] = t.getLongOr("tar" + i, NO_POS);
         }
-        this.hut = t.getLongOr("hut", NO_POS);
+        mangroves.hut = t.getLongOr("hut", NO_POS);
+        for (CompoundTag e : t.getListOrEmpty("extras").compoundStream().toList()) {
+            Kind k = Kind.byId(e.getStringOr("kind", ""));
+            if (k == null) {
+                continue;
+            }
+            Job j = new Job(k, true);
+            j.centre = e.getLongOr("centre", NO_POS);
+            j.seed = e.getLongOr("seed", 0L);
+            j.stage = e.getIntOr("stage", PLANNED);
+            for (int i = 0; i < j.tar.length; i++) {
+                j.tar[i] = e.getLongOr("tar" + i, NO_POS);
+            }
+            j.hut = e.getLongOr("hut", NO_POS);
+            if (j.centre != NO_POS) {
+                this.extras.add(j);
+            }
+        }
     }
 
     private CompoundTag save() {
@@ -211,19 +258,42 @@ public final class Islands extends SavedData {
         t.putDouble("plan_best", this.planBest);
         t.putLong("plan_best_at", this.planBestAt);
         for (int i = 0; i < 3; i++) {
-            t.putLong("centre" + i, this.centre[i]);
-            t.putInt("stage" + i, this.stage[i]);
+            t.putLong("centre" + i, this.plan[i].centre);
+            t.putInt("stage" + i, this.plan[i].stage);
         }
         t.putInt("cursor", this.cursor);
         t.putInt("detail", this.detail);
         t.putInt("chart", this.chart);
         t.putInt("painted", this.painted);
         t.putBoolean("wreck_drawn", this.wreckDrawn);
-        for (int i = 0; i < this.tar.length; i++) {
-            t.putLong("tar" + i, this.tar[i]);
+        Job mangroves = this.plan[Kind.MANGROVES.ordinal()];
+        for (int i = 0; i < mangroves.tar.length; i++) {
+            t.putLong("tar" + i, mangroves.tar[i]);
         }
-        t.putLong("hut", this.hut);
+        t.putLong("hut", mangroves.hut);
+        net.minecraft.nbt.ListTag list = new net.minecraft.nbt.ListTag();
+        for (Job j : this.extras) {
+            CompoundTag e = new CompoundTag();
+            e.putString("kind", j.kind.id);
+            e.putLong("centre", j.centre);
+            e.putLong("seed", j.seed);
+            e.putInt("stage", j.stage);
+            for (int i = 0; i < j.tar.length; i++) {
+                e.putLong("tar" + i, j.tar[i]);
+            }
+            e.putLong("hut", j.hut);
+            list.add(e);
+        }
+        t.put("extras", list);
         return t;
+    }
+
+    /** The three of the plan first, then the ones put by command. */
+    private List<Job> jobs() {
+        List<Job> all = new ArrayList<>(3 + this.extras.size());
+        all.addAll(Arrays.asList(this.plan));
+        all.addAll(this.extras);
+        return all;
     }
 
     public static Islands get(MinecraftServer server) {
@@ -234,25 +304,25 @@ public final class Islands extends SavedData {
         ticket = Registry.register(BuiltInRegistries.TICKET_TYPE, Naufraghi.id("island"), new TicketType(0L, TicketType.FLAG_LOADING));
     }
 
-    /** True if (x, z) is on one of the islands (planned or built) or within the margin of it: the wreck keeps away. */
+    /** True if (x, z) is on one of the islands (planned, built or put by command) or within the margin of it: the wreck keeps away. */
     public static boolean near(MinecraftServer server, double x, double z, double margin) {
         Islands d = get(server);
-        for (Kind k : Kind.values()) {
-            BlockPos c = d.centre(k);
-            if (c != null && Math.hypot(x - c.getX(), z - c.getZ()) < k.radius * k.reach + margin) {
+        for (Job j : d.jobs()) {
+            if (j.centre != NO_POS && Math.hypot(x - BlockPos.getX(j.centre), z - BlockPos.getZ(j.centre)) < j.kind.radius * j.kind.reach + margin) {
                 return true;
             }
         }
         return false;
     }
 
+    /** Where the island of the plan of this kind is (null while it is not decided). */
     public @Nullable BlockPos centre(Kind k) {
-        long c = this.centre[k.ordinal()];
+        long c = this.plan[k.ordinal()].centre;
         return c == NO_POS ? null : BlockPos.of(c);
     }
 
     public boolean built(Kind k) {
-        return this.stage[k.ordinal()] == DONE;
+        return this.plan[k.ordinal()].stage == DONE;
     }
 
     /** True where the ground is the volcano's: its heat dries a castaway out faster. */
@@ -267,7 +337,8 @@ public final class Islands extends SavedData {
         try {
             if (!d.planned) {
                 d.plan(level);
-            } else if (d.stage[0] != DONE || d.stage[1] != DONE || d.stage[2] != DONE) {
+            }
+            if (d.toBuild()) {
                 long t0 = System.nanoTime();
                 String before = d.where();
                 d.build(level);
@@ -276,7 +347,7 @@ public final class Islands extends SavedData {
                     // a long tick while building: say which step it was, so it can be made smaller
                     Naufraghi.LOGGER.warn("Building the islands took {} ms in one tick ({})", ms, before);
                 }
-            } else {
+            } else if (d.planned) {
                 d.paint(level);
             }
         } catch (RuntimeException e) {
@@ -308,6 +379,10 @@ public final class Islands extends SavedData {
         return this.seed * 31L + (k.ordinal() + 1) * 0x632BE59BD9B4E019L;
     }
 
+    private long seedOf(Job j) {
+        return j.extra ? j.seed : this.seedOf(j.kind);
+    }
+
     // ---------------------------------------------------------------- the plan
 
     private static final int[] PLAN_DIST = {0, 25, -25, 50, -50, 75, -80, -110};
@@ -324,8 +399,7 @@ public final class Islands extends SavedData {
             this.planned = true;
             this.chartMap(level);
             Naufraghi.LOGGER.info("The islands will rise at {} (mangroves), {} (cliffs), {} (volcano)",
-                    BlockPos.of(this.centre[0]).toShortString(), BlockPos.of(this.centre[1]).toShortString(),
-                    BlockPos.of(this.centre[2]).toShortString());
+                    this.plan[0].centre().toShortString(), this.plan[1].centre().toShortString(), this.plan[2].centre().toShortString());
             this.setDirty();
             return;
         }
@@ -350,8 +424,8 @@ public final class Islands extends SavedData {
                 double a = this.baseAngle(k);
                 at = BlockPos.asLong(h.getX() + (int) Math.round(Math.cos(a) * k.distance), 0, h.getZ() + (int) Math.round(Math.sin(a) * k.distance));
             }
-            this.centre[k.ordinal()] = at;
-            this.stage[k.ordinal()] = PLANNED;
+            this.plan[k.ordinal()].centre = at;
+            this.plan[k.ordinal()].stage = PLANNED;
             this.planKind++;
             this.planTry = 0;
             this.planBest = -9.0;
@@ -370,8 +444,13 @@ public final class Islands extends SavedData {
             return -2.0;
         }
         for (int i = 0; i < this.planKind; i++) {
-            BlockPos o = BlockPos.of(this.centre[i]);
+            BlockPos o = this.plan[i].centre();
             if (Math.hypot(x - o.getX(), z - o.getZ()) < k.radius + Kind.values()[i].radius + 80) {
+                return -2.0;
+            }
+        }
+        for (Job e : this.extras) {
+            if (Math.hypot(x - BlockPos.getX(e.centre), z - BlockPos.getZ(e.centre)) < k.radius + e.kind.radius + 80) {
                 return -2.0;
             }
         }
@@ -423,64 +502,136 @@ public final class Islands extends SavedData {
         this.hurry = true;
     }
 
+    /**
+     * One more island of this kind round {@code centre} ({@code /place structure naufraghi:isola_...}): its
+     * own shape (the seed comes from the place), raised at once in the same slices as the others. Returns
+     * false if one is already being raised there.
+     */
+    public boolean addExtra(ServerLevel level, Kind k, BlockPos centre) {
+        this.ensureHome(level);
+        for (Job j : this.extras) {
+            if (j.stage != DONE && Math.hypot(BlockPos.getX(j.centre) - centre.getX(), BlockPos.getZ(j.centre) - centre.getZ()) < 8) {
+                return false;
+            }
+        }
+        Job j = new Job(k, true);
+        j.centre = BlockPos.asLong(centre.getX(), 0, centre.getZ());
+        j.seed = level.getSeed() * 0x9E3779B97F4A7C15L ^ BlockPos.asLong(centre.getX(), 0, centre.getZ()) * 0xC2B2AE3D27D4EB4FL
+                ^ (k.ordinal() + 1) * 0x632BE59BD9B4E019L;
+        j.stage = PLANNED;
+        this.extras.add(j);
+        this.setDirty();
+        Naufraghi.LOGGER.info("An island ({}) was put at {} by command", k.id, centre.toShortString());
+        return true;
+    }
+
+    /** How many islands put by command are still to rise (the command says it). */
+    public int extrasWaiting() {
+        int n = 0;
+        for (Job j : this.extras) {
+            if (j.stage != DONE) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    /** Waiting to be built or being built: the three of the plan once the plan is made, the ones put by command at once. */
+    private boolean buildable(Job j) {
+        return (j.extra || this.planned) && j.stage != 0 && j.stage != DONE;
+    }
+
+    private boolean toBuild() {
+        for (Job j : this.jobs()) {
+            if (this.buildable(j)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** The island being built and its step, for the log. */
     private String where() {
-        for (Kind k : Kind.values()) {
-            int i = k.ordinal();
-            if (this.stage[i] != DONE) {
-                return k.id + " " + STAGE_NAMES[Math.min(this.stage[i], DONE)] + " " + (this.stage[i] == DETAILS ? "step " + this.detail : "at " + this.cursor);
+        for (Job j : this.jobs()) {
+            if (this.buildable(j)) {
+                return (j.extra ? "extra " : "") + j.kind.id + " " + STAGE_NAMES[Math.min(j.stage, DONE)] + " "
+                        + (j.stage == DETAILS ? "step " + this.detail : "at " + this.cursor);
             }
         }
         return "done";
     }
 
     private void build(ServerLevel level) {
-        for (Kind k : Kind.values()) {
-            int i = k.ordinal();
-            if (this.stage[i] == DONE) {
-                continue;
+        List<Job> all = this.jobs();
+        // the one under way goes on: one at a time, they share the cursor
+        Job job = null;
+        for (Job j : all) {
+            if (this.buildable(j) && j.stage != PLANNED) {
+                job = j;
+                break;
             }
-            BlockPos c = BlockPos.of(this.centre[i]);
-            switch (this.stage[i]) {
-                case PLANNED -> {
-                    // not under somebody's nose, if it can be helped (ten minutes at most)
-                    if (!this.hurry && nearestPlayer(level, c) < 150 && this.waited++ < 12000) {
-                        return;
-                    }
-                    this.waited = 0;
-                    this.hold(level, i);
-                    this.stage[i] = LOADING;
-                    this.cursor = 0;
-                    this.detail = 0;
-                    Naufraghi.LOGGER.info("Raising the {} island at {}", k.id, c.toShortString());
+        }
+        if (job == null) {
+            boolean waiting = false;
+            for (Job j : all) {
+                if (!this.buildable(j)) {
+                    continue;
                 }
-                case LOADING -> {
-                    this.hold(level, i);
-                    if (this.loaded(level, i)) {
-                        this.stage[i] = TERRAIN;
-                    }
+                // not under somebody's nose, if it can be helped (ten minutes at most); one put by command, at once
+                if (!j.extra && !this.hurry && this.waited < 12000 && nearestPlayer(level, j.centre()) < 150) {
+                    waiting = true;
+                    continue;
                 }
-                case TERRAIN -> {
-                    this.hold(level, i);
-                    if (this.loaded(level, i) && this.terrain(level, k)) {
-                        this.stage[i] = DETAILS;
-                        this.detail = 0;
-                    }
-                }
-                case DETAILS -> {
-                    this.hold(level, i);
-                    if (this.loaded(level, i) && this.details(level, k)) {
-                        this.release(level, i);
-                        this.stage[i] = DONE;
-                        this.hurry = false;
-                        Naufraghi.LOGGER.info("The {} island is ready at {}", k.id, c.toShortString());
-                    }
-                }
-                default -> this.stage[i] = PLANNED;
+                job = j;
+                break;
             }
+            if (job == null) {
+                if (waiting) {
+                    this.waited++;
+                }
+                return;
+            }
+            this.waited = 0;
+            this.hold(level, job);
+            job.stage = LOADING;
+            this.cursor = 0;
+            this.detail = 0;
+            Naufraghi.LOGGER.info("Raising the {} island at {}{}", job.kind.id, job.centre().toShortString(), job.extra ? " (put there by command)" : "");
             this.setDirty();
             return;
         }
+        switch (job.stage) {
+            case LOADING -> {
+                this.hold(level, job);
+                if (this.loaded(level, job)) {
+                    job.stage = TERRAIN;
+                    evacuate(level, job);
+                }
+            }
+            case TERRAIN -> {
+                this.hold(level, job);
+                if (this.loaded(level, job) && this.terrain(level, job)) {
+                    job.stage = DETAILS;
+                    this.detail = 0;
+                }
+            }
+            case DETAILS -> {
+                this.hold(level, job);
+                if (this.loaded(level, job) && this.details(level, job)) {
+                    this.release(level, job);
+                    job.stage = DONE;
+                    if (!job.extra) {
+                        this.hurry = false;
+                    }
+                    Naufraghi.LOGGER.info("The {} island is ready at {}", job.kind.id, job.centre().toShortString());
+                    if (job.extra) {
+                        this.repaint(level, job);
+                    }
+                }
+            }
+            default -> job.stage = PLANNED;
+        }
+        this.setDirty();
     }
 
     private static double nearestPlayer(ServerLevel level, BlockPos c) {
@@ -491,27 +642,58 @@ public final class Islands extends SavedData {
         return best;
     }
 
-    private int ticketRadius(int i) {
-        return Mth.ceil(Kind.values()[i].box() / 16.0) + 1;
-    }
-
-    private void hold(ServerLevel level, int i) {
-        if (!this.held[i]) {
-            this.held[i] = true;
-            level.getChunkSource().addTicketWithRadius(ticket, ChunkPos.containing(BlockPos.of(this.centre[i])), this.ticketRadius(i));
+    /**
+     * Whoever stands where an island is about to rise (one put by command, near the players) is moved out
+     * to sea, facing it: not buried in the rock.
+     */
+    private static void evacuate(ServerLevel level, Job j) {
+        Kind k = j.kind;
+        BlockPos c = j.centre();
+        double inner = k.radius * 1.2 + 4.0;
+        double out = k.radius * 1.35 + 8.0;
+        int sea = level.getSeaLevel();
+        for (ServerPlayer p : level.players()) {
+            double dx = p.getX() - (c.getX() + 0.5);
+            double dz = p.getZ() - (c.getZ() + 0.5);
+            double d = Math.sqrt(dx * dx + dz * dz);
+            if (p.isSpectator() || d >= inner || p.getY() > sea + 64) {
+                continue;
+            }
+            if (d < 0.5) {
+                dx = 1.0;
+                dz = 0.0;
+                d = 1.0;
+            }
+            double x = c.getX() + 0.5 + dx / d * out;
+            double z = c.getZ() + 0.5 + dz / d * out;
+            int y = Math.max(sea, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z)));
+            float yaw = (float) (Mth.atan2(dx, -dz) * Mth.RAD_TO_DEG);
+            p.teleportTo(level, x, y + 0.1, z, java.util.Set.of(), yaw, -12.0F, true);
+            p.sendSystemMessage(Component.translatable("naufraghi.place.moved_out").withStyle(net.minecraft.ChatFormatting.GRAY));
         }
     }
 
-    private void release(ServerLevel level, int i) {
-        if (this.held[i]) {
-            this.held[i] = false;
-            level.getChunkSource().removeTicketWithRadius(ticket, ChunkPos.containing(BlockPos.of(this.centre[i])), this.ticketRadius(i));
+    private int ticketRadius(Job j) {
+        return Mth.ceil(j.kind.box() / 16.0) + 1;
+    }
+
+    private void hold(ServerLevel level, Job j) {
+        if (!j.held) {
+            j.held = true;
+            level.getChunkSource().addTicketWithRadius(ticket, ChunkPos.containing(j.centre()), this.ticketRadius(j));
         }
     }
 
-    private boolean loaded(ServerLevel level, int i) {
-        BlockPos c = BlockPos.of(this.centre[i]);
-        int box = Kind.values()[i].box();
+    private void release(ServerLevel level, Job j) {
+        if (j.held) {
+            j.held = false;
+            level.getChunkSource().removeTicketWithRadius(ticket, ChunkPos.containing(j.centre()), this.ticketRadius(j));
+        }
+    }
+
+    private boolean loaded(ServerLevel level, Job j) {
+        BlockPos c = j.centre();
+        int box = j.kind.box();
         for (int cx = (c.getX() - box) >> 4; cx <= (c.getX() + box) >> 4; cx++) {
             for (int cz = (c.getZ() - box) >> 4; cz <= (c.getZ() + box) >> 4; cz++) {
                 // generated and loaded, not just wanted: hasChunk() is already true while the chunk is still being
@@ -525,12 +707,13 @@ public final class Islands extends SavedData {
     }
 
     /** Raises columns until the tick's time is up; true when the whole square is done. */
-    private boolean terrain(ServerLevel level, Kind k) {
+    private boolean terrain(ServerLevel level, Job j) {
+        Kind k = j.kind;
         int box = k.box();
         int w = 2 * box + 1;
         int total = w * w;
-        BlockPos c = BlockPos.of(this.centre[k.ordinal()]);
-        long s = this.seedOf(k);
+        BlockPos c = j.centre();
+        long s = this.seedOf(j);
         long start = System.nanoTime();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         while (this.cursor < total) {
@@ -1030,8 +1213,8 @@ public final class Islands extends SavedData {
     }
 
     /** A place in the cave's frame: along its axis (from the island's middle) and across it. */
-    private BlockPos caveSpot(long s, double along, double lat, int y) {
-        BlockPos c = BlockPos.of(this.centre[Kind.CLIFFS.ordinal()]);
+    private static BlockPos caveSpot(Job j, long s, double along, double lat, int y) {
+        BlockPos c = j.centre();
         double a = caveAngle(s);
         return new BlockPos(c.getX() + (int) Math.round(along * Math.cos(a) - lat * Math.sin(a)), y,
                 c.getZ() + (int) Math.round(along * Math.sin(a) + lat * Math.cos(a)));
@@ -1097,17 +1280,18 @@ public final class Islands extends SavedData {
 
     // ---------------------------------------------------------------- the details (one step per tick)
 
-    private boolean details(ServerLevel level, Kind k) {
-        long s = this.seedOf(k);
+    private boolean details(ServerLevel level, Job j) {
+        Kind k = j.kind;
+        long s = this.seedOf(j);
         int step = this.detail++;
         switch (k) {
             case MANGROVES -> {
                 switch (step) {
-                    case 0 -> this.tarPools(level, s);
-                    case 1 -> this.stiltHut(level, s);
-                    case 2 -> this.mangroveTrees(level, s);
-                    case 3 -> this.plants(level, k, s);
-                    case 4 -> this.biome(level, k, s, Biomes.MANGROVE_SWAMP);
+                    case 0 -> this.tarPools(level, j, s);
+                    case 1 -> this.stiltHut(level, j, s);
+                    case 2 -> this.mangroveTrees(level, j, s);
+                    case 3 -> this.plants(level, j, s);
+                    case 4 -> this.biome(level, j, s, Biomes.MANGROVE_SWAMP);
                     default -> {
                         return true;
                     }
@@ -1115,12 +1299,12 @@ public final class Islands extends SavedData {
             }
             case CLIFFS -> {
                 switch (step) {
-                    case 0 -> this.caveWalls(level, s);
-                    case 1 -> this.lifeboat(level, s);
-                    case 2 -> this.cliffTrees(level, s);
-                    case 3 -> this.plants(level, k, s);
-                    case 4 -> this.gulls(level, s);
-                    case 5 -> this.cliffVines(level, s);
+                    case 0 -> this.caveWalls(level, j, s);
+                    case 1 -> this.lifeboat(level, j, s);
+                    case 2 -> this.cliffTrees(level, j, s);
+                    case 3 -> this.plants(level, j, s);
+                    case 4 -> this.gulls(level, j, s);
+                    case 5 -> this.cliffVines(level, j, s);
                     default -> {
                         return true;
                     }
@@ -1128,10 +1312,10 @@ public final class Islands extends SavedData {
             }
             case VOLCANO -> {
                 switch (step) {
-                    case 0 -> this.fumaroles(level, s);
-                    case 1 -> this.volcanoPalms(level, s);
-                    case 2 -> this.plants(level, k, s);
-                    case 3 -> this.biome(level, k, s, VOLCANO_BIOME);
+                    case 0 -> this.fumaroles(level, j, s);
+                    case 1 -> this.volcanoPalms(level, j, s);
+                    case 2 -> this.plants(level, j, s);
+                    case 3 -> this.biome(level, j, s, VOLCANO_BIOME);
                     default -> {
                         return true;
                     }
@@ -1147,12 +1331,12 @@ public final class Islands extends SavedData {
 
     // ------------------------------------------- the mangroves' details
 
-    private void tarPools(ServerLevel level, long s) {
-        BlockPos c = BlockPos.of(this.centre[Kind.MANGROVES.ordinal()]);
+    private void tarPools(ServerLevel level, Job j, long s) {
+        BlockPos c = j.centre();
         int sea = level.getSeaLevel();
         int radius = Kind.MANGROVES.radius;
         int found = 0;
-        for (int n = 0; n < 400 && found < this.tar.length; n++) {
+        for (int n = 0; n < 400 && found < j.tar.length; n++) {
             int dx = (int) Math.round((hash01(s, 200 + n, 1) * 2.0 - 1.0) * radius * 0.75);
             int dz = (int) Math.round((hash01(s, 200 + n, 2) * 2.0 - 1.0) * radius * 0.75);
             Col col = mangroves(s, sea, dx, dz);
@@ -1161,7 +1345,7 @@ public final class Islands extends SavedData {
             }
             boolean near = false;
             for (int i = 0; i < found; i++) {
-                BlockPos o = BlockPos.of(this.tar[i]);
+                BlockPos o = BlockPos.of(j.tar[i]);
                 near |= Math.hypot(o.getX() - c.getX() - dx, o.getZ() - c.getZ() - dz) < 15.0;
             }
             if (near) {
@@ -1184,12 +1368,12 @@ public final class Islands extends SavedData {
                     }
                 }
             }
-            this.tar[found++] = BlockPos.asLong(c.getX() + dx, col.top, c.getZ() + dz);
+            j.tar[found++] = BlockPos.asLong(c.getX() + dx, col.top, c.getZ() + dz);
         }
     }
 
-    private boolean nearTar(int x, int z, double dist) {
-        for (long t : this.tar) {
+    private static boolean nearTar(Job j, int x, int z, double dist) {
+        for (long t : j.tar) {
             if (t != NO_POS && Math.hypot(BlockPos.getX(t) - x, BlockPos.getZ(t) - z) < dist) {
                 return true;
             }
@@ -1198,8 +1382,8 @@ public final class Islands extends SavedData {
     }
 
     /** The ruin of somebody's hut on stilts over a creek: rotten planks, a fallen roof of thatch, a chest. */
-    private void stiltHut(ServerLevel level, long s) {
-        BlockPos c = BlockPos.of(this.centre[Kind.MANGROVES.ordinal()]);
+    private void stiltHut(ServerLevel level, Job j, long s) {
+        BlockPos c = j.centre();
         int sea = level.getSeaLevel();
         int radius = Kind.MANGROVES.radius;
         int hx = 0;
@@ -1209,7 +1393,7 @@ public final class Islands extends SavedData {
             int dx = (int) Math.round((hash01(s, 300 + n, 1) * 2.0 - 1.0) * radius * 0.8);
             int dz = (int) Math.round((hash01(s, 300 + n, 2) * 2.0 - 1.0) * radius * 0.8);
             Col col = mangroves(s, sea, dx, dz);
-            if (col == null || col.zone == M_SEA || this.nearTar(c.getX() + dx, c.getZ() + dz, 9.0)) {
+            if (col == null || col.zone == M_SEA || nearTar(j, c.getX() + dx, c.getZ() + dz, 9.0)) {
                 continue;
             }
             boolean wet = col.zone == M_CREEK || col.zone == M_POOL;
@@ -1229,10 +1413,18 @@ public final class Islands extends SavedData {
             return;
         }
         Direction front = Direction.getApproximateNearest(-hx, 0.0, -hz);
-        Direction right = front.getClockWise();
         BlockPos base = new BlockPos(c.getX() + hx, 0, c.getZ() + hz);
         int deck = sea + 3;
-        this.hut = BlockPos.asLong(base.getX(), deck + 1, base.getZ());
+        j.hut = BlockPos.asLong(base.getX(), deck + 1, base.getZ());
+        buildHut(level, base, front, deck, s);
+    }
+
+    /**
+     * The hut on stilts round a middle (y ignored), its open front towards {@code front}, its deck at
+     * {@code deck}: on the mangroves, or alone where somebody puts it by command.
+     */
+    static void buildHut(ServerLevel level, BlockPos base, Direction front, int deck, long s) {
+        Direction right = front.getClockWise();
         List<BlockPos> shaped = new ArrayList<>();
         // the stilts: the four corners and one in the middle of the front, for the ladder
         int[][] posts = {{-2, -2}, {2, -2}, {-2, 2}, {2, 2}, {0, 2}};
@@ -1305,14 +1497,14 @@ public final class Islands extends SavedData {
         return new BlockPos(base.getX() + right.getStepX() * i + front.getStepX() * j, y, base.getZ() + right.getStepZ() * i + front.getStepZ() * j);
     }
 
-    private void mangroveTrees(ServerLevel level, long s) {
+    private void mangroveTrees(ServerLevel level, Job j, long s) {
         Holder<Feature> small = tree(level, TreeFeatures.MANGROVE);
         Holder<Feature> tall = tree(level, TreeFeatures.TALL_MANGROVE);
         if (small == null || tall == null) {
             return;
         }
-        BlockPos c = BlockPos.of(this.centre[Kind.MANGROVES.ordinal()]);
-        BlockPos hutAt = this.hut == NO_POS ? null : BlockPos.of(this.hut);
+        BlockPos c = j.centre();
+        BlockPos hutAt = j.hut == NO_POS ? null : BlockPos.of(j.hut);
         int sea = level.getSeaLevel();
         int box = Kind.MANGROVES.box();
         int grown = 0;
@@ -1329,7 +1521,7 @@ public final class Islands extends SavedData {
                 }
                 int x = c.getX() + dx;
                 int z = c.getZ() + dz;
-                if (this.nearTar(x, z, 5.5) || hutAt != null && Math.hypot(hutAt.getX() - x, hutAt.getZ() - z) < 7.5) {
+                if (nearTar(j, x, z, 5.5) || hutAt != null && Math.hypot(hutAt.getX() - x, hutAt.getZ() - z) < 7.5) {
                     continue;
                 }
                 BlockPos at = new BlockPos(x, level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z), z);
@@ -1349,9 +1541,9 @@ public final class Islands extends SavedData {
     // ------------------------------------------- the cliffs' details
 
     /** Coal and iron (and a little copper) in the cave's walls, glowing lichen on its roof. */
-    private void caveWalls(ServerLevel level, long s) {
+    private void caveWalls(ServerLevel level, Job j, long s) {
         int sea = level.getSeaLevel();
-        BlockPos c = BlockPos.of(this.centre[Kind.CLIFFS.ordinal()]);
+        BlockPos c = j.centre();
         int box = Kind.CLIFFS.box();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
@@ -1399,7 +1591,7 @@ public final class Islands extends SavedData {
     }
 
     /** On the shingle at the back of the cave: what is left of a lifeboat, a chest, a skull. */
-    private void lifeboat(ServerLevel level, long s) {
+    private void lifeboat(ServerLevel level, Job j, long s) {
         int sea = level.getSeaLevel();
         double a = caveAngle(s);
         Direction outward = Direction.getApproximateNearest(Math.cos(a), 0.0, Math.sin(a));
@@ -1409,7 +1601,7 @@ public final class Islands extends SavedData {
         for (int t = 0; t < 12 && keel == null; t++) {
             double along = CAVE_AT - 8.0 + (t % 3) * 0.7;
             double lat = (t / 3 % 2 == 0 ? 1 : -1) * (t / 6) * 1.5;
-            BlockPos p = this.caveSpot(s, along, lat, sea + 1);
+            BlockPos p = caveSpot(j, s, along, lat, sea + 1);
             if (level.getBlockState(p).isAir() && level.getBlockState(p.below()).isSolid()
                     && level.getBlockState(p.relative(across, 3)).isAir() && level.getBlockState(p.relative(across, -3)).isAir()) {
                 keel = p;
@@ -1419,47 +1611,132 @@ public final class Islands extends SavedData {
             Naufraghi.LOGGER.warn("No room for the lifeboat in the sea cave");
             return;
         }
+        buildLifeboat(level, keel, outward, s);
+    }
+
+    /**
+     * The lifeboat lying across {@code outward} with its chest on {@code keel}: in the sea cave, or alone
+     * where somebody puts it by command. In the water its planks are waterlogged.
+     */
+    static void buildLifeboat(ServerLevel level, BlockPos keel, Direction outward, long s) {
+        Direction across = outward.getClockWise();
         for (int i = -3; i <= 3; i++) {
             BlockPos p = keel.relative(across, i);
             if (Math.abs(i) == 3) {
                 // bow and stern
-                level.setBlock(p, Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, i > 0 ? across : across.getOpposite()), DETAIL_FLAGS);
+                putWet(level, p, Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, i > 0 ? across : across.getOpposite()));
             } else if (i != 0) {
-                level.setBlock(p, Blocks.SPRUCE_SLAB.defaultBlockState(), DETAIL_FLAGS);
+                putWet(level, p, Blocks.SPRUCE_SLAB.defaultBlockState());
             }
             // the sides, one plank stove in on each
             if (Math.abs(i) <= 2) {
                 BlockPos side = p.relative(outward);
-                if (i != 1 && level.getBlockState(side).isAir() && level.getBlockState(side.below()).isSolid()) {
-                    level.setBlock(side, Blocks.SPRUCE_PLANKS.defaultBlockState(), DETAIL_FLAGS);
+                if (i != 1 && open(level, side) && level.getBlockState(side.below()).isSolid()) {
+                    putWet(level, side, Blocks.SPRUCE_PLANKS.defaultBlockState());
                 }
                 BlockPos other = p.relative(outward.getOpposite());
-                if (i != -2 && level.getBlockState(other).isAir() && level.getBlockState(other.below()).isSolid()) {
-                    level.setBlock(other, Blocks.SPRUCE_SLAB.defaultBlockState(), DETAIL_FLAGS);
+                if (i != -2 && open(level, other) && level.getBlockState(other.below()).isSolid()) {
+                    putWet(level, other, Blocks.SPRUCE_SLAB.defaultBlockState());
                 }
             }
         }
         // the stump of the mast, and the chest where the oarsman sat
         BlockPos mast = keel.relative(across, -1).above();
-        if (level.getBlockState(mast).isAir()) {
-            level.setBlock(mast, Blocks.SPRUCE_FENCE.defaultBlockState(), DETAIL_FLAGS);
+        if (open(level, mast)) {
+            putWet(level, mast, Blocks.SPRUCE_FENCE.defaultBlockState());
         }
-        level.setBlock(keel, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, outward), DETAIL_FLAGS);
+        putWet(level, keel, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, outward));
         RandomizableContainer.setBlockEntityLootTable(level, RandomSource.create(s), keel, LIFEBOAT_LOOT);
-        // whoever came ashore in it
+        // whoever came ashore in it (a skull cannot lie under water: then only the bones)
         BlockPos skull = keel.relative(outward, -1).relative(across, -4);
         if (level.getBlockState(skull).isAir() && level.getBlockState(skull.below()).isSolid()) {
             level.setBlock(skull, Blocks.SKELETON_SKULL.defaultBlockState().setValue(SkullBlock.ROTATION, (int) (hash01(s, 9, 9) * 16)), DETAIL_FLAGS);
         }
         BlockPos bone = keel.relative(outward, 2).relative(across, 3).below();
-        if (level.getBlockState(bone).is(Blocks.GRAVEL)) {
+        if (level.getBlockState(bone).is(Blocks.GRAVEL) || level.getBlockState(bone).is(Blocks.SAND)) {
             level.setBlock(bone, Blocks.BONE_BLOCK.defaultBlockState().setValue(RotatedPillarBlock.AXIS, across.getAxis()), DETAIL_FLAGS);
         }
     }
 
+    /** Air, or the sea's water: room for a plank of a boat. */
+    private static boolean open(ServerLevel level, BlockPos p) {
+        BlockState here = level.getBlockState(p);
+        return here.isAir() || here.is(Blocks.WATER);
+    }
+
+    /** Sets a block, waterlogged if it goes where the water is (and can be). */
+    private static void putWet(ServerLevel level, BlockPos p, BlockState state) {
+        if (state.hasProperty(BlockStateProperties.WATERLOGGED)) {
+            state = state.setValue(BlockStateProperties.WATERLOGGED, level.getFluidState(p).is(Fluids.WATER));
+        }
+        level.setBlock(p, state, DETAIL_FLAGS);
+    }
+
+    // ---------------------------------------------------------------- put by command
+
+    /**
+     * The hut on stilts alone round {@code at} (x and z; {@code /place structure naufraghi:palafitta}), its open
+     * front towards {@code front}: over the water three blocks above the sea, like the one on the mangroves; on
+     * land, three above the highest ground under it.
+     */
+    public static void placeHut(ServerLevel level, BlockPos at, Direction front) {
+        Direction right = front.getClockWise();
+        int top = level.getSeaLevel();
+        for (int i = -2; i <= 2; i++) {
+            for (int j = -2; j <= 3; j++) {
+                BlockPos p = at(at, right, front, i, 0, j);
+                top = Math.max(top, ground(level, p.getX(), p.getZ()));
+            }
+        }
+        int deck = top + 3;
+        // room for it: nothing (a branch, a bush) left inside the walls or the roof
+        for (int i = -2; i <= 2; i++) {
+            for (int j = -2; j <= 2; j++) {
+                for (int y = deck; y <= deck + 3; y++) {
+                    BlockPos p = at(at, right, front, i, y, j);
+                    if (!level.getBlockState(p).isAir()) {
+                        level.setBlock(p, Blocks.AIR.defaultBlockState(), DETAIL_FLAGS);
+                    }
+                }
+            }
+        }
+        buildHut(level, new BlockPos(at.getX(), 0, at.getZ()), front, deck, placedSeed(level, at, 1));
+        Naufraghi.LOGGER.info("A hut on stilts was put at {} (deck at {}) by command", at.toShortString(), deck);
+    }
+
+    /**
+     * The smashed lifeboat alone at {@code at} (x and z; {@code /place structure naufraghi:scialuppa}), lying
+     * across {@code outward} with its chest facing that way: on the ground, or on the sea floor (sunk).
+     */
+    public static void placeLifeboat(ServerLevel level, BlockPos at, Direction outward) {
+        BlockPos keel = new BlockPos(at.getX(), ground(level, at.getX(), at.getZ()), at.getZ());
+        buildLifeboat(level, keel, outward, placedSeed(level, at, 2));
+        Naufraghi.LOGGER.info("A lifeboat was put at {} by command", keel.toShortString());
+    }
+
+    /**
+     * The first free block over the ground here: through air, water, plants, and the leaves and trunks of the
+     * trees (the heightmaps stop on a palm's crown, and a boat would lie on the leaves).
+     */
+    private static int ground(ServerLevel level, int x, int z) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z), z);
+        while (p.getY() > level.getMinY()) {
+            p.move(Direction.DOWN);
+            BlockState below = level.getBlockState(p);
+            if (below.is(BlockTags.BLOCKS_MOTION_IN_HEIGHTMAP) && !below.is(BlockTags.LEAVES) && !below.is(BlockTags.LOGS)) {
+                return p.getY() + 1;
+            }
+        }
+        return level.getMinY();
+    }
+
+    private static long placedSeed(ServerLevel level, BlockPos at, int what) {
+        return level.getSeed() * 0x9E3779B97F4A7C15L ^ BlockPos.asLong(at.getX(), 0, at.getZ()) * 0xC2B2AE3D27D4EB4FL ^ what * 0x632BE59BD9B4E019L;
+    }
+
     /** Vines hanging down the cliff faces here and there (none over the cave's mouth). */
-    private void cliffVines(ServerLevel level, long s) {
-        BlockPos c = BlockPos.of(this.centre[Kind.CLIFFS.ordinal()]);
+    private void cliffVines(ServerLevel level, Job j, long s) {
+        BlockPos c = j.centre();
         int sea = level.getSeaLevel();
         int made = 0;
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
@@ -1495,9 +1772,9 @@ public final class Islands extends SavedData {
         }
     }
 
-    private void cliffTrees(ServerLevel level, long s) {
+    private void cliffTrees(ServerLevel level, Job j, long s) {
         Holder<Feature> oak = tree(level, TreeFeatures.OAK);
-        BlockPos c = BlockPos.of(this.centre[Kind.CLIFFS.ordinal()]);
+        BlockPos c = j.centre();
         int sea = level.getSeaLevel();
         int radius = Kind.CLIFFS.radius;
         List<BlockPos> trees = new ArrayList<>();
@@ -1549,8 +1826,8 @@ public final class Islands extends SavedData {
     }
 
     /** The gulls of the colony, on the edge of the cliffs. */
-    private void gulls(ServerLevel level, long s) {
-        BlockPos c = BlockPos.of(this.centre[Kind.CLIFFS.ordinal()]);
+    private void gulls(ServerLevel level, Job j, long s) {
+        BlockPos c = j.centre();
         int radius = Kind.CLIFFS.radius;
         for (int i = 0; i < 8; i++) {
             double a = hash01(s, 600 + i, 1) * TAU;
@@ -1569,8 +1846,8 @@ public final class Islands extends SavedData {
     // ------------------------------------------- the volcano's details
 
     /** Vents of steam and sulfur: six on the upper slopes, four on the floor of the crater. */
-    private void fumaroles(ServerLevel level, long s) {
-        BlockPos c = BlockPos.of(this.centre[Kind.VOLCANO.ordinal()]);
+    private void fumaroles(ServerLevel level, Job j, long s) {
+        BlockPos c = j.centre();
         int sea = level.getSeaLevel();
         int radius = Kind.VOLCANO.radius;
         int slope = 0;
@@ -1614,8 +1891,8 @@ public final class Islands extends SavedData {
     }
 
     /** Three or four palms on the green side, by the sea. */
-    private void volcanoPalms(ServerLevel level, long s) {
-        BlockPos c = BlockPos.of(this.centre[Kind.VOLCANO.ordinal()]);
+    private void volcanoPalms(ServerLevel level, Job j, long s) {
+        BlockPos c = j.centre();
         int sea = level.getSeaLevel();
         int radius = Kind.VOLCANO.radius;
         List<BlockPos> palms = new ArrayList<>();
@@ -1647,8 +1924,9 @@ public final class Islands extends SavedData {
 
     // ------------------------------------------- plants (all three)
 
-    private void plants(ServerLevel level, Kind k, long s) {
-        BlockPos c = BlockPos.of(this.centre[k.ordinal()]);
+    private void plants(ServerLevel level, Job j, long s) {
+        Kind k = j.kind;
+        BlockPos c = j.centre();
         int sea = level.getSeaLevel();
         int box = k.box();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
@@ -1721,13 +1999,14 @@ public final class Islands extends SavedData {
 
     // ------------------------------------------- the biome
 
-    private void biome(ServerLevel level, Kind k, long s, ResourceKey<Biome> key) {
+    private void biome(ServerLevel level, Job j, long s, ResourceKey<Biome> key) {
+        Kind k = j.kind;
         Optional<Holder.Reference<Biome>> biome = level.registryAccess().lookupOrThrow(Registries.BIOME).get(key);
         if (biome.isEmpty()) {
             Naufraghi.LOGGER.warn("The biome {} is missing: the {} island keeps the sea's", key, k.id);
             return;
         }
-        BlockPos c = BlockPos.of(this.centre[k.ordinal()]);
+        BlockPos c = j.centre();
         int sea = level.getSeaLevel();
         int box = k.box();
         // which quarters (4x4 columns) are the island's: decided once, not for every height
@@ -1857,21 +2136,22 @@ public final class Islands extends SavedData {
         int x = h.getX() + (px - 64) * scale + scale / 2;
         int z = h.getZ() + (pz - 64) * scale + scale / 2;
         int sea = level.getSeaLevel();
-        for (Kind k : Kind.values()) {
-            long at = this.centre[k.ordinal()];
-            if (at == NO_POS) {
+        for (Job j : this.jobs()) {
+            // an island put by command is drawn once it is up (the three of the plan: as soon as they are decided)
+            if (j.centre == NO_POS || j.extra && j.stage != DONE) {
                 continue;
             }
-            int dx = x - BlockPos.getX(at);
-            int dz = z - BlockPos.getZ(at);
+            Kind k = j.kind;
+            int dx = x - BlockPos.getX(j.centre);
+            int dz = z - BlockPos.getZ(j.centre);
             if (Math.abs(dx) > k.box() || Math.abs(dz) > k.box()) {
                 continue;
             }
-            Col col = shape(k, this.seedOf(k), sea, dx, dz);
+            Col col = shape(k, this.seedOf(j), sea, dx, dz);
             if (col == null) {
                 continue;
             }
-            MapColor colour = this.chartColour(k, col, sea, x, z);
+            MapColor colour = chartColour(j, col, sea, x, z);
             return colour == null ? new Sample(MapColor.WATER, col.top, Math.max(0, sea - 1 - col.top)) : new Sample(colour, col.top, -1);
         }
         int floor = floorTop(level, x, z);
@@ -1893,11 +2173,11 @@ public final class Islands extends SavedData {
     }
 
     /** How an island looks from above, in the chart's few colours (null = water over it). */
-    private @Nullable MapColor chartColour(Kind k, Col col, int sea, int x, int z) {
+    private static @Nullable MapColor chartColour(Job j, Col col, int sea, int x, int z) {
         if (col.top < sea - 1) {
             return null;
         }
-        return switch (k) {
+        return switch (j.kind) {
             case VOLCANO -> switch (col.zone) {
                 case V_LAKE -> MapColor.FIRE;
                 case V_RING -> MapColor.COLOR_RED;
@@ -1914,7 +2194,7 @@ public final class Islands extends SavedData {
                 default -> null;
             };
             case MANGROVES -> {
-                if (this.nearTar(x, z, 3.0)) {
+                if (nearTar(j, x, z, 3.0)) {
                     yield MapColor.COLOR_BLACK;
                 }
                 yield switch (col.zone) {
@@ -1924,6 +2204,46 @@ public final class Islands extends SavedData {
                 };
             }
         };
+    }
+
+    /**
+     * An island put by command has just risen: if the chart is already drawn, its square is drawn again (if
+     * the chart is still being drawn, it will get there by itself). The wreck goes back on top.
+     */
+    private void repaint(ServerLevel level, Job j) {
+        if (this.chart < 0 || this.painted < PIXELS) {
+            return;
+        }
+        MapItemSavedData data = level.getMapData(new MapId(this.chart));
+        if (data == null) {
+            return;
+        }
+        BlockPos h = this.home();
+        BlockPos c = j.centre();
+        int scale = 1 << CHART_SCALE;
+        int box = j.kind.box();
+        int px0 = Math.max(0, Math.floorDiv(c.getX() - box - h.getX(), scale) + 64 - 1);
+        int px1 = Math.min(127, Math.floorDiv(c.getX() + box - h.getX(), scale) + 64 + 1);
+        int pz0 = Math.max(0, Math.floorDiv(c.getZ() - box - h.getZ(), scale) + 64 - 1);
+        int pz1 = Math.min(127, Math.floorDiv(c.getZ() + box - h.getZ(), scale) + 64 + 1);
+        if (px0 > px1 || pz0 > pz1) {
+            return; // off the chart
+        }
+        this.heights = new int[PIXELS];
+        Arrays.fill(this.heights, Integer.MIN_VALUE);
+        for (int pz = pz0; pz <= pz1; pz++) {
+            for (int px = px0; px <= px1; px++) {
+                data.setColor(px, pz, this.pixel(level, px, pz));
+            }
+        }
+        this.heights = null;
+        this.drawWreck(level, data);
+    }
+
+    /** The wreck has moved (put again by command): it is drawn again where it is now, next time the chart is asked for. */
+    public void forgetWreck() {
+        this.wreckDrawn = false;
+        this.setDirty();
     }
 
     /** The wreck on the chart, in the brown of its planks. */
@@ -1958,19 +2278,19 @@ public final class Islands extends SavedData {
             return out;
         }
         BlockPos h = this.home();
-        for (Kind k : Kind.values()) {
-            int i = k.ordinal();
-            BlockPos c = this.centre(k);
-            String where = c == null ? "posto da decidere"
-                    : c.getX() + " " + c.getZ() + ", " + Math.round(Math.hypot(c.getX() - h.getX(), c.getZ() - h.getZ())) + " blocchi dal campo";
+        for (Job j : this.jobs()) {
+            Kind k = j.kind;
+            String where = j.centre == NO_POS ? "posto da decidere"
+                    : BlockPos.getX(j.centre) + " " + BlockPos.getZ(j.centre) + ", "
+                    + Math.round(Math.hypot(BlockPos.getX(j.centre) - h.getX(), BlockPos.getZ(j.centre) - h.getZ())) + " blocchi dal campo";
             String progress = "";
-            if (this.stage[i] == TERRAIN) {
+            if (j.stage == TERRAIN) {
                 int w = 2 * k.box() + 1;
                 progress = " " + (int) (this.cursor * 100L / ((long) w * w)) + "%";
-            } else if (this.stage[i] == DETAILS) {
+            } else if (j.stage == DETAILS) {
                 progress = " (passo " + this.detail + ")";
             }
-            out.add(k.id + ": " + where + " - " + STAGE_NAMES[Math.min(this.stage[i], DONE)] + progress);
+            out.add((j.extra ? k.id + " (messa col comando)" : k.id) + ": " + where + " - " + STAGE_NAMES[Math.min(j.stage, DONE)] + progress);
         }
         out.add("Carta nautica: " + (this.chart < 0 ? "non ancora" : "mappa " + this.chart + ", disegnata al " + Math.min(100, this.painted * 100 / PIXELS) + "%"));
         return out;
@@ -1988,8 +2308,8 @@ public final class Islands extends SavedData {
             double a = greenAngle(this.seedOf(k));
             x += (int) Math.round(Math.cos(a) * k.radius * 0.93);
             z += (int) Math.round(Math.sin(a) * k.radius * 0.93);
-        } else if (k == Kind.MANGROVES && this.hut != NO_POS) {
-            BlockPos hutAt = BlockPos.of(this.hut);
+        } else if (k == Kind.MANGROVES && this.plan[k.ordinal()].hut != NO_POS) {
+            BlockPos hutAt = BlockPos.of(this.plan[k.ordinal()].hut);
             return new Vec3(hutAt.getX() + 0.5, hutAt.getY(), hutAt.getZ() + 0.5);
         }
         level.getChunk(x >> 4, z >> 4);
@@ -1998,20 +2318,21 @@ public final class Islands extends SavedData {
 
     /** Just outside the sea cave's mouth (the test command). */
     public @Nullable Vec3 caveMouth(ServerLevel level) {
-        if (this.centre[Kind.CLIFFS.ordinal()] == NO_POS) {
+        Job j = this.plan[Kind.CLIFFS.ordinal()];
+        if (j.centre == NO_POS) {
             return null;
         }
-        return Vec3.atBottomCenterOf(this.caveSpot(this.seedOf(Kind.CLIFFS), Kind.CLIFFS.radius + 6, 0.0, level.getSeaLevel()));
+        return Vec3.atBottomCenterOf(caveSpot(j, this.seedOf(j), Kind.CLIFFS.radius + 6, 0.0, level.getSeaLevel()));
     }
 
     /** The foot of the gully (on the pebbles of its cove) and a place near its top: for the tests. */
     public @Nullable Vec3[] gully(ServerLevel level) {
-        int i = Kind.CLIFFS.ordinal();
-        if (this.centre[i] == NO_POS) {
+        Job j = this.plan[Kind.CLIFFS.ordinal()];
+        if (j.centre == NO_POS) {
             return null;
         }
-        long s = this.seedOf(Kind.CLIFFS);
-        BlockPos c = BlockPos.of(this.centre[i]);
+        long s = this.seedOf(j);
+        BlockPos c = j.centre();
         double g = gullyAngle(s);
         double[] in = {1.5, GULLY_LEN - 4.0};
         Vec3[] out = new Vec3[in.length];

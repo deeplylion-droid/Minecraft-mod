@@ -13,7 +13,8 @@
     "LivingEntityMixin",
     "LightningBoltMixin",
     "ServerExplosionMixin",
-    "FireBlockMixin"
+    "FireBlockMixin",
+    "PlaceCommandMixin"
   ],
   "injectors": {
     "defaultRequire": 1

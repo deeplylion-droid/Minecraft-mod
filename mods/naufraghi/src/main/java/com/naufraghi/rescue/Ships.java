@@ -368,7 +368,7 @@ public final class Ships {
                 p.sendOverlayMessage(msg);
             }
         }
-        if (signal >= 1.0F) {
+        if (signal >= 1.0F && !com.naufraghi.wreck.WreckData.get(level.getServer()).placed) {
             noticed(level, book, pos, tobia);
             return;
         }
@@ -476,9 +476,22 @@ public final class Ships {
         return best;
     }
 
+    /**
+     * A wreck was put by command ({@code /place structure naufraghi:relitto}) while this ship was heading for
+     * its reef: there is one wreck in a world, so this one is gone.
+     */
+    public static void abandon(ServerLevel level) {
+        if ((phase == NOTICED || phase == CRASHING) && owner.get() == level.getServer()) {
+            set(level, NONE, 0, b, b, yaw1, yaw1);
+        }
+    }
+
     /** It strikes: the blocks of the wreck take the place of the ship that was drawn. */
     private static void wreck(ServerLevel level, Vec3 at, net.minecraft.world.level.block.Rotation rot, @Nullable Tobia tobia) {
         set(level, NONE, 0, b, b, yaw1, yaw1);
+        if (com.naufraghi.wreck.WreckData.get(level.getServer()).placed) {
+            return; // a wreck was put by command meanwhile: one is enough
+        }
         if (!com.naufraghi.wreck.Wreck.place(level, at, rot)) {
             // no template (a broken jar): the old ending rather than nothing
             com.naufraghi.wreck.WreckData wd = com.naufraghi.wreck.WreckData.get(level.getServer());

@@ -1122,5 +1122,10 @@
   "item.naufraghi.drawing": "Disegno di Tobia",
   "naufraghi.journal.drawings.title": "I disegni di Tobia",
   "naufraghi.journal.drawings": "Tobia non parla, ma disegna. La sera, se vicino al tabellone c'è un fuoco acceso e qualcuno accanto, viene a sedersi, disegna qualcosa su un foglio e lo regala a chi gli sta più vicino: uno per sera. Cosa voglia dire, lo decidete voi. I disegni si possono copiare con un tavolo da cartografia.",
-  "naufraghi.journal.drawings.count": "Disegni ricevuti: %s su %s"
+  "naufraghi.journal.drawings.count": "Disegni ricevuti: %s su %s",
+  "naufraghi.place.overworld": "Le isole e il relitto si possono mettere solo nell'Overworld.",
+  "naufraghi.place.wreck_water": "Qui il relitto non ci sta: gli serve mare aperto per tutta la sua lunghezza (62 blocchi) e lontano dalle isole. Prova più al largo.",
+  "naufraghi.place.island_wreck": "Qui l'isola seppellirebbe il relitto: mettila ad almeno %s blocchi dal relitto.",
+  "naufraghi.place.island_rising": "L'isola sta emergendo dal mare: ci vuole qualche secondo.",
+  "naufraghi.place.moved_out": "Qui sta emergendo un'isola: sei stato spostato in mare."
 }

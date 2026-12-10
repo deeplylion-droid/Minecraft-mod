@@ -104,6 +104,11 @@ public final class WreckData extends SavedData {
         return Rotation.values()[Math.floorMod(this.rotation, 4)];
     }
 
+    /**
+     * The wreck lies here now. Everything done aboard starts again: the first time nothing was done yet; a
+     * wreck put again by command ({@code /place structure naufraghi:relitto}) is a new one, with its doors
+     * stuck, its bow holed and its hold flooded.
+     */
     public void place(BlockPos origin, Rotation rotation, long now, long day) {
         this.placed = true;
         this.origin = origin.asLong();
@@ -111,6 +116,15 @@ public final class WreckData extends SavedData {
         this.placedAt = now;
         this.placedDay = day;
         this.crashRot = -1;
+        this.boarded = false;
+        this.lightsOff = false;
+        this.stocked = false;
+        this.cabinOpen = false;
+        this.jammed = ALL_JAMMED;
+        this.patched = 0;
+        this.handleFitted = false;
+        this.strokes = 0;
+        this.drained = 0;
         this.setDirty();
     }
 

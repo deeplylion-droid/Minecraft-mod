@@ -43,6 +43,7 @@ public class Naufraghi implements ModInitializer {
         ServerEvents.init();
         com.naufraghi.wreck.Wreck.init();
         com.naufraghi.world.Islands.init();
+        com.naufraghi.world.PlacedStructure.init();
         CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> NaufraghiCommand.register(dispatcher));
     }
 }

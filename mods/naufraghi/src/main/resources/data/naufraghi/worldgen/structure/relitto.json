@@ -1,0 +1,7 @@
+{
+  "type": "naufraghi:placed",
+  "what": "relitto",
+  "biomes": [],
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}
