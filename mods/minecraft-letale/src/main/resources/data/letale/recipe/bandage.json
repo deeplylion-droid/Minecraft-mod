@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "#minecraft:wool",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "letale:bandage",
+    "count": 2
+  }
+}

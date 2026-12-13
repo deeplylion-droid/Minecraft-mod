@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.letale.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AbstractSkeletonRendererMixin",
+    "AvatarRendererMixin",
+    "BossHealthOverlayAccessor",
+    "CameraMixin",
+    "GameRendererMixin",
+    "HeartTypeMixin",
+    "HudMixin",
+    "LivingEntityRendererMixin",
+    "PlayerMixin",
+    "PlayerModelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

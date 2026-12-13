@@ -1,0 +1,90 @@
+{
+ "parent": "letale:item/sniper_rifle_3d",
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "translation": [
+    0.0,
+    -1.85,
+    -1.95
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "translation": [
+    0.0,
+    -1.85,
+    -1.95
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    23.5,
+    8.5,
+    5.0
+   ],
+   "translation": [
+    -0.8,
+    1.3,
+    -6.05
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    23.5,
+    8.5,
+    5.0
+   ],
+   "translation": [
+    -0.8,
+    1.3,
+    -6.05
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "head": {
+   "rotation": [
+    -180.0,
+    0.0,
+    -180.0
+   ],
+   "translation": [
+    0.0,
+    10.4,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ }
+}

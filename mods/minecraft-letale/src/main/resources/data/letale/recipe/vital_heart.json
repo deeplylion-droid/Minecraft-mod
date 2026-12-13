@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "letale:heart_fragment",
+    "letale:heart_fragment",
+    "letale:heart_fragment",
+    "letale:heart_fragment"
+  ],
+  "result": {
+    "id": "letale:vital_heart",
+    "count": 1
+  }
+}

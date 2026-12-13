@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "letale:radiation",
+    "letale:infection",
+    "letale:bleeding",
+    "letale:splinters",
+    "letale:leeches",
+    "letale:food_poisoning",
+    "letale:fever",
+    "letale:broken_leg",
+    "letale:gas"
+  ]
+}

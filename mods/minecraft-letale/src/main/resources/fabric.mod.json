@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "letale",
+  "version": "${version}",
+  "name": "Minecraft Letale",
+  "description": "A very hard Minecraft for long live streams: when one player dies everybody starts again in a new part of the world. Few hearts (more with the levels or crafted), nuclear creepers, sniper skeletons, zombies that infect, splinters, lightning, leeches, cave-ins, gas, rabid animals, blood moons. Goal: the Ender Dragon, with the icon guide and the fast world.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/letale/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.letale.Letale"
+    ],
+    "client": [
+      "com.letale.client.LetaleClient"
+    ]
+  },
+  "mixins": [
+    "letale.mixins.json",
+    {
+      "config": "letale.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
