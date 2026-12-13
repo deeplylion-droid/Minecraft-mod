@@ -73,6 +73,7 @@
   "letale.death.deaths": "Deaths so far: %s",
   "letale.death.again": "Everybody starts again...",
   "letale.wake.attempt": "ATTEMPT %s",
+  "letale.wake.first": "If one of you dies, you all start again.",
   "letale.wake.again": "Again. Somewhere else. Empty-handed.",
   "letale.hud.attempt": "ATTEMPT %s",
   "letale.hud.best": "record %s  ·  deaths %s",

@@ -18,6 +18,7 @@ Le mod 26.3 del repository sono `mods/chiappe-colossali/` (la più piccola: è i
 12b. Dimensioni, oggetti da indossare, descrizioni
 12c. Simple Voice Chat, mondo con strutture pianificate, limiti del giocatore
 12d. Strutture da mettere con `/place structure`
+12e. Particelle grandi, laser, cannocchiale, luna (Minecraft Letale)
 13. Cose non ancora usate nel repository
 
 ## 1. Toolchain e file del progetto
@@ -530,6 +531,15 @@ Altri bersagli di mixin che funzionano:
 - Se `findGenerationPoint` è vuoto il comando dice solo "Piazzamento della struttura non riuscito": il motivo va detto prima con `source.sendFailure(...)` (rosso, come gli errori del comando).
 - Il comando controlla che il riquadro della struttura sia in chunk caricati (`checkLoaded`) e chiama `postProcess` di ogni pezzo una volta per ogni chunk che il pezzo tocca: con un pezzo di un blocco solo (`new BoundingBox(pos)`) `postProcess` viene chiamato una volta, e lì il `WorldGenLevel` è il `ServerLevel` stesso, quindi si può costruire con il codice che la mod ha già (`setBlock` anche fuori dal chunk, o lavoro sparso nei tick dopo come le isole).
 - La struttura non viene salvata: `/locate` non la trova e il mondo non se ne ricorda. Quello che serve (dov'è, a che punto è) va in un `SavedData` della mod.
+
+## 12e. Particelle grandi, laser, cannocchiale, luna (Minecraft Letale)
+- **Vanilla scarta una particella quando il suo centro esce dallo schermo**: `QuadParticleGroup.extractRenderState` chiama `Frustum.pointInFrustum(x, y, z)` per ogni `SingleQuadParticle`. Con nuvolette larghe blocchi (fungo atomico, gas) i bordi spariscono di colpo quando il centro esce. Un `@WrapOperation` di MixinExtras su quella chiamata, con `@Local SingleQuadParticle particle`, per le proprie particelle grandi usa `frustum.isVisible(new AABB(...))` con il raggio della particella (`client/mixin/QuadParticleGroupMixin.java`).
+- **Una nuvola fatta di particelle deve muoverle lei**: particelle lasciate dove nascono disegnano la strada fatta (un fungo diventava un cono rovesciato). Particelle "gestite" con vita infinita e senza velocità (`LetaleParticle.managed()`), spostate ogni tick con `place(x, y, z, size, alpha, r, g, b, glow)` da `ClientTickEvents.END_CLIENT_TICK` (dopo il tick delle particelle, così l'interpolazione con `xo/yo/zo` resta liscia), e tolte con `remove()` quando la nuvola finisce (`client/fx/MushroomCloud.java`).
+- **`AreaEffectCloud.clientTick` crea ceil(π r²) particelle a tick** (39 per un raggio di 3,5): con una particella grande e che cresce, da dentro sono quadrati enormi. Il provider ne tiene una su qualche (`random.nextInt(5) != 0` → `null`), piccole e con texture morbide 16×16.
+- **Laser e raggi**: `RenderTypes.lightning()` somma i colori, quindi su un cielo chiaro un raggio rosso diventa bianco o sparisce; `RenderTypes.debugQuads()` (POSITION_COLOR, mescolato con l'alfa, senza culling) va bene, con un alone largo e trasparente sotto un nucleo stretto. Da lontano un nastro sottile è meno di un pixel: la larghezza minima cresce con la distanza dalla telecamera (`max(larghezza, distanza × 0,0035)`, circa due pixel). Si disegna in `LevelRenderEvents.COLLECT_SUBMITS` con `context.submitNodeCollector().submitCustomGeometry(poseStack, RenderTypes.debugQuads(), (pose, buffer) -> ...)` (`client/fx/Lasers.java`).
+- **Mirino tipo cannocchiale per un oggetto proprio**: mixin RETURN su `Player.isScoping()` (zoom e braccio come il cannocchiale) e, dato che la texture vanilla in 26.3 è una finestra quadrata di legno, un `@Inject` HEAD cancellabile su `Hud.extractSpyglassOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;F)V` che disegna la propria (`client/mixin/HudMixin.java`, `gui/rifle_scope.png`).
+- **Luna diversa** (luna di sangue): mixin su `SkyRenderer.renderMoon`: `@ModifyVariable` HEAD sulla `MoonPhase` (piena), `@ModifyArg` indice 2 su `applyCelestialBodyTransform(PoseStack, F, F)` (la scala) e indice 1 su `DynamicGpuData.writeTransform(Matrix4f, Vector4f)` (il colore) (`client/mixin/SkyRendererMixin.java`).
+- **Il tipo di mondo del server di prova** va scritto nel `server.properties` prima che il mondo nasca: `level-type=<mod>\:<preset>` (con i due punti protetti).
 
 ## 13. Cose non ancora usate nel repository (verifica nei sorgenti)
 

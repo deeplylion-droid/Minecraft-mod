@@ -19,7 +19,9 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Lines of light in the world: the red laser of a sniper skeleton on its target (it thickens and
- * flickers just before the shot, everybody sees it), and the white streak of every shot.
+ * flickers just before the shot, everybody sees it), and the streak of every shot. Drawn blended, not
+ * added to what is behind (an added red line on a bright sky was white), and never thinner than about
+ * two pixels, so the laser shows from far away too.
  */
 public final class Lasers {
     private Lasers() {
@@ -80,10 +82,12 @@ public final class Lasers {
             to = to.add(Mth.sin(t * 1.3F) * wobble, Mth.cos(t * 1.7F) * wobble * 0.6F, Mth.sin(t * 0.9F + 1.0F) * wobble);
             float flicker = k > 0.8F ? 0.6F + 0.4F * Mth.sin((now + partial) * 3.0F) : 1.0F;
             float width = Mth.lerp(k, 0.018F, 0.045F);
-            int alpha = (int) (Mth.lerp(k, 110.0F, 230.0F) * flicker);
-            ribbon(quads, from, to, cam, width, alpha, 255, 30, 20);
+            int alpha = (int) (Mth.lerp(k, 150.0F, 235.0F) * flicker);
+            // a soft red halo, then the core
+            ribbon(quads, from, to, cam, width * 3.5F, PIXELS * 3.5F, (int) (alpha * 0.28F), 255, 20, 10);
+            ribbon(quads, from, to, cam, width, PIXELS, alpha, 255, 26, 16);
             // the dot where it points
-            ribbon(quads, to.add(0, -0.06, 0), to.add(0, 0.06, 0), cam, 0.12F, alpha, 255, 60, 40);
+            ribbon(quads, to.add(0, -0.07, 0), to.add(0, 0.07, 0), cam, 0.14F, PIXELS * 4.0F, alpha, 255, 50, 30);
         }
         for (Iterator<Tracer> it = TRACERS.iterator(); it.hasNext(); ) {
             Tracer tr = it.next();
@@ -93,20 +97,26 @@ public final class Lasers {
                 continue;
             }
             float a = 1.0F - age / 5.0F;
-            ribbon(quads, tr.from, tr.to, cam, 0.06F * a + 0.02F, (int) (230 * a), 255, 240, 200);
+            ribbon(quads, tr.from, tr.to, cam, 0.06F * a + 0.02F, PIXELS * 1.5F, (int) (235 * a), 255, 214, 110);
         }
         if (quads.isEmpty()) {
             return;
         }
-        context.submitNodeCollector().submitCustomGeometry(ps, RenderTypes.lightning(), (pose, buffer) -> {
+        context.submitNodeCollector().submitCustomGeometry(ps, RenderTypes.debugQuads(), (pose, buffer) -> {
             for (float[] q : quads) {
                 emit(pose, buffer, q);
             }
         });
     }
 
-    /** A flat strip from {@code a} to {@code b} turned towards the camera; positions relative to the camera. */
-    private static void ribbon(List<float[]> out, Vec3 a, Vec3 b, Vec3 cam, float width, int alpha, int r, int g, int bl) {
+    /** The thinnest a line gets: its width in blocks for each block of distance from the camera (about 2 pixels at 1080p). */
+    private static final float PIXELS = 0.0035F;
+
+    /**
+     * A flat strip from {@code a} to {@code b} turned towards the camera, {@code width} blocks wide but
+     * never thinner than {@code minPerBlock} × the distance from the camera; positions relative to the camera.
+     */
+    private static void ribbon(List<float[]> out, Vec3 a, Vec3 b, Vec3 cam, float width, float minPerBlock, int alpha, int r, int g, int bl) {
         Vec3 d = b.subtract(a);
         if (d.lengthSqr() < 1.0E-6) {
             return;
@@ -119,24 +129,23 @@ public final class Lasers {
                 side = new Vec3(1, 0, 0);
             }
         }
-        side = side.normalize().scale(width / 2.0);
+        side = side.normalize();
         Vec3 ra = a.subtract(cam);
         Vec3 rb = b.subtract(cam);
+        Vec3 sa = side.scale(Math.max(width, ra.length() * minPerBlock) / 2.0);
+        Vec3 sb = side.scale(Math.max(width, rb.length() * minPerBlock) / 2.0);
         out.add(new float[]{
-                (float) (ra.x - side.x), (float) (ra.y - side.y), (float) (ra.z - side.z),
-                (float) (ra.x + side.x), (float) (ra.y + side.y), (float) (ra.z + side.z),
-                (float) (rb.x + side.x), (float) (rb.y + side.y), (float) (rb.z + side.z),
-                (float) (rb.x - side.x), (float) (rb.y - side.y), (float) (rb.z - side.z),
+                (float) (ra.x - sa.x), (float) (ra.y - sa.y), (float) (ra.z - sa.z),
+                (float) (ra.x + sa.x), (float) (ra.y + sa.y), (float) (ra.z + sa.z),
+                (float) (rb.x + sb.x), (float) (rb.y + sb.y), (float) (rb.z + sb.z),
+                (float) (rb.x - sb.x), (float) (rb.y - sb.y), (float) (rb.z - sb.z),
                 alpha, r, g, bl});
     }
 
     private static void emit(PoseStack.Pose pose, VertexConsumer buffer, float[] q) {
         int color = ((int) q[12] << 24) | ((int) q[13] << 16) | ((int) q[14] << 8) | (int) q[15];
+        // one face is enough: this render type draws both sides
         for (int i = 0; i < 4; i++) {
-            buffer.addVertex(pose, q[i * 3], q[i * 3 + 1], q[i * 3 + 2]).setColor(color);
-        }
-        // and the back, so it shows from both sides
-        for (int i = 3; i >= 0; i--) {
             buffer.addVertex(pose, q[i * 3], q[i * 3 + 1], q[i * 3 + 2]).setColor(color);
         }
     }

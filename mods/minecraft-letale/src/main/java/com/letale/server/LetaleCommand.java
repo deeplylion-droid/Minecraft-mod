@@ -170,7 +170,7 @@ public final class LetaleCommand {
                 }
                 case "infezione" -> Infection.infect(level, p);
                 case "schegge" -> Splinters.splinter(level, p);
-                case "sanguinamento" -> p.addEffect(ModEffects.quiet(ModEffects.BLEEDING, 200, 0));
+                case "sanguinamento" -> p.addEffect(ModEffects.quiet(ModEffects.BLEEDING, 400, 0));
                 case "fulmine" -> Storms.charge(p);
                 case "temporale" -> Storms.start(server, 4000);
                 case "sanguisughe" -> {

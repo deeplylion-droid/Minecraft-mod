@@ -44,6 +44,8 @@ public final class Overlays {
     private static final Identifier STATIC = Letale.id("textures/gui/static.png");
     private static final Identifier TARGET = Letale.id("textures/gui/crosshair_target.png");
     private static final Identifier ARROW = Letale.id("textures/gui/compass_arrow.png");
+    private static final Identifier DANGER = Letale.id("textures/gui/danger.png");
+    private static final Identifier SCOPE = Letale.id("textures/gui/rifle_scope.png");
 
     private static float white;
     private static float red;
@@ -149,14 +151,20 @@ public final class Overlays {
         float time = p.tickCount + partial;
         // the blood moon: everything a little red
         if (bloodMoon(mc.level)) {
-            g.fill(0, 0, w, h, ARGB.color(46, 150, 0, 0));
-            full(g, BLOOD, 256, 0.22F, 255, 255, 255);
+            g.fill(0, 0, w, h, ARGB.color(40, 150, 0, 0));
+            full(g, DANGER, 256, 0.55F, 120, 0, 0);
         }
         MobEffectInstance rad = effect(p, ModEffects.RADIATION);
         if (rad != null) {
             float a = 0.35F + 0.2F * rad.getAmplifier();
             full(g, RADIATION, 256, a * (0.85F + 0.15F * Mth.sin(time * 0.4F)), 255, 255, 255);
             staticNoise(g, time, 0.08F + 0.06F * rad.getAmplifier());
+        }
+        float gas = com.letale.client.fx.FxClient.inGas(mc);
+        if (gas > 0.01F) {
+            // inside the pocket of gas: a sickly green haze
+            g.fill(0, 0, w, h, ARGB.color((int) (120 * gas), 120, 160, 40));
+            full(g, DANGER, 256, 0.6F * gas, 90, 140, 20);
         }
         if (p.hasEffect(ModEffects.ELECTRIFIED)) {
             // the air crackles: static, and the screen goes a little blue
@@ -174,10 +182,11 @@ public final class Overlays {
         }
         if (p.hasEffect(ModEffects.BLEEDING)) {
             float beat = (float) Math.pow(Math.max(0.0F, Mth.sin(time * 0.33F)), 4.0);
-            full(g, BLOOD, 256, 0.45F + 0.3F * beat, 255, 255, 255);
+            full(g, BLOOD, 256, 0.8F + 0.2F * beat, 255, 255, 255);
         }
         if (p.hasEffect(ModEffects.FEVER)) {
-            full(g, BLOOD, 256, 0.18F + 0.1F * Mth.sin(time * 0.12F), 255, 170, 60);
+            // hot: the edges of the sight glow orange, slowly
+            full(g, DANGER, 256, 0.32F + 0.12F * Mth.sin(time * 0.12F), 255, 120, 30);
         }
         if (p.hasEffect(ModEffects.FOOD_POISONING)) {
             full(g, RADIATION, 256, 0.2F + 0.08F * Mth.sin(time * 0.2F), 200, 255, 120);
@@ -189,7 +198,7 @@ public final class Overlays {
             int size = (int) Mth.lerp(k, 70.0F, 22.0F);
             g.blit(RenderPipelines.GUI_TEXTURED, TARGET, (w - size) / 2, (h - size) / 2, 0.0F, 0.0F, size, size, 32, 32, 32, 32,
                     ARGB.color((int) (230 * pulse), 255, 255, 255));
-            full(g, BLOOD, 256, 0.15F + 0.25F * k * pulse, 255, 60, 60);
+            full(g, DANGER, 256, 0.2F + 0.5F * k * pulse, 255, 25, 25);
             if (sniper != null) {
                 arrowTo(g, p, sniper, partial, ARGB.color((int) (230 * pulse), 255, 40, 40));
             }
@@ -229,6 +238,23 @@ public final class Overlays {
         g.pose().popMatrix();
     }
 
+    /**
+     * The sniper rifle's scope, in place of vanilla's spyglass window: same size and the same zoom-in
+     * ({@code scale} goes from 0.5 to 1.125), black all round.
+     */
+    public static void scope(GuiGraphicsExtractor g, float scale) {
+        int w = g.guiWidth();
+        int h = g.guiHeight();
+        int size = Mth.floor(Math.min(w, h) * scale);
+        int left = (w - size) / 2;
+        int top = (h - size) / 2;
+        g.blit(RenderPipelines.GUI_TEXTURED, SCOPE, left, top, 0.0F, 0.0F, size, size, size, size);
+        g.fill(RenderPipelines.GUI, 0, top + size, w, h, 0xFF000000);
+        g.fill(RenderPipelines.GUI, 0, 0, w, top, 0xFF000000);
+        g.fill(RenderPipelines.GUI, 0, top, left, top + size, 0xFF000000);
+        g.fill(RenderPipelines.GUI, left + size, top, w, top + size, 0xFF000000);
+    }
+
     // ------------------------------------------------------------------ on the HUD (hidden with F1)
 
     /** The infection's countdown above the hotbar; the scope's reticle while aiming the rifle. */
@@ -257,14 +283,17 @@ public final class Overlays {
             g.pose().popMatrix();
         }
         if (scoping(p) && mc.options.getCameraType().isFirstPerson()) {
-            int used = p.getTicksUsingItem();
-            boolean steady = used >= SniperRifleItem.STEADY;
-            int size = steady ? 24 : (int) Mth.lerp(used / (float) SniperRifleItem.STEADY, 44.0F, 26.0F);
-            int color = steady ? 0xFFFF3020 : 0xC0FFFFFF;
-            g.blit(RenderPipelines.GUI_TEXTURED, TARGET, (w - size) / 2, (h - size) / 2, 0.0F, 0.0F, size, size, 32, 32, 32, 32, color);
-            if (!steady) {
+            // the reticle is in the scope; held still long enough, a red dot lights up in the middle
+            boolean steady = p.getTicksUsingItem() >= SniperRifleItem.STEADY;
+            int cx = w / 2;
+            int cy = h / 2;
+            if (steady) {
+                float glow = 0.55F + 0.45F * Mth.sin(time * 0.5F);
+                g.fill(cx - 2, cy - 2, cx + 2, cy + 2, ARGB.color((int) (90 * glow), 255, 30, 20));
+                g.fill(cx - 1, cy - 1, cx + 1, cy + 1, 0xFFFF2A1A);
+            } else {
                 Component c = Component.translatable("letale.hud.steady");
-                g.text(font, c, (w - font.width(c)) / 2, h / 2 + 30, 0xC0FFFFFF, true);
+                g.text(font, c, (w - font.width(c)) / 2, cy + 34, 0xC0FFFFFF, true);
             }
         }
     }

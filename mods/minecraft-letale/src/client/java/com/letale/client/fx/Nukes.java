@@ -29,17 +29,15 @@ public final class Nukes {
     public static @Nullable SpriteSet radiation;
     public static @Nullable SpriteSet fallout;
 
-    private record Cloud(Vec3 at, float radius, long start) {
-    }
-
     private record Zone(Vec3 at, float radius, long until) {
     }
 
-    private static final List<Cloud> CLOUDS = new ArrayList<>();
+    private static final List<MushroomCloud> CLOUDS = new ArrayList<>();
     private static final List<Zone> ZONES = new ArrayList<>();
     private static int geigerWait;
 
     public static void reset() {
+        CLOUDS.forEach(MushroomCloud::remove);
         CLOUDS.clear();
         ZONES.clear();
     }
@@ -62,14 +60,14 @@ public final class Nukes {
             Overlays.nuke(Math.min(1.0F, strength * 1.15F));
         }
         level.setSkyFlashTime(6);
-        CLOUDS.add(new Cloud(at, radius, level.getGameTime()));
-        // the fireball
         RandomSource r = level.getRandom();
+        CLOUDS.add(new MushroomCloud(at, radius, level.getGameTime(), r));
+        // the blast on the ground (the fireball itself climbs with the mushroom cloud)
         for (int i = 0; i < 46; i++) {
             Vec3 dir = new Vec3(r.nextGaussian(), Math.abs(r.nextGaussian()) * 0.7, r.nextGaussian()).normalize();
             double dist = r.nextDouble() * radius * 0.45;
             puff(level, at.add(dir.scale(dist)), dir.scale(0.08 + r.nextDouble() * 0.12), radius * (0.16F + r.nextFloat() * 0.1F), 1.003F,
-                    140 + r.nextInt(80), 26, 1.0F, 0.95F, 0.7F);
+                    50 + r.nextInt(40), 26, 1.0F, 0.95F, 0.7F);
         }
         for (int i = 0; i < 30; i++) {
             level.addParticle(ParticleTypes.EXPLOSION_EMITTER, true, true, at.x + r.nextGaussian() * radius * 0.4, at.y + r.nextDouble() * radius * 0.5,
@@ -103,55 +101,7 @@ public final class Nukes {
         }
         long now = level.getGameTime();
         RandomSource r = level.getRandom();
-        for (Iterator<Cloud> it = CLOUDS.iterator(); it.hasNext(); ) {
-            Cloud c = it.next();
-            long t = now - c.start;
-            if (t > 110 || t < 0) {
-                it.remove();
-                continue;
-            }
-            float rad = c.radius;
-            // the stem climbs
-            if (t < 70) {
-                for (int i = 0; i < 3; i++) {
-                    double a = r.nextDouble() * Mth.TWO_PI;
-                    double rr = rad * (0.15 + r.nextDouble() * 0.18);
-                    double y = Math.min(t * 0.55, rad * 3.2) * r.nextDouble();
-                    puff(level, c.at.add(Math.cos(a) * rr, y, Math.sin(a) * rr), new Vec3(0, 0.22 + r.nextDouble() * 0.12, 0),
-                            rad * (0.13F + r.nextFloat() * 0.06F), 1.002F, 220 + r.nextInt(100), 18, 1.0F, 0.6F, 0.25F);
-                }
-            }
-            // the cap: a ring that rolls out at the top
-            if (t > 8 && t < 100) {
-                double top = Math.min(t * 0.5, rad * 3.4) + rad * 0.6;
-                double ring = rad * (0.5 + Math.min(t, 80) * 0.018);
-                for (int i = 0; i < 4; i++) {
-                    double a = r.nextDouble() * Mth.TWO_PI;
-                    double minor = rad * 0.45 * r.nextDouble();
-                    double b = r.nextDouble() * Mth.TWO_PI;
-                    double rr = ring + Math.cos(b) * minor;
-                    Vec3 at = c.at.add(Math.cos(a) * rr, top + Math.sin(b) * minor, Math.sin(a) * rr);
-                    Vec3 out = new Vec3(Math.cos(a), 0.0, Math.sin(a)).scale(0.04);
-                    puff(level, at, out.add(0, 0.03, 0), rad * (0.2F + r.nextFloat() * 0.1F), 1.002F, 260 + r.nextInt(120), 14,
-                            1.0F, 0.55F, 0.22F);
-                }
-            }
-            // the ring of dust that runs along the ground
-            if (t < 26 && mushroom != null) {
-                double ring = t * rad * 0.16 + rad * 0.3;
-                for (int i = 0; i < 10; i++) {
-                    double a = r.nextDouble() * Mth.TWO_PI;
-                    Vec3 at = c.at.add(Math.cos(a) * ring, 0.3 + r.nextDouble() * 1.2, Math.sin(a) * ring);
-                    Vec3 out = new Vec3(Math.cos(a), 0.0, Math.sin(a)).scale(0.12);
-                    LetaleParticle p = new LetaleParticle(LetaleParticle.Kind.MUSHROOM, level, at.x, at.y, at.z, out.x, 0.01, out.z, mushroom);
-                    p.shape(rad * 0.12F, 1.006F, 70 + r.nextInt(50)).hot(0, 0.55F, 0.48F, 0.4F);
-                    p.toR = 0.45F;
-                    p.toG = 0.42F;
-                    p.toB = 0.38F;
-                    mc.particleEngine.add(p);
-                }
-            }
-        }
+        CLOUDS.removeIf(c -> !c.tick(level, now));
         // the zones: motes, ash, the Geiger counter
         if (mc.player == null) {
             return;

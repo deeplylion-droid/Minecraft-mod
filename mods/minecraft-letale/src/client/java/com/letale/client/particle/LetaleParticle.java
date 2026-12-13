@@ -55,6 +55,10 @@ public class LetaleParticle extends SingleQuadParticle {
     /** Mushroom puffs: glowing hot for this many ticks, then cooling to smoke. */
     public int hotTicks;
     public float fromR = 1.0F, fromG = 0.75F, fromB = 0.3F, toR = 0.32F, toG = 0.3F, toB = 0.29F;
+    /** Moved, sized, coloured and faded by whoever made it (the puffs of a mushroom cloud), not by itself. */
+    private boolean managed;
+    /** Glowing: drawn at full brightness. */
+    private boolean glow;
 
     public LetaleParticle(Kind kind, ClientLevel level, double x, double y, double z, double xd, double yd, double zd, SpriteSet sprites) {
         super(level, x, y, z, sprites.get(level.getRandom()));
@@ -67,13 +71,14 @@ public class LetaleParticle extends SingleQuadParticle {
         this.roll = this.oRoll = r.nextFloat() * Mth.TWO_PI;
         switch (kind) {
             case GAS -> {
+                // (the pocket of gas makes dozens every tick: thin wisps, or the air turns to a wall of green)
                 this.gravity = -0.004F;
                 this.friction = 0.94F;
-                this.lifetime = 60 + r.nextInt(70);
-                this.quadSize = 0.35F + r.nextFloat() * 0.35F;
-                this.grow = 1.012F;
+                this.lifetime = 70 + r.nextInt(40);
+                this.quadSize = 0.3F + r.nextFloat() * 0.25F;
+                this.grow = 1.008F;
                 this.spin = (r.nextFloat() - 0.5F) * 0.03F;
-                this.baseAlpha = 0.55F;
+                this.baseAlpha = 0.42F;
                 this.hasPhysics = true;
             }
             case DUST -> {
@@ -170,6 +175,33 @@ public class LetaleParticle extends SingleQuadParticle {
         return this;
     }
 
+    /** From now on the puff stays where {@link #place} puts it, and lives until it is removed. */
+    public LetaleParticle managed() {
+        this.managed = true;
+        this.lifetime = Integer.MAX_VALUE;
+        this.xd = this.yd = this.zd = 0.0;
+        this.grow = 1.0F;
+        return this;
+    }
+
+    /** One tick of a managed puff: where it is, how big, how visible, its colour and whether it glows. */
+    public void place(double x, double y, double z, float size, float alpha, float r, float g, float b, boolean glow) {
+        this.setPos(x, y, z);
+        this.quadSize = size;
+        this.setColor(r, g, b);
+        this.glow = glow;
+        this.setAlpha(Mth.clamp(alpha, 0.0F, 1.0F) * this.awayFromCamera());
+    }
+
+    /** Big puffs are kept on screen while any part of them is in view, not only their centre. */
+    public boolean big() {
+        return this.kind == Kind.GAS || this.kind == Kind.MUSHROOM || this.kind == Kind.DUST;
+    }
+
+    public float cullRadius() {
+        return this.quadSize * 1.45F;
+    }
+
     @Override
     public FacingCameraMode getFacingCameraMode() {
         return this.splat ? FLAT : FacingCameraMode.LOOKAT_XYZ;
@@ -190,6 +222,9 @@ public class LetaleParticle extends SingleQuadParticle {
         super.tick();
         this.oRoll = this.roll;
         this.roll += this.spin;
+        if (this.managed) {
+            return;
+        }
         if (this.grow != 0.0F) {
             this.quadSize *= this.grow;
         }
@@ -217,13 +252,27 @@ public class LetaleParticle extends SingleQuadParticle {
             }
         }
         if (this.kind != Kind.BLOOD && this.kind != Kind.VOMIT) {
-            this.setAlpha(this.alphaAt(this.age));
+            this.setAlpha(this.alphaAt(this.age) * this.awayFromCamera());
         }
+    }
+
+    /**
+     * The big puffs (gas, dust, the mushroom cloud) fade out as they reach the camera: a quad that big
+     * right in front of the eyes would be a flat wall of colour.
+     */
+    private float awayFromCamera() {
+        if (this.kind != Kind.GAS && this.kind != Kind.MUSHROOM && this.kind != Kind.DUST) {
+            return 1.0F;
+        }
+        net.minecraft.world.phys.Vec3 cam = Minecraft.getInstance().gameRenderer.mainCamera().position();
+        double d = Math.sqrt(cam.distanceToSqr(this.x, this.y, this.z));
+        float size = Math.max(0.15F, this.quadSize);
+        return (float) Mth.clamp((d - size * 0.7) / (size * 1.3), 0.0, 1.0);
     }
 
     @Override
     protected int getLightCoords(float partial) {
-        if (this.kind == Kind.SPARK || this.kind == Kind.RADIATION || this.kind == Kind.MUSHROOM && this.age < this.hotTicks) {
+        if (this.glow || this.kind == Kind.SPARK || this.kind == Kind.RADIATION || this.kind == Kind.MUSHROOM && !this.managed && this.age < this.hotTicks) {
             return FULL_BRIGHT;
         }
         return super.getLightCoords(partial);
@@ -252,8 +301,12 @@ public class LetaleParticle extends SingleQuadParticle {
         }
 
         @Override
-        public Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double xd, double yd, double zd,
-                                       RandomSource random) {
+        public @Nullable Particle createParticle(SimpleParticleType options, ClientLevel level, double x, double y, double z, double xd, double yd,
+                                                 double zd, RandomSource random) {
+            // the pocket of gas (an area cloud) asks for one per square block every tick: one in five is plenty
+            if (this.kind == Kind.GAS && random.nextInt(5) != 0) {
+                return null;
+            }
             return new LetaleParticle(this.kind, level, x, y, z, xd, yd, zd, this.sprites);
         }
     }

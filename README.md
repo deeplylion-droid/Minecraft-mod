@@ -974,3 +974,58 @@ Ai ladri si possono prendere anche la **mazza da baseball**, la **bomboletta spr
 - **Comando** `/polizia` (tutti: chi è che poliziotto e quanti ladri sono liberi o in prigione). Da operatore: `ruolo <giocatori> <povero|ricco|nessuno>`, `scegli [giocatori]` (riapre la scelta), `kit [giocatori]`, `crimine [furto|borseggio|animale|graffiti|vetri|rapina|casuale]` (un crimine subito, vicino a te: per le riprese), `criminale` (il villager più vicino diventa un ladro), `stato`, `libera` (tutti i ladri tornano villager onesti).
 - **Regole** (`/gamerule`): `poliziotti:crimes` (i crimini da soli, `true`; spento = solo con il comando), `poliziotti:crime_seconds` (75), `poliziotti:max_criminals` (3), `poliziotti:suspect_percent` (40), `poliziotti:gangs` (sconosciuti da fuori, `true`).
 - I suoni sono registrazioni vere (OpenGameArt, CC0 e CC-BY) e suoni di Minecraft: crediti in [`mods/poliziotti/SOUNDS.md`](mods/poliziotti/SOUNDS.md).
+
+### Minecraft Letale (`mods/minecraft-letale/`)
+
+![Il risveglio, il creeper con la bomba atomica, un maiale rabbioso, la luna di sangue, emorragia e infezione, le schegge nella mano, il fungo atomico, lo scheletro cecchino col laser, il filmato della morte](docs/minecraft-letale-preview.png)
+
+**Un Minecraft difficilissimo, da live lunghe**: pochi cuori, ogni mostro ha un trucco che lo rende letale, l'ambiente stesso cerca di ucciderti, e **quando muore uno ricominciate tutti**. L'obiettivo è **battere il drago**, con la guida a icone e il mondo veloce. Per **Fabric 26.3** (con Fabric API). Jar: `letale-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
+
+**Morte condivisa.** Se muore qualcuno, per tutti il mondo diventa rosso e grigio, la telecamera esce dal corpo e guarda il morto dall'alto, con il nome, cosa l'ha ucciso, quanto è durato il tentativo e il record. Poi nero, e **tutti ricominciano**: inventari, bauli dell'End ed esperienza vuoti, effetti tolti, guida da capo, alba, cielo sereno. Ogni tentativo parte **in un posto nuovo del mondo** (a 6000 blocchi dal precedente), e si apre con **gli occhi che si aprono**: schermo nero, "TENTATIVO 3", le palpebre che si alzano sul cielo, sdraiati per qualche secondo. Chi entra dopo si sveglia anche lui. In alto a destra: tentativo, tempo, record e morti. Il totem salva come sempre.
+
+**Pochi cuori.** Si parte con **4 cuori**. Ogni **5 livelli** di esperienza un cuore in più (fino a **+6**; restano anche se spendi i livelli). In più, i **cuori vitali**: si fanno con **4 frammenti di cuore** (li lasciano i mostri, 3 volte su 100, e un baule delle strutture su tre ne ha 1 o 2), un cuore in più ciascuno fino a **+4** per tentativo. Accanto ai cuori: i lucchetti dei cuori ancora chiusi e a che livello arriva il prossimo.
+
+| Mostro | Il trucco |
+|---|---|
+| **Creeper** | Ha una **bomba atomica** sulla schiena (con la spia e il simbolo). Bip sempre più veloci, poi **esplosione nucleare**: lampo bianco che acceca, fiammata, **fungo atomico** che sale fino a 40 blocchi e resta in cielo una ventina di secondi (si vede da lontano), onda di polvere, fuoco, cratere bruciato, e una **zona radioattiva** che resta 45 secondi (contatore Geiger, cenere). Raggio 7 blocchi (10,5 se il creeper è carico) |
+| **Scheletro** | 7 su 10 hanno un **fucile da cecchino**: un **laser rosso** ti cerca per quasi 2 secondi (sullo schermo un mirino rosso che si stringe e una freccia verso di lui), poi spara da fino a 46 blocchi. Alla testa fa una volta e mezza. Ogni tanto lascia il fucile |
+| **Zombie** | Un morso su tre ti dà l'**infezione**: hai **60 secondi** per curarti, poi diventi uno zombie (muori). Pelle verde con le vene, conto alla rovescia, battito sempre più veloce |
+| **Ragno** | Spara **palle di ragnatela** (ti blocca nella tela) e ha un **sacco di uova** sulla schiena: se lo uccidi escono 4-7 ragnetti |
+| **Strega** | Una pozione su tre è un **fulmine in bottiglia** |
+| **Enderman** | Il suo colpo ti **lancia in aria** (con la caduta, spesso muori) |
+| **Annegato** | Ti trascina sott'acqua e ti toglie l'aria |
+| **Ghast e Blaze** | Palle di fuoco molto più forti; quelle dei Blaze scoppiano dove colpiscono |
+| **Drago** | 300 di vita invece di 200 |
+| **Animali rabbiosi** | Un maiale, una mucca o una pecora su 6 circa ha la **rabbia**: occhi rossi, bava, ti carica e morde (emorragia) |
+
+| Pericolo | Cosa succede | Rimedio |
+|---|---|---|
+| **Schegge** | Prendere a pugni un tronco: le schegge entrano nella mano (si vedono, anche in prima persona), fanno male e la mano sanguina | Una **benda** le toglie. Usate un'ascia! |
+| **Emorragia** | Perdi vita a ogni battito e **non ti curi** finché sanguini | **Impiastro di foglie** o **benda** |
+| **Gamba rotta** | Una brutta caduta: mezza velocità e salti bassi per un minuto e mezzo | **Stecca** |
+| **Sanguisughe** | Nell'acqua dolce (fiumi, laghi, paludi; non il mare) ti si attaccano alle gambe e succhiano | Bruciale con una **torcia** (accovacciato + tasto destro), il fuoco o un falò; staccate da sole, una volta su quattro lasciano la **febbre** |
+| **Cibo avariato** | Carne cruda, carne marcia, occhi di ragno: puoi **vomitare** e stare male. Anche l'acqua di fiume in bottiglia può essere sporca | **Siero**; meglio cuocere |
+| **Temporali** | Vengono spesso e i **fulmini cercano chi è all'aperto**: prima ti si rizzano i capelli (scintille, crepitio, lo schermo ronza, gli altri ti vedono brillare di azzurro), dopo 3 secondi il fulmine (14 di danno). L'armatura di metallo lo chiama prima | Andate **sotto un tetto** |
+| **Frane** | Sotto y 50, in galleria: cade la polvere, la roccia scricchiola per un secondo e mezzo, poi viene giù | **Scappa** |
+| **Gas** | Sotto y 12: sacche di gas velenoso (schermo verde, veleno, nausea). **Con una fiamma vicino esplode** | Allontanarsi, niente torce |
+| **Luna di sangue** | Dalla seconda notte, una notte su 4: la luna è **rossa e grande**, il cielo rosso, e arrivano molti più mostri, più forti e veloci | Nascondersi |
+
+L'inizio di ogni tentativo è la parte più cattiva (più schegge, più animali rabbiosi, più temporali nei primi 15 minuti): è lì che si muore spesso, ed è il bello della live.
+
+**Cure e oggetti** (tutte ricette senza forma):
+
+| Oggetto | Ricetta | A cosa serve |
+|---|---|---|
+| Impiastro di foglie | 4 foglie (di qualsiasi albero) | Ferma l'emorragia |
+| Benda (×2) | lana + spago (oppure 3 spaghi + carta = 1) | Ferma l'emorragia e toglie le schegge |
+| Stecca | 2 bastoni + impiastro di foglie | Gamba rotta: si torna a camminare |
+| Siero | carne marcia + farina d'ossa + bottiglia di vetro | Cura l'infezione zombie, la febbre e l'intossicazione |
+| Cuore vitale | 4 frammenti di cuore | Un cuore in più fino alla fine del tentativo |
+
+Anche la **mela d'oro** ferma l'infezione e la **carota d'oro** la rallenta di 30 secondi. Il latte **non** toglie questi mali. Il **fucile da cecchino** degli scheletri si può usare: tieni premuto il tasto destro per mirare nel **cannocchiale** (dopo mezzo secondo si accende il puntino rosso: sei fermo), lascia per sparare; usa le frecce come proiettili, 14 di danno (alla testa 24,5), fino a 96 blocchi.
+
+**Il mondo "Letale"**: come nelle altre sfide, un tipo di mondo che sembra normale ma accorcia la strada verso il drago. Crealo con **Altre opzioni del mondo → Tipo di mondo → Letale** (su un server: `level-type=letale\:letale` nel `server.properties`, prima di creare il mondo). **In ogni zona** (cioè a ogni tentativo) si nasce in un **villaggio**, girati verso un **portale in rovina** con il baule pieno di **ossidiana e un acciarino**; dove porta il portale, nel Nether, c'è una **fortezza con il generatore di Blaze**; la **roccaforte** è vicina (gli occhi di ender volano lì) e il portale dell'End ha già **6 occhi su 12**; Blaze ed Enderman lasciano sempre bacchetta e perla. La **guida a icone** (in alto a sinistra, uguale per tutti) mostra la strada in 11 icone con la barra della tappa, una **bussola** con la distanza e **colonne di luce** sui posti giusti; a ogni morte riparte da capo. Nei mondi normali la mod funziona lo stesso (la guida cerca da sola fortezza e roccaforte, servono 12 occhi).
+
+- **Comando** `/letale` (tutti: tentativo, tempo, record, morti, i tuoi cuori) e `/letale morti` (l'elenco delle morti). Da operatore: `ricomincia [da_capo]` (un nuovo tentativo subito; `da_capo` azzera anche il conto), `tappa <n>` (sposta la guida), `prova <pericolo> [giocatori]` (per le riprese e le prove: `nucleare`, `cecchino`, `infezione`, `schegge`, `sanguinamento`, `fulmine`, `temporale`, `sanguisughe`, `crollo`, `gas`, `gamba`, `avvelenamento`, `febbre`, `radiazioni`, `rabbia`, `luna`, `ragno`, `strega`, `enderman`), `mondo` (dove stanno villaggio, portale, fortezza e roccaforte della zona) e `vai <villaggio|portale|fortezza|roccaforte|end>`.
+- **Regole** (`/gamerule`, tutte `letale:`): `shared_death` (morte condivisa, `true`), `new_zone` (ogni tentativo in un posto nuovo, `true`), `base_hearts` (4), `levels_per_heart` (5), `level_hearts` (6), `crafted_hearts` (4), `guide` (`true`), `infection_chance` (35), `infection_seconds` (60), `rabid_percent` (18), `storms` (`true`), `blood_moon` (`true`), `nuke_radius` (7), `early_minutes` (15), `hazards` (schegge, gas, frane, sanguisughe, gambe rotte e cibo avariato, `true`).
+- I suoni sono registrazioni vere (OpenGameArt, CC0 e CC-BY) e suoni di Minecraft: crediti in [`mods/minecraft-letale/SOUNDS.md`](mods/minecraft-letale/SOUNDS.md).

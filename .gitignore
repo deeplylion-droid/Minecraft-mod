@@ -4,6 +4,8 @@ build/
 out/
 run/
 run-data/
+# Java packages named "run" (com.letale.run) are code, not Gradle run folders
+!**/src/**/run/
 logs/
 *.log
 

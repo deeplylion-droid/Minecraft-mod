@@ -53,6 +53,7 @@ public final class FxClient {
 
     public static void reset() {
         GRIT.clear();
+        GAS.clear();
     }
 
     public static void receive(Net.Fx fx) {
@@ -124,6 +125,7 @@ public final class FxClient {
         ClientLevel level = mc.level;
         if (level == null) {
             GRIT.clear();
+        GAS.clear();
             return;
         }
         RandomSource r = level.getRandom();
@@ -319,7 +321,38 @@ public final class FxClient {
         }
     }
 
+    private record GasCloud(Vec3 at, float radius, long start) {
+    }
+
+    private static final List<GasCloud> GAS = new ArrayList<>();
+    /** How long a pocket of gas hangs in the air: as long as the server's cloud. */
+    private static final int GAS_TICKS = com.letale.hazard.Mines.GAS_TICKS;
+
+    /** How deep the camera is in a cloud of gas, 0 to 1 (the screen goes green). */
+    public static float inGas(Minecraft mc) {
+        if (mc.level == null || GAS.isEmpty()) {
+            return 0.0F;
+        }
+        Vec3 cam = mc.gameRenderer.mainCamera().position();
+        long now = mc.level.getGameTime();
+        float most = 0.0F;
+        for (GasCloud g : GAS) {
+            long t = now - g.start;
+            if (t < 0 || t > GAS_TICKS) {
+                continue;
+            }
+            float grow = Mth.clamp(t / 20.0F, 0.0F, 1.0F);
+            float fade = t > GAS_TICKS - 40 ? (GAS_TICKS - t) / 40.0F : 1.0F;
+            double d = cam.distanceTo(g.at.add(0, 1.0, 0));
+            float in = (float) Mth.clamp(1.0 - d / (g.radius * (0.6 + 0.6 * grow)), 0.0, 1.0);
+            most = Math.max(most, Math.min(1.0F, in * 1.6F) * fade);
+        }
+        return most;
+    }
+
     private static void gas(ClientLevel level, Vec3 at, float radius) {
+        GAS.removeIf(g -> level.getGameTime() - g.start > GAS_TICKS);
+        GAS.add(new GasCloud(at, radius, level.getGameTime()));
         RandomSource r = level.getRandom();
         for (int i = 0; i < 60; i++) {
             double a = r.nextDouble() * Math.PI * 2.0;

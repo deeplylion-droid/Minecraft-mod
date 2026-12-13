@@ -105,7 +105,13 @@ public final class ModEffects {
         @Override
         public boolean applyEffectTick(ServerLevel level, LivingEntity mob, int amplification) {
             ModDamage.hurt(mob, ModDamage.BLEEDING, 1.0F);
-            level.sendParticles(ModParticles.BLOOD, mob.getX(), mob.getY() + mob.getBbHeight() * 0.5, mob.getZ(), 6, 0.2, 0.3, 0.2, 0.02);
+            // the drops are for who looks: born on your own body they would be red squares in front of your eyes
+            for (net.minecraft.server.level.ServerPlayer viewer : level.players()) {
+                if (viewer != mob) {
+                    level.sendParticles(viewer, ModParticles.BLOOD, false, false, mob.getX(), mob.getY() + mob.getBbHeight() * 0.5, mob.getZ(), 6,
+                            0.2, 0.3, 0.2, 0.02);
+                }
+            }
             return true;
         }
     }

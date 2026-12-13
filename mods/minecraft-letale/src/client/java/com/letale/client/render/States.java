@@ -26,7 +26,13 @@ public final class States {
         state.setData(RABID, Boolean.TRUE.equals(entity.getAttached(ModData.RABID)) ? Boolean.TRUE : null);
         state.setData(SAC, entity instanceof Spider && !(entity instanceof CaveSpider) && !ModData.spiderling(entity) && !entity.isBaby()
                 ? Boolean.TRUE : null);
-        state.setData(LOOK, entity instanceof Player ? ModData.look(entity) : null);
+        Look look = entity instanceof Player ? ModData.look(entity) : null;
+        state.setData(LOOK, look);
+        if (look != null && look.has(Look.ELECTRIFIED)) {
+            // about to be struck: everybody sees them crackle, blue and white, even through the walls
+            int t = entity.tickCount + (entity.getId() & 7);
+            state.outlineColor = (t / 2) % 3 == 0 ? 0xFFFFFFFF : 0xFF5CC8FF;
+        }
         state.setData(RIFLE, entity.getMainHandItem().is(ModItems.SNIPER_RIFLE) ? Boolean.TRUE : null);
     }
 

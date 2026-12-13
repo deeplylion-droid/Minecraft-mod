@@ -32,4 +32,14 @@ public abstract class HudMixin {
         }
         Overlays.draw(graphics, delta.getGameTimeDeltaPartialTick(false));
     }
+
+    /** Aiming the sniper rifle: a round scope with its reticle, not the spyglass window. */
+    @Inject(method = "extractSpyglassOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;F)V", at = @At("HEAD"), cancellable = true)
+    private void letale$rifleScope(GuiGraphicsExtractor graphics, float scale, CallbackInfo ci) {
+        net.minecraft.client.player.LocalPlayer p = net.minecraft.client.Minecraft.getInstance().player;
+        if (p != null && Overlays.scoping(p)) {
+            Overlays.scope(graphics, scale);
+            ci.cancel();
+        }
+    }
 }

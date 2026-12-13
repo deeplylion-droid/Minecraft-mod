@@ -73,6 +73,7 @@
   "letale.death.deaths": "Morti in tutto: %s",
   "letale.death.again": "Si ricomincia tutti da capo...",
   "letale.wake.attempt": "TENTATIVO %s",
+  "letale.wake.first": "Se muore uno, ricominciate tutti.",
   "letale.wake.again": "Di nuovo. Altrove. A mani vuote.",
   "letale.hud.attempt": "TENTATIVO %s",
   "letale.hud.best": "record %s  ·  morti %s",

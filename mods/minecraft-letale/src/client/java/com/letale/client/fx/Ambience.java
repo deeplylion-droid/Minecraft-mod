@@ -90,6 +90,12 @@ public final class Ambience {
         }
     }
 
+    /** Particles born this close to the camera become big squares in front of the eyes: they are skipped. */
+    private static boolean nearCamera(Minecraft mc, double x, double y, double z, double d) {
+        Vec3 cam = mc.gameRenderer.mainCamera().position();
+        return cam.distanceToSqr(x, y, z) < d * d;
+    }
+
     private static boolean seenFromInside(Minecraft mc, Entity e) {
         return e == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
     }
@@ -101,20 +107,23 @@ public final class Ambience {
         float yaw = e.getYHeadRot() * Mth.DEG_TO_RAD;
         double reach = e.getBbWidth() * 0.5 + 0.25;
         Vec3 mouth = new Vec3(e.getX() - Mth.sin(yaw) * reach, e.getEyeY() - 0.2, e.getZ() + Mth.cos(yaw) * reach);
-        LetaleParticle.spawn(Kind.FOAM, mouth.x, mouth.y, mouth.z, r.nextGaussian() * 0.01, -0.01, r.nextGaussian() * 0.01);
-        if (r.nextInt(6) == 0) {
-            level.addParticle(ParticleTypes.ANGRY_VILLAGER, mouth.x, e.getY() + e.getBbHeight() + 0.35, mouth.z, 0, 0, 0);
+        if (!nearCamera(mc, mouth.x, mouth.y, mouth.z, 1.3)) {
+            LetaleParticle.spawn(Kind.FOAM, mouth.x, mouth.y, mouth.z, r.nextGaussian() * 0.01, -0.01, r.nextGaussian() * 0.01);
+        }
+        double cloudY = e.getY() + e.getBbHeight() + 0.35;
+        if (r.nextInt(6) == 0 && !nearCamera(mc, mouth.x, cloudY, mouth.z, 3.0)) {
+            level.addParticle(ParticleTypes.ANGRY_VILLAGER, mouth.x, cloudY, mouth.z, 0, 0, 0);
         }
     }
 
     private static void wounds(Minecraft mc, ClientLevel level, Player p, RandomSource r) {
         Look look = ModData.look(p);
-        if (look.flags() == 0 || seenFromInside(mc, p)) {
+        if (look.flags() == 0 || seenFromInside(mc, p) || nearCamera(mc, p.getX(), p.getY() + p.getBbHeight() * 0.5, p.getZ(), 1.6)) {
             return;
         }
         double w = p.getBbWidth() * 0.6;
-        if (look.has(Look.ELECTRIFIED) && r.nextInt(2) == 0) {
-            for (int i = 0; i < 2; i++) {
+        if (look.has(Look.ELECTRIFIED)) {
+            for (int i = 0; i < 3; i++) {
                 LetaleParticle.spawn(Kind.SPARK, p.getX() + r.nextGaussian() * w, p.getY() + r.nextDouble() * p.getBbHeight(),
                         p.getZ() + r.nextGaussian() * w, 0, 0, 0);
             }

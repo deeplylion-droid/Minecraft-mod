@@ -76,6 +76,7 @@ Se la sfida finisce con un altro boss, cambia la tappa `DRAGON`: icona, `reached
 
 - Ogni mod ha il **suo** tipo di mondo, con noise settings che hanno il suo `mod_id`. Il mondo si riconosce dall'id delle noise settings (`isFastGenerator`), così due mod con il mondo veloce nella stessa istanza non si pestano i piedi.
 - Il piano si fa una volta sola, alla prima partenza del server in un mondo di quel tipo, e resta salvato sull'overworld (`Plan.ready`).
+- In Minecraft Letale (dove a ogni morte si ricomincia in una zona nuova a 6000 blocchi) il piano si rifà **per ogni zona**: `FastWorld.prepare(server, centro, zona, prima)` cerca il villaggio più vicino al centro della zona e mette lì roccaforte, portale e fortezza; il `Plan` ha anche il numero della zona. Ci vogliono un paio di secondi (le strutture vanno in chunk non ancora generati).
 - `getHeight` su un chunk non generato dà il fondo del mondo (y -64): genera il chunk prima.
 - `/locate` non trova le strutture forzate; la guida e gli occhi di ender sì.
 - Nei mondi normali la guida funziona lo stesso: cerca da sola fortezza e roccaforte quando servono e ricorda i portali usati.

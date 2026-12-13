@@ -70,7 +70,8 @@ public final class RunHud {
                 bad = true;
             }
         }
-        int y = 4 + (good ? 26 : 0) + (bad ? 26 : 0);
+        // vanilla always puts the harmful row at y 27, even when there is no beneficial row above it
+        int y = bad ? 4 + 52 : good ? 4 + 26 : 4;
         int right = w - 6;
         long now = mc.level.getGameTime();
         long ticks;
