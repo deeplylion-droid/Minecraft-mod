@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "naufraghi:sulfur_crust"
+    "naufraghi:sulfur_crust",
+    "naufraghi:temple_glyphs"
   ]
 }

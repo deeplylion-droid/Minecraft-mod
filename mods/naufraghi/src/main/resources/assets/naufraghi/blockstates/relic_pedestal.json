@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "waterlogged=false": {
+      "model": "naufraghi:block/relic_pedestal"
+    },
+    "waterlogged=true": {
+      "model": "naufraghi:block/relic_pedestal"
+    }
+  }
+}

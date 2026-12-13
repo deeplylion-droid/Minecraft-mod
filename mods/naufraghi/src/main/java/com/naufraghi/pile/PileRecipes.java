@@ -100,6 +100,12 @@ public final class PileRecipes {
         // 2.0: the wreck
         item("hull_patch", ModItems.HULL_PATCH, 1, p(2, ModBlocks.PALM_PLANKS.asItem(), Items.OAK_PLANKS, Items.SPRUCE_PLANKS, Items.JUNGLE_PLANKS,
                 Items.MANGROVE_PLANKS, Items.DARK_OAK_PLANKS, Items.ACACIA_PLANKS, Items.BIRCH_PLANKS), p(1, ModItems.TAR), p(1, ModItems.RIVETS));
+        // 2.1: the way out
+        item("scuba_tank", ModItems.SCUBA_TANK, 1, p(3, ModItems.SCRAP), p(1, ModItems.TAR), p(1, ModItems.ROPE), p(2, ModItems.COCONUT_SHELL));
+        // black powder: sulfur from the volcano, guano from the cliffs (the saltpetre), charcoal; in a barrel.
+        // The pirates' powder room has two kegs, but a keg lit in the wrong place must not end the story.
+        item("powder_keg", ModBlocks.POWDER_KEG.asItem(), 1, p(1, Items.BARREL), p(2, ModItems.SULFUR), p(2, ModItems.GUANO),
+                p(2, Items.CHARCOAL, Items.COAL));
     }
 
     public static PileRecipe byId(String id) {

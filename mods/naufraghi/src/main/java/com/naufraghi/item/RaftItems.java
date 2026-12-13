@@ -149,7 +149,7 @@ public final class RaftItems {
             if (level instanceof ServerLevel server) {
                 Vec3 look = player.getViewVector(1.0F);
                 Vec3 dir = new Vec3(look.x, 0.0, look.z).normalize();
-                raft.paddle(dir, 0.045);
+                raft.paddle(dir, Raft.PADDLE_PUSH);
                 server.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.PADDLE_STROKE, SoundSource.PLAYERS, 0.9F,
                         0.9F + server.getRandom().nextFloat() * 0.2F);
                 Vec3 side = player.position().add(-dir.z * 0.8, 0.1, dir.x * 0.8);

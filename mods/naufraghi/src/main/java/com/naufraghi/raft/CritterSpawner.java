@@ -67,9 +67,9 @@ public final class CritterSpawner {
                     }
                 }
             }
-            // monkeys live where the palms are: two at a time, never a crowd
-            if (level.isBrightOutside() && level.getGameRules().get(com.naufraghi.server.ModRules.MONKEYS)
-                    && level.getEntitiesOfClass(com.naufraghi.entity.Monkey.class, p.getBoundingBox().inflate(64.0, 32.0, 64.0)).size() < 3) {
+            // monkeys live where the palms are: since 2.1 one or two round a player, never a crowd, and slowly
+            if (level.isBrightOutside() && level.getGameRules().get(com.naufraghi.server.ModRules.MONKEYS) && r.nextInt(4) == 0
+                    && level.getEntitiesOfClass(com.naufraghi.entity.Monkey.class, p.getBoundingBox().inflate(64.0, 32.0, 64.0)).size() < 2) {
                 for (int i = 0; i < 8; i++) {
                     double a = r.nextDouble() * Math.PI * 2;
                     double d = 20 + r.nextDouble() * 16;
@@ -85,7 +85,6 @@ public final class CritterSpawner {
                         continue;
                     }
                     spawn(level, ModEntities.MONKEY, x + 0.5, y, z + 0.5, r);
-                    spawn(level, ModEntities.MONKEY, x + 0.5 + (r.nextDouble() - 0.5) * 3, y, z + 0.5 + (r.nextDouble() - 0.5) * 3, r);
                     break;
                 }
             }

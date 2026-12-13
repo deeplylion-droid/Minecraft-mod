@@ -527,7 +527,7 @@ Calderone gigante  _ verruca del Nether _ / lingotto di ferro, calderone, lingot
 
 ![Dalla 2.0.0: la nave incagliata davanti al campo, la pompa di sentina, la carta nautica, Tobia che disegna al fuoco e le tre isole nuove (mangrovie, scogliera, vulcano)](docs/naufraghi-2.0-preview.png)
 
-Sopravvivenza su un'isola deserta, ispirata a Raft, per **Fabric 26.3** (con Fabric API). Jar: `naufraghi-2.0.1.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori. È pensata per giocare **senza altre mod**: c'è tutto quello che serve.
+Sopravvivenza su un'isola deserta, ispirata a Raft, per **Fabric 26.3** (con Fabric API). Jar: `naufraghi-2.1.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori. È pensata per giocare **senza altre mod**: c'è tutto quello che serve.
 
 **Il mondo**: crea il mondo con il tipo **Isole Deserte** (Altre opzioni del mondo → Tipo di mondo; su un server metti `level-type=naufraghi\:isole` nel `server.properties` prima di creare il mondo). È un oceano senza fine con isolette basse di sabbia, palmeti, spiagge con conchiglie, sassi, erba e legni portati dal mare; fra un'isola e l'altra il mare è profondo e scuro. Arrivando si riceve il **Diario del naufrago** e appare **Giorno 1**; a ogni alba **Giorno 2, 3...** sullo schermo di tutti.
 
@@ -632,7 +632,7 @@ Per riprendere una struttura: **accovacciati e colpiscila due volte**.
 
 **Le 15 conchiglie colorate** (dalla capasanta bianca alla **conchiglia d'oro**): a ogni **alba la marea** ne lascia qualcuna sulla riva vicino a voi. Le comuni stanno sulla sabbia, le altre **sul fondale** (più giù, più rare); dopo una **tempesta** ce n'è una speciale, certe **notti** brilla quella fantasma, quella d'oro è nei **tesori sepolti**. Ogni fila completa sul tabellone è un premio.
 
-**Farsi vedere dalla nave**: con il mucchio giusto nasce la base del **grande falò di segnalazione**; buttandoci sopra legna, foglie e bastoni **cresce in tre stadi** fino in cima. Dal giorno 5, ogni 3 giorni, **una nave a vapore passa all'orizzonte**: suona la sirena e Tobia grida. Vi vede solo se il falò è **acceso** (più è alto, prima vi vede; con la pioggia dura la metà) o se sparate un **razzo** con la pistola lanciarazzi. Se vi vede **vira verso l'isola**... e dalla 2.0.0 **si incaglia sugli scogli** (vedi *Il relitto* più sotto). Il finale con i titoli e i numeri della vostra avventura arriverà con la seconda parte, quando la nave riparata ripartirà.
+**Farsi vedere dalla nave**: con il mucchio giusto nasce la base del **grande falò di segnalazione**; buttandoci sopra legna, foglie e bastoni **cresce in tre stadi** fino in cima. Dal giorno 5, ogni 3 giorni, **una nave a vapore passa all'orizzonte**: suona la sirena e Tobia grida. Vi vede solo se il falò è **acceso** (più è alto, prima vi vede; con la pioggia dura la metà) o se sparate un **razzo** con la pistola lanciarazzi. Se vi vede **vira verso l'isola**... e dalla 2.0.0 **si incaglia sugli scogli** (vedi *Il relitto* più sotto). Il finale con i titoli e i numeri della vostra avventura arriva quando la nave riparata riparte (dalla 2.1.0: vedi *I pirati* più sotto).
 
 **Il naufragio**: la prima volta che entri c'è l'**inizio**: buio, la tempesta, poi **apri gli occhi sdraiato sulla sabbia** e compare il titolo.
 
@@ -668,7 +668,7 @@ Comandi nuovi (operatori): `/naufraghi balena` (la fa passare adesso; `piccolo` 
 
 **Tobia non parla più.** Si fa capire a gesti e con **figure nei fumetti** (l'oggetto che gli serve, frecce, numeri, sole e luna, una X, un punto di domanda...). Tasto destro su di lui: ti mostra in figure cosa vuole. Il resto lo capite voi.
 
-**I disegni di Tobia** (al posto delle storie): la sera, se vicino al tabellone c'è un **fuoco acceso** con qualcuno accanto, Tobia viene a sedersi, tira fuori un foglio e **disegna**, alzando ogni tanto gli occhi su di voi. Finito, lo dà a chi gli sta più vicino: un **Disegno di Tobia** (si guarda come una mappa, si copia al tavolo da cartografia). Uno a sera, ognuno quando c'entra con quello che state facendo (nove in questa versione, il decimo arriva con la seconda parte). Cosa vogliono dire, lo decidete voi. Il diario conta quanti ne avete.
+**I disegni di Tobia** (al posto delle storie): la sera, se vicino al tabellone c'è un **fuoco acceso** con qualcuno accanto, Tobia viene a sedersi, tira fuori un foglio e **disegna**, alzando ogni tanto gli occhi su di voi. Finito, lo dà a chi gli sta più vicino: un **Disegno di Tobia** (si guarda come una mappa, si copia al tavolo da cartografia). Uno a sera, ognuno quando c'entra con quello che state facendo (quattordici dalla 2.1.0). Cosa vogliono dire, lo decidete voi. Il diario conta quanti ne avete.
 
 **La nave si incaglia.** Quando la nave vi vede (falò acceso o razzo) **vira verso l'isola**... e finisce sugli **scogli davanti al campo**: uno schianto, il fumo dal fumaiolo, la sirena. Resta lì, inclinata e mezza affondata: un **piroscafo di 62 blocchi da esplorare**, fatto di blocchi veri, che **non si rompe, non salta in aria e non brucia**. Ponte, plancia con il timone e la radio, la **cabina del capitano** chiusa a chiave, la sala macchine, le stive **allagate** con barili e casse (attrezzi, chiodi, rottami, scatolette, rum, bende, semi, lingotti, una perla...), la gru delle scialuppe vuota, un gatto rimasto a bordo e due galline in gabbia. La prima notte le luci rimaste accese tremolano e si spengono per sempre.
 
@@ -698,7 +698,7 @@ Comandi nuovi (operatori): `/naufraghi balena` (la fa passare adesso; `piccolo` 
 
 Comandi nuovi (operatori): `/naufraghi isole` (dove sono e a che punto sono; `vai <mangrovie|scogliera|vulcano>`, `grotta`, `gola`, `carta`: ti dà la carta nautica, `costruisci`: subito, anche con qualcuno vicino), `/naufraghi relitto` (`stato`, `vai`: sul ponte, `a <posto>`: accanto a falla, chiave, maniglia, porta, cabina, pompa, baule, carta, piede, timone, radio; `toppe`: tutte le falle tappate; `svuota`: tutta l'acqua tolta; `qui <distanza>`: un relitto davanti a te), `/naufraghi nave vista` (la nave in arrivo vi vede subito), `/naufraghi tobia disegno [quale]` (disegna stasera al fuoco; `disegni azzera`).
 
-Nei mondi già iniziati funziona tutto: le isole nascono intorno al vostro campo e, se nella 1.3 la nave vi aveva già portati via, **la nave ripassa** e questa volta si incaglia. Dopo la sentina la storia continua con la **seconda parte** (carbone, elica, polvere nera, lo scoglio da far saltare, il vapore, le scorte, la marea e la partenza), in una prossima versione.
+Nei mondi già iniziati funziona tutto: le isole nascono intorno al vostro campo e, se nella 1.3 la nave vi aveva già portati via, **la nave ripassa** e questa volta si incaglia. Dopo la sentina la storia continua: dalla 2.1.0 con *I pirati* e la fuga (più sotto).
 
 **Dalla 2.0.1: le isole e le strutture nuove con `/place structure`** (operatori). Scrivete `/place structure naufraghi:` e il tasto Tab vi dà la lista; senza coordinate la struttura va dove siete voi.
 
@@ -710,6 +710,66 @@ Nei mondi già iniziati funziona tutto: le isole nascono intorno al vostro campo
 | `naufraghi:scialuppa` | la **scialuppa sfasciata** con il baule (rottami, scatolette...): sulla spiaggia, o in mare **affondata sul fondo** |
 
 Vanno **esattamente dove le mettete** (il centro dell'isola, il centro della nave, la capanna, la scialuppa) e, se non si può, il comando vi dice perché. Il mondo da solo non le crea mai: escono solo col comando. Un relitto messo col comando vale anche per le missioni: quando arrivate al capitolo della nave, conta come se la nave fosse già arrivata.
+
+**Dalla 2.1.0: "I pirati".** Prima di andarvene con il piroscafo ci vuole molto di più: la storia continua dopo la sentina con **nove capitoli nuovi**, quattro isole, un tempio sott'acqua, i pirati e la fuga vera.
+
+**Più comodi**: con la **pagaia la zattera va 3 volte più veloce**. Le **scimmie** e i **gabbiani** rubano molto meno (una volta ogni tanto, e chi è appena stato derubato per un bel po' è lasciato in pace) e fanno molti meno versi: i gabbiani hanno versi registrati veri, le scimmie suoni di Minecraft.
+
+**Quattro isole nuove** (le tre di prima restano), sulla **carta nautica** con le altre. Nascono da sole anche nei mondi già iniziati, quando nessuno è vicino.
+- **L'atollo**: un anello di isolette di sabbia con le palme intorno a una laguna bassa, la barriera fuori e due passaggi per la zattera. In mezzo il mare diventa nero: è il **buco blu**, profondo trenta blocchi, con le ostriche giganti sul bordo e, sul fondo, il **tempio sommerso**.
+- **Il faro**: uno scoglio a picco con il vecchio **faro** e la casa del guardiano in cima, un sentiero scavato nella roccia fino a una caletta con il pontile, scogli come denti tutto intorno. Nel capanno del guardiano c'è la sua **scorta di carbone**.
+- **Il cimitero di navi**: secche, banchi di sabbia, isolotti e scogli neri dove sono naufragate sette barche (un piroscafo come il vostro, una goletta, due velieri, tre scialuppe), ognuna sul fondo alla sua profondità, con quello che avevano a bordo.
+- **La giungla**: una montagna verde con alberi giganti e liane; un fiume nasce da una sorgente e cade dalla parete in una **cascata**... e dietro la cascata qualcuno ha nascosto qualcosa.
+
+**Sott'acqua**: la **bombola improvvisata** (a mucchio: 3 rottami, catrame, corda e 2 gusci di cocco) si indossa al posto della camicia e dà **3 minuti d'aria** sott'acqua; fuori dall'acqua si ricarica in 15 secondi. Si vede addosso, con il boccaglio, e quando sta per finire ve lo dice.
+
+**Il tempio sommerso** (in fondo al buco blu): la porta non si apre col piccone. Sulla facciata ci sono **tre nicchie**: una **perla** in ognuna (tasto destro) e la porta scende. Dentro, sopra l'altare, galleggia la **Lama della marea**:
+
+| Lama della marea | |
+|---|---|
+| Danno | 12 (una spada di netherite ne fa 8), non si rompe, non brucia |
+| In acqua | chi la tiene in mano nuota come un delfino |
+| L'onda | tieni premuto il tasto destro e lascia: un'onda corre davanti a te per circa 15 blocchi e travolge chi incontra (8 di danno e una spinta fortissima); una ogni 8 secondi |
+
+Chi la prende sveglia il **guardiano del tempio**.
+
+**I pirati**: dietro la cascata della giungla c'è il loro **covo**, con il **tesoro**. Chi apre il tesoro... la mattina dopo vede **vele nere all'orizzonte**. La nave pirata (in 3D, a vele spiegate, si vede da lontanissimo) arriva come la nave della 1.2, **getta l'ancora di fianco al vostro campo** (tra 40 e 150 blocchi) e diventa una nave di blocchi da abbordare, con a bordo l'equipaggio, i tiratori con le pistole, il **Capitano** (con il tricorno e il pappagallo, e la sua barra della vita) e **6 cannoni** che sparano a chi si avvicina, anche alla zattera.
+
+| Pirati | |
+|---|---|
+| Quanti | in 4: 8 mozzi, 4 tiratori e il Capitano, e 6 cannoni (in 2: 6 mozzi e 3 tiratori) |
+| Mozzi | 13 cuori, sciabola (4 di danno) |
+| Tiratori | 10 cuori, pistola fino a 26 blocchi (4 di danno a colpo, uno ogni 3,5 secondi) |
+| Capitano | 55 cuori, più 20 per ogni giocatore oltre il primo (in 4: 115), armatura, colpi da 7 e pistola da 6 |
+| Cannoni | palle che esplodono (7 di danno) e rompono i tronchi della zattera; 5 colpi di spada o di piccone per farli tacere |
+
+Battuto il Capitano lascia la **chiave del capitano** (non si perde e non brucia: brilla anche da lontano), il **tricorno**, la sua **pistola**, dobloni e rum. La chiave apre la **santabarbara**, dove ci sono due **barili di polvere**. Ma attenzione: la nave è bucata, e **90 secondi dopo la morte del Capitano affonda**, piegandosi su un fianco: chi è ancora a bordo farà bene a buttarsi. Sul fondo resta il **relitto della nave pirata**, con tutto quello che c'era nelle stive (si torna giù con la bombola).
+
+**Oggetti dei pirati**: **sciabola** (7 di danno), **pistola a pietra focaia** (tasto destro: 9 di danno, una palla di moschetto a colpo, 2,5 secondi per ricaricare), palle di moschetto, **tricorno** (si indossa), **dobloni** (oro spagnolo: perfetti per scommettere alla corsa dei granchi), **barile di polvere**.
+
+**Barile di polvere**: si accende con l'acciarino (o una palla di fuoco) e scoppia dopo 4 secondi; se scoppia qualcosa lì vicino, scoppia anche lui. Si raccoglie con le mani (meglio con l'ascia). Se i due della santabarbara vanno persi, se ne fanno altri **a mucchio**: un barile, 2 zolfo (del vulcano), 2 guano (della scogliera) e 2 carbone.
+
+**La fuga**: il piroscafo incagliato può ripartire, ma servono quattro cose.
+
+| Capitolo | Cosa fare |
+|---|---|
+| La bombola | indossare la bombola |
+| Il buco blu | prendere la reliquia del tempio sommerso |
+| Dietro la cascata | trovare il tesoro nel covo dei pirati |
+| Vele nere | battere il Capitano |
+| Lo scoglio | la prua è incastrata nella roccia: **due barili di polvere accesi insieme** vicino alla prua (entro 6 secondi l'uno dall'altro) la liberano. Uno solo la incrina |
+| L'elica | all'elica del relitto manca una pala: nel cimitero di navi c'è un piroscafo affondato come il vostro. Tasto destro con la pala sull'elica, a poppa sott'acqua |
+| Carbone | la caldaia vuole **64 carboni**: tasto destro con il carbone sugli sportelli della caldaia, nella sala macchine |
+| Pressione | accendere la caldaia con un acciarino e aspettare **tre minuti** che la pressione salga al massimo |
+| La partenza | **di notte**, con la **lanterna del faro accesa** (carbone sulla lanterna in cima al faro: brucia fino all'alba e il suo fascio gira sul mare) e **tutti a bordo**: la leva del **telegrafo** in plancia |
+
+Allora la sirena suona, l'elica gira, il fumo esce dal fumaiolo... e arriva il finale. Dopo si continua a giocare.
+
+Tobia non spiega niente: indica, fa gesti, mostra pittogrammi, e la sera al fuoco **disegna** (ci sono quattro disegni nuovi). Sui muri del covo c'è un ritratto: guardatelo bene.
+
+Comandi nuovi (operatori): `/naufraghi pirati` (a che punto sono; `arrivo`: le vele all'orizzonte adesso; `domani`: domattina; `ancora`: gettano subito l'ancora; `affonda`: il Capitano cade e la nave va giù in 5 secondi; `vai`: a bordo; `a <posto>`: accanto a capitano, porta della santabarbara, barili, baule, campana, manifesto, timone, coffa; `dove`: dove sono porta, barili e baule; `via`: tolti), `/naufraghi fuga` (cosa manca; `<passo>`: segna fatto un passo, se qualcosa va storto: bombola, reliquia, tesoro, pirati, scoglio, elica, carbone, vapore, faro, parti; `azzera`), `/naufraghi faro` (in cima; `lampada`, `carbone`, `porta`, `dove`), `/naufraghi covo` (dentro; `tesoro`, `dove`), `/naufraghi tempio` (davanti alla porta; `dentro`, `sopra`, `dove`, `nicchia <1-3>`), `/naufraghi cimitero lama` (accanto al baule con la pala d'elica, nel piroscafo affondato; `dove`), `/naufraghi isole vai <atollo|faro|cimitero|giungla>`, e per il relitto anche `/naufraghi relitto a caldaia|elica|telegrafo|prua`. Con `/place structure` ci sono anche `naufraghi:isola_atollo`, `naufraghi:isola_faro`, `naufraghi:isola_cimitero` e `naufraghi:isola_giungla` (un'isola in più, come per le altre: il tempio, il faro e il covo che contano per la storia sono quelli della prima isola di ogni tipo).
+
+In pacifico i pirati arrivano, ma non attaccano (come tutti i mostri di Minecraft).
 
 Comandi (operatori): `/naufraghi spiaggia` (ti porta sulla spiaggia aperta più vicina), `/naufraghi palma` (vicino alla palma più vicina), `/naufraghi zattera [lato]` (una zattera davanti a te), `/naufraghi squalo` (uno squalo 20 blocchi davanti a te), `/naufraghi squalo zattera` (manda lo squalo a mordere la zattera adesso), `/naufraghi squalo foto` (uno squalo fermo con la bocca aperta, per le foto). `/naufraghi anaconda` (un'anaconda davanti a te; `foto`: ferma, per le foto), `/naufraghi anaconda inghiotti <chi>` (la più vicina lo prende subito), `/naufraghi scottatura <giocatori> <0-100>` (quanto è scottata la pelle), `/naufraghi gabbiano` (i gabbiani vicini sono subito pronti a rubare), `/naufraghi scimmia` (una scimmia davanti a te; `amica`: già tua amica; `regalo`: ti porta un regalo adesso). Per Tobia e le missioni: `/naufraghi tobia` (viene qui adesso; `nuovo`: si presenta di nuovo e pianta un tabellone nuovo; `disegno [quale]`: disegna al prossimo fuoco acceso con qualcuno vicino (`storia` vale ancora); `festa`: esulta), `/naufraghi missione` (a che capitolo siete; `<numero>`: salta a quel capitolo; `giorno`: una nuova richiesta del giorno), `/naufraghi conchiglie` (te le dà tutte e 15; `marea`: la marea ne lascia adesso; `appendi <quante>`, `azzera`), `/naufraghi tabellone` (un tabellone davanti a te), `/naufraghi nave` (una nave all'orizzonte adesso; `via`, `stato`, `ancora`: le navi passano di nuovo), `/naufraghi tempesta` (subito, cinque minuti; `<secondi>`, `avviso`, `fine`, `mattina`, `stato`), `/naufraghi ostrica` (un'ostrica gigante davanti a te; `perla`: quelle vicine hanno tutte la perla), `/naufraghi ricci` (mette dei ricci nell'acqua bassa vicina), `/naufraghi intro <giocatori>` (rivedi il naufragio dell'inizio).
 

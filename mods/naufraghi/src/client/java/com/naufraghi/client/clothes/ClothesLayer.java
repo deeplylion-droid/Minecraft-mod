@@ -62,6 +62,12 @@ public class ClothesLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
     private static final RenderType MASK_TYPE = RenderTypes.entityCutout(MASK_TEXTURE);
     private final @Nullable Piece hat, shirt, sleeveRight, sleeveLeft, belt, trousersRight, trousersLeft, sandalRight, sandalLeft;
     private final @Nullable Piece crown, mask;
+    private static final Identifier TANK_TEXTURE = Naufraghi.id("textures/entity/scuba_tank.png");
+    private static final RenderType TANK_TYPE = RenderTypes.entityCutout(TANK_TEXTURE);
+    private static final Identifier CAPTAIN_TEXTURE = Naufraghi.id("textures/entity/captain_hat.png");
+    private static final RenderType CAPTAIN_TYPE = RenderTypes.entityCutout(CAPTAIN_TEXTURE);
+    /** 2.1: the improvised diving tank (on the back, and its mouthpiece on the face) and the pirate captain's tricorn. */
+    private final @Nullable Piece tank, mouthpiece, tricorn;
 
     public ClothesLayer(AvatarRenderer<?> renderer, ResourceManager manager) {
         super(renderer);
@@ -77,6 +83,9 @@ public class ClothesLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
         this.sandalLeft = piece(bb, "fiber_sandal_left");
         this.crown = other(manager, "shell_crown", "crown");
         this.mask = other(manager, "diving_mask", "mask");
+        this.tank = other(manager, "scuba_tank", "tank");
+        this.mouthpiece = other(manager, "scuba_tank", "mouthpiece");
+        this.tricorn = other(manager, "captain_hat", "hat");
     }
 
     /** A piece with a model file and a texture of its own (drawn only if the file is there). */
@@ -107,7 +116,9 @@ public class ClothesLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
         boolean sandals = state.feetEquipment.is(ModItems.FIBER_SANDALS);
         boolean crown = state.headEquipment.is(ModItems.SHELL_CROWN);
         boolean mask = state.headEquipment.is(ModItems.DIVING_MASK);
-        if (!hat && !shirt && !trousers && !sandals && !crown && !mask) {
+        boolean tank = state.chestEquipment.is(ModItems.SCUBA_TANK);
+        boolean tricorn = state.headEquipment.is(ModItems.CAPTAIN_HAT);
+        if (!hat && !shirt && !trousers && !sandals && !crown && !mask && !tank && !tricorn) {
             return;
         }
         PlayerModel model = this.getParentModel();
@@ -120,6 +131,13 @@ public class ClothesLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
         }
         if (hat) {
             this.on(poseStack, collector, model, model.head, this.hat, NONE, light, overlay);
+        }
+        if (tricorn) {
+            this.on(poseStack, collector, model, model.head, this.tricorn, NONE, CAPTAIN_TYPE, light, overlay);
+        }
+        if (tank) {
+            this.on(poseStack, collector, model, model.body, this.tank, NONE, TANK_TYPE, light, overlay);
+            this.on(poseStack, collector, model, model.head, this.mouthpiece, NONE, TANK_TYPE, light, overlay);
         }
         if (shirt) {
             // the torn hem: pushed back by the leg in front, flapping a little with every step and in the wind

@@ -51,6 +51,13 @@ public final class Chapters {
     public record WreckStep(int step) implements Goal {
     }
 
+    /**
+     * A step of the way out (2.1): 0 the diving tank worn, 1 the tide blade taken, 2 the pirates' treasure found,
+     * 3 the pirates beaten, 4 the reef blown, 5 the propeller mended, 6 coal in the boiler, 7 steam up, 8 away.
+     */
+    public record EscapeStep(int step) implements Goal {
+    }
+
     public record Reward(Item item, int count) {
         public ItemStack stack() {
             return new ItemStack(this.item, this.count);
@@ -123,6 +130,18 @@ public final class Chapters {
         chapter("cabin", new WreckStep(1), 1, ModItems.BRASS_KEY);
         chapter("breach", new WreckStep(2), com.naufraghi.wreck.WreckLayout.BREACH.length, ModItems.HULL_PATCH);
         chapter("pump", new WreckStep(3), com.naufraghi.wreck.Wreck.LAYERS, ModItems.PUMP_HANDLE);
+        // 2.1: the way out
+        chapter("tank", new EscapeStep(0), 1, ModItems.SCUBA_TANK,
+                r(ModItems.TINNED_FOOD, 2));
+        chapter("relic", new EscapeStep(1), 1, ModItems.TIDE_BLADE);
+        chapter("hideout", new EscapeStep(2), 1, ModItems.DOUBLOON);
+        chapter("pirates", new EscapeStep(3), 1, ModItems.CAPTAIN_HAT,
+                r(Items.GOLDEN_APPLE, 2));
+        chapter("reef", new EscapeStep(4), 1, ModBlocks.POWDER_KEG.asItem());
+        chapter("blade", new EscapeStep(5), 1, ModItems.PROPELLER_BLADE);
+        chapter("coal", new EscapeStep(6), com.naufraghi.escape.Engine.COAL_NEEDED, Items.COAL);
+        chapter("steam", new EscapeStep(7), 1, Items.FLINT_AND_STEEL);
+        chapter("depart", new EscapeStep(8), 1, ModBlocks.LIGHTHOUSE_LAMP.asItem());
 
         daily("crab", 2, ModItems.COOKED_CRAB);
         daily("aloe", 3, ModItems.ALOE_LEAF);

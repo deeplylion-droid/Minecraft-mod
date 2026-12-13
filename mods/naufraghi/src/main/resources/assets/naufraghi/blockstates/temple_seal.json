@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "naufraghi:block/temple_seal"
+      },
+      {
+        "model": "naufraghi:block/temple_seal_2"
+      },
+      {
+        "model": "naufraghi:block/temple_seal_3"
+      }
+    ]
+  }
+}

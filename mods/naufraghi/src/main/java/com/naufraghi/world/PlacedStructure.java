@@ -52,6 +52,10 @@ public final class PlacedStructure extends Structure {
         MANGROVES("isola_mangrovie"),
         CLIFFS("isola_scogliera"),
         VOLCANO("isola_vulcano"),
+        ATOLL("isola_atollo"),
+        LIGHTHOUSE("isola_faro"),
+        GRAVEYARD("isola_cimitero"),
+        JUNGLE("isola_giungla"),
         WRECK("relitto"),
         HUT("palafitta"),
         LIFEBOAT("scialuppa");
@@ -74,6 +78,10 @@ public final class PlacedStructure extends Structure {
                 case MANGROVES -> Islands.Kind.MANGROVES;
                 case CLIFFS -> Islands.Kind.CLIFFS;
                 case VOLCANO -> Islands.Kind.VOLCANO;
+                case ATOLL -> Islands.Kind.ATOLL;
+                case LIGHTHOUSE -> Islands.Kind.LIGHTHOUSE;
+                case GRAVEYARD -> Islands.Kind.GRAVEYARD;
+                case JUNGLE -> Islands.Kind.JUNGLE;
                 default -> null;
             };
         }

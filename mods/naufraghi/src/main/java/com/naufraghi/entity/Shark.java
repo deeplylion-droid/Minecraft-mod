@@ -713,6 +713,24 @@ public class Shark extends WaterAnimal implements Enemy {
         this.entityData.set(ACTION_TIME, (int) this.level().getGameTime());
     }
 
+    /**
+     * The temple's guardian: woken by who took the relic, it goes straight for them, bigger and tougher than
+     * the sharks of the open sea.
+     */
+    public void guard(Player p) {
+        this.targetId = p.getUUID();
+        this.home = p.position();
+        this.setPersistenceRequired();
+        var health = this.getAttribute(Attributes.MAX_HEALTH);
+        if (health != null) {
+            health.setBaseValue(100.0);
+            this.setHealth(100.0F);
+        }
+        this.setMode(STALK);
+        // a short stalk: it was waiting
+        this.modeTicks = 70;
+    }
+
     /** For tests and videos: go for the raft now. */
     public void provokeRaft() {
         this.nextRaftAttack = 0;

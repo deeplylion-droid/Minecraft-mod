@@ -247,21 +247,38 @@
   },
   "seagull_cry": {
     "sounds": [
-      "naufraghi:seagull_cry1",
-      "naufraghi:seagull_cry2",
-      "naufraghi:seagull_cry3"
+      "naufraghi:seagull_call1",
+      "naufraghi:seagull_call2",
+      "naufraghi:seagull_call3",
+      "naufraghi:seagull_call4"
     ],
     "subtitle": "subtitles.naufraghi.seagull_cry"
   },
   "seagull_hurt": {
     "sounds": [
-      "naufraghi:seagull_hurt"
+      "naufraghi:seagull_hit1",
+      "naufraghi:seagull_hit2"
     ],
     "subtitle": "subtitles.naufraghi.seagull_hurt"
   },
   "seagull_flap": {
     "sounds": [
-      "naufraghi:seagull_flap"
+      {
+        "name": "minecraft:mob/parrot/fly1",
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/parrot/fly2",
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/parrot/fly3",
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:mob/parrot/fly4",
+        "pitch": 0.75
+      }
     ],
     "subtitle": "subtitles.naufraghi.seagull_flap"
   },
@@ -733,21 +750,64 @@
   },
   "monkey_chatter": {
     "sounds": [
-      "naufraghi:monkey_chatter1",
-      "naufraghi:monkey_chatter2",
-      "naufraghi:monkey_chatter3"
+      {
+        "name": "minecraft:mob/fox/idle1",
+        "pitch": 1.3,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/fox/idle2",
+        "pitch": 1.3,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/fox/idle3",
+        "pitch": 1.3,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/fox/idle4",
+        "pitch": 1.3,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/fox/idle5",
+        "pitch": 1.3,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:mob/fox/idle6",
+        "pitch": 1.3,
+        "volume": 0.8
+      }
     ],
     "subtitle": "subtitles.naufraghi.monkey_chatter"
   },
   "monkey_screech": {
     "sounds": [
       {
-        "name": "naufraghi:monkey_screech1",
-        "attenuation_distance": 32
+        "name": "minecraft:mob/fox/screech1",
+        "pitch": 1.45,
+        "volume": 0.6,
+        "attenuation_distance": 20
       },
       {
-        "name": "naufraghi:monkey_screech2",
-        "attenuation_distance": 32
+        "name": "minecraft:mob/fox/screech2",
+        "pitch": 1.45,
+        "volume": 0.6,
+        "attenuation_distance": 20
+      },
+      {
+        "name": "minecraft:mob/fox/screech3",
+        "pitch": 1.45,
+        "volume": 0.6,
+        "attenuation_distance": 20
+      },
+      {
+        "name": "minecraft:mob/fox/screech4",
+        "pitch": 1.45,
+        "volume": 0.6,
+        "attenuation_distance": 20
       }
     ],
     "subtitle": "subtitles.naufraghi.monkey_screech"
@@ -755,27 +815,68 @@
   "monkey_laugh": {
     "sounds": [
       {
-        "name": "naufraghi:monkey_laugh",
-        "attenuation_distance": 24
+        "name": "minecraft:mob/dolphin/play1",
+        "pitch": 1.25,
+        "volume": 0.7,
+        "attenuation_distance": 20
+      },
+      {
+        "name": "minecraft:mob/dolphin/play2",
+        "pitch": 1.25,
+        "volume": 0.7,
+        "attenuation_distance": 20
       }
     ],
     "subtitle": "subtitles.naufraghi.monkey_laugh"
   },
   "monkey_eat": {
     "sounds": [
-      "naufraghi:monkey_eat"
+      {
+        "name": "minecraft:mob/fox/eat1",
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/fox/eat2",
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/fox/eat3",
+        "pitch": 1.3
+      }
     ],
     "subtitle": "subtitles.naufraghi.monkey_eat"
   },
   "monkey_hurt": {
     "sounds": [
-      "naufraghi:monkey_hurt"
+      {
+        "name": "minecraft:mob/fox/hurt1",
+        "pitch": 1.35
+      },
+      {
+        "name": "minecraft:mob/fox/hurt2",
+        "pitch": 1.35
+      },
+      {
+        "name": "minecraft:mob/fox/hurt3",
+        "pitch": 1.35
+      },
+      {
+        "name": "minecraft:mob/fox/hurt4",
+        "pitch": 1.35
+      }
     ],
     "subtitle": "subtitles.naufraghi.monkey_hurt"
   },
   "monkey_death": {
     "sounds": [
-      "naufraghi:monkey_death"
+      {
+        "name": "minecraft:mob/fox/death1",
+        "pitch": 1.3
+      },
+      {
+        "name": "minecraft:mob/fox/death2",
+        "pitch": 1.3
+      }
     ],
     "subtitle": "subtitles.naufraghi.monkey_death"
   },
@@ -1339,5 +1440,609 @@
       }
     ],
     "subtitle": "subtitles.naufraghi.drawing"
+  },
+  "tank_low": {
+    "sounds": [
+      {
+        "name": "minecraft:note/bell",
+        "pitch": 0.6,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.tank_low"
+  },
+  "tank_full": {
+    "sounds": [
+      {
+        "name": "minecraft:random/fizz",
+        "pitch": 1.5,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.tank_full"
+  },
+  "socket_fill": {
+    "sounds": [
+      {
+        "name": "minecraft:block/amethyst/place1",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/amethyst/place2",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/amethyst/place3",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/amethyst/place4",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:block/vault/insert",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.socket_fill"
+  },
+  "seal_open": {
+    "sounds": [
+      {
+        "name": "minecraft:block/end_portal/endportal",
+        "pitch": 0.7,
+        "volume": 1.5
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.seal_open"
+  },
+  "seal_grind": {
+    "sounds": [
+      {
+        "name": "minecraft:block/grindstone/grindstone1",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:block/grindstone/grindstone2",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:block/grindstone/grindstone3",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:tile/piston/in",
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.seal_grind"
+  },
+  "relic_take": {
+    "sounds": [
+      {
+        "name": "minecraft:block/conduit/activate",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.relic_take"
+  },
+  "tide_charge": {
+    "sounds": [
+      {
+        "name": "minecraft:block/conduit/short1",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/conduit/short2",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/conduit/short3",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/conduit/short4",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/conduit/short5",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/conduit/short6",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/conduit/short7",
+        "pitch": 0.8,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/conduit/short8",
+        "pitch": 0.8,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.tide_charge"
+  },
+  "tide_wave": {
+    "sounds": [
+      {
+        "name": "minecraft:item/trident/riptide3",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:liquid/heavy_splash",
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.tide_wave"
+  },
+  "tide_hit": {
+    "sounds": [
+      {
+        "name": "minecraft:liquid/splash",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:liquid/splash2",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.tide_hit"
+  },
+  "lamp_light": {
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/activate",
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.lamp_light"
+  },
+  "lamp_out": {
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/deactivate",
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.lamp_out"
+  },
+  "keg_fuse": {
+    "sounds": [
+      {
+        "name": "minecraft:random/fuse"
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.keg_fuse"
+  },
+  "musket_shot": {
+    "sounds": [
+      {
+        "name": "minecraft:random/explode1",
+        "pitch": 1.9,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:random/explode2",
+        "pitch": 1.9,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:random/explode3",
+        "pitch": 1.9,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:random/explode4",
+        "pitch": 1.9,
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.musket_shot"
+  },
+  "musket_ricochet": {
+    "sounds": [
+      {
+        "name": "minecraft:item/trident/ground_impact1",
+        "pitch": 1.7,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/trident/ground_impact2",
+        "pitch": 1.7,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/trident/ground_impact3",
+        "pitch": 1.7,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:item/trident/ground_impact4",
+        "pitch": 1.7,
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.musket_ricochet"
+  },
+  "flintlock_click": {
+    "sounds": [
+      {
+        "name": "minecraft:random/wood_click",
+        "pitch": 1.8
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.flintlock_click"
+  },
+  "cannon_fire": {
+    "sounds": [
+      {
+        "name": "minecraft:random/explode1",
+        "pitch": 0.55,
+        "volume": 3.0
+      },
+      {
+        "name": "minecraft:random/explode2",
+        "pitch": 0.55,
+        "volume": 3.0
+      },
+      {
+        "name": "minecraft:random/explode3",
+        "pitch": 0.55,
+        "volume": 3.0
+      },
+      {
+        "name": "minecraft:random/explode4",
+        "pitch": 0.55,
+        "volume": 3.0
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.cannon_fire"
+  },
+  "cannon_splash": {
+    "sounds": [
+      {
+        "name": "minecraft:liquid/heavy_splash",
+        "pitch": 0.8,
+        "volume": 2.0
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.cannon_splash"
+  },
+  "pirate_ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/pillager/idle1",
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/pillager/idle2",
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/pillager/idle3",
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/pillager/idle4",
+        "pitch": 0.85
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.pirate_ambient"
+  },
+  "pirate_hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/pillager/hurt1",
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/pillager/hurt2",
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/pillager/hurt3",
+        "pitch": 0.85
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.pirate_hurt"
+  },
+  "pirate_death": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/pillager/death1",
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/pillager/death2",
+        "pitch": 0.85
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.pirate_death"
+  },
+  "pirate_taunt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/pillager/celebrate1",
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/pillager/celebrate2",
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/pillager/celebrate3",
+        "pitch": 0.85
+      },
+      {
+        "name": "minecraft:mob/pillager/celebrate4",
+        "pitch": 0.85
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.pirate_taunt"
+  },
+  "captain_ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/evocation_illager/idle1",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/evocation_illager/idle2",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/evocation_illager/idle3",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/evocation_illager/idle4",
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.captain_ambient"
+  },
+  "captain_hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/evocation_illager/hurt1",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/evocation_illager/hurt2",
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.captain_hurt"
+  },
+  "captain_death": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/evocation_illager/death1",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/evocation_illager/death2",
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.captain_death"
+  },
+  "ship_bell": {
+    "sounds": [
+      {
+        "name": "minecraft:block/bell/bell_use01",
+        "pitch": 0.9,
+        "volume": 2.0
+      },
+      {
+        "name": "minecraft:block/bell/bell_use02",
+        "pitch": 0.9,
+        "volume": 2.0
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.ship_bell"
+  },
+  "ship_sink": {
+    "sounds": [
+      {
+        "name": "minecraft:ambient/underwater/enter1",
+        "pitch": 0.5,
+        "volume": 2.0
+      },
+      {
+        "name": "minecraft:ambient/underwater/enter2",
+        "pitch": 0.5,
+        "volume": 2.0
+      },
+      {
+        "name": "minecraft:ambient/underwater/enter3",
+        "pitch": 0.5,
+        "volume": 2.0
+      },
+      {
+        "name": "minecraft:block/creaking_heart/fall/creaking_heart_fall",
+        "pitch": 0.5,
+        "volume": 2.0
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.ship_sink"
+  },
+  "powder_door": {
+    "sounds": [
+      {
+        "name": "minecraft:block/iron_door/open1",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block/iron_door/open2",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block/iron_door/open3",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block/iron_door/open4",
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.powder_door"
+  },
+  "blade_fit": {
+    "sounds": [
+      {
+        "name": "minecraft:random/anvil_use",
+        "pitch": 0.8,
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.blade_fit"
+  },
+  "coal_load": {
+    "sounds": [
+      {
+        "name": "minecraft:step/stone1",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:step/stone2",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:step/stone3",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:step/stone4",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:step/stone5",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:step/stone6",
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.coal_load"
+  },
+  "boiler_light": {
+    "sounds": [
+      {
+        "name": "minecraft:fire/ignite",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:block/blastfurnace/blastfurnace1",
+        "pitch": 0.8,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:block/blastfurnace/blastfurnace2",
+        "pitch": 0.8,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:block/blastfurnace/blastfurnace3",
+        "pitch": 0.8,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:block/blastfurnace/blastfurnace4",
+        "pitch": 0.8,
+        "volume": 1.4
+      },
+      {
+        "name": "minecraft:block/blastfurnace/blastfurnace5",
+        "pitch": 0.8,
+        "volume": 1.4
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.boiler_light"
+  },
+  "boiler_roar": {
+    "sounds": [
+      {
+        "name": "minecraft:block/furnace/fire_crackle1",
+        "pitch": 0.6,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:block/furnace/fire_crackle2",
+        "pitch": 0.6,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:block/furnace/fire_crackle3",
+        "pitch": 0.6,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:block/furnace/fire_crackle4",
+        "pitch": 0.6,
+        "volume": 1.2
+      },
+      {
+        "name": "minecraft:block/furnace/fire_crackle5",
+        "pitch": 0.6,
+        "volume": 1.2
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.boiler_roar"
+  },
+  "steam_hiss": {
+    "sounds": [
+      {
+        "name": "minecraft:random/fizz",
+        "pitch": 0.6,
+        "volume": 1.0
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.steam_hiss"
+  },
+  "reef_blast": {
+    "sounds": [
+      {
+        "name": "minecraft:random/explode1",
+        "pitch": 0.6,
+        "volume": 4.0
+      },
+      {
+        "name": "minecraft:random/explode2",
+        "pitch": 0.6,
+        "volume": 4.0
+      },
+      {
+        "name": "minecraft:random/explode3",
+        "pitch": 0.6,
+        "volume": 4.0
+      },
+      {
+        "name": "minecraft:random/explode4",
+        "pitch": 0.6,
+        "volume": 4.0
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.reef_blast"
+  },
+  "ship_free": {
+    "sounds": [
+      {
+        "name": "minecraft:block/creaking_heart/fall/creaking_heart_fall",
+        "pitch": 0.6,
+        "volume": 2.5
+      }
+    ],
+    "subtitle": "subtitles.naufraghi.ship_free"
   }
 }

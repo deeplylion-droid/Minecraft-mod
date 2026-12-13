@@ -1,0 +1,7 @@
+{
+  "type": "naufraghi:placed",
+  "what": "isola_atollo",
+  "biomes": [],
+  "spawn_overrides": {},
+  "step": "surface_structures"
+}

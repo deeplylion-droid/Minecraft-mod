@@ -248,12 +248,13 @@ public final class QuestCommands {
                     return 1;
                 })
                 .then(Commands.literal("vai").then(Commands.argument("isola", StringArgumentType.word())
-                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[] {"mangrovie", "scogliera", "vulcano"}, b))
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                java.util.Arrays.stream(com.naufraghi.world.Islands.Kind.values()).map(k -> k.id), b))
                         .executes(c -> {
                             ServerPlayer p = c.getSource().getPlayerOrException();
                             com.naufraghi.world.Islands.Kind k = com.naufraghi.world.Islands.Kind.byId(StringArgumentType.getString(c, "isola"));
                             if (k == null) {
-                                c.getSource().sendFailure(Component.literal("Le isole sono: mangrovie, scogliera, vulcano"));
+                                c.getSource().sendFailure(Component.literal("Le isole sono: mangrovie, scogliera, vulcano, atollo, faro, cimitero, giungla"));
                                 return 0;
                             }
                             Vec3 at = com.naufraghi.world.Islands.get(c.getSource().getServer()).visit(c.getSource().getServer().overworld(), k);
@@ -469,7 +470,8 @@ public final class QuestCommands {
         return ok ? 1 : 0;
     }
 
-    private static final String[] WRECK_SPOTS = {"falla", "chiave", "maniglia", "porta", "cabina", "pompa", "baule", "carta", "piede", "timone", "radio"};
+    private static final String[] WRECK_SPOTS = {"falla", "chiave", "maniglia", "porta", "cabina", "pompa", "baule", "carta", "piede", "timone", "radio",
+            "caldaia", "elica", "telegrafo", "prua"};
 
     /** For the tests: next to one of the wreck's special places, looking at it. */
     private static int wreckSpot(CommandSourceStack source, String name) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
@@ -487,6 +489,11 @@ public final class QuestCommands {
             case "piede" -> com.naufraghi.wreck.WreckLayout.CROWBAR_FRAME[0];
             case "timone" -> com.naufraghi.wreck.WreckLayout.WHEEL[0];
             case "radio" -> com.naufraghi.wreck.WreckLayout.RADIO[0];
+            // 2.1: the boiler's middle fire door, the propeller, the telegraph, the deck at the bow (for the kegs)
+            case "caldaia" -> com.naufraghi.escape.Engine.FIRE_DOORS[1];
+            case "elica" -> new int[]{com.naufraghi.escape.Engine.BLADE[0], com.naufraghi.escape.Engine.BLADE[1], com.naufraghi.wreck.WreckLayout.CENTRE_Z};
+            case "telegrafo" -> com.naufraghi.escape.Engine.TELEGRAPH;
+            case "prua" -> new int[]{com.naufraghi.wreck.WreckLayout.STEM_X - 4, com.naufraghi.wreck.WreckLayout.DECK, com.naufraghi.wreck.WreckLayout.CENTRE_Z};
             default -> {
                 // a hole of the bow by its number (falla0..falla5)
                 if (name.startsWith("falla")) {
@@ -504,6 +511,16 @@ public final class QuestCommands {
             source.sendFailure(Component.literal("Posti: " + String.join(", ", WRECK_SPOTS) + ", falla0..falla5"));
             return 0;
         }
+        if (name.equals("prua") && com.naufraghi.wreck.WreckData.get(source.getServer()).placed) {
+            // in the forecastle, facing the stem and looking down at the floor in front (a keg goes there, not under the feet)
+            com.naufraghi.wreck.WreckData wd = com.naufraghi.wreck.WreckData.get(source.getServer());
+            net.minecraft.world.phys.Vec3 bow = com.naufraghi.wreck.WreckMask.toWorld(wd.origin(), wd.rot(),
+                    com.naufraghi.wreck.WreckLayout.STEM_X - 5 + 0.5, com.naufraghi.wreck.WreckLayout.DECK + 1, com.naufraghi.wreck.WreckLayout.CENTRE_Z + 0.5);
+            float yaw = com.naufraghi.wreck.WreckMask.toWorld(wd.rot(), net.minecraft.core.Direction.EAST).toYRot();
+            p.teleportTo(level, bow.x, bow.y, bow.z, java.util.Set.of(), yaw, 50.0F, false);
+            source.sendSuccess(() -> Component.literal("Relitto prua: " + (int) Math.floor(bow.x) + " " + (int) bow.y + " " + (int) Math.floor(bow.z)), false);
+            return 1;
+        }
         double[] at = com.naufraghi.wreck.Wreck.standNear(level, t);
         if (at == null) {
             source.sendFailure(Component.literal(com.naufraghi.wreck.WreckData.get(source.getServer()).placed ? "Nessun posto libero vicino a " + name
@@ -511,7 +528,9 @@ public final class QuestCommands {
             return 0;
         }
         p.teleportTo(level, at[0], at[1], at[2], java.util.Set.of(), (float) at[3], (float) at[4], false);
-        source.sendSuccess(() -> Component.literal("Relitto " + name + ": " + (int) Math.floor(at[0]) + " " + (int) at[1] + " " + (int) Math.floor(at[2])), false);
+        net.minecraft.core.BlockPos look = com.naufraghi.wreck.Wreck.view(level).world(t);
+        source.sendSuccess(() -> Component.literal("Relitto " + name + ": " + (int) Math.floor(at[0]) + " " + (int) at[1] + " " + (int) Math.floor(at[2])
+                + "; guarda: " + look.getX() + " " + look.getY() + " " + look.getZ() + ";" + com.naufraghi.wreck.Wreck.aimText(at)), false);
         return 1;
     }
 

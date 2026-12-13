@@ -317,7 +317,7 @@ public final class Wreck {
     }
 
     /** Height of the sea floor (the first block of water above it), loaded or not. */
-    private static int floor(ServerLevel level, int x, int z) {
+    public static int floor(ServerLevel level, int x, int z) {
         if (level.getChunkSource().getChunkNow(x >> 4, z >> 4) != null) {
             return level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
         }
@@ -326,7 +326,7 @@ public final class Wreck {
     }
 
     /** True where the sea's surface here is water (or the ground under it is below the sea, if not loaded). */
-    private static boolean wet(ServerLevel level, int x, int z) {
+    public static boolean wet(ServerLevel level, int x, int z) {
         int sea = level.getSeaLevel() - 1;
         BlockPos p = new BlockPos(x, sea, z);
         if (level.getChunkSource().getChunkNow(x >> 4, z >> 4) != null) {
@@ -925,8 +925,37 @@ public final class Wreck {
         if (!v.placed) {
             return null;
         }
-        BlockPos target = v.world(t);
-        Vec3 aim = Vec3.atCenterOf(target);
+        return standNear(level, v.world(t));
+    }
+
+    /**
+     * The nearest free place (feet and head clear, a floor under them, or water) from which the eyes see
+     * {@code target} within reach, with the yaw and pitch that look at it and the point looked at:
+     * {x, y, z, yaw, pitch, aimX, aimY, aimZ}. The point is the middle of the block's outline, or else the
+     * middle of one of its faces: a lever or a furnace seen from above shows a face, not its middle.
+     */
+    public static double @org.jspecify.annotations.Nullable [] standNear(ServerLevel level, BlockPos target) {
+        net.minecraft.world.phys.shapes.VoxelShape shape = level.getBlockState(target).getShape(level, target);
+        net.minecraft.world.phys.AABB box = (shape.isEmpty() ? net.minecraft.world.phys.shapes.Shapes.block() : shape).bounds()
+                .move(target.getX(), target.getY(), target.getZ());
+        Vec3 mid = box.getCenter();
+        java.util.List<Vec3> aims = new java.util.ArrayList<>();
+        aims.add(mid);
+        for (Direction d : Direction.values()) {
+            // just inside the face, so that a ray that reaches it has hit the block
+            double inside = 0.02;
+            aims.add(switch (d) {
+                case DOWN -> new Vec3(mid.x, box.minY + inside, mid.z);
+                case UP -> new Vec3(mid.x, box.maxY - inside, mid.z);
+                case NORTH -> new Vec3(mid.x, mid.y, box.minZ + inside);
+                case SOUTH -> new Vec3(mid.x, mid.y, box.maxZ - inside);
+                case WEST -> new Vec3(box.minX + inside, mid.y, mid.z);
+                case EAST -> new Vec3(box.maxX - inside, mid.y, mid.z);
+            });
+        }
+        // for a door also its other half (the holes of the bow are one over the other: there the block above or
+        // below is another hole, and a click on it would patch the wrong one)
+        boolean door = level.getBlockState(target).getBlock() instanceof net.minecraft.world.level.block.DoorBlock;
         double[] best = null;
         double bestD = Double.MAX_VALUE;
         for (BlockPos q : BlockPos.betweenClosed(target.offset(-3, -2, -3), target.offset(3, 1, 3))) {
@@ -940,29 +969,34 @@ public final class Wreck {
                 continue;
             }
             Vec3 eye = Vec3.atBottomCenterOf(q).add(0.0, 1.62, 0.0);
-            // a dry place on a floor first: in the water the body sinks or floats away from the aim
-            double dist = eye.distanceToSqr(aim) + (wet ? 1000.0 : 0.0);
-            if (eye.distanceToSqr(aim) > 4.2 * 4.2 || dist >= bestD) {
-                continue;
+            for (Vec3 aim : aims) {
+                // a dry place on a floor first: in the water the body sinks or floats away from the aim
+                double dist = eye.distanceToSqr(aim) + (wet ? 1000.0 : 0.0);
+                if (eye.distanceToSqr(aim) > 4.2 * 4.2 || dist >= bestD) {
+                    continue;
+                }
+                net.minecraft.world.phys.BlockHitResult hit = level.clip(new net.minecraft.world.level.ClipContext(eye, aim,
+                        net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE,
+                        net.minecraft.world.phys.shapes.CollisionContext.empty()));
+                BlockPos h = hit.getBlockPos();
+                boolean seen = hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? shape.isEmpty()
+                        : h.equals(target) || door && h.getX() == target.getX() && h.getZ() == target.getZ() && Math.abs(h.getY() - target.getY()) <= 1;
+                if (!seen) {
+                    continue;
+                }
+                Vec3 dv = aim.subtract(eye);
+                float yaw = (float) (Math.atan2(dv.z, dv.x) * (180.0 / Math.PI)) - 90.0F;
+                float pitch = (float) (-Math.atan2(dv.y, Math.sqrt(dv.x * dv.x + dv.z * dv.z)) * (180.0 / Math.PI));
+                best = new double[] {q.getX() + 0.5, q.getY(), q.getZ() + 0.5, yaw, pitch, aim.x, aim.y, aim.z};
+                bestD = dist;
             }
-            net.minecraft.world.phys.BlockHitResult hit = level.clip(new net.minecraft.world.level.ClipContext(eye, aim,
-                    net.minecraft.world.level.ClipContext.Block.OUTLINE, net.minecraft.world.level.ClipContext.Fluid.NONE,
-                    net.minecraft.world.phys.shapes.CollisionContext.empty()));
-            BlockPos h = hit.getBlockPos();
-            // the place itself; for a door also its other half (the holes of the bow are one over the other:
-            // there the block above or below is another hole, and a click on it would patch the wrong one)
-            boolean door = level.getBlockState(target).getBlock() instanceof net.minecraft.world.level.block.DoorBlock;
-            if (hit.getType() != net.minecraft.world.phys.HitResult.Type.MISS && !h.equals(target)
-                    && !(door && h.getX() == target.getX() && h.getZ() == target.getZ() && Math.abs(h.getY() - target.getY()) <= 1)) {
-                continue;
-            }
-            Vec3 dv = aim.subtract(eye);
-            float yaw = (float) (Math.atan2(dv.z, dv.x) * (180.0 / Math.PI)) - 90.0F;
-            float pitch = (float) (-Math.atan2(dv.y, Math.sqrt(dv.x * dv.x + dv.z * dv.z)) * (180.0 / Math.PI));
-            best = new double[] {q.getX() + 0.5, q.getY(), q.getZ() + 0.5, yaw, pitch};
-            bestD = dist;
         }
         return best;
+    }
+
+    /** For the tests' messages: the point {@link #standNear} looks at, as "mira: x y z;". */
+    public static String aimText(double[] at) {
+        return at.length < 8 ? "" : String.format(java.util.Locale.ROOT, " mira: %.3f %.3f %.3f;", at[5], at[6], at[7]);
     }
 
     private static boolean open(ServerLevel level, BlockPos p) {

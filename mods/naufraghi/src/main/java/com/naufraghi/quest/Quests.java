@@ -129,6 +129,7 @@ public final class Quests {
             case Chapters.RaftSail sail -> progress = raftWithSail(level) ? 1 : 0;
             case Chapters.PyreReady pyre -> progress = pyreReady(level, book) ? 1 : 0;
             case Chapters.Rescue rescue -> progress = book.rescued || com.naufraghi.wreck.WreckData.get(level.getServer()).placed ? 1 : 0;
+            case Chapters.EscapeStep e -> progress = com.naufraghi.escape.Escape.progress(level, e.step());
             case Chapters.WreckStep w -> {
                 com.naufraghi.wreck.WreckData d = com.naufraghi.wreck.WreckData.get(level.getServer());
                 progress = switch (w.step()) {

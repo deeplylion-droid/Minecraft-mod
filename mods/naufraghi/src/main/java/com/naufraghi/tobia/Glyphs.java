@@ -59,6 +59,12 @@ public final class Glyphs {
     public static final char COLD = (char) 0xE030;
     public static final char BED = (char) 0xE031;
     public static final char DOTS = (char) 0xE032;
+    public static final char LIGHTHOUSE = (char) 0xE033;
+    public static final char TEMPLE = (char) 0xE034;
+    public static final char FLAG = (char) 0xE035;
+    public static final char CANNON = (char) 0xE036;
+    public static final char PROPELLER = (char) 0xE037;
+    public static final char WATERFALL = (char) 0xE038;
 
     /** Item id -> glyph (only the items that have one). */
     public static final Map<String, Character> ITEMS = new HashMap<>();
@@ -200,9 +206,21 @@ public final class Glyphs {
         ITEMS.put("naufraghi:scrap", (char) 0xE186);
         ITEMS.put("naufraghi:sulfur", (char) 0xE187);
         ITEMS.put("naufraghi:guano", (char) 0xE188);
+        ITEMS.put("naufraghi:propeller_blade", (char) 0xE18D);
         ITEMS.put("naufraghi:rum", (char) 0xE190);
         ITEMS.put("naufraghi:bandage", (char) 0xE191);
         ITEMS.put("naufraghi:pump_handle", (char) 0xE194);
         ITEMS.put("naufraghi:tinned_food", (char) 0xE196);
+        ITEMS.put("naufraghi:scuba_tank", (char) 0xE198);
+        ITEMS.put("naufraghi:tide_blade", (char) 0xE199);
+        ITEMS.put("naufraghi:cutlass", (char) 0xE19A);
+        ITEMS.put("naufraghi:flintlock", (char) 0xE19B);
+        ITEMS.put("naufraghi:musket_ball", (char) 0xE19C);
+        ITEMS.put("naufraghi:captain_key", (char) 0xE19D);
+        ITEMS.put("naufraghi:captain_hat", (char) 0xE19E);
+        ITEMS.put("naufraghi:doubloon", (char) 0xE19F);
+        ITEMS.put("naufraghi:cannonball", (char) 0xE1A0);
+        ITEMS.put("naufraghi:powder_keg", (char) 0xE1A1);
+        ITEMS.put("naufraghi:lighthouse_lamp", (char) 0xE1A2);
     }
 }

@@ -415,6 +415,10 @@ public class Tobia extends PathfinderMob {
             this.teleportTo(home.x, home.y, home.z);
             this.getNavigation().stop();
         }
+        if (now < this.hideUntil && this.hideFrom != null) {
+            this.hiding(level, camp, now);
+            return;
+        }
         Player near = level.getNearestPlayer(this, 12.0);
         if (near != null && !this.announcements.isEmpty()) {
             this.listener = near.getUUID();
@@ -964,6 +968,69 @@ public class Tobia extends PathfinderMob {
     public void cheer(int ticks) {
         this.cheerUntil = this.level().getGameTime() + ticks;
         this.playSound(ModSounds.TOBIA_CHEER, 1.2F, 1.0F);
+    }
+
+    // ------------------------------------------------------------------ hiding (the pirates)
+    private long hideUntil;
+    private @Nullable Vec3 hideFrom;
+    private @Nullable Vec3 hideSpot;
+
+    /**
+     * Something he does not want to be seen by is out there (his old crew): for a while he keeps away from
+     * the shore, crouched in the bushes behind the camp, watching.
+     */
+    public void hide(Vec3 from, int ticks) {
+        this.hideFrom = from;
+        this.hideSpot = null;
+        this.hideUntil = this.level().getGameTime() + ticks;
+    }
+
+    public void stopHiding() {
+        this.hideUntil = 0;
+        this.hideFrom = null;
+    }
+
+    public boolean hidingNow() {
+        return this.hideFrom != null && this.level().getGameTime() < this.hideUntil;
+    }
+
+    private void hiding(ServerLevel level, BlockPos camp, long now) {
+        Vec3 from = this.hideFrom;
+        if (from == null) {
+            return;
+        }
+        if (this.hideSpot == null) {
+            // inland, away from the ship: the first dry ground he finds
+            Vec3 away = new Vec3(camp.getX() + 0.5 - from.x, 0, camp.getZ() + 0.5 - from.z).normalize();
+            for (double d = 16.0; d >= 4.0 && this.hideSpot == null; d -= 2.0) {
+                for (int k = 0; k < 5 && this.hideSpot == null; k++) {
+                    Vec3 dir = away.yRot((float) ((k - 2) * 0.35));
+                    Vec3 g = ground(level, camp.getX() + 0.5 + dir.x * d, camp.getZ() + 0.5 + dir.z * d);
+                    if (g != null && !level.getFluidState(BlockPos.containing(g)).isSource()) {
+                        this.hideSpot = g;
+                    }
+                }
+            }
+            if (this.hideSpot == null) {
+                this.hideSpot = this.position();
+            }
+        }
+        Vec3 spot = this.hideSpot;
+        if (this.position().distanceToSqr(spot) > 1.5 * 1.5) {
+            if (this.stance() != STAND) {
+                this.setStance(STAND);
+            }
+            if (this.getNavigation().isDone() || now % 40 == 0) {
+                this.getNavigation().moveTo(spot.x, spot.y, spot.z, 1.1);
+            }
+            return;
+        }
+        this.getNavigation().stop();
+        if (this.stance() != SIT) {
+            this.setStance(SIT);
+        }
+        // he keeps an eye on them
+        this.getLookControl().setLookAt(from.x, from.y + 4.0, from.z, 10.0F, 20.0F);
     }
 
     /** Points at something for a few seconds (the ship!). */

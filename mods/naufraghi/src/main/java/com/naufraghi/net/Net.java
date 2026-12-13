@@ -242,6 +242,50 @@ public final class Net {
         }
     }
 
+    /**
+     * The pirate ship as the clients draw it while it is not blocks: sailing in from the horizon, or going
+     * down after the fight (phase of {@link com.naufraghi.escape.Pirates}); (ax, az) to (bx, bz) is where the
+     * model's origin goes, yaw0 to yaw1 its heading.
+     */
+    public record PirateShip(int phase, long start, int duration, double ax, double az, double bx, double bz, float yaw0, float yaw1)
+            implements CustomPacketPayload {
+        public static final Type<PirateShip> TYPE = new Type<>(Naufraghi.id("pirate_ship"));
+        public static final StreamCodec<ByteBuf, PirateShip> CODEC = StreamCodec.of((buf, v) -> {
+            ByteBufCodecs.VAR_INT.encode(buf, v.phase);
+            buf.writeLong(v.start);
+            ByteBufCodecs.VAR_INT.encode(buf, v.duration);
+            buf.writeDouble(v.ax);
+            buf.writeDouble(v.az);
+            buf.writeDouble(v.bx);
+            buf.writeDouble(v.bz);
+            buf.writeFloat(v.yaw0);
+            buf.writeFloat(v.yaw1);
+        }, buf -> new PirateShip(ByteBufCodecs.VAR_INT.decode(buf), buf.readLong(), ByteBufCodecs.VAR_INT.decode(buf), buf.readDouble(),
+                buf.readDouble(), buf.readDouble(), buf.readDouble(), buf.readFloat(), buf.readFloat()));
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** The buildings nobody can dig into (flattened boxes: min x, y, z, max x, y, z). */
+    public record VaultBoxes(int[] boxes) implements CustomPacketPayload {
+        public static final Type<VaultBoxes> TYPE = new Type<>(Naufraghi.id("vault_boxes"));
+        public static final StreamCodec<ByteBuf, VaultBoxes> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list())
+                .map(l -> l.stream().mapToInt(Integer::intValue).toArray(), a -> java.util.Arrays.stream(a).boxed().toList()), VaultBoxes::boxes, VaultBoxes::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Shakes a player's camera. */
+    public static void shake(net.minecraft.server.level.ServerPlayer player, int ticks, float strength) {
+        send(player, new Shake(strength, ticks));
+    }
+
     /** What the clients need to know of the wreck: where it is and what has been opened or fixed. */
     public record WreckState(boolean placed, long origin, int rotation, int jammed, boolean cabinOpen, int patched, int drained, boolean handle)
             implements CustomPacketPayload {
@@ -295,6 +339,8 @@ public final class Net {
         PayloadTypeRegistry.clientboundPlay().register(RaftShake.TYPE, RaftShake.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Shake.TYPE, Shake.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(WreckState.TYPE, WreckState.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(VaultBoxes.TYPE, VaultBoxes.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(PirateShip.TYPE, PirateShip.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(Struggle.TYPE, Struggle.CODEC);
         net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.registerGlobalReceiver(Struggle.TYPE, (payload, context) -> {
             if (context.player().getVehicle() instanceof com.naufraghi.entity.Anaconda a) {

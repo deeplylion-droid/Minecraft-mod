@@ -258,6 +258,32 @@ public final class ModItems {
                     .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 1)))
                     .build()));
 
+    // ------------------------------------------------------------------ 2.1: the sea floor and the pirates
+    /** Coconut shells, tar and a bit of the wreck: an improvised air tank (on the chest), three minutes under water. */
+    public static final Item SCUBA_TANK = register("scuba_tank", ScubaTankItem::new,
+            new Item.Properties().humanoidArmor(CASTAWAY, net.minecraft.world.item.equipment.ArmorType.CHESTPLATE).stacksTo(1)
+                    .rarity(Rarity.UNCOMMON));
+    /** The relic of the sunken temple: 12 damage; hold right click and let go for a wave. */
+    public static final Item TIDE_BLADE = register("tide_blade", TideBladeItem::new, new Item.Properties().sword(ToolMaterial.NETHERITE, 7.0F, -2.4F)
+            .component(net.minecraft.core.component.DataComponents.UNBREAKABLE, net.minecraft.util.Unit.INSTANCE).fireResistant().rarity(Rarity.EPIC));
+    /** A pirate's cutlass: a good sword (7 damage). */
+    public static final Item CUTLASS = register("cutlass", Item::new, new Item.Properties().sword(ToolMaterial.IRON, 4.0F, -2.2F)
+            .rarity(Rarity.UNCOMMON));
+    /** A pirate's pistol: 9 damage a shot, one musket ball each. */
+    public static final Item FLINTLOCK = register("flintlock", FlintlockItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final Item MUSKET_BALL = register("musket_ball", Item::new, new Item.Properties());
+    /** The pirate captain's key: it opens the powder room of his ship. */
+    public static final Item CAPTAIN_KEY = register("captain_key", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE));
+    /** The pirate captain's hat. */
+    public static final Item CAPTAIN_HAT = register("captain_hat", Item::new,
+            new Item.Properties().humanoidArmor(CASTAWAY, net.minecraft.world.item.equipment.ArmorType.HELMET).rarity(Rarity.RARE));
+    /** Spanish gold. */
+    public static final Item DOUBLOON = register("doubloon", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
+    /** A spare blade for a ship's propeller (the wreck's has one missing). */
+    public static final Item PROPELLER_BLADE = register("propeller_blade", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.RARE));
+    /** What the pirates' guns fire (not to be had: only the projectile's look). */
+    public static final Item CANNONBALL = register("cannonball", Item::new, new Item.Properties().stacksTo(16));
+
     // ------------------------------------------------------------------ others
     public static final Item JOURNAL = register("journal", Item::new, new Item.Properties().stacksTo(1));
     public static final Item MESSAGE_BOTTLE = register("message_bottle", MessageBottleItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));

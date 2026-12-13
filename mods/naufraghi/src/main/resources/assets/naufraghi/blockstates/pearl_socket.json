@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,filled=false": {
+      "model": "naufraghi:block/pearl_socket",
+      "y": 90
+    },
+    "facing=east,filled=true": {
+      "model": "naufraghi:block/pearl_socket_filled",
+      "y": 90
+    },
+    "facing=north,filled=false": {
+      "model": "naufraghi:block/pearl_socket"
+    },
+    "facing=north,filled=true": {
+      "model": "naufraghi:block/pearl_socket_filled"
+    },
+    "facing=south,filled=false": {
+      "model": "naufraghi:block/pearl_socket",
+      "y": 180
+    },
+    "facing=south,filled=true": {
+      "model": "naufraghi:block/pearl_socket_filled",
+      "y": 180
+    },
+    "facing=west,filled=false": {
+      "model": "naufraghi:block/pearl_socket",
+      "y": 270
+    },
+    "facing=west,filled=true": {
+      "model": "naufraghi:block/pearl_socket_filled",
+      "y": 270
+    }
+  }
+}

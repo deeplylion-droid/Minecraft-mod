@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "naufraghi:block/temple_glyphs_north",
+    "north": "naufraghi:block/temple_glyphs_north",
+    "east": "naufraghi:block/temple_glyphs_east",
+    "south": "naufraghi:block/temple_glyphs_south",
+    "west": "naufraghi:block/temple_glyphs_west",
+    "up": "minecraft:block/tuff_bricks",
+    "down": "minecraft:block/tuff_bricks"
+  }
+}

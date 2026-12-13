@@ -15,6 +15,8 @@ public final class ServerEvents {
 
     public static void init() {
         com.naufraghi.survival.IslandInteractions.init();
+        com.naufraghi.escape.Vaults.init();
+        com.naufraghi.escape.Escape.init();
         ServerTickEvents.END_SERVER_TICK.register(ServerEvents::tick);
         // inside the anaconda: no drowning, no suffocating in the ground, no falling; only the snake hurts
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) ->
@@ -40,6 +42,8 @@ public final class ServerEvents {
             com.naufraghi.quest.Quests.sync(handler.player);
             com.naufraghi.rescue.Ships.sync(handler.player);
             com.naufraghi.wreck.Wreck.sync(handler.player);
+            com.naufraghi.escape.Vaults.sync(handler.player);
+            com.naufraghi.escape.Pirates.sync(handler.player);
         });
         net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) ->
                 com.naufraghi.quest.Quests.onDeath(entity));
@@ -67,7 +71,10 @@ public final class ServerEvents {
                 com.naufraghi.Naufraghi.LOGGER.error("The turtles' evening failed", e);
             }
             Storm.tick(server.overworld());
+            com.naufraghi.escape.Temple.tick();
+            com.naufraghi.escape.Escape.tick(server.overworld());
             for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                com.naufraghi.escape.Diving.tick(p);
                 ThirstLogic.tick(p);
                 com.naufraghi.survival.SunburnLogic.tick(p);
                 com.naufraghi.survival.Clothes.tick(p);

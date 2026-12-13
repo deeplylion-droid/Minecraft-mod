@@ -5,6 +5,9 @@
     "#minecraft:is_beach",
     "naufraghi:isola_tropicale",
     "minecraft:stony_shore",
-    "naufraghi:palmeto"
+    "naufraghi:palmeto",
+    "naufraghi:atollo",
+    "naufraghi:cimitero",
+    "naufraghi:volcano"
   ]
 }

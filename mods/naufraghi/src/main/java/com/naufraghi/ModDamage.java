@@ -49,6 +49,13 @@ public final class ModDamage {
     /** Something blown about by the storm. */
     public static final ResourceKey<DamageType> STORM = key("storm");
 
+    /** The wave of the tide blade. */
+    public static final ResourceKey<DamageType> TIDE = key("tide");
+    /** A pirate's musket ball. */
+    public static final ResourceKey<DamageType> MUSKET = key("musket");
+    /** A cannonball from the pirate ship. */
+    public static final ResourceKey<DamageType> CANNON = key("cannon");
+
     private static ResourceKey<DamageType> key(String name) {
         return ResourceKey.create(Registries.DAMAGE_TYPE, Naufraghi.id(name));
     }

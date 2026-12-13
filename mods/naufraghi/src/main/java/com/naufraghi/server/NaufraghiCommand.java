@@ -30,6 +30,7 @@ public final class NaufraghiCommand {
         Predicate<CommandSourceStack> op = Commands.hasPermission(Commands.LEVEL_GAMEMASTERS);
         com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("naufraghi").requires(op);
         QuestCommands.add(root);
+        com.naufraghi.escape.EscapeCommands.add(root);
         dispatcher.register(root
                 .then(Commands.literal("spiaggia").executes(c -> beach(c.getSource())))
                 .then(Commands.literal("palma").executes(c -> palm(c.getSource())))
@@ -317,6 +318,8 @@ public final class NaufraghiCommand {
         level.addFreshEntity(m);
         if (friend && source.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) {
             m.befriend(p);
+        } else if (!friend) {
+            m.provoke(); // the one asked for by command steals at once (the wild ones of the island seldom do)
         }
         source.sendSuccess(() -> Component.literal(friend ? "Una scimmia amica." : "Una scimmia selvatica."), false);
         return 1;

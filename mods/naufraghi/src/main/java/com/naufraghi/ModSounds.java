@@ -166,6 +166,42 @@ public final class ModSounds {
     public static final SoundEvent FUMAROLE_HISS = register("fumarole_hiss");
     public static final SoundEvent DRAWING = register("drawing");
 
+    // 2.1: the sea floor, the pirates, the escape (vanilla recordings, see SOUNDS.md)
+    public static final SoundEvent TANK_LOW = register("tank_low");
+    public static final SoundEvent TANK_FULL = register("tank_full");
+    public static final SoundEvent SOCKET_FILL = register("socket_fill");
+    public static final SoundEvent SEAL_OPEN = register("seal_open");
+    public static final SoundEvent SEAL_GRIND = register("seal_grind");
+    public static final SoundEvent RELIC_TAKE = register("relic_take");
+    public static final SoundEvent TIDE_CHARGE = register("tide_charge");
+    public static final SoundEvent TIDE_WAVE = register("tide_wave");
+    public static final SoundEvent TIDE_HIT = register("tide_hit");
+    public static final SoundEvent LAMP_LIGHT = register("lamp_light");
+    public static final SoundEvent LAMP_OUT = register("lamp_out");
+    public static final SoundEvent KEG_FUSE = register("keg_fuse");
+    public static final SoundEvent MUSKET_SHOT = register("musket_shot");
+    public static final SoundEvent MUSKET_RICOCHET = register("musket_ricochet");
+    public static final SoundEvent FLINTLOCK_CLICK = register("flintlock_click");
+    public static final SoundEvent CANNON_FIRE = register("cannon_fire");
+    public static final SoundEvent CANNON_SPLASH = register("cannon_splash");
+    public static final SoundEvent PIRATE_AMBIENT = register("pirate_ambient");
+    public static final SoundEvent PIRATE_HURT = register("pirate_hurt");
+    public static final SoundEvent PIRATE_DEATH = register("pirate_death");
+    public static final SoundEvent PIRATE_TAUNT = register("pirate_taunt");
+    public static final SoundEvent CAPTAIN_AMBIENT = register("captain_ambient");
+    public static final SoundEvent CAPTAIN_HURT = register("captain_hurt");
+    public static final SoundEvent CAPTAIN_DEATH = register("captain_death");
+    public static final SoundEvent SHIP_BELL = register("ship_bell");
+    public static final SoundEvent SHIP_SINK = register("ship_sink");
+    public static final SoundEvent POWDER_DOOR = register("powder_door");
+    public static final SoundEvent BLADE_FIT = register("blade_fit");
+    public static final SoundEvent COAL_LOAD = register("coal_load");
+    public static final SoundEvent BOILER_LIGHT = register("boiler_light");
+    public static final SoundEvent BOILER_ROAR = register("boiler_roar");
+    public static final SoundEvent STEAM_HISS = register("steam_hiss");
+    public static final SoundEvent REEF_BLAST = register("reef_blast");
+    public static final SoundEvent SHIP_FREE = register("ship_free");
+
     private static SoundEvent register(String name) {
         Identifier id = Naufraghi.id(name);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));

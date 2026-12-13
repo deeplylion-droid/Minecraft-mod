@@ -155,6 +155,35 @@ public final class ModBlocks {
     public static final Block GUANO_BLOCK = block("guano_block", Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.6F).sound(SoundType.GRAVEL), true);
 
+    // ------------------------------------------------------------------ 2.1: the temple, the lighthouse, the powder
+    /** A carved socket on the sunken temple's façade: a pearl goes in it. */
+    public static final Block PEARL_SOCKET = block("pearl_socket", PearlSocketBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion().sound(SoundType.TUFF_BRICKS)
+                    .lightLevel(s -> s.getValue(PearlSocketBlock.FILLED) ? 9 : 0).pushReaction(PushReaction.IMMOVEABLE), true);
+    /** The stones of the temple's sealed door: they sink when the three pearls are in. */
+    public static final Block TEMPLE_SEAL = block("temple_seal", Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).strength(-1.0F, 3600000.0F).noLootTable().sound(SoundType.TUFF_BRICKS)
+                    .pushReaction(PushReaction.IMMOVEABLE), true);
+    /** The altar the relic floats over. */
+    public static final Block RELIC_PEDESTAL = block("relic_pedestal", RelicPedestalBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion()
+                    .sound(SoundType.TUFF_BRICKS).lightLevel(s -> 4).pushReaction(PushReaction.IMMOVEABLE), true);
+    /** Tuff bricks carved with the glyphs of a forgotten sea people. */
+    public static final Block TEMPLE_GLYPHS = block("temple_glyphs", Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GRAY).strength(1.5F, 6.0F).requiresCorrectToolForDrops()
+                    .sound(SoundType.TUFF_BRICKS), true);
+    /** The lighthouse's great lamp: coal lights it till morning. */
+    public static final Block LIGHTHOUSE_LAMP = block("lighthouse_lamp", LighthouseLampBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F).noLootTable().noOcclusion()
+                    .sound(SoundType.COPPER).lightLevel(s -> s.getValue(LighthouseLampBlock.LIT) ? 15 : 0).pushReaction(PushReaction.IMMOVEABLE), true);
+    /** A keg of black powder: light it and run. */
+    public static final Block POWDER_KEG = block("powder_keg", PowderKegBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.8F).sound(SoundType.WOOD).ignitedByLava(), true);
+    /** For the client's beam over the lit lamp. */
+    public static final net.minecraft.world.level.block.entity.BlockEntityType<LampBlockEntity> LAMP_ENTITY = Registry.register(
+            BuiltInRegistries.BLOCK_ENTITY_TYPE, Naufraghi.id("lighthouse_lamp"),
+            new net.minecraft.world.level.block.entity.BlockEntityType<>(LampBlockEntity::new, java.util.Set.of(LIGHTHOUSE_LAMP)));
+
     private static Block block(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties, boolean item) {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Naufraghi.id(name));
         Block block = Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(properties.setId(key)));

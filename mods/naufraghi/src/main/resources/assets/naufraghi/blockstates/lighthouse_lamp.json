@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "naufraghi:block/lighthouse_lamp"
+    },
+    "lit=true": {
+      "model": "naufraghi:block/lighthouse_lamp_lit"
+    }
+  }
+}

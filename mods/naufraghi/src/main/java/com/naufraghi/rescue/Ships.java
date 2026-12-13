@@ -507,6 +507,11 @@ public final class Ships {
         Quests.sync(level.getServer());
     }
 
+    /** The ending of 2.1: the castaways steam away on the mended wreck (the same titles as a rescue). */
+    public static void finale(ServerLevel level) {
+        ending(level, QuestBook.get(level.getServer()));
+    }
+
     private static void ending(ServerLevel level, QuestBook book) {
         book.rescued = true;
         book.rescuedDay = Days.day(level);

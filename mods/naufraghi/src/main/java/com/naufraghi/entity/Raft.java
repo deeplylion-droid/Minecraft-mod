@@ -53,7 +53,10 @@ public class Raft extends Entity {
     public static final int PLANKS = 1;
     public static final int LOG_HP = 100;
     public static final int PLANKS_HP = 200;
-    public static final double MAX_SPEED = 0.32;
+    /** Top speed in blocks a tick (one paddler keeps about 0.28, two together reach it). */
+    public static final double MAX_SPEED = 0.5;
+    /** What one stroke of the paddle adds (a stroke every 8 ticks: about 5.6 blocks a second, three times the 1.x raft). */
+    public static final double PADDLE_PUSH = 0.135;
 
     private static final EntityDataAccessor<String> TILES = SynchedEntityData.defineId(Raft.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Boolean> ANCHORED = SynchedEntityData.defineId(Raft.class, EntityDataSerializers.BOOLEAN);

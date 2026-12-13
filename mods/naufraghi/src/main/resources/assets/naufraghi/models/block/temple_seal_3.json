@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "particle": "naufraghi:block/temple_seal_3",
+    "side": "naufraghi:block/temple_seal_3",
+    "end": "naufraghi:block/temple_seal_top"
+  }
+}

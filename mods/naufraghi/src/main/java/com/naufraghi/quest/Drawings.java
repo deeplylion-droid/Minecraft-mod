@@ -21,9 +21,11 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Drawings {
     /** The pictures (resources {@code naufraghi_drawings/<id>.bin}: 128 x 128 map colours, row by row). */
-    public static final String[] IDS = {"fin", "storm", "clam", "islands", "wreck", "mangrove", "cave", "breach", "volcano", "moon"};
+    public static final String[] IDS = {"fin", "storm", "clam", "islands", "wreck", "mangrove", "cave", "breach", "volcano", "moon",
+            "temple", "hideout", "graveyard", "lighthouse"};
     /** From which chapter on each can be drawn: "" from the start; a chapter this version lacks keeps it back. */
-    private static final String[] FROM = {"", "", "", "pyre", "rescue", "aboard", "aboard", "aboard", "breach", "tide"};
+    private static final String[] FROM = {"", "", "", "pyre", "rescue", "aboard", "aboard", "aboard", "breach", "steam",
+            "pump", "relic", "pirates", "reef"};
     /** The chapters that call for each one first. */
     private static final String[][] WANTED_BY = {
             {"raft", "shark"},          // fin
@@ -35,7 +37,11 @@ public final class Drawings {
             {"pump"},                    // cave
             {"breach"},                  // breach
             {},                          // volcano
-            {"tide"},                    // moon
+            {"depart"},                  // moon: leaving at night
+            {"tank", "relic"},           // temple: the blue hole of the atoll and what shines at its bottom
+            {"hideout"},                 // hideout: behind the waterfall
+            {"blade"},                   // graveyard: the steamer that lost its propeller blade
+            {"coal", "steam"},           // lighthouse: its coal, and its light to leave by
     };
     private static final int PIXELS = 128 * 128;
 
@@ -111,13 +117,35 @@ public final class Drawings {
         return stack;
     }
 
+    /** Pictures that are not Tobia's drawings (they hang on walls): their maps are kept in these slots of the book. */
+    public static final String WANTED = "wanted", CREW = "crew";
+    private static final int WANTED_SLOT = 30, CREW_SLOT = 31;
+
+    /** One of the pictures that hang on walls (the WANTED poster, the crew's portrait) as a map; empty if missing. */
+    public static ItemStack poster(ServerLevel level, String id) {
+        QuestBook book = QuestBook.get(level.getServer());
+        int slot = WANTED.equals(id) ? WANTED_SLOT : CREW_SLOT;
+        MapId map = map(level.getServer().overworld(), book, slot, id);
+        if (map == null) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack stack = new ItemStack(Items.FILLED_MAP);
+        stack.set(DataComponents.MAP_ID, map);
+        stack.set(DataComponents.ITEM_NAME, Component.translatable("item.naufraghi.poster." + id));
+        return stack;
+    }
+
     /** The map of a drawing: made once per world (copies of the same map are the same picture). */
     private static @Nullable MapId map(ServerLevel overworld, QuestBook book, int i) {
+        return map(overworld, book, i, IDS[i]);
+    }
+
+    private static @Nullable MapId map(ServerLevel overworld, QuestBook book, int i, String name) {
         int saved = book.drawingMaps[i] - 1;
         if (saved >= 0 && overworld.getMapData(new MapId(saved)) != null) {
             return new MapId(saved);
         }
-        byte[] colours = picture(IDS[i]);
+        byte[] colours = picture(name);
         if (colours == null) {
             return null;
         }

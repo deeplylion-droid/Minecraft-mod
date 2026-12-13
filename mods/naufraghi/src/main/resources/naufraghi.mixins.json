@@ -14,7 +14,8 @@
     "LightningBoltMixin",
     "ServerExplosionMixin",
     "FireBlockMixin",
-    "PlaceCommandMixin"
+    "PlaceCommandMixin",
+    "LootTableTriggerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

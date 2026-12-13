@@ -46,6 +46,16 @@ public class NaufraghiClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.HATCHLING, net.minecraft.client.renderer.entity.TurtleRenderer::new);
         EntityRendererRegistry.register(ModEntities.SEAGULL, com.naufraghi.client.critter.SeagullRenderer::new);
         EntityRendererRegistry.register(ModEntities.MONKEY, com.naufraghi.client.critter.MonkeyRenderer::new);
+        // 2.1: the pirates and their ship's cannons, the relic of the temple and its wave, the powder kegs
+        EntityRendererRegistry.register(ModEntities.PIRATE, com.naufraghi.client.escape.PirateRenderer::new);
+        EntityRendererRegistry.register(ModEntities.PIRATE_CANNON, com.naufraghi.client.escape.CannonRenderer::new);
+        EntityRendererRegistry.register(ModEntities.CANNONBALL, c -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(c, 1.4F, false));
+        EntityRendererRegistry.register(ModEntities.MUSKET_BALL, c -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(c, 0.5F, false));
+        EntityRendererRegistry.register(ModEntities.RELIC, com.naufraghi.client.escape.RelicRenderer::new);
+        EntityRendererRegistry.register(ModEntities.TIDE_WAVE, com.naufraghi.client.escape.TideWaveRenderer::new);
+        EntityRendererRegistry.register(ModEntities.PRIMED_KEG, net.minecraft.client.renderer.entity.TntRenderer::new);
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.naufraghi.block.ModBlocks.LAMP_ENTITY,
+                com.naufraghi.client.escape.LampRenderer::new);
         // a line under the name of the things of the mod: what a shell is and where the sea leaves it, what a thing is for
         net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
             net.minecraft.resources.Identifier id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
@@ -85,6 +95,8 @@ public class NaufraghiClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(Net.Ping.TYPE, (payload, context) -> com.naufraghi.client.hud.PingHud.receive(payload));
         ClientPlayNetworking.registerGlobalReceiver(Net.Storm.TYPE, (payload, context) -> com.naufraghi.client.fx.StormFx.receive(payload));
         net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.COLLECT_SUBMITS.register(com.naufraghi.client.rescue.ShipView::submit);
+        net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.COLLECT_SUBMITS.register(com.naufraghi.client.rescue.PirateShipView::submit);
+        ClientPlayNetworking.registerGlobalReceiver(Net.PirateShip.TYPE, (payload, context) -> com.naufraghi.client.rescue.PirateShipView.receive(payload));
         EntityRendererRegistry.register(ModEntities.FLARE, c -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(c, 1.6F, true));
         ClientPlayNetworking.registerGlobalReceiver(Net.OpenBoard.TYPE, (payload, context) ->
                 net.minecraft.client.Minecraft.getInstance().gui.setScreen(new com.naufraghi.client.screen.BoardScreen()));
@@ -94,6 +106,7 @@ public class NaufraghiClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(Net.RaftShake.TYPE, (payload, context) -> com.naufraghi.client.fx.ScreenFx.shake(1.6F, 12));
         ClientPlayNetworking.registerGlobalReceiver(Net.Shake.TYPE, (payload, context) -> com.naufraghi.client.fx.ScreenFx.shake(payload.strength(), payload.ticks()));
         ClientPlayNetworking.registerGlobalReceiver(Net.WreckState.TYPE, (payload, context) -> com.naufraghi.wreck.Wreck.receive(payload));
+        ClientPlayNetworking.registerGlobalReceiver(Net.VaultBoxes.TYPE, (payload, context) -> com.naufraghi.escape.Vaults.received(payload.boxes()));
         net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, level, hand) -> {
             if (level.isClientSide() && player.getItemInHand(hand).is(com.naufraghi.item.ModItems.JOURNAL)) {
                 net.minecraft.client.Minecraft.getInstance().gui.setScreen(new com.naufraghi.client.screen.JournalScreen());
@@ -126,6 +139,7 @@ public class NaufraghiClient implements ClientModInitializer {
             com.naufraghi.client.fx.Intro.tick(mc);
             com.naufraghi.client.fx.StormFx.tick(mc);
             com.naufraghi.client.clam.ClamHold.tick(mc);
+            com.naufraghi.client.rescue.PirateShipView.tick(mc);
         });
     }
 }

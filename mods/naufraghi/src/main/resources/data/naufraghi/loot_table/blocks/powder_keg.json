@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "naufraghi:powder_keg"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "naufraghi:blocks/powder_keg"
+}

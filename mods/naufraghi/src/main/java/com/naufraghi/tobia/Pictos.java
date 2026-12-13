@@ -63,6 +63,30 @@ public final class Pictos {
             case "cabin" -> of(KEY, QUESTION, NL, ModItems.DIVING_MASK, ARROW_DOWN, SHIP);
             case "breach" -> of(CRACK, ARROW_RIGHT, c.icon(), Signs.times(c.count()));
             case "pump" -> of(SHIP, DROP, ARROW_DOWN, NL, GROUP, HAND);
+            default -> askEscape(c);
+        };
+    }
+
+    /** The way out (2.1): see {@link com.naufraghi.escape}. */
+    private static String askEscape(Chapters.Chapter c) {
+        return switch (c.id()) {
+            // a tank to breathe under water
+            case "tank" -> of(ModItems.SCUBA_TANK, QUESTION, NL, ARROW_DOWN, WAVE, BUBBLES);
+            // deep in the blue hole of the atoll: the temple, three pearls, the sword
+            case "relic" -> of(ISLAND, ARROW_DOWN, TEMPLE, NL, ModItems.PEARL, "×3", ARROW_RIGHT, ModItems.TIDE_BLADE);
+            // the jungle: behind the waterfall
+            case "hideout" -> of(WATERFALL, QUESTION, NL, ModItems.DOUBLOON, SKULL);
+            // they are coming: all of you, armed
+            case "pirates" -> of(FLAG, SHIP, NL, GROUP, ModItems.TIDE_BLADE, EXCLAIM);
+            // the kegs on the reef under the bow
+            case "reef" -> of(ModBlocks.POWDER_KEG.asItem(), "×2", ARROW_RIGHT, ROCKS, BOOM);
+            // the graveyard of ships: a blade for the screw
+            case "blade" -> of(PROPELLER, QUESTION, NL, ModItems.PROPELLER_BLADE, ARROW_RIGHT, SHIP);
+            // the lighthouse keeper's coal
+            case "coal" -> of(Items.COAL, Signs.times(c.count()), ARROW_RIGHT, FIRE, NL, LIGHTHOUSE, QUESTION);
+            case "steam" -> of(Items.FLINT_AND_STEEL, ARROW_RIGHT, FIRE, NL, HOURGLASS, ARROW_UP);
+            // at night, the light on, all aboard
+            case "depart" -> of(MOON, PLUS, LIGHTHOUSE, NL, GROUP, ARROW_RIGHT, SHIP, ARROW_RIGHT);
             default -> of(c.icon(), Signs.times(c.count()), QUESTION);
         };
     }
@@ -351,5 +375,52 @@ public final class Pictos {
     /** The sheet is done: for you. */
     public static String drawingDone() {
         return of(Items.FILLED_MAP, ARROW_RIGHT, HAND);
+    }
+
+    // ------------------------------------------------------------------ the way out (2.1)
+
+    /** Black sails on the horizon: he goes white and runs to hide. */
+    public static String pirates() {
+        return of(FLAG, SHIP, EXCLAIM, EXCLAIM, NL, SKULL, SAD);
+    }
+
+    /** The captain is dead, the brig goes down. */
+    public static String piratesSunk() {
+        return of(FLAG, SHIP, ARROW_DOWN, WAVE, NL, SMILE);
+    }
+
+    /** Somebody wears the tank and goes under: careful down there. */
+    public static String tankOn() {
+        return of(ModItems.SCUBA_TANK, ARROW_DOWN, BUBBLES, NL, FIN, EYE);
+    }
+
+    /** The sword is out of the temple: something woke down there. */
+    public static String relicTaken() {
+        return of(ModItems.TIDE_BLADE, STAR, NL, FIN, EXCLAIM);
+    }
+
+    /** The reef under the bow is gone: the ship floats. */
+    public static String reefBlown() {
+        return of(ROCKS, BOOM, NL, SHIP, WAVE, SMILE);
+    }
+
+    /** The screw has all its blades. */
+    public static String bladeFitted() {
+        return of(PROPELLER, CHECK);
+    }
+
+    /** Steam up: a long blast of the horn. */
+    public static String steamUp() {
+        return of(SHIP, NOTE, NOTE, NL, MOON, LIGHTHOUSE, QUESTION);
+    }
+
+    /** They are going: he stays (his island), and waves. */
+    public static String farewell() {
+        return of(HAND, SHIP, ARROW_RIGHT, NL, ISLAND, HEART);
+    }
+
+    /** The lighthouse lit on the far rock. */
+    public static String lighthouseLit() {
+        return of(LIGHTHOUSE, STAR);
     }
 }

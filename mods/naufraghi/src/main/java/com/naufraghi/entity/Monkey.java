@@ -95,8 +95,8 @@ public class Monkey extends PathfinderMob {
     private static final int ANGRY_TICKS = 400;
     /** How far it looks for a palm to run up. */
     private static final int PALM_RANGE = 16;
-    /** A robbed player is left alone by the wild ones for this long. */
-    private static final int IMMUNITY = 3600;
+    /** How loud its calls are (2.1: the players could not stand them: half of what they were). */
+    private static final float CALL = 0.45F;
     /** On the shoulder of its owner: to the right, up (standing and crouching), forward. */
     public static final double PERCH_SIDE = 0.37;
     public static final double PERCH_UP = 1.40;
@@ -111,9 +111,6 @@ public class Monkey extends PathfinderMob {
     private static final EntityDataAccessor<Long> ACT_TIME = SynchedEntityData.defineId(Monkey.class, EntityDataSerializers.LONG);
     private static final EntityDataAccessor<Integer> PERCH_ON = SynchedEntityData.defineId(Monkey.class, EntityDataSerializers.INT);
 
-    /** Who was robbed lately (game time until which the wild monkeys leave them alone). */
-    private static final Map<UUID, Long> ROBBED = new HashMap<>();
-
     private @Nullable UUID owner;
     /** Who it is robbing, running from or angry at. */
     private @Nullable UUID victim;
@@ -121,7 +118,10 @@ public class Monkey extends PathfinderMob {
     private @Nullable BlockPos home;
     private ItemStack hat = ItemStack.EMPTY;
     private int modeTicks;
-    private int stealCooldown = 400;
+    /** A newcomer waits two to five minutes before it even thinks of stealing. */
+    private int stealCooldown = 2400 + (int) (Math.random() * 3600);
+    /** Made by /naufraghi scimmia: its first theft ignores the thieves' rule. */
+    private boolean provoked;
     private int holdTicks;
     private int angryTicks;
     private int throwIn;
@@ -375,7 +375,7 @@ public class Monkey extends PathfinderMob {
             }
             if (--this.holdTicks <= 0) {
                 this.dropLoot(level);
-                this.playSound(ModSounds.MONKEY_CHATTER, 1.0F, 0.9F);
+                this.playSound(ModSounds.MONKEY_CHATTER, CALL, 0.9F);
             } else if (!this.inTree && v != null && this.distanceToSqr(v) < 36.0) {
                 this.setMode(FLEE);
                 return;
@@ -403,8 +403,10 @@ public class Monkey extends PathfinderMob {
             this.setMode(IDLE);
         }
         // thieving
-        if (held.isEmpty() && this.stealCooldown == 0 && this.tickCount % 20 == 3 && level.getGameRules().get(ModRules.MONKEYS)) {
-            Player mark = this.mark(level, null, 14.0, true);
+        // (2.1) rarely: one try every few seconds, one in three, and only when no animal has stolen lately
+        if (held.isEmpty() && this.stealCooldown == 0 && this.tickCount % 100 == 3 && level.getGameRules().get(ModRules.MONKEYS)
+                && (this.provoked || Thieves.open(level))) {
+            Player mark = this.provoked || this.random.nextInt(3) == 0 ? this.mark(level, null, 10.0, true) : null;
             if (mark != null) {
                 this.victim = mark.getUUID();
                 this.toTree = false;
@@ -415,7 +417,7 @@ public class Monkey extends PathfinderMob {
                 }
                 return;
             }
-            this.stealCooldown = 60;
+            this.stealCooldown = 600;
         }
         // bananas: thrown on the ground, ripe on the plant
         if (held.isEmpty() && this.snack == null && this.plant == null && --this.scanIn <= 0) {
@@ -542,7 +544,7 @@ public class Monkey extends PathfinderMob {
         for (ItemEntity item : level.getEntitiesOfClass(ItemEntity.class, this.getBoundingBox().inflate(12.0, 16.0, 12.0),
                 i -> i.getItem().is(ModItems.BANANA) && i.onGround() && i.getOwner() instanceof Player)) {
             this.dropLoot(level);
-            this.playSound(ModSounds.MONKEY_CHATTER, 1.2F, 1.2F);
+            this.playSound(ModSounds.MONKEY_CHATTER, CALL, 1.2F);
             this.snack = item;
             this.victim = null;
             return true;
@@ -615,11 +617,8 @@ public class Monkey extends PathfinderMob {
             if (p.isCreative() || p.isSpectator() || !p.isAlive() || p.getUUID().equals(except) || p.isSleeping()) {
                 continue;
             }
-            if (wild) {
-                Long until = ROBBED.get(p.getUUID());
-                if (until != null && now < until && until - now <= IMMUNITY) {
-                    continue;
-                }
+            if (wild && !this.provoked && !Thieves.mayRob(level, p)) {
+                continue;
             }
             double d = p.distanceToSqr(this);
             if (d < bestD && this.loot(p, wild) != 0) {
@@ -669,7 +668,7 @@ public class Monkey extends PathfinderMob {
         }
         this.setHeld(taken);
         this.act(ACT_STEAL);
-        this.playSound(ModSounds.MONKEY_SCREECH, 1.3F, 1.0F + this.random.nextFloat() * 0.15F);
+        this.playSound(ModSounds.MONKEY_SCREECH, CALL, 1.0F + this.random.nextFloat() * 0.15F);
         level.sendParticles(ParticleTypes.POOF, p.getX(), p.getY() + 1.0, p.getZ(), 6, 0.2, 0.2, 0.2, 0.02);
         ServerPlayer boss = this.owner(level);
         if (p instanceof ServerPlayer sp) {
@@ -682,10 +681,11 @@ public class Monkey extends PathfinderMob {
             boss.sendSystemMessage(Component.translatable("naufraghi.monkey.stole_from", taken.getHoverName(), p.getDisplayName())
                     .withStyle(ChatFormatting.GREEN), true);
         } else {
-            ROBBED.put(p.getUUID(), level.getGameTime() + IMMUNITY);
+            Thieves.robbed(level, p);
         }
+        this.provoked = false;
         this.holdTicks = 1200 + this.random.nextInt(600);
-        this.stealCooldown = 1200 + this.random.nextInt(1200);
+        this.stealCooldown = 9600 + this.random.nextInt(7200);
         this.toTree = !this.isTame() && this.findPalm(level, p.position());
         this.treeTicks = 0;
         this.setMode(FLEE);
@@ -714,8 +714,8 @@ public class Monkey extends PathfinderMob {
         if (v != null) {
             this.getLookControl().setLookAt(v, 30.0F, 30.0F);
         }
-        if (this.modeTicks == 1) {
-            this.playSound(ModSounds.MONKEY_LAUGH, 1.6F, 1.0F);
+        if (this.modeTicks == 1 && this.random.nextInt(3) == 0) {
+            this.playSound(ModSounds.MONKEY_LAUGH, CALL, 1.0F);
         }
         if (this.modeTicks >= LAUGH_TICKS) {
             ItemStack held = this.held();
@@ -741,7 +741,7 @@ public class Monkey extends PathfinderMob {
             return;
         }
         if (this.modeTicks % 12 == 4) {
-            this.playSound(ModSounds.MONKEY_EAT, 0.9F, 0.95F + this.random.nextFloat() * 0.2F);
+            this.playSound(ModSounds.MONKEY_EAT, 0.4F, 0.95F + this.random.nextFloat() * 0.2F);
             level.sendParticles(new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(held)), this.getX(), this.getY() + 0.5,
                     this.getZ(), 5, 0.1, 0.08, 0.1, 0.03);
         }
@@ -832,7 +832,7 @@ public class Monkey extends PathfinderMob {
             this.act(ACT_THROW);
             this.releaseIn = THROW_RELEASE;
             this.throwIn = 50 + this.random.nextInt(21);
-            this.playSound(ModSounds.MONKEY_SCREECH, 1.0F, 1.1F + this.random.nextFloat() * 0.2F);
+            this.playSound(ModSounds.MONKEY_SCREECH, CALL, 1.1F + this.random.nextFloat() * 0.2F);
         }
     }
 
@@ -1160,7 +1160,7 @@ public class Monkey extends PathfinderMob {
         this.stay = false;
         this.giftAt = level.getGameTime() + 2400 + this.random.nextInt(2400);
         this.hearts(level, 7);
-        this.playSound(ModSounds.MONKEY_CHATTER, 1.3F, 1.3F);
+        this.playSound(ModSounds.MONKEY_CHATTER, CALL, 1.3F);
         p.sendSystemMessage(Component.translatable("naufraghi.monkey.tamed").withStyle(ChatFormatting.GREEN));
     }
 
@@ -1248,7 +1248,7 @@ public class Monkey extends PathfinderMob {
                 this.toss(level, boss);
                 this.gifting = false;
                 this.hearts(level, 2);
-                this.playSound(ModSounds.MONKEY_CHATTER, 1.0F, 1.25F);
+                this.playSound(ModSounds.MONKEY_CHATTER, CALL, 1.25F);
                 boss.sendSystemMessage(Component.translatable("naufraghi.monkey.gift", name).withStyle(ChatFormatting.GREEN), true);
             } else if (this.tickCount % 10 == 0) {
                 this.setMode(IDLE);
@@ -1352,7 +1352,7 @@ public class Monkey extends PathfinderMob {
         this.route = null;
         this.setMode(PERCH);
         this.hearts(level, 2);
-        this.playSound(ModSounds.MONKEY_CHATTER, 1.0F, 1.3F);
+        this.playSound(ModSounds.MONKEY_CHATTER, CALL, 1.3F);
         p.sendSystemMessage(Component.translatable("naufraghi.monkey.perch").withStyle(ChatFormatting.GREEN), true);
     }
 
@@ -1418,7 +1418,7 @@ public class Monkey extends PathfinderMob {
                         if (s.is(ModBlocks.HANGING_COCONUT) && s.getValue(HangingCoconutBlock.AGE) == HangingCoconutBlock.RIPE) {
                             HangingCoconutBlock.drop(level, q.immutable(), s);
                             this.act(ACT_THROW);
-                            this.playSound(ModSounds.MONKEY_CHATTER, 1.0F, 1.15F);
+                            this.playSound(ModSounds.MONKEY_CHATTER, CALL, 1.15F);
                             this.shakeIn = 160;
                             break search;
                         }
@@ -1480,7 +1480,7 @@ public class Monkey extends PathfinderMob {
             } else {
                 this.stay = false;
                 this.mischiefUntil = level.getGameTime() + 1200L;
-                this.playSound(ModSounds.MONKEY_LAUGH, 1.2F, 1.2F);
+                this.playSound(ModSounds.MONKEY_LAUGH, CALL, 1.2F);
                 sp.sendSystemMessage(Component.translatable("naufraghi.monkey.mischief").withStyle(ChatFormatting.GOLD), true);
             }
             return InteractionResult.SUCCESS_SERVER;
@@ -1489,7 +1489,7 @@ public class Monkey extends PathfinderMob {
             this.hat = stack.split(1);
             this.entityData.set(HAT, true);
             this.hearts(level, 2);
-            this.playSound(ModSounds.MONKEY_CHATTER, 1.0F, 1.3F);
+            this.playSound(ModSounds.MONKEY_CHATTER, CALL, 1.3F);
             sp.sendSystemMessage(Component.translatable("naufraghi.monkey.hat").withStyle(ChatFormatting.GREEN), true);
             return InteractionResult.SUCCESS_SERVER;
         }
@@ -1559,6 +1559,12 @@ public class Monkey extends PathfinderMob {
         this.dropLoot(level);
     }
 
+    /** For /naufraghi scimmia: ready to steal right now. */
+    public void provoke() {
+        this.stealCooldown = 0;
+        this.provoked = true;
+    }
+
     @Override
     protected @Nullable SoundEvent getAmbientSound() {
         int mode = this.mode();
@@ -1567,7 +1573,7 @@ public class Monkey extends PathfinderMob {
 
     @Override
     public int getAmbientSoundInterval() {
-        return 260;
+        return 1800;
     }
 
     @Override
@@ -1582,7 +1588,7 @@ public class Monkey extends PathfinderMob {
 
     @Override
     protected float getSoundVolume() {
-        return 0.9F;
+        return CALL;
     }
 
     @Override

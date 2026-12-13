@@ -96,6 +96,35 @@ public final class ModEntities {
             EntityType.Builder.<BilgePump>of(BilgePump::new, MobCategory.MISC).noLootTable().sized(0.9F, 1.5F).clientTrackingRange(10)
                     .updateInterval(20).fireImmune());
 
+    /** A powder keg with its fuse burning. */
+    public static final EntityType<PrimedKeg> PRIMED_KEG = register("primed_keg",
+            EntityType.Builder.<PrimedKeg>of(PrimedKeg::new, MobCategory.MISC).noLootTable().fireImmune().sized(0.98F, 0.98F).eyeHeight(0.15F)
+                    .clientTrackingRange(10).updateInterval(10));
+    /** The tide blade floating over the temple's altar. */
+    public static final EntityType<Relic> RELIC = register("relic",
+            EntityType.Builder.<Relic>of(Relic::new, MobCategory.MISC).noLootTable().fireImmune().sized(0.7F, 1.5F).clientTrackingRange(8)
+                    .updateInterval(40));
+    /** The wave of the tide blade. */
+    public static final EntityType<TideWave> TIDE_WAVE = register("tide_wave",
+            EntityType.Builder.<TideWave>of(TideWave::new, MobCategory.MISC).noLootTable().fireImmune().noSave().sized(3.4F, 2.2F)
+                    .clientTrackingRange(8).updateInterval(4));
+
+    public static final EntityType<MusketBall> MUSKET_BALL = register("musket_ball",
+            EntityType.Builder.<MusketBall>of(MusketBall::new, MobCategory.MISC).noLootTable().sized(0.2F, 0.2F).clientTrackingRange(6)
+                    .updateInterval(10));
+
+    /** The cannonballs of the pirates' guns. */
+    public static final EntityType<Cannonball> CANNONBALL = register("cannonball",
+            EntityType.Builder.<Cannonball>of(Cannonball::new, MobCategory.MISC).noLootTable().sized(0.4F, 0.4F).clientTrackingRange(10)
+                    .updateInterval(2));
+    /** Tobia's old crew (sailors, gunners, the captain). */
+    public static final EntityType<Pirate> PIRATE = register("pirate",
+            EntityType.Builder.<Pirate>of(Pirate::new, MobCategory.MONSTER).noLootTable().sized(0.6F, 1.95F).eyeHeight(1.7F).clientTrackingRange(12));
+    /** One of the pirate brig's six guns. */
+    public static final EntityType<PirateCannon> PIRATE_CANNON = register("pirate_cannon",
+            EntityType.Builder.<PirateCannon>of(PirateCannon::new, MobCategory.MISC).noLootTable().fireImmune().sized(1.0F, 0.9F)
+                    .clientTrackingRange(12).updateInterval(10));
+
     private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Naufraghi.id(name));
         return Registry.register(BuiltInRegistries.ENTITY_TYPE, key, builder.build(key));
@@ -110,6 +139,7 @@ public final class ModEntities {
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(SEAGULL, Seagull.createAttributes());
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(TOBIA, Tobia.createAttributes());
         net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(MONKEY, Monkey.createAttributes());
+        net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry.register(PIRATE, Pirate.createAttributes());
         com.naufraghi.server.Slips.SURE_FOOTED.add(MONKEY);
     }
 }

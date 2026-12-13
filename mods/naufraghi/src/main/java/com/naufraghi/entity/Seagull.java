@@ -43,7 +43,12 @@ public class Seagull extends PathfinderMob {
     public static final double DIVE = 0.5;
     public static final int CARRY_TICKS = 200;
     private int diveTicks;
-    private int stealCooldown = 300 + (int) (Math.random() * 900);
+    /** (2.1) a newcomer waits three to eight minutes before it even thinks of stealing. */
+    private int stealCooldown = 3600 + (int) (Math.random() * 6000);
+    /** Sent by /naufraghi gabbiano: the next try ignores the thieves' rule. */
+    private boolean provoked;
+    /** How loud its cries are (2.1: the players could not stand them). */
+    private static final float CALL = 0.4F;
     private int eatTimer;
     private Vec3 centre = Vec3.ZERO;
     private double angle;
@@ -147,7 +152,7 @@ public class Seagull extends PathfinderMob {
             if (near != null && near.distanceTo(this) < 4.5 || this.timer <= 0 || this.isInWater() && !this.onGround()) {
                 this.setFlying(true);
                 this.setDeltaMovement(this.getDeltaMovement().add(0, 0.45, 0));
-                this.playSound(ModSounds.SEAGULL_FLAP, 0.8F, 1.0F);
+                this.playSound(ModSounds.SEAGULL_FLAP, 0.5F, 1.0F);
                 this.timer = 600 + this.random.nextInt(900);
                 return;
             }
@@ -176,8 +181,8 @@ public class Seagull extends PathfinderMob {
             this.fly(goal, this.ground(level, goal.x, goal.z) + 16.0);
             if (--this.eatTimer <= 0) {
                 this.entityData.set(CARRIED, net.minecraft.world.item.ItemStack.EMPTY);
-                this.playSound(ModSounds.SEAGULL_CRY, 1.2F, 1.3F);
-                this.stealCooldown = 2400 + this.random.nextInt(2400);
+                this.playSound(ModSounds.SEAGULL_CRY, CALL, 1.3F);
+                this.stealCooldown = 12000 + this.random.nextInt(6000);
             }
             return true;
         }
@@ -207,13 +212,14 @@ public class Seagull extends PathfinderMob {
             }
             return true;
         }
-        if (this.stealCooldown == 0 && this.tickCount % 60 == 0 && this.random.nextInt(4) == 0
+        if (this.stealCooldown == 0 && this.tickCount % 100 == 0 && (this.provoked || this.random.nextInt(6) == 0 && Thieves.open(level))
                 && level.getGameRules().get(com.naufraghi.server.ModRules.SEAGULL_THIEVES)) {
             for (Player p : level.players()) {
-                if (!p.isCreative() && !p.isSpectator() && p.distanceToSqr(this) < 28 * 28 && food(p) != null) {
+                if (!p.isCreative() && !p.isSpectator() && p.distanceToSqr(this) < 28 * 28 && food(p) != null
+                        && (this.provoked || Thieves.mayRob(level, p))) {
                     this.thief = p.getUUID();
                     this.diveTicks = 0;
-                    this.playSound(ModSounds.SEAGULL_CRY, 1.3F, 1.1F);
+                    this.playSound(ModSounds.SEAGULL_CRY, CALL, 1.1F);
                     return true;
                 }
             }
@@ -223,7 +229,7 @@ public class Seagull extends PathfinderMob {
                 this.diveTicks = 0;
                 return true;
             }
-            this.stealCooldown = 200;
+            this.stealCooldown = 600;
         }
         return false;
     }
@@ -253,7 +259,7 @@ public class Seagull extends PathfinderMob {
             this.setFlying(true);
             this.setDeltaMovement(this.getDeltaMovement().add(0, 0.45, 0));
         }
-        this.playSound(ModSounds.SEAGULL_CRY, 1.8F, 0.85F);
+        this.playSound(ModSounds.SEAGULL_CRY, CALL, 0.85F);
         return true;
     }
 
@@ -299,7 +305,7 @@ public class Seagull extends PathfinderMob {
                 com.naufraghi.turtle.Hatching.taken(level, h, this);
                 h.discard();
                 this.letGo(h);
-                this.playSound(ModSounds.SEAGULL_CRY, 1.2F, 1.3F);
+                this.playSound(ModSounds.SEAGULL_CRY, CALL, 1.3F);
                 this.stealCooldown = Math.max(this.stealCooldown, 600);
                 this.timer = 600 + this.random.nextInt(600);
             }
@@ -322,7 +328,7 @@ public class Seagull extends PathfinderMob {
                 this.letGo(h);
                 Vec3 v = this.getDeltaMovement();
                 this.setDeltaMovement(v.x * 0.5, 0.45, v.z * 0.5);
-                this.playSound(ModSounds.SEAGULL_CRY, 1.4F, 1.4F);
+                this.playSound(ModSounds.SEAGULL_CRY, CALL, 1.4F);
                 this.timer = 400 + this.random.nextInt(300);
                 com.naufraghi.turtle.Hatching.scared(level, this, guard);
                 return false;
@@ -341,8 +347,8 @@ public class Seagull extends PathfinderMob {
             this.prey = null;
             if (h.startRiding(this, true, true)) {
                 this.preyTicks = 0;
-                this.playSound(ModSounds.SEAGULL_CRY, 1.6F, 1.2F);
-                this.playSound(ModSounds.SEAGULL_FLAP, 1.0F, 1.0F);
+                this.playSound(ModSounds.SEAGULL_CRY, CALL, 1.2F);
+                this.playSound(ModSounds.SEAGULL_FLAP, 0.5F, 1.0F);
                 level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, h.getX(), h.getY() + 0.2, h.getZ(), 5, 0.15, 0.1, 0.15, 0.01);
                 com.naufraghi.turtle.Hatching.snatched(level, h, this);
             } else {
@@ -361,6 +367,7 @@ public class Seagull extends PathfinderMob {
     /** For /naufraghi gabbiano: ready to steal right now. */
     public void provoke() {
         this.stealCooldown = 0;
+        this.provoked = true;
     }
 
     private static boolean isFood(net.minecraft.world.item.ItemStack s) {
@@ -393,10 +400,12 @@ public class Seagull extends PathfinderMob {
             }
         }
         if (!taken.isEmpty()) {
+            Thieves.robbed(level, t instanceof Player p ? p : null);
+            this.provoked = false;
             this.entityData.set(CARRIED, taken);
             this.eatTimer = 300 + this.random.nextInt(200);
-            this.playSound(ModSounds.SEAGULL_CRY, 1.5F, 1.25F);
-            this.playSound(ModSounds.SEAGULL_FLAP, 1.0F, 1.0F);
+            this.playSound(ModSounds.SEAGULL_CRY, CALL, 1.25F);
+            this.playSound(ModSounds.SEAGULL_FLAP, 0.5F, 1.0F);
             level.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, this.getX(), this.getY() + 0.3, this.getZ(), 6, 0.2, 0.2, 0.2, 0.02);
         }
     }
@@ -514,7 +523,7 @@ public class Seagull extends PathfinderMob {
 
     @Override
     public int getAmbientSoundInterval() {
-        return 220;
+        return 1600;
     }
 
     @Override
@@ -529,7 +538,7 @@ public class Seagull extends PathfinderMob {
 
     @Override
     protected float getSoundVolume() {
-        return 0.9F;
+        return CALL;
     }
 
     @Override
