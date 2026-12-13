@@ -1,0 +1,90 @@
+{
+ "parent": "poliziotti:item/whistle_3d",
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    -175.0,
+    -54.0,
+    -168.5
+   ],
+   "translation": [
+    -0.55,
+    1.25,
+    1.35
+   ],
+   "scale": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    5.0,
+    54.0,
+    -11.5
+   ],
+   "translation": [
+    -0.55,
+    1.25,
+    1.35
+   ],
+   "scale": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0.0,
+    -55.0,
+    2.0
+   ],
+   "translation": [
+    -0.25,
+    -2.85,
+    -6.4
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    -180.0,
+    55.0,
+    178.0
+   ],
+   "translation": [
+    -0.25,
+    -2.85,
+    -6.4
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  "head": {
+   "rotation": [
+    -180.0,
+    0.0,
+    -180.0
+   ],
+   "translation": [
+    0.0,
+    10.4,
+    0.0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  }
+ }
+}

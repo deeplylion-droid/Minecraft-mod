@@ -920,3 +920,57 @@ La mod **non è un gioco**: niente punteggi, niente timer, niente scritte sullo 
 - **Sacco di Zucchero** (spago, zucchero, spago / 6 zucchero): fino a **3 sacchi** nello stesso blocco; un sacco torna in 7 zucchero.
 
 - **Comando** `/dolci` (da operatore, per preparare il set: durante le riprese non serve): `scena <fila|cliente|malato|ispettore|ladro|ricco|rivale|via|riavvolgi>`, `regista [giocatore|nessuno]` (chi è il regista, o cambiarlo), `dolce <chi> <dolce>` (fa partire l'effetto senza mangiare), `clienti` (quanti clienti ci sono nel file).
+
+### Poliziotti (`mods/poliziotti/`)
+
+![Il poliziotto da 1€ con la camicia scritta a pennarello e il poliziotto da 1.000.000€ in divisa blu e oro, i loro gadget, il cane K9 e la gallina poliziotto, un ladro mascherato](docs/poliziotti-preview.png)
+
+**Poliziotto da 1€ contro poliziotto da 1.000.000€**: un roleplay leggero in un mondo Minecraft normale. I villager possono essere **criminali** e combinano guai da soli; i giocatori sono **poliziotti**, poveri o ricchissimi, con i gadget che vanno con il portafoglio. Niente punti e niente contatori: si gioca e si recita. Per **Fabric 26.3** (con Fabric API). Jar: `poliziotti-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
+
+**All'inizio** ognuno sceglie la sua carta (clic, o tasti **1** e **2**, poi *Conferma*/Invio): **Poliziotto da 1€** o **Poliziotto da 1.000.000€**, quanti se ne vuole di ciascuno. Finché non hai scelto la schermata resta aperta e niente ti fa male. Arrivano la divisa (in 3D sopra la skin, si vede da tutti) e i gadget nella barra; il nome sopra la testa e nella lista Tab ha il distintivo e il colore del poliziotto. I gadget e la divisa non si perdono mai: se muori te li ritrovi.
+
+| Slot | Poliziotto da 1€ | Poliziotto da 1.000.000€ |
+|---|---|---|
+| Divisa | Cappello di cartone, camicia con "POLIZIA" scritto a pennarello (e "1€" dietro), pantaloncini, infradito | Berretto d'oro, giacca blu con spalline e medaglie, pantaloni con la riga d'oro, stivali d'oro (armatura vera) |
+| 1 | **Manette di spago**: solo su un ladro a terra (stordito o con le mani alzate); una volta su tre si spezzano e lui scappa ridendo; dopo un minuto circa cedono, se non è già in prigione | **Manette d'oro**: tengono anche un ladro solo un po' malmenato, arrivano a 6 blocchi (tasto destro nell'aria) e non cedono mai |
+| 2 | **Giornale arrotolato**: 7 colpi per stordire un ladro (vola la carta) | **Manganello elettrico**: 3 colpi e il ladro è a terra (scintille) |
+| 3 | **Pistola ad acqua** (tieni premuto): un vero getto d'acqua di 9 blocchi, che spruzza dove colpisce; il ladro bagnato rallenta; lava via i graffiti e spegne il fuoco. Serbatoio di 10 secondi: si riempie con il tasto destro guardando l'acqua | **Taser d'oro**: tieni premuto per mirare (puntino rosso), lascia: due dardi con i fili fino a 16 blocchi, il ladro va giù subito |
+| 4 | **Distintivo di cartone** (tieni premuto): i ladri ti ridono in faccia (uno su cinque si arrende lo stesso, e qualcuno viene a darti un pugno) | **Distintivo d'oro** (tieni premuto): ogni ladro che lo vede entro 12 blocchi alza le mani |
+| 5 | **Fischietto**: i ladri entro 16 blocchi sobbalzano, si fermano un attimo e poi ridono; chiama la gallina | **Megafono**: "STOP! POLIZIA!" (o "MANI IN ALTO!"...) sopra la testa, i ladri entro 24 blocchi rallentano e uno su tre si arrende. **Con il megafono in mano, quello che scrivi in chat lo urli in un fumetto** |
+| 6 | **Lente d'ingrandimento** (tieni premuto 2 secondi guardando un villager entro 6 blocchi): dice "colpevole", "sospetto" o "innocente"; ci azzecca 4 volte su 5 e la risposta la vedi solo tu | **Scanner del crimine**: per 10 secondi ogni ladro (rosso) e ogni villager sospetto (giallo) entro 48 blocchi si illumina, anche dietro i muri. Una volta ogni 30 secondi |
+| 7 | **Telefono a barattoli**: gli allarmi arrivano in ritardo, gracchianti e vaghi ("circa 50 blocchi, verso est") | **Radio d'oro**: gli allarmi arrivano subito, con la distanza esatta e una freccia |
+| 8 | **Mangime**: chiama la **gallina poliziotto** (col berretto), che ti segue; punta un ladro (anche lontano, fino a 24 blocchi) e clic: lo becca (fa il solletico) | **Medaglietta K9**: chiama il **cane K9** (nero, col giubbotto); punta un ladro (fino a 24 blocchi) e clic: lo insegue (corre più di lui) e lo **inchioda a terra** finché non arrivi. Insegue da solo i ladri in fuga vicino a te e abbaia a quelli ancora travestiti da villager |
+| 9 | **2 prigioni di cartone** (1 ladro, esce dopo 2-3 minuti) | **1 cella laser** (4 ladri, non esce nessuno; sirena sul tetto) |
+| | **Ciambelle vecchie**: dure, si masticano per 3 secondi, sfamano poco e una volta su tre ti costano un dente (mezzo cuore) | **Ciambelle d'oro**: in un attimo, fame piena, cuori e un po' di corsa |
+
+La radio (barattoli o d'oro) basta averla nell'inventario; tasto destro = **richiesta di rinforzi** agli altri poliziotti con la radio ("Un collega chiede rinforzi!", con la distanza). Gli animali: tasto destro = vieni qui (la prima volta nasce), accovacciato = resta / seguimi, tasto destro su un ladro = prendilo. Non si fanno male.
+
+**I criminali**. Una parte dei villager (il 40%) sono ladri travestiti; più o meno ogni 75 secondi, vicino a un poliziotto, uno di loro si mette la **maschera** e combina qualcosa (ci sono al massimo 3 ladri al lavoro insieme; se intorno non ci sono più sospetti arriva uno sconosciuto da fuori). Ognuno ha un soprannome (Mano Lesta, Er Faina, Tonino Tre Dita, Il Silenzioso...). I poliziotti con la radio ricevono l'allarme.
+
+| Crimine | Cosa fa |
+|---|---|
+| **Furto** | Apre un baule o un barile (suona l'allarme) e scappa con un sacco pieno |
+| **Borseggio** | Si avvicina a un giocatore (anche a un poliziotto!) e gli ruba qualcosa dall'inventario |
+| **Rapina** | Rapina un altro villager dei suoi smeraldi |
+| **Furto di animali** | Si carica un animale sopra la testa e scappa |
+| **Graffiti** | Disegna un graffito di 2×2 blocchi su un muro ("SBIRRI = 1€", "CIAO MAMMA"...) |
+| **Vetri rotti** | Spacca le finestre |
+
+Poi **scappa** e si nasconde, e dopo un po' ricomincia. Se un poliziotto si avvicina **scappa o si difende**: tira pugni (3 di danno) o mazzate se ha la mazza da baseball (5); la divisa d'oro è un'armatura vera e lascia passare meno della metà di un pugno, qualcuno lancia un **fumogeno**. I poliziotti non lo feriscono: ogni colpo gli toglie un po' di **grinta** (la barretta sopra la testa) e a zero è **stordito** (stelline) e si può ammanettare. Ammanettato ti segue (spago o catena d'oro) e restituisce tutto: le cose rubate tornano a chi le aveva (o nel baule), gli animali scendono, le finestre si aggiustano, i graffiti restano da pulire (pistola ad acqua o 4 pugni). Poi **in prigione**: avvicinati con i ladri ammanettati e tasto destro sulla prigione. Accovacciato a mano vuota fai uscire l'ultimo: torna un villager onesto. Le prigioni si riprendono accovacciati con due colpi a mano vuota.
+
+**Ricette** (il resto del kit non si costruisce: arriva con la scelta, o con `/polizia kit`):
+
+| Oggetto | Ricetta |
+|---|---|
+| Manette di spago | 4 spaghi a rombo |
+| Prigione di cartone | 8 carta intorno a un baule |
+| Cella laser | 3 lingotti d'oro / redstone, sbarre di ferro, redstone / 3 lingotti d'oro |
+| Ciambella vecchia (×2) | pane + zucchero |
+| Ciambella d'oro | 8 pepite d'oro intorno a una ciambella vecchia |
+| Fumogeno (×2) | polvere da sparo + carbone vegetale + carta |
+
+Ai ladri si possono prendere anche la **mazza da baseball**, la **bomboletta spray** (tasto destro su un muro: il tuo graffito) e i **fumogeni**.
+
+- **Comando** `/polizia` (tutti: chi è che poliziotto e quanti ladri sono liberi o in prigione). Da operatore: `ruolo <giocatori> <povero|ricco|nessuno>`, `scegli [giocatori]` (riapre la scelta), `kit [giocatori]`, `crimine [furto|borseggio|animale|graffiti|vetri|rapina|casuale]` (un crimine subito, vicino a te: per le riprese), `criminale` (il villager più vicino diventa un ladro), `stato`, `libera` (tutti i ladri tornano villager onesti).
+- **Regole** (`/gamerule`): `poliziotti:crimes` (i crimini da soli, `true`; spento = solo con il comando), `poliziotti:crime_seconds` (75), `poliziotti:max_criminals` (3), `poliziotti:suspect_percent` (40), `poliziotti:gangs` (sconosciuti da fuori, `true`).
+- I suoni sono registrazioni vere (OpenGameArt, CC0 e CC-BY) e suoni di Minecraft: crediti in [`mods/poliziotti/SOUNDS.md`](mods/poliziotti/SOUNDS.md).

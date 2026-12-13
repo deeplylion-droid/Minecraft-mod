@@ -1,0 +1,47 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui",
+     "ground",
+     "fixed",
+     "on_shelf"
+    ],
+    "model": {
+     "type": "minecraft:model",
+     "model": "poliziotti:item/magnifying_glass_icon"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:condition",
+   "property": "minecraft:using_item",
+   "on_false": {
+    "type": "minecraft:model",
+    "model": "poliziotti:item/magnifying_glass_3d"
+   },
+   "on_true": {
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+     {
+      "when": [
+       "firstperson_righthand",
+       "firstperson_lefthand"
+      ],
+      "model": {
+       "type": "minecraft:empty"
+      }
+     }
+    ],
+    "fallback": {
+     "type": "minecraft:model",
+     "model": "poliziotti:item/magnifying_glass_using"
+    }
+   }
+  }
+ }
+}

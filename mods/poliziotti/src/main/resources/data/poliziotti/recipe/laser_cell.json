@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "RBR",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "R": "minecraft:redstone",
+    "B": "minecraft:iron_bars"
+  },
+  "result": {
+    "id": "poliziotti:laser_cell",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bread",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "poliziotti:stale_donut",
+    "count": 2
+  }
+}

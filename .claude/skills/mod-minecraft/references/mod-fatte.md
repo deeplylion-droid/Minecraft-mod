@@ -18,6 +18,7 @@ In ordine di tempo. Per ognuna: cosa ha chiesto l'utente, cosa c'è, cosa è eme
 | Quattro Limiti | `mods/quattro-limiti/` | `limiti` | Fabric 26.3 | 1.1.0 |
 | Babbo Natale | `mods/babbo-natale/` | `natale` | Fabric 26.3 | 1.0.0 |
 | Negozio di Dolci | `mods/negozio-dolci/` | `dolci` | Forge 1.20.1 | 1.0.0 |
+| Poliziotti | `mods/poliziotti/` | `poliziotti` | Fabric 26.3 | 1.0.0 |
 
 C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: modelli horror low-poly in Blockbench con tre bozze, texture, glow, animazioni e anteprime.
 
@@ -169,3 +170,18 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Anche chi sputa il fuoco, in prima persona, vede quadratoni se le particelle nascono troppo vicine agli occhi: partono 1,1 blocchi più avanti e con il fumo piccolo.
   - Oggetti lanciati verso un giocatore (le banconote del pagamento): se l'arco è basso sbattono contro quello che c'è in mezzo (la cassa sul bancone) e restano lì. Arco alto, dalla testa al petto, e un ripiego: se dopo l'arrivo sono ancora a terra, vanno ai piedi di chi le doveva prendere.
 - **Stato**: provata con server e due client veri (sette giri: ogni dolce, la vendita dal cliente e dalla cassa, la fila, tutti i colpi di scena, il file dei clienti cambiato col server acceso); non ancora provata in gioco dall'utente; non verificato l'audio (nel sandbox non si sente).
+
+## Poliziotti (Fabric 26.3)
+
+- **Richiesta** (un video solo, titolo "poliziotto da 1€ vs poliziotto da 1.000.000€"): "Io pensavo di fare una roba tipo roleplay leggero, dove i villager possono essere criminali e fare diverse cose illegali in un mondo Minecraft normale. I player sono poliziotti e hanno diversi gadget tipo manette ricche o povere. Serve sempre per un video solo. Versione fai 26.3 fabric".
+- Domande a opzioni: formato "Roleplay libero" (niente punti né contatori), criminali che "si difendono davvero" (scappano e tirano pugni che fanno un po' male), extra "Prigioni da piazzare" e "Cane poliziotto" (niente auto). Scelte mie: due carte (povero e ricco, quanti se ne vuole di ciascuno), un kit di 9 gadget per tipo uno contro l'altro nello stesso slot (spago contro oro, giornale contro manganello, pistola ad acqua contro taser d'oro, barattoli contro radio d'oro, gallina contro cane K9, prigione di cartone contro cella laser), i ladri che non si feriscono ma perdono "grinta" fino a restare storditi, 6 crimini che partono da soli vicino ai poliziotti.
+- **Cosa ho imparato qui**:
+  - Un lupo addomesticato (velocità 0,3) è più lento di un villager che scappa (0,34 con il moltiplicatore del ladro): il cane non prendeva mai nessuno. Mentre insegue ha +40% di velocità, `FOLLOW_RANGE` 32 (il lupo ha 16 e mollava a metà strada) e un guinzaglio più lungo mentre caccia (80 blocchi invece di 40).
+  - Un mob "inchiodato" dal cane va protetto dal knockback dei morsi, se no ogni morso lo sposta e resta inchiodato 20 blocchi più in là, fuori portata delle manette.
+  - La spinta di un pugno di un mob su un giocatore deve **sostituire** quella di vanilla (0,4, data dentro `hurtServer`), non sommarsi: le due insieme lanciavano il poliziotto a 6 blocchi e il ladro, che smette di combattere oltre i 9, scappava dopo un pugno solo.
+  - Particelle vicino agli occhi (gocce del getto d'acqua, fiocchi del fumogeno): oltre a non farle nascere troppo vicino alla telecamera, vanno fatte comparire piano piano con la distanza, se no quelle che arrivano vicino diventano grosse bolle o quadrati davanti allo schermo.
+  - `AreaEffectCloud` di vanilla mette tutte le sue particelle per terra: un fumogeno sembrava un tappeto basso da cui spuntava la testa del ladro. Il provider della particella della nuvola alza i fiocchi a caso (e ne tiene uno su cinque).
+  - In 26.3 la bocca di un'arma in prima persona si trova rifacendo la catena di `FirstPersonHandsAndItemsRenderer` (braccio, posa, display del modello) e passando dal campo visivo della mano a quello del mondo: da lì partono il getto e i fili del taser, e coincide con il modello disegnato.
+  - Mob creati in chunk dove le entità non girano spariscono: per gli sconosciuti che arrivano da fuori serve `isPositionEntityTicking`.
+  - Prove: cane e gallina nascono con il ruolo e difendono il padrone, quindi mordono anche il ladro che si vuole far combattere (vanno tolti); un ladro con Lentezza non arriva mai a dare pugni; in pacifico i giocatori si curano in fretta e il danno preso si legge con la statistica `minecraft.custom:minecraft.damage_taken` in uno scoreboard (in decimi, dopo l'armatura).
+- **Stato**: provata con server e due client veri (nove giri: scelta, divise, tutti i crimini, i gadget dei due tipi, manette, prigioni, cane e gallina, fumogeno, la zuffa con i pugni); non ancora provata in gioco dall'utente; non verificati l'audio (nel sandbox non si sente), il borseggio di un oggetto a un giocatore, il manganello, la mazza e i tempi lunghi (manette di spago che cedono, prigione di cartone che si apre).

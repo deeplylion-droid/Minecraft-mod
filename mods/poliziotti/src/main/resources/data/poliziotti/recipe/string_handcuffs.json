@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " S ",
+    "S S",
+    " S "
+  ],
+  "key": {
+    "S": "minecraft:string"
+  },
+  "result": {
+    "id": "poliziotti:string_handcuffs",
+    "count": 1
+  }
+}

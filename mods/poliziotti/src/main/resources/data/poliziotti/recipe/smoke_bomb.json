@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    "minecraft:gunpowder",
+    "minecraft:charcoal",
+    "minecraft:paper"
+  ],
+  "result": {
+    "id": "poliziotti:smoke_bomb",
+    "count": 2
+  }
+}

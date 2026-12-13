@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NDN",
+    "NNN"
+  ],
+  "key": {
+    "N": "minecraft:gold_nugget",
+    "D": "poliziotti:stale_donut"
+  },
+  "result": {
+    "id": "poliziotti:golden_donut",
+    "count": 1
+  }
+}

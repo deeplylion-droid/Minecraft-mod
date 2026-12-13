@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "poliziotti:luxury_uniform"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "poliziotti:luxury_uniform"
+   }
+  ]
+ }
+}

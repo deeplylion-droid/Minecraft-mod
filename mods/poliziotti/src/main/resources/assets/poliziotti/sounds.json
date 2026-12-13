@@ -1,0 +1,379 @@
+{
+  "whistle": {
+    "sounds": [
+      {
+        "name": "poliziotti:whistle1"
+      },
+      {
+        "name": "poliziotti:whistle2"
+      },
+      {
+        "name": "poliziotti:whistle3"
+      }
+    ],
+    "subtitle": "subtitles.poliziotti.whistle"
+  },
+  "megaphone": {
+    "sounds": [
+      {
+        "name": "poliziotti:megaphone1"
+      },
+      {
+        "name": "poliziotti:megaphone2"
+      },
+      {
+        "name": "poliziotti:megaphone3"
+      }
+    ],
+    "subtitle": "subtitles.poliziotti.megaphone"
+  },
+  "siren": {
+    "sounds": [
+      {
+        "name": "poliziotti:siren1"
+      },
+      {
+        "name": "poliziotti:siren2"
+      },
+      {
+        "name": "poliziotti:siren3"
+      }
+    ],
+    "subtitle": "subtitles.poliziotti.siren"
+  },
+  "taser_fire": {
+    "sounds": [
+      "poliziotti:taser_fire1",
+      "poliziotti:taser_fire2",
+      "poliziotti:taser_fire3"
+    ],
+    "subtitle": "subtitles.poliziotti.taser_fire"
+  },
+  "taser_buzz": {
+    "sounds": [
+      "poliziotti:taser_buzz1",
+      "poliziotti:taser_buzz2",
+      "poliziotti:taser_buzz3"
+    ],
+    "subtitle": "subtitles.poliziotti.taser_buzz"
+  },
+  "baton_zap": {
+    "sounds": [
+      "poliziotti:baton_zap1",
+      "poliziotti:baton_zap2",
+      "poliziotti:baton_zap3"
+    ],
+    "subtitle": "subtitles.poliziotti.baton_zap"
+  },
+  "newspaper_hit": {
+    "sounds": [
+      "poliziotti:newspaper_hit1",
+      "poliziotti:newspaper_hit2",
+      "poliziotti:newspaper_hit3"
+    ],
+    "subtitle": "subtitles.poliziotti.newspaper_hit"
+  },
+  "water_squirt": {
+    "sounds": [
+      "poliziotti:water_squirt1",
+      "poliziotti:water_squirt2",
+      "poliziotti:water_squirt3",
+      "poliziotti:water_squirt4"
+    ],
+    "subtitle": "subtitles.poliziotti.water_squirt"
+  },
+  "water_empty": {
+    "sounds": [
+      "poliziotti:water_empty1",
+      "poliziotti:water_empty2",
+      "poliziotti:water_empty3"
+    ],
+    "subtitle": "subtitles.poliziotti.water_empty"
+  },
+  "cuff_click": {
+    "sounds": [
+      "poliziotti:cuff_click1",
+      "poliziotti:cuff_click2",
+      "poliziotti:cuff_click3"
+    ],
+    "subtitle": "subtitles.poliziotti.cuff_click"
+  },
+  "string_tie": {
+    "sounds": [
+      "poliziotti:string_tie1",
+      "poliziotti:string_tie2",
+      "poliziotti:string_tie3"
+    ],
+    "subtitle": "subtitles.poliziotti.string_tie"
+  },
+  "string_snap": {
+    "sounds": [
+      {
+        "name": "minecraft:entity/leashknot/break",
+        "pitch": 1.25
+      },
+      {
+        "name": "minecraft:entity/leashknot/break",
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:entity/leashknot/break",
+        "pitch": 1.7,
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.poliziotti.string_snap"
+  },
+  "badge_shine": {
+    "sounds": [
+      "poliziotti:badge_shine1",
+      "poliziotti:badge_shine2"
+    ],
+    "subtitle": "subtitles.poliziotti.badge_shine"
+  },
+  "cardboard": {
+    "sounds": [
+      "poliziotti:cardboard1",
+      "poliziotti:cardboard2",
+      "poliziotti:cardboard3",
+      "poliziotti:cardboard4"
+    ],
+    "subtitle": "subtitles.poliziotti.cardboard"
+  },
+  "cardboard_rip": {
+    "sounds": [
+      "poliziotti:cardboard_rip1",
+      "poliziotti:cardboard_rip2",
+      "poliziotti:cardboard_rip3"
+    ],
+    "subtitle": "subtitles.poliziotti.cardboard_rip"
+  },
+  "laser_on": {
+    "sounds": [
+      "poliziotti:laser_on1",
+      "poliziotti:laser_on2"
+    ],
+    "subtitle": "subtitles.poliziotti.laser_on"
+  },
+  "laser_hum": {
+    "sounds": [
+      "poliziotti:laser_hum"
+    ],
+    "subtitle": "subtitles.poliziotti.laser_hum"
+  },
+  "radio_static": {
+    "sounds": [
+      "poliziotti:radio_static1",
+      "poliziotti:radio_static2",
+      "poliziotti:radio_static3"
+    ],
+    "subtitle": "subtitles.poliziotti.radio_static"
+  },
+  "radio_beep": {
+    "sounds": [
+      "poliziotti:radio_beep1",
+      "poliziotti:radio_beep2",
+      "poliziotti:radio_beep3"
+    ],
+    "subtitle": "subtitles.poliziotti.radio_beep"
+  },
+  "scanner_pulse": {
+    "sounds": [
+      "poliziotti:scanner_pulse1",
+      "poliziotti:scanner_pulse2"
+    ],
+    "subtitle": "subtitles.poliziotti.scanner_pulse"
+  },
+  "camera_flash": {
+    "sounds": [
+      "poliziotti:camera_flash1",
+      "poliziotti:camera_flash2",
+      "poliziotti:camera_flash3"
+    ],
+    "subtitle": "subtitles.poliziotti.camera_flash"
+  },
+  "spray": {
+    "sounds": [
+      "poliziotti:spray1",
+      "poliziotti:spray2",
+      "poliziotti:spray3"
+    ],
+    "subtitle": "subtitles.poliziotti.spray"
+  },
+  "smoke_bomb": {
+    "sounds": [
+      "poliziotti:smoke_bomb1",
+      "poliziotti:smoke_bomb2",
+      "poliziotti:smoke_bomb3"
+    ],
+    "subtitle": "subtitles.poliziotti.smoke_bomb"
+  },
+  "punch": {
+    "sounds": [
+      "poliziotti:punch1",
+      "poliziotti:punch2",
+      "poliziotti:punch3",
+      "poliziotti:punch4"
+    ],
+    "subtitle": "subtitles.poliziotti.punch"
+  },
+  "bat_hit": {
+    "sounds": [
+      "poliziotti:bat_hit1",
+      "poliziotti:bat_hit2",
+      "poliziotti:bat_hit3"
+    ],
+    "subtitle": "subtitles.poliziotti.bat_hit"
+  },
+  "dizzy": {
+    "sounds": [
+      "poliziotti:dizzy1",
+      "poliziotti:dizzy2"
+    ],
+    "subtitle": "subtitles.poliziotti.dizzy"
+  },
+  "donut_crunch": {
+    "sounds": [
+      "poliziotti:donut_crunch1",
+      "poliziotti:donut_crunch2",
+      "poliziotti:donut_crunch3",
+      "poliziotti:donut_crunch4"
+    ],
+    "subtitle": "subtitles.poliziotti.donut_crunch"
+  },
+  "rummage": {
+    "sounds": [
+      "poliziotti:rummage1",
+      "poliziotti:rummage2",
+      "poliziotti:rummage3"
+    ],
+    "subtitle": "subtitles.poliziotti.rummage"
+  },
+  "alarm": {
+    "sounds": [
+      "poliziotti:alarm1",
+      "poliziotti:alarm2",
+      "poliziotti:alarm3"
+    ],
+    "subtitle": "subtitles.poliziotti.alarm"
+  },
+  "glass_smash": {
+    "sounds": [
+      {
+        "name": "minecraft:random/glass1",
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:random/glass2"
+      },
+      {
+        "name": "minecraft:random/glass3",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.poliziotti.glass_smash"
+  },
+  "laugh": {
+    "sounds": [
+      {
+        "name": "minecraft:entity/witch/ambient1",
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:entity/witch/ambient4",
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:entity/witch/celebrate"
+      },
+      {
+        "name": "minecraft:mob/villager/yes2",
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.poliziotti.laugh"
+  },
+  "villager_scared": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/villager/hit1",
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:mob/villager/hit2",
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:mob/villager/no1",
+        "pitch": 1.45
+      },
+      {
+        "name": "minecraft:mob/villager/no3",
+        "pitch": 1.35
+      }
+    ],
+    "subtitle": "subtitles.poliziotti.villager_scared"
+  },
+  "chicken_attack": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/chicken/hurt1",
+        "pitch": 1.25
+      },
+      {
+        "name": "minecraft:mob/chicken/hurt2",
+        "pitch": 1.35
+      },
+      {
+        "name": "minecraft:mob/chicken/say2",
+        "pitch": 1.5
+      },
+      {
+        "name": "minecraft:mob/chicken/say3",
+        "pitch": 1.45
+      }
+    ],
+    "subtitle": "subtitles.poliziotti.chicken_attack"
+  },
+  "dog_bark": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/wolf/big/bark1"
+      },
+      {
+        "name": "minecraft:mob/wolf/big/bark2",
+        "pitch": 0.95
+      },
+      {
+        "name": "minecraft:mob/wolf/big/bark3"
+      },
+      {
+        "name": "minecraft:mob/wolf/angry/growl1",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.poliziotti.dog_bark"
+  },
+  "arrest_poor": {
+    "sounds": [
+      "poliziotti:arrest_poor1",
+      "poliziotti:arrest_poor2",
+      "poliziotti:arrest_poor3"
+    ],
+    "subtitle": "subtitles.poliziotti.arrest_poor"
+  },
+  "arrest_rich": {
+    "sounds": [
+      {
+        "name": "minecraft:ui/toast/challenge_complete",
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:ui/toast/challenge_complete",
+        "pitch": 1.06,
+        "volume": 0.9
+      }
+    ],
+    "subtitle": "subtitles.poliziotti.arrest_rich"
+  }
+}

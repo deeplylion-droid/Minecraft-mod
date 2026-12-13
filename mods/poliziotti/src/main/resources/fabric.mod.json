@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "poliziotti",
+  "version": "${version}",
+  "name": "Poliziotti",
+  "description": "Poliziotto da 1€ vs poliziotto da 1.000.000€: the players are cops (cardboard, string and a chicken, or gold, lasers and a K9) and some villagers are crooks who rob houses, pickpocket, steal animals, spray graffiti, break windows and mug the others, then run and fight back.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/poliziotti/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.poliziotti.Poliziotti"
+    ],
+    "client": [
+      "com.poliziotti.client.PoliziottiClient"
+    ]
+  },
+  "mixins": [
+    "poliziotti.mixins.json",
+    {
+      "config": "poliziotti.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

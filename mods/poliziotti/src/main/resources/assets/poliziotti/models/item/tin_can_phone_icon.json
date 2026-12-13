@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "poliziotti:item/tin_can_phone_icon"
+ }
+}
