@@ -66,8 +66,8 @@ public class Pirate extends PathfinderMob implements Enemy {
     public static final int[] ACTION_TICKS = {0, 11, 20, 32, 40, 40, 40, 30};
     /** The shot leaves the muzzle this many ticks into {@link #A_SHOOT} (the clip's recoil). */
     public static final int SHOT_AT = 6;
-    /** The death clip, lying down at the end (vanilla removes the body at 20). */
-    public static final int DEATH_TICKS = 30;
+    /** The death clip (1.4 s: still on the sand from about 1.15 s), then a beat lying there (vanilla removes the body at 20). */
+    public static final int DEATH_TICKS = 40;
     /** Pistols: how far, how hard, how often. */
     public static final double SHOOT_RANGE = 26.0, GUNNER_KEEP = 14.0;
     public static final float BALL_DAMAGE = 4.0F, CAPTAIN_BALL_DAMAGE = 6.0F, BALL_SPEED = 3.3F;

@@ -155,6 +155,13 @@ public final class EscapeCommands {
                             n++;
                         }
                     }
+                    // an anchored ship goes too, blocks and all (before, its hull stayed in the sea without anyone aboard)
+                    if (box != null && Pirates.shipInWorld(d) && Pirates.origin(d) != null) {
+                        for (Entity e : level.getEntities((Entity) null, box.inflate(4), e -> e instanceof net.minecraft.world.entity.decoration.ItemFrame)) {
+                            e.discard();
+                        }
+                        Pirates.clearBlocks(level, Pirates.origin(d), Pirates.rotation(d));
+                    }
                     d.pirates = Pirates.NONE;
                     d.captain = null;
                     d.crew.clear();

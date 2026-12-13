@@ -243,54 +243,79 @@ public class PirateRenderer extends MobRenderer<Pirate, PirateRenderer.State, Pi
             } else {
                 float walk = Math.min(1.0F, s.walkAnimationSpeed * 2.2F);
                 this.play("idle", t, 1.0F - walk);
-                // the peg legs keep Tobia's limp; the others roll like sailors (one turn = 2 blocks)
+                // the peg legs keep Tobia's limp; the others roll like sailors. A loop of walk_crew covers
+                // 24 px of ground, one of Tobia's walk 18 px: so the feet stay planted
                 String gait = peg || !this.has("walk_crew") ? "walk" : "walk_crew";
                 float gaitLen = Math.max(0.1F, this.length(gait));
-                this.play(gait, s.walkAnimationPos / 6.0F * gaitLen, walk);
+                this.play(gait, s.walkAnimationPos / ("walk".equals(gait) ? 4.5F : 6.0F) * gaitLen, walk);
             }
             float age = s.actionAge;
             int len = s.action > 0 && s.action < Pirate.ACTION_TICKS.length ? Pirate.ACTION_TICKS[s.action] : 0;
             float w = envelope(age, len);
             boolean open = false;
+            // how much of the head's own look is left while an action moves the body (none of the clips
+            // leaves room for the full look: the beard would go into the chest, the head into the parrot)
+            float gaze = s.swimming ? 0.4F : 1.0F;
             switch (s.action) {
                 // the slash is short: the clip plays whole, at full weight, wind-up included
-                case Pirate.A_SLASH -> this.play("attack", age / 20.0F, age < len ? 1.0F : 0.0F);
-                case Pirate.A_SHOOT -> this.play("shoot", age / 20.0F, w);
-                case Pirate.A_RELOAD -> this.play("reload", age / 20.0F, w);
+                case Pirate.A_SLASH -> {
+                    this.play("attack", age / 20.0F, age < len ? 1.0F : 0.0F);
+                    gaze *= age < len ? 0.25F : 1.0F;
+                }
+                case Pirate.A_SHOOT -> {
+                    this.play("shoot", age / 20.0F, w);
+                    gaze *= 1.0F - 0.75F * w;
+                }
+                case Pirate.A_RELOAD -> {
+                    this.play("reload", age / 20.0F, w);
+                    gaze *= 1.0F - 0.75F * w;
+                }
                 case Pirate.A_TAUNT -> {
                     this.play("taunt", age / 20.0F, w);
                     open = w > 0.0F && Mth.sin(age * 0.9F) > 0.0F;
+                    gaze *= 1.0F - 0.75F * w;
                 }
                 case Pirate.A_CHEER -> {
                     this.play(this.has("cheer") ? "cheer" : "taunt", age / 20.0F, w);
                     open = w > 0.0F;
+                    gaze *= 1.0F - 0.75F * w;
                 }
                 case Pirate.A_SHOUT -> {
                     this.play("point", age / 20.0F * this.length("point") / 1.5F, w);
                     open = w > 0.0F && age > 4.0F && age < 24.0F;
+                    gaze *= 1.0F - 0.75F * w;
                 }
                 case Pirate.A_DRINK -> this.drink(age, w);
                 default -> {
                 }
             }
+            // the parrot flaps in bursts (all the time it looked busy): now and then, and whenever the
+            // captain shouts, laughs, cheers or drinks (then it hops off his shoulder)
+            float flap = 0.0F;
             if (captain && this.has("parrot_flap")) {
-                this.play("parrot_flap", t, 1.0F);
-            } else if (this.parrotHead != null) {
-                this.parrotHead.yRot += Mth.sin(s.ageInTicks * 0.13F) * 0.5F;
+                float cycle = (s.ageInTicks + 37.0F * look) % 130.0F;
+                flap = Math.max(envelope(cycle, 26.0F), s.action == Pirate.A_TAUNT || s.action == Pirate.A_CHEER
+                        || s.action == Pirate.A_SHOUT || s.action == Pirate.A_DRINK ? w : 0.0F);
+                this.play("parrot_flap", t, flap);
+            }
+            if (this.parrotHead != null && flap < 1.0F) {
+                this.parrotHead.yRot += Mth.sin(s.ageInTicks * 0.13F) * 0.5F * (1.0F - flap);
             }
             if (this.jaw != null) {
                 this.jaw.resetPose();
                 if (open) {
-                    this.jaw.xRot += 0.32F;
+                    this.jaw.xRot += 0.16F;
+                    this.jaw.y += 0.6F;
                 }
             }
             if (this.head != null) {
-                float yaw = Mth.clamp(s.yRot, -40.0F, 40.0F) * Mth.DEG_TO_RAD;
-                float pitch = Mth.clamp(s.xRot, -20.0F, 20.0F) * Mth.DEG_TO_RAD;
+                // up 6 degrees, down 10, 25 to each side: further the beard goes into the chest and the head
+                // into the sleeves and the parrot
+                float yaw = Mth.clamp(s.yRot, -25.0F, 25.0F) * Mth.DEG_TO_RAD * gaze;
+                float pitch = Mth.clamp(s.xRot, -6.0F, 10.0F) * Mth.DEG_TO_RAD * gaze;
                 this.head.yRot += yaw;
                 this.head.xRot += pitch;
                 if (this.beard != null) {
-                    this.beard.yRot -= 0.6F * yaw;
                     this.beard.xRot -= 0.8F * pitch;
                 }
             }
@@ -301,16 +326,21 @@ public class PirateRenderer extends MobRenderer<Pirate, PirateRenderer.State, Pi
             if (w <= 0.0F) {
                 return;
             }
+            // numbers from a check of every half tick against the model: the fist stops short of the braided
+            // beard, and the parrot hops up off the shoulder out of the arm's way
             float swig = 0.12F * Mth.sin(age * 0.35F);
             if (this.armL != null) {
-                this.armL.xRot += (-2.1F + swig) * w;
-                this.armL.zRot += -0.35F * w;
+                this.armL.xRot += (-1.5F + swig) * w;
+                this.armL.zRot += -0.2F * w;
             }
             if (this.foreL != null) {
-                this.foreL.xRot += -0.85F * w;
+                this.foreL.xRot += -1.15F * w;
             }
             if (this.head != null) {
-                this.head.xRot += (-0.45F + swig) * w;
+                this.head.xRot += (-0.5F + swig) * w;
+            }
+            if (this.parrot != null) {
+                this.parrot.y -= 5.0F * w;
             }
         }
     }

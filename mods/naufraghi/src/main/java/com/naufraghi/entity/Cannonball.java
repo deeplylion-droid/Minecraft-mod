@@ -108,6 +108,7 @@ public class Cannonball extends ThrowableItemProjectile {
                     1.1F + this.random.nextFloat() * 0.2F);
         }
         AABB box = new AABB(at, at).inflate(RADIUS);
+        int hurt = 0, logs = 0;
         for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, box, e -> e.isAlive() && !(e instanceof Pirate))) {
             double d = e.position().add(0, e.getBbHeight() * 0.5, 0).distanceTo(at);
             if (d > RADIUS + 0.5) {
@@ -119,7 +120,9 @@ public class Cannonball extends ThrowableItemProjectile {
                 dmg *= 0.55F;
             }
             if (e.hurtServer(level, source, dmg)) {
-                Vec3 push = e.position().subtract(at).multiply(1, 0, 1).normalize().scale(0.6).add(0, 0.35, 0);
+                hurt++;
+                // a splash shoves less than a blast (with the blast's shove anyone near the edge of a raft went into the sea)
+                Vec3 push = e.position().subtract(at).multiply(1, 0, 1).normalize().scale(water ? 0.3 : 0.6).add(0, water ? 0.2 : 0.35, 0);
                 e.push(push.x, push.y, push.z);
                 if (e instanceof ServerPlayer p) {
                     com.naufraghi.net.Net.shake(p, 10, 0.8F);
@@ -135,9 +138,14 @@ public class Cannonball extends ThrowableItemProjectile {
                     if (raft.tileAt(wx, wz) != null && Math.abs(raft.deckY() - at.y) < 2.5) {
                         int[] g = raft.gridAt(wx, wz);
                         raft.damageTile(g[0], g[1], dx == 0 && dz == 0 ? RAFT_DAMAGE : RAFT_DAMAGE / 3);
+                        logs++;
                     }
                 }
             }
+        }
+        if (Shark.DEBUG) {
+            com.naufraghi.Naufraghi.LOGGER.info("[cannon] a ball lands at {} {} {} ({}): {} hurt, {} raft logs hit",
+                    String.format("%.1f", at.x), String.format("%.1f", at.y), String.format("%.1f", at.z), water ? "water" : "dry", hurt, logs);
         }
         this.discard();
     }

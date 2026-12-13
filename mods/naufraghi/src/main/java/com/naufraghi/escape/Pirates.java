@@ -605,6 +605,20 @@ public final class Pirates {
                 e.discard();
             }
         }
+        int removed = clearBlocks(level, origin, rot);
+        d.pirates = GOING_DOWN;
+        d.sunkAt = level.getGameTime();
+        d.setDirty();
+        send(level.getServer(), d);
+        Vec3 mid = modelAt(d);
+        level.playSound(null, mid.x, mid.y, mid.z, ModSounds.SHIP_SINK, SoundSource.BLOCKS, 6.0F, 0.7F);
+        level.sendParticles(ParticleTypes.SPLASH, mid.x, mid.y + 1, mid.z, 300, 10.0, 1.0, 10.0, 0.6);
+        level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, mid.x, mid.y - 2, mid.z, 200, 10.0, 2.0, 5.0, 0.3);
+        Naufraghi.LOGGER.info("The pirate ship goes down ({} blocks), {} chests and {} kegs go with it", removed, HOLDS.size(), KEGS_LEFT.size());
+    }
+
+    /** Takes the ship's blocks out of the sea (water below the sea line, air above), dropping nothing. */
+    public static int clearBlocks(ServerLevel level, BlockPos origin, Rotation rot) {
         int sea = level.getSeaLevel() - 1;
         int removed = 0;
         for (int x = 0; x < PirateLayout.SIZE_X; x++) {
@@ -625,15 +639,12 @@ public final class Pirates {
                 }
             }
         }
-        d.pirates = GOING_DOWN;
-        d.sunkAt = level.getGameTime();
-        d.setDirty();
-        send(level.getServer(), d);
-        Vec3 mid = modelAt(d);
-        level.playSound(null, mid.x, mid.y, mid.z, ModSounds.SHIP_SINK, SoundSource.BLOCKS, 6.0F, 0.7F);
-        level.sendParticles(ParticleTypes.SPLASH, mid.x, mid.y + 1, mid.z, 300, 10.0, 1.0, 10.0, 0.6);
-        level.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, mid.x, mid.y - 2, mid.z, 200, 10.0, 2.0, 5.0, 0.3);
-        Naufraghi.LOGGER.info("The pirate ship goes down ({} blocks), {} chests and {} kegs go with it", removed, HOLDS.size(), KEGS_LEFT.size());
+        return removed;
+    }
+
+    /** The ship as blocks in the sea: anchored, or burning before it goes down. */
+    public static boolean shipInWorld(EscapeData d) {
+        return d.pirates == ANCHORED || d.pirates == SINKING;
     }
 
     /** On the bottom: the sunken template on the sea bed, with what was aboard. */

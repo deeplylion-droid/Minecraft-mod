@@ -149,6 +149,12 @@ public class PirateCannon extends Entity {
         double hd0 = Math.hypot(target.getX() - from.x, target.getZ() - from.z);
         double flight = hd0 / (SPEED * 0.9);
         Vec3 aim = target.position().add(target.getDeltaMovement().multiply(1, 0, 1).scale(flight * 0.6));
+        // a ball bursts as soon as it touches the sea: for a swimmer the shot is aimed at the water above him
+        // (aimed at the swimmer himself, it came down a long way short, where its path met the surface)
+        double surface = level.getSeaLevel() - 0.5;
+        if (target.isInWater() && aim.y < surface) {
+            aim = new Vec3(aim.x, surface, aim.z);
+        }
         double dx = aim.x - from.x;
         double dz = aim.z - from.z;
         double dy = aim.y + 0.5 - from.y;
