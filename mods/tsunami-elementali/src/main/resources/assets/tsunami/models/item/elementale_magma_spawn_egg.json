@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "tsunami:item/elementale_magma_spawn_egg"
+ }
+}

@@ -1,0 +1,179 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "tsunami:block/sirena_on",
+  "particle": "tsunami:block/sirena_on"
+ },
+ "elements": [
+  {
+   "name": "base",
+   "from": [4, 0, 4],
+   "to": [12, 2, 12],
+   "faces": {
+    "north": {
+     "uv": [9, 7, 13, 8],
+     "texture": "#t0"
+    },
+    "east": {
+     "uv": [4.5, 7, 8.5, 8],
+     "texture": "#t0"
+    },
+    "south": {
+     "uv": [0, 9, 4, 10],
+     "texture": "#t0"
+    },
+    "west": {
+     "uv": [4.5, 9, 8.5, 10],
+     "texture": "#t0"
+    },
+    "up": {
+     "uv": [4.5, 0, 8.5, 4],
+     "texture": "#t0"
+    },
+    "down": {
+     "uv": [0, 0, 4, 4],
+     "texture": "#t0",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "name": "collar",
+   "from": [5, 2, 5],
+   "to": [11, 3, 11],
+   "faces": {
+    "north": {
+     "uv": [0, 10.5, 3, 11],
+     "texture": "#t0"
+    },
+    "east": {
+     "uv": [10.5, 9, 13.5, 9.5],
+     "texture": "#t0"
+    },
+    "south": {
+     "uv": [3.5, 10.5, 6.5, 11],
+     "texture": "#t0"
+    },
+    "west": {
+     "uv": [7, 10.5, 10, 11],
+     "texture": "#t0"
+    },
+    "up": {
+     "uv": [9, 0, 12, 3],
+     "texture": "#t0"
+    }
+   }
+  },
+  {
+   "name": "dome",
+   "from": [5.5, 3, 5.5],
+   "to": [10.5, 7, 10.5],
+   "light_emission": 15,
+   "faces": {
+    "north": {
+     "uv": [3, 4.5, 5.5, 6.5],
+     "texture": "#t0"
+    },
+    "east": {
+     "uv": [0, 4.5, 2.5, 6.5],
+     "texture": "#t0"
+    },
+    "south": {
+     "uv": [6, 4.5, 8.5, 6.5],
+     "texture": "#t0"
+    },
+    "west": {
+     "uv": [9, 4.5, 11.5, 6.5],
+     "texture": "#t0"
+    },
+    "up": {
+     "uv": [12.5, 0, 15, 2.5],
+     "texture": "#t0"
+    }
+   }
+  },
+  {
+   "name": "dome_top",
+   "from": [6.5, 7, 6.5],
+   "to": [9.5, 8, 9.5],
+   "light_emission": 15,
+   "faces": {
+    "north": {
+     "uv": [12.5, 10.5, 14, 11],
+     "texture": "#t0"
+    },
+    "east": {
+     "uv": [10.5, 10.5, 12, 11],
+     "texture": "#t0"
+    },
+    "south": {
+     "uv": [14.5, 10.5, 16, 11],
+     "texture": "#t0"
+    },
+    "west": {
+     "uv": [0, 11.5, 1.5, 12],
+     "texture": "#t0"
+    },
+    "up": {
+     "uv": [12, 4.5, 13.5, 6],
+     "texture": "#t0"
+    }
+   }
+  },
+  {
+   "name": "bulb",
+   "from": [7, 3, 7],
+   "to": [9, 5.5, 9],
+   "light_emission": 15,
+   "faces": {
+    "north": {
+     "uv": [0, 7, 1, 8.5],
+     "texture": "#t0"
+    },
+    "east": {
+     "uv": [14, 4.5, 15, 6],
+     "texture": "#t0"
+    },
+    "south": {
+     "uv": [1.5, 7, 2.5, 8.5],
+     "texture": "#t0"
+    },
+    "west": {
+     "uv": [3, 7, 4, 8.5],
+     "texture": "#t0"
+    },
+    "up": {
+     "uv": [9, 9, 10, 10],
+     "texture": "#t0"
+    }
+   }
+  },
+  {
+   "name": "nub",
+   "from": [7.5, 8, 7.5],
+   "to": [8.5, 8.5, 8.5],
+   "faces": {
+    "north": {
+     "uv": [3, 11.5, 3.5, 12],
+     "texture": "#t0"
+    },
+    "east": {
+     "uv": [2, 11.5, 2.5, 12],
+     "texture": "#t0"
+    },
+    "south": {
+     "uv": [4, 11.5, 4.5, 12],
+     "texture": "#t0"
+    },
+    "west": {
+     "uv": [6, 11.5, 6.5, 12],
+     "texture": "#t0"
+    },
+    "up": {
+     "uv": [5, 11.5, 5.5, 12],
+     "texture": "#t0"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "variants": {
+  "half=lower,color=0": {
+   "model": "tsunami:block/fiore_gigante_lower"
+  },
+  "half=lower,color=1": {
+   "model": "tsunami:block/fiore_gigante_lower"
+  },
+  "half=lower,color=2": {
+   "model": "tsunami:block/fiore_gigante_lower"
+  },
+  "half=upper,color=0": {
+   "model": "tsunami:block/fiore_gigante_upper_0"
+  },
+  "half=upper,color=1": {
+   "model": "tsunami:block/fiore_gigante_upper_1"
+  },
+  "half=upper,color=2": {
+   "model": "tsunami:block/fiore_gigante_upper_2"
+  }
+ }
+}

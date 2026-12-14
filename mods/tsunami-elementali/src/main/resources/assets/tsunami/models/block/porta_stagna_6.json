@@ -1,0 +1,82 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "t0": "tsunami:block/porta_stagna",
+  "t1": "tsunami:block/porta_stagna_side",
+  "particle": "tsunami:block/porta_stagna_side"
+ },
+ "elements": [
+  {
+   "name": "jamb_west",
+   "from": [0, 0, 0],
+   "to": [3, 16, 16],
+   "faces": {
+    "north": {
+     "uv": [11.25, 8, 12, 12],
+     "texture": "#t0",
+     "cullface": "north"
+    },
+    "east": {
+     "uv": [0, 0, 16, 16],
+     "texture": "#t1"
+    },
+    "south": {
+     "uv": [0, 8, 0.75, 12],
+     "texture": "#t0",
+     "cullface": "south"
+    },
+    "west": {
+     "uv": [0, 0, 16, 16],
+     "texture": "#t1",
+     "cullface": "west"
+    },
+    "down": {
+     "uv": [0, 0, 3, 16],
+     "texture": "#t1",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "name": "sill",
+   "from": [3, 0, 0],
+   "to": [16, 3, 16],
+   "faces": {
+    "north": {
+     "uv": [8, 11.25, 11.25, 12],
+     "texture": "#t0",
+     "cullface": "north"
+    },
+    "south": {
+     "uv": [0.75, 11.25, 4, 12],
+     "texture": "#t0",
+     "cullface": "south"
+    },
+    "up": {
+     "uv": [3, 0, 16, 16],
+     "texture": "#t1"
+    },
+    "down": {
+     "uv": [3, 0, 16, 16],
+     "texture": "#t1",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "name": "leaf0",
+   "from": [3, 3, 2],
+   "to": [16, 16, 14],
+   "faces": {
+    "north": {
+     "uv": [8, 8, 11.25, 11.25],
+     "texture": "#t0"
+    },
+    "south": {
+     "uv": [0.75, 8, 4, 11.25],
+     "texture": "#t0"
+    }
+   }
+  }
+ ]
+}

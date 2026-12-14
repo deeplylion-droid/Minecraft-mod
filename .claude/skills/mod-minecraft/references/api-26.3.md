@@ -542,6 +542,11 @@ Altri bersagli di mixin che funzionano:
 - **Luna diversa** (luna di sangue): mixin su `SkyRenderer.renderMoon`: `@ModifyVariable` HEAD sulla `MoonPhase` (piena), `@ModifyArg` indice 2 su `applyCelestialBodyTransform(PoseStack, F, F)` (la scala) e indice 1 su `DynamicGpuData.writeTransform(Matrix4f, Vector4f)` (il colore) (`client/mixin/SkyRendererMixin.java`).
 - **Il tipo di mondo del server di prova** va scritto nel `server.properties` prima che il mondo nasca: `level-type=<mod>\:<preset>` (con i due punti protetti).
 
+## 12f. Boss, villaggi e cupole (Tsunami Elementali)
+- **I golem di ferro attaccano i mostri anche in Pacifica**: `TargetingConditions.test` guarda la difficoltà solo quando non c'è chi cerca (`targeter == null`); quando cerca un mob vale `Mob.canAttack`, che in Pacifica rifiuta solo i giocatori. Un boss passato vicino a un villaggio veniva ucciso dal golem in mezzo minuto (nelle prove sembrava che morisse da solo). Se un boss deve essere combattuto dai giocatori, dai poco danno alle creature che non sono giocatori (`source.getEntity() instanceof LivingEntity && !(... instanceof Player)`).
+- **Per sapere chi ferisce un mostro** in una prova: una riga di log in `hurtServer` (da chi, `source.getMsgId()`, quanto, vita rimasta) accesa da un file nella cartella del server, e `/damage <bersaglio> <quanto> <tipo> by <entità>` per provare ogni strada (es. `minecraft:mob_attack by @e[type=minecraft:iron_golem,limit=1]`, `minecraft:player_attack by Mario`, `minecraft:arrow by Mario`).
+- **Geometria che deve restare fuori da una cupola di vetro** (un'onda, un'inondazione): controllare solo i vertici non basta, un quadrilatero grande attraversa la sfera con tutti i vertici fuori. Serve il controllo triangolo-sfera (vertici, lati, faccia) e, per le superfici piatte vicino alla cupola, pezzi piccoli (2 blocchi) perché il taglio segua la curva.
+
 ## 13. Cose non ancora usate nel repository (verifica nei sorgenti)
 
 Queste non ci sono in nessuna mod 26.3: prima di scriverle, cerca la firma vera nei sorgenti decompilati (`grep -rn "nome" <sorgenti>/common/net/minecraft/...`) e prendi come modello una classe vanilla simile.

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "tsunami:item/re_melma_spawn_egg"
+ }
+}

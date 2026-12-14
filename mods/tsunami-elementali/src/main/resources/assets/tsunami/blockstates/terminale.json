@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "tsunami:block/terminale"
+  },
+  "facing=east": {
+   "model": "tsunami:block/terminale",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "tsunami:block/terminale",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "tsunami:block/terminale",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "tsunami:fiore_gigante",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "tsunami:fiore_gigante"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "tsunami:blocks/fiore_gigante"
+}

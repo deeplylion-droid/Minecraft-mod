@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "center=false": {
+   "model": "tsunami:block/pad_ascensore"
+  },
+  "center=true": {
+   "model": "tsunami:block/pad_ascensore_center"
+  }
+ }
+}

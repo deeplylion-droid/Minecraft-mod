@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "tsunami:block/banco_officina"
+  },
+  "facing=east": {
+   "model": "tsunami:block/banco_officina",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "tsunami:block/banco_officina",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "tsunami:block/banco_officina",
+   "y": 270
+  }
+ }
+}

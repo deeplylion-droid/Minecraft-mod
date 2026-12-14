@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "tsunami:block/luce_bunker"
+  },
+  "lit=true": {
+   "model": "tsunami:block/luce_bunker_on"
+  }
+ }
+}

@@ -77,7 +77,10 @@ Scrive righe `[ctest] ...` nel log del client (`$T/out-*/mario.log`, `luigi.log`
 |---|---|
 | `cmd <comando>` | esegue un comando come quel giocatore |
 | `look <yaw> <pitch>`, `face <giocatore>`, `faceat x y z`, `facetype <tipo>` | gira la telecamera |
+| `faceblock <testo> [raggio] [top\|low\|high]` | guarda il blocco più vicino il cui id contiene il testo, al centro della sua **forma vera** (un tastierino è una piastra su un lato della cella: mirando al centro della cella il clic prendeva il muro); `top` la faccia di sopra, `low`/`high` un quarto dal basso o dall'alto |
+| `findblock <testo> [raggio]` | scrive i blocchi il cui id contiene il testo, con lo stato (es. `open=true` di una porta) |
 | `orbit <giocatore> <angolo> <distanza> <altezza>` | si teletrasporta a quella distanza dal giocatore (0° = dietro di lui) e lo guarda: inquadrature ripetibili |
+| `orbitent <tipo> <angolo> <distanza> <altezza> [altezza mira]` | come `orbit`, intorno alla creatura più vicina il cui tipo contiene il testo, secondo il verso del suo corpo (180° = davanti); guarda il punto `altezza mira` sopra i suoi piedi (di default metà della sua altezza): per fotografare un boss di fronte, anche mentre cammina |
 | `cam fp\|back\|front` | prima o terza persona |
 | `shot <nome>`, `burst <nome> <quante> <ogni tick>` | screenshot, anche a tempo esatto |
 | `hud on\|off`, `screen`, `close` | F1, descrive o chiude la schermata |
@@ -99,7 +102,7 @@ Per la mod che provi aggiungi comandi suoi in `run()` (es. per le chiappe `aim <
 - **Schermate**: apri con il tasto vero, `screen` per sapere dove sono i bottoni, `guiclick` sulle coordinate, controlla nel log cosa è successo (in Disabilità 1.0.0 un test via riflessione passava, i clic veri no).
 - **Visivo**: `orbit` per inquadrare sempre allo stesso modo, una foto per ogni livello o stato; `burst` per le animazioni (premi il tasto dopo aver avviato il burst). Guarda anche l'inventario (`key A e`), la prima persona, la terza persona davanti e dietro, di giorno e di notte se conta.
   - `orbit` guarda un punto 1 blocco sopra i piedi del bersaglio e mette gli occhi di chi fotografa a `altezza` sopra quel punto: con il bersaglio a terra **l'altezza deve essere almeno 0,65** (1 + altezza − 1,62 ≥ 0), se no chi fotografa finisce coi piedi dentro l'erba, scende di un blocco e il bersaglio esce dall'inquadratura in alto con la testa tagliata (Disabilità 1.1.0: metà delle foto da rifare). Per un giocatore intero con il fumetto sopra la testa: distanza 3-3,5, altezza 0,75.
-  - Due scritture di fila sullo stesso `ftest_cmd.txt` (es. `burstnow A` e subito `cmd A ...`) si perdono: la seconda sostituisce la prima prima che il client la legga. Metti le righe nella stessa chiamata (`do_ A "burst x 8 4" "cmd ..."`) o manda il comando dall'altro giocatore.
+  - Due scritture di fila sullo stesso `ftest_cmd.txt` (es. `burstnow A` e subito `cmd A ...`) si perdevano: la seconda sostituiva la prima prima che il client la leggesse. Ora `do_` aspetta (fino a 5 secondi) che il client abbia preso le richieste di prima; con un client molto lento conviene comunque mettere le righe nella stessa chiamata (`do_ A "burst x 8 4" "cmd ..."`).
   - Per una foto con tutti e due i giocatori: `cam front` su uno dei due (terza persona davanti) con l'altro accanto.
 - **Boss**: mondo piatto, boss fermo con `NoAI` e un comando di debug della mod per forzare ogni attacco (`/filo boss attacco <nome>`).
 

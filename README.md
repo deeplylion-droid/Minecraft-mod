@@ -1091,3 +1091,72 @@ Anche la **mela d'oro** ferma l'infezione e la **carota d'oro** la rallenta di 3
 - **Comando** `/letale` (tutti: tentativo, tempo, record, morti, i tuoi cuori) e `/letale morti` (l'elenco delle morti). Da operatore: `ricomincia [da_capo]` (un nuovo tentativo subito; `da_capo` azzera anche il conto), `tappa <n>` (sposta la guida), `prova <pericolo> [giocatori]` (per le riprese e le prove: `nucleare`, `cecchino`, `infezione`, `schegge`, `sanguinamento`, `fulmine`, `temporale`, `sanguisughe`, `crollo`, `gas`, `gamba`, `avvelenamento`, `febbre`, `radiazioni`, `rabbia`, `luna`, `ragno`, `strega`, `enderman`), `mondo` (dove stanno villaggio, portale, fortezza e roccaforte della zona) e `vai <villaggio|portale|fortezza|roccaforte|end>`.
 - **Regole** (`/gamerule`, tutte `letale:`): `shared_death` (morte condivisa, `true`), `new_zone` (ogni tentativo in un posto nuovo, `true`), `base_hearts` (4), `levels_per_heart` (5), `level_hearts` (6), `crafted_hearts` (4), `guide` (`true`), `infection_chance` (35), `infection_seconds` (60), `rabid_percent` (18), `storms` (`true`), `blood_moon` (`true`), `nuke_radius` (7), `early_minutes` (15), `hazards` (schegge, gas, frane, sanguisughe, gambe rotte e cibo avariato, `true`).
 - I suoni sono registrazioni vere (OpenGameArt, CC0 e CC-BY) e suoni di Minecraft: crediti in [`mods/minecraft-letale/SOUNDS.md`](mods/minecraft-letale/SOUNDS.md).
+
+### Tsunami Elementali (`mods/tsunami-elementali/`)
+
+![Il titano di lava dietro il villaggio, la cupola sotto la lava vista da dentro, il piano sotterraneo, la ruota dei poteri, il Golem di ghiaccio e il Demone di magma; sotto: l'onda di lava che travolge il villaggio, il Golem ancestrale e il Dio del vuoto](docs/tsunami-elementali-preview.png)
+
+**Sopravvivere a cinque tsunami elementali dentro un bunker**, per un video solo: un titano gigante si alza all'orizzonte, ruggisce, sbatte le braccia a terra e parte un'onda alta come un palazzo che spazza via tutto; il bunker con la cupola di vetro resiste... se l'avete potenziato. Se la cupola cede, l'elemento entra e si scappa giù con l'ascensore. Dopo ogni inondazione escono i mostri dell'elemento e poi il boss. Per **Fabric 26.3** (con Fabric API). Jar: `tsunami-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
+
+**Come si gioca.** Finché il bunker non c'è, chi entra riceve il **Kit del bunker** (una volta sola): usatelo (tasto destro) su un terreno largo e piatto e il bunker **si costruisce da solo** in una decina di secondi, con la porta verso chi l'ha usato. Una piattaforma d'acciaio, una **cupola di vetro** di 10 blocchi di raggio, una **porta stagna** con il tastierino (tasto destro: si apre e si chiude) e la **console** dentro. Se c'è un villaggio vicino, il primo titano arriva da dietro il villaggio: la prima onda lo travolge davanti ai vostri occhi.
+
+Ogni round ha le sue fasi (in alto al centro c'è sempre la fase e il tempo che manca):
+
+1. **Calma** (2 minuti e mezzo): si compra, si costruisce, ci si prepara.
+2. **Il titano**: a 150 blocchi si alza il boss dell'elemento, alto 56 blocchi, ruggisce e sbatte le braccia a terra. Suonano le sirene (se avete l'allarme).
+3. **L'onda**: un muro dell'elemento con la cresta di schiuma corre verso il bunker e butta giù tutto quello che incontra (case, alberi, il villaggio).
+4. **L'inondazione**: l'elemento copre tutto, anche la cupola, per quasi un minuto. Da dentro si vede l'elemento oltre il vetro; la pressione **consuma la cupola** (crepe, scricchiolii). Se arriva a zero, **la cupola cede**: il vetro esplode, l'elemento entra e sale. **Ai piani sotterranei si è sempre all'asciutto**: si scappa giù con l'ascensore. Se la porta è aperta quando arriva l'onda, entra subito!
+5. **Il ritiro**: l'elemento se ne va e lascia i suoi segni (legno bruciato e braci, pozze d'acido, radici e fiori giganti, crepe e cristalli del vuoto). La cupola si ripara.
+6. **L'assedio**: tre ondate di mostri dell'elemento attaccano il bunker.
+7. **Il boss**: con la barra della vita. I suoi attacchi speciali (spuntoni, radici, buchi neri) arrivano anche dentro la cupola, e le torrette e i golem di ferro gli fanno pochissimo: bisogna uscire e combatterlo. Quando muore lascia tanta essenza e si passa al prossimo elemento.
+
+| Elemento | Onda | Velocità | Inondazione | Pressione sulla cupola | Mostri | Boss |
+|---|---|---|---|---|---|---|
+| **Acqua** | 26 blocchi | 6 blocchi/s | 50 s | bassa | Elementali d'acqua | **Golem di ghiaccio**: spuntoni di ghiaccio dal terreno, soffio gelato, chiama gli elementali |
+| **Lava** | 30 | 6,5 | 70 s | media (la cupola normale **cede**) | Elementali di magma | **Demone di magma**: soffio di fuoco, pioggia di meteore, pugno che apre un anello di fuoco |
+| **Acido** | 34 | 9 | 60 s | alta | Slime acidi (si dividono) | **Re Melma**: salti enormi con l'onda d'urto e l'acido, raffiche di sputi, slime che si staccano dal corpo |
+| **Natura** | 46 | 7 | 55 s | alta | Alberi furiosi | **Golem ancestrale**: radici che corrono sul terreno, ruggito che respinge e indebolisce, terremoto, la mano che afferra e lancia via; il fuoco gli fa più male |
+| **Vuoto** | 60 | 11 | 70 s | altissima (serve lo **scudo**) | Ombre del vuoto | **Dio del vuoto**: buchi neri dalle mani, raggio dai sette occhi che ti insegue, ombre dal portale nella pancia, sparisce e ricompare; lascia la **corona elementale** |
+
+Dopo il Dio del vuoto: **vittoria**.
+
+**Le essenze.** I mostri lasciano sfere di **essenza** del loro elemento (1-5), i boss 24: si raccolgono passandoci sopra e vanno nella **cassa della squadra** (in alto a sinistra, uguale per tutti). Con le essenze si compra tutto. Le stanze si comprano dalle **piazzole** con l'ologramma (accovacciati + tasto destro sulla piazzola; senza accovacciarsi dice cosa c'è e quanto costa), il resto dalla **console**:
+
+| Dalla console | Costo | A cosa serve |
+|---|---|---|
+| Luci | 10 acqua | Luci accese in tutto il bunker, anche sott'acqua |
+| Allarme | 15 acqua | Le sirene suonano 20 secondi prima del titano e avvisano tutti |
+| Vetro rinforzato | 35 acqua | La pressione consuma la cupola il 40% più piano |
+| Ascensore | 30 acqua | Un raggio di luce che porta ai piani sotterranei (salta per salire, accovacciati per scendere, o i tasti del pannello). È la via di fuga |
+| Secondo piano | 30 lava | Scava il piano -2 |
+| Torrette | 30 lava | 5 torrette sulla piattaforma sparano da sole ai mostri (ai boss fanno pochissimo: il boss va combattuto) |
+| Terzo piano | 35 acido | Scava il piano -3 |
+| Scudo | 40 natura | Un campo di forza sulla cupola: la pressione la consuma il 65% più piano. Senza, il Vuoto la rompe |
+
+| Piano | Stanze (piazzole) |
+|---|---|
+| Cupola | **Dormitorio** (15 acqua: si rinasce nel bunker), **Officina** (20 acqua: guanto, spada di ghiaccio, poteri), **Radar** (20 acqua: mostra il titano, l'onda e i mostri intorno) |
+| -1 | **Infermeria** (20 acqua: la capsula cura tutto, una volta al minuto), **Cucina** (15 acqua: un pasto a testa a ogni round), **Pozioni** (20 lava: protezione contro il prossimo elemento), **Magazzino** (15 lava: una cassaforte da 54 posti) |
+| -2 | **Forgia** (25 lava: martello e tridente di magma, diamanti), **Generatore** (20 lava: ripara la cupola durante l'inondazione), **Laboratorio** (25 acido: lanciatore d'acido, pozioni di cura, antidoti), **Serra** (20 acido: carote d'oro e mele d'oro) |
+| -3 | **Terminale** (15 natura: chiama subito il prossimo tsunami), **Pilastri** (30 natura: durante l'inondazione tirano fuori essenza dall'elemento), **Reattore** (35 natura: serve per lo scudo) |
+
+**Il guanto elementale e i poteri.** All'officina si compra il **guanto** (10 acqua) e si sbloccano i **10 poteri**, due per elemento. **B** apre la ruota dei poteri (clic sul potere, o il suo numero; tieni premuto B, punta e lascia), **tasto destro** col guanto in mano lancia il potere scelto.
+
+| Potere | Costo | Cosa fa |
+|---|---|---|
+| Getto d'acqua | 8 acqua | Cinque getti d'acqua dritti davanti a te |
+| Lance di ghiaccio | 12 acqua | Una fila di spuntoni di ghiaccio esce dal terreno: lancia in aria e rallenta |
+| Bomba di lava | 10 lava | Una meteora che esplode dove miri |
+| Vulcano | 16 lava | Colonne di lava eruttano tutto intorno a te |
+| Nube acida | 10 acido | Una nube velenosa dove miri |
+| Sputo acido | 8 acido | Tre palle d'acido a ventaglio |
+| Radici | 10 natura | Radici giganti escono dal terreno e tengono fermi i mostri |
+| Albero | 14 natura | Un albero gigante lancia in aria i mostri e cura chi ti sta vicino |
+| Buco nero | 14 vuoto | Risucchia i mostri dove miri e li schiaccia |
+| Passo del vuoto | 8 vuoto | Uno scatto di 12 blocchi attraverso i mostri |
+
+Poteri e armi fanno il **doppio** ai mostri deboli a quell'elemento e la **metà** a quelli dello stesso elemento: l'acqua batte la lava, la lava batte acido e natura, la natura batte l'acqua; il vuoto non ha punti deboli. **Armi**: spada di ghiaccio marino (officina: rallenta e congela, doppio danno alle creature di lava), martello di magma (forgia: brucia e respinge; colpendo dall'alto apre un'onda d'urto), tridente di magma (forgia: brucia; tasto destro lancia un dardo di lava), lanciatore d'acido (laboratorio: palle d'acido che schizzano dove cadono). La **corona elementale** del Dio del vuoto, in testa, dà rigenerazione, resistenza, resistenza al fuoco, respirazione sott'acqua e velocità.
+
+- **Comando** `/tsunami` (tutti: fase, tempo, cupola, essenze). Da operatore: `prossimo` (il titano subito), `salta` (salta la fase), `elemento <acqua|lava|acido|natura|vuoto>`, `ricomincia [tutto]`, `essenze <elemento|tutte> <quante>`, `compra <stanza|tutto>`, `bunker` (dov'è), `poteri` (sblocca tutti i poteri), `cupola <0-100>`, `assedio`, `boss`, `boss attacco <0-4>`, `boss muori`. Utili per le riprese.
+- **Regole** (`/gamerule`, tutte `tsunami:`): `calm_seconds` (secondi di calma, 150), `auto` (gli tsunami arrivano da soli, `true`; spento solo con il comando o il terminale), `dome_breaks` (la cupola può cedere, `true`), `destruction` (le onde distruggono e lasciano i segni, `true`), `monsters` (quanti mostri, 100%), `boss_health` (vita dei boss, 100%).
+- I suoni sono registrazioni vere (OpenGameArt, CC0) e suoni di Minecraft: crediti in [`mods/tsunami-elementali/SOUNDS.md`](mods/tsunami-elementali/SOUNDS.md).

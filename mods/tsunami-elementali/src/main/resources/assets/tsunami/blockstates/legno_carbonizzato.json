@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "tsunami:block/legno_carbonizzato",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y": {
+   "model": "tsunami:block/legno_carbonizzato"
+  },
+  "axis=z": {
+   "model": "tsunami:block/legno_carbonizzato",
+   "x": 90
+  }
+ }
+}

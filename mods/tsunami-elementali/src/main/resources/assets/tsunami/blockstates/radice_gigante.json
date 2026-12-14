@@ -1,0 +1,16 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "tsunami:block/radice_gigante",
+   "x": 90,
+   "y": 90
+  },
+  "axis=y": {
+   "model": "tsunami:block/radice_gigante"
+  },
+  "axis=z": {
+   "model": "tsunami:block/radice_gigante",
+   "x": 90
+  }
+ }
+}

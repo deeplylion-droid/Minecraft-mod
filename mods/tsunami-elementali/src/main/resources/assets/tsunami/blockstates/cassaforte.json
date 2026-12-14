@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "tsunami:block/cassaforte"
+  },
+  "facing=east": {
+   "model": "tsunami:block/cassaforte",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "tsunami:block/cassaforte",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "tsunami:block/cassaforte",
+   "y": 270
+  }
+ }
+}

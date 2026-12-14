@@ -88,7 +88,8 @@ slot() { key $1 $2; }                                         # hotbar slot 1-9
 guiclick() { click $1 $(( $2 * 2 )) $(( $3 * 2 )); }        # GUI coordinates (guiScale 2)
 # centre of a button whose label contains $2, from the last screen description in the log
 button() { grep "\[ctest\] screen " $(logf $1) | tail -1 | tr '|' '\n' | grep "button '[^']*$2" | head -1 | awk '{ n=NF; print int($(n-3) + $(n-1)/2), int($(n-2) + $n/2) }'; }
-do_() { local who=$1; shift; local f=$(rundir $who)/ftest_cmd.txt; for l in "$@"; do echo "$l" >> $f.tmp; done; mv $f.tmp $f; sleep 0.7; }
+# requests for a client: waits (up to 5 s) until the client has taken the previous ones, or they would be overwritten
+do_() { local who=$1; shift; local f=$(rundir $who)/ftest_cmd.txt; for i in $(seq 1 50); do [ -f $f ] || break; sleep 0.1; done; for l in "$@"; do echo "$l" >> $f.tmp; done; mv $f.tmp $f; sleep 0.7; }
 cmd() { local who=$1; shift; local lines=(); for c in "$@"; do lines+=("cmd $c"); done; do_ $who "${lines[@]}"; }
 shot() { do_ $1 "shot $2"; sleep 1.2; }
 burst() { do_ $1 "burst $2 $3 $4"; }                          # burst <who> <name> <count> <every ticks>

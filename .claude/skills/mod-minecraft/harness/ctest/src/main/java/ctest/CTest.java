@@ -31,6 +31,8 @@ import java.util.Map;
  *   face <player>                    look at a player
  *   faceat <x> <y> <z>               look at a point
  *   facetype <text>                  look at the nearest entity whose type contains the text
+ *   faceblock <text> [r] [part]      look at the nearest block whose id contains the text (part: top/low/high)
+ *   findblock <text> [r]             log the blocks whose id contains the text
  *   orbit <player> <angle> <dist> <height>
  *                                    teleport (needs op) to dist blocks from the player, angle 0 =
  *                                    right behind them, and look at them
@@ -121,6 +123,57 @@ public class CTest implements ClientModInitializer {
                     float[] a = angles(mc.player.getEyePosition(), new Vec3(Double.parseDouble(w[1]), Double.parseDouble(w[2]), Double.parseDouble(w[3])));
                     look(mc, a[0], a[1]);
                 }
+                case "faceblock" -> {
+                    // faceblock <text> [radius] [part]: look at the nearest block whose id contains the text;
+                    // part = "top" aims at the upper face, "low"/"high" at the lower or upper quarter of the block
+                    int r = w.length > 2 ? Integer.parseInt(w[2]) : 12;
+                    String part = w.length > 3 ? w[3] : "centre";
+                    net.minecraft.core.BlockPos me = mc.player.blockPosition();
+                    net.minecraft.core.BlockPos best = null;
+                    double bestD = Double.MAX_VALUE;
+                    for (net.minecraft.core.BlockPos q : net.minecraft.core.BlockPos.betweenClosed(me.offset(-r, -r, -r), me.offset(r, r, r))) {
+                        String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(mc.level.getBlockState(q).getBlock()).toString();
+                        if (id.contains(w[1])) {
+                            double d = new Vec3(q.getX() + 0.5, q.getY() + 0.5, q.getZ() + 0.5).distanceToSqr(mc.player.getEyePosition());
+                            if (d < bestD) {
+                                bestD = d;
+                                best = q.immutable();
+                            }
+                        }
+                    }
+                    if (best != null) {
+                        // aim inside the block's real shape (a keypad is a small plate on one side of its cell)
+                        net.minecraft.world.phys.shapes.VoxelShape shape = mc.level.getBlockState(best).getShape(mc.level, best);
+                        net.minecraft.world.phys.AABB box = shape.isEmpty() ? new net.minecraft.world.phys.AABB(0, 0, 0, 1, 1, 1) : shape.bounds();
+                        double y = switch (part) {
+                            case "top" -> best.getY() + box.maxY;
+                            case "low" -> best.getY() + box.minY + (box.maxY - box.minY) * 0.25;
+                            case "high" -> best.getY() + box.minY + (box.maxY - box.minY) * 0.75;
+                            default -> best.getY() + (box.minY + box.maxY) * 0.5;
+                        };
+                        double cx = best.getX() + (box.minX + box.maxX) * 0.5;
+                        double cz = best.getZ() + (box.minZ + box.maxZ) * 0.5;
+                        float[] a = angles(mc.player.getEyePosition(), new Vec3(cx, y, cz));
+                        look(mc, a[0], a[1]);
+                        log(String.format(Locale.ROOT, "faceblock %s at %d %d %d dist %.2f", w[1], best.getX(), best.getY(), best.getZ(), Math.sqrt(bestD)));
+                    } else {
+                        log("faceblock none " + w[1]);
+                    }
+                }
+                case "findblock" -> {
+                    // findblock <text> [radius]: log every block whose id contains the text (at most 40)
+                    int r = w.length > 2 ? Integer.parseInt(w[2]) : 16;
+                    net.minecraft.core.BlockPos me = mc.player.blockPosition();
+                    int n = 0;
+                    for (net.minecraft.core.BlockPos q : net.minecraft.core.BlockPos.betweenClosed(me.offset(-r, -r, -r), me.offset(r, r, r))) {
+                        net.minecraft.world.level.block.state.BlockState st = mc.level.getBlockState(q);
+                        String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString();
+                        if (id.contains(w[1]) && n++ < 40) {
+                            log(String.format(Locale.ROOT, "block %s at %d %d %d %s", id, q.getX(), q.getY(), q.getZ(), st));
+                        }
+                    }
+                    log("findblock " + w[1] + " count " + n);
+                }
                 case "facetype" -> {
                     Entity best = null;
                     for (Entity e : mc.level.entitiesForRendering()) {
@@ -150,6 +203,31 @@ public class CTest implements ClientModInitializer {
                     float[] a = angles(eye, c);
                     mc.player.connection.sendCommand(String.format(Locale.ROOT, "tp @s %.3f %.3f %.3f %.2f %.2f",
                             eye.x, eye.y - mc.player.getEyeHeight(), eye.z, a[0], a[1]));
+                }
+                case "orbitent" -> {
+                    // orbitent <type> <angle> <distance> <height> [aim height]: around the nearest creature of that type, by its body
+                    // (0 = behind it, 180 = in front), looking at the point [aim height] above its feet (default: half its height)
+                    Entity best = null;
+                    for (Entity e : mc.level.entitiesForRendering()) {
+                        if (e != mc.player && e.getType().toString().contains(w[1]) && (best == null || e.distanceTo(mc.player) < best.distanceTo(mc.player))) {
+                            best = e;
+                        }
+                    }
+                    if (best == null) {
+                        log("no " + w[1]);
+                        break;
+                    }
+                    float body = best instanceof LivingEntity le ? le.yBodyRot : best.getYRot();
+                    double aim = w.length > 5 ? Double.parseDouble(w[5]) : best.getBbHeight() * 0.5;
+                    Vec3 c = best.position().add(0.0, aim, 0.0);
+                    double angle = Math.toRadians(Double.parseDouble(w[2]));
+                    Vec3 behind = Vec3.directionFromRotation(0.0F, body).scale(-1.0);
+                    Vec3 dir = new Vec3(behind.x * Math.cos(angle) - behind.z * Math.sin(angle), 0.0, behind.x * Math.sin(angle) + behind.z * Math.cos(angle));
+                    Vec3 eye = c.add(dir.scale(Double.parseDouble(w[3]))).add(0.0, Double.parseDouble(w[4]), 0.0);
+                    float[] a = angles(eye, c);
+                    mc.player.connection.sendCommand(String.format(Locale.ROOT, "tp @s %.3f %.3f %.3f %.2f %.2f",
+                            eye.x, eye.y - mc.player.getEyeHeight(), eye.z, a[0], a[1]));
+                    log(String.format(Locale.ROOT, "orbiting %s (body %.1f) from %.1f %.1f %.1f", best.getType(), body, eye.x, eye.y, eye.z));
                 }
                 case "cam" -> mc.options.setCameraType(switch (w[1]) {
                     case "front" -> CameraType.THIRD_PERSON_FRONT;

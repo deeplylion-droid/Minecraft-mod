@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "tsunami:block/forgia_magma"
+  },
+  "facing=east": {
+   "model": "tsunami:block/forgia_magma",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "tsunami:block/forgia_magma",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "tsunami:block/forgia_magma",
+   "y": 270
+  }
+ }
+}

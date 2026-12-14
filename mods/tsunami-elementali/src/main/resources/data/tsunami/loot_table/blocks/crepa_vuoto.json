@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tsunami:crepa_vuoto"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "tsunami:blocks/crepa_vuoto"
+}

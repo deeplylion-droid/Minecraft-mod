@@ -1,0 +1,121 @@
+{
+ "variants": {
+  "part=0,axis=x,open=false": {
+   "model": "tsunami:block/porta_stagna_0"
+  },
+  "part=0,axis=x,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=0,axis=z,open=false": {
+   "model": "tsunami:block/porta_stagna_0",
+   "y": 90
+  },
+  "part=0,axis=z,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=1,axis=x,open=false": {
+   "model": "tsunami:block/porta_stagna_1"
+  },
+  "part=1,axis=x,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=1,axis=z,open=false": {
+   "model": "tsunami:block/porta_stagna_1",
+   "y": 90
+  },
+  "part=1,axis=z,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=2,axis=x,open=false": {
+   "model": "tsunami:block/porta_stagna_2"
+  },
+  "part=2,axis=x,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=2,axis=z,open=false": {
+   "model": "tsunami:block/porta_stagna_2",
+   "y": 90
+  },
+  "part=2,axis=z,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=3,axis=x,open=false": {
+   "model": "tsunami:block/porta_stagna_3"
+  },
+  "part=3,axis=x,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=3,axis=z,open=false": {
+   "model": "tsunami:block/porta_stagna_3",
+   "y": 90
+  },
+  "part=3,axis=z,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=4,axis=x,open=false": {
+   "model": "tsunami:block/porta_stagna_4"
+  },
+  "part=4,axis=x,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=4,axis=z,open=false": {
+   "model": "tsunami:block/porta_stagna_4",
+   "y": 90
+  },
+  "part=4,axis=z,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=5,axis=x,open=false": {
+   "model": "tsunami:block/porta_stagna_5"
+  },
+  "part=5,axis=x,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=5,axis=z,open=false": {
+   "model": "tsunami:block/porta_stagna_5",
+   "y": 90
+  },
+  "part=5,axis=z,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=6,axis=x,open=false": {
+   "model": "tsunami:block/porta_stagna_6"
+  },
+  "part=6,axis=x,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=6,axis=z,open=false": {
+   "model": "tsunami:block/porta_stagna_6",
+   "y": 90
+  },
+  "part=6,axis=z,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=7,axis=x,open=false": {
+   "model": "tsunami:block/porta_stagna_7"
+  },
+  "part=7,axis=x,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=7,axis=z,open=false": {
+   "model": "tsunami:block/porta_stagna_7",
+   "y": 90
+  },
+  "part=7,axis=z,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=8,axis=x,open=false": {
+   "model": "tsunami:block/porta_stagna_8"
+  },
+  "part=8,axis=x,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  },
+  "part=8,axis=z,open=false": {
+   "model": "tsunami:block/porta_stagna_8",
+   "y": 90
+  },
+  "part=8,axis=z,open=true": {
+   "model": "tsunami:block/porta_stagna_open"
+  }
+ }
+}

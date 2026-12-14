@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "tsunami:wave",
+    "tsunami:drowned",
+    "tsunami:molten",
+    "tsunami:acid",
+    "tsunami:roots",
+    "tsunami:void",
+    "tsunami:embers"
+  ]
+}

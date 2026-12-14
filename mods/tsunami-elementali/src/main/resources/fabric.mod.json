@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "tsunami",
+  "version": "${version}",
+  "name": "Tsunami Elementali",
+  "description": "A bunker under a glass dome and five elemental tsunamis (water, lava, acid, nature, void): a giant titan on the horizon raises each wave, the flood covers the land, then elemental monsters and a boss attack. Their essences buy new rooms, elevator floors, turrets, the gauntlet's powers and elemental weapons. If the dome gives way, flee down with the elevator.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/tsunami/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.tsunami.Tsunami"
+    ],
+    "client": [
+      "com.tsunami.client.TsunamiClient"
+    ]
+  },
+  "mixins": [
+    "tsunami.mixins.json",
+    {
+      "config": "tsunami.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

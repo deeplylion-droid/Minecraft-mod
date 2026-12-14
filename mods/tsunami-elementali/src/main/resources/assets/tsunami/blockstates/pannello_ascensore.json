@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "tsunami:block/pannello_ascensore"
+  },
+  "facing=east": {
+   "model": "tsunami:block/pannello_ascensore",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "tsunami:block/pannello_ascensore",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "tsunami:block/pannello_ascensore",
+   "y": 270
+  }
+ }
+}

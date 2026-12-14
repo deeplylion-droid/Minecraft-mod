@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "tsunami:essenza_acqua",
+    "tsunami:essenza_lava",
+    "tsunami:essenza_acida",
+    "tsunami:essenza_natura",
+    "tsunami:essenza_vuoto"
+  ]
+}

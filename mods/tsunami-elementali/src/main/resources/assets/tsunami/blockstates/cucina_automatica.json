@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "tsunami:block/cucina_automatica"
+  },
+  "facing=east": {
+   "model": "tsunami:block/cucina_automatica",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "tsunami:block/cucina_automatica",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "tsunami:block/cucina_automatica",
+   "y": 270
+  }
+ }
+}

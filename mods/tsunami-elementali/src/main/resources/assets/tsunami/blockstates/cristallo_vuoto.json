@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=down": {
+   "model": "tsunami:block/cristallo_vuoto",
+   "x": 180
+  },
+  "facing=east": {
+   "model": "tsunami:block/cristallo_vuoto",
+   "x": 90,
+   "y": 90
+  },
+  "facing=north": {
+   "model": "tsunami:block/cristallo_vuoto",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "tsunami:block/cristallo_vuoto",
+   "x": 90,
+   "y": 180
+  },
+  "facing=up": {
+   "model": "tsunami:block/cristallo_vuoto"
+  },
+  "facing=west": {
+   "model": "tsunami:block/cristallo_vuoto",
+   "x": 90,
+   "y": 270
+  }
+ }
+}

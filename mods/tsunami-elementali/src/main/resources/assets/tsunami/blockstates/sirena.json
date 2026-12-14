@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "lit=false": {
+   "model": "tsunami:block/sirena"
+  },
+  "lit=true": {
+   "model": "tsunami:block/sirena_on"
+  }
+ }
+}

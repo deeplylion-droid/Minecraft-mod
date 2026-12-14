@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "tsunami:block/console_bunker"
+  },
+  "facing=east": {
+   "model": "tsunami:block/console_bunker",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "tsunami:block/console_bunker",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "tsunami:block/console_bunker",
+   "y": 270
+  }
+ }
+}
