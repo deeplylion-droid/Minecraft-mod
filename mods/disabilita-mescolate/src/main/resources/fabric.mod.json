@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "mescolate",
+  "version": "${version}",
+  "name": "Disabilità Mescolate",
+  "description": "Disabilità, but every 3 minutes the disabilities change hands: everyone starts with three, then they are shuffled among the players and everyone gets three new ones. A separate version of the Disabilità mod: do not install both.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/disabilities/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.disabilities.Disabilities"
+    ],
+    "client": [
+      "com.disabilities.client.DisabilitiesClient"
+    ]
+  },
+  "mixins": [
+    "disabilities.mixins.json",
+    {
+      "config": "disabilities.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "breaks": {
+    "disabilities": "*"
+  }
+}

@@ -52,7 +52,7 @@ Funzioni utili dentro lo script (`A` = Mario, `B` = Luigi):
 - `cmd A "tp Luigi 4 -60 0" "xp set Mario 25 levels"`: comandi da operatore (Mario).
 - `do_ B "orbit Mario 40 6 1"`: richieste alla mod di test (vedi sotto).
 - `shot B nome`, `burst B nome 20 2` (20 foto ogni 2 tick, esatte), `status A`.
-- `key A z` (tocco), `hold A space 0.15` o `down`/`up` (tasti tenuti), `rhold A 3` (tasto destro tenuto 3 secondi: cariche, archi), `slot A 1` (slot della barra), `guiclick A x y` (clic in coordinate GUI), `button A "Rinasci"` (centro di un bottone dall'ultima descrizione dello schermo), `respawn A`.
+- `key A z` (tocco), `hold A space 0.15` o `down`/`up` (tasti tenuti), `rhold A 3` (tasto destro tenuto 3 secondi: cariche, archi), `slot A 1` (slot della barra), `guiclick A x y` (clic in coordinate GUI), `button A "Rinasci"` (centro di un bottone dall'ultima descrizione dello schermo), `respawn A`. `button` legge l'**ultima** riga `screen` del log: dopo dei clic che cambiano i bottoni (per esempio "Scegline ancora 3" che diventa "Conferma (3)") fai prima `do_ A screen; sleep 1`, se no non trova niente (in Disabilità Mescolate la prima prova è andata avanti senza che nessuno avesse confermato). Per una scena breve che parte a un momento noto (un conto alla rovescia), fai partire `burst` prima del momento: ogni `shot` costa quasi due secondi.
 - `waitlog $LA "screen DeathScreen" 10`: aspetta una riga nuova (che contiene quel testo) nel log del client; `$LA`/`$LB`/`$LS` sono i log di Mario, Luigi e del server.
 
 Regole imparate a caro prezzo:
