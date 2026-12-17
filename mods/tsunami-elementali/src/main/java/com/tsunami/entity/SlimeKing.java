@@ -39,7 +39,7 @@ public class SlimeKing extends ElementalBoss {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 260.0)
+                .add(Attributes.MAX_HEALTH, 390.0)
                 .add(Attributes.ATTACK_DAMAGE, 10.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.22)
                 .add(Attributes.ARMOR, 4.0)
@@ -55,7 +55,7 @@ public class SlimeKing extends ElementalBoss {
 
     @Override
     public float baseHealth() {
-        return 260.0F;
+        return 390.0F;
     }
 
     @Override

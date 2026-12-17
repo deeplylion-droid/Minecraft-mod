@@ -38,7 +38,7 @@ public class AncientGolem extends ElementalBoss {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 380.0)
+                .add(Attributes.MAX_HEALTH, 570.0)
                 .add(Attributes.ATTACK_DAMAGE, 16.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.24)
                 .add(Attributes.ARMOR, 10.0)
@@ -54,7 +54,7 @@ public class AncientGolem extends ElementalBoss {
 
     @Override
     public float baseHealth() {
-        return 380.0F;
+        return 570.0F;
     }
 
     @Override

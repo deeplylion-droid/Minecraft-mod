@@ -56,6 +56,10 @@ public final class ModItems {
     public static final Item ESSENZA_ACIDA = essence(Element.ACIDO);
     public static final Item ESSENZA_NATURA = essence(Element.NATURA);
     public static final Item ESSENZA_VUOTO = essence(Element.VUOTO);
+    public static final Item ESSENZA_TEMPESTA = essence(Element.TEMPESTA);
+    public static final Item ESSENZA_SABBIA = essence(Element.SABBIA);
+    public static final Item ESSENZA_ORO = essence(Element.ORO);
+    public static final Item ESSENZA_GLITCH = essence(Element.GLITCH);
 
     public static final Item SPADA_GHIACCIO = register("spada_ghiaccio",
             p -> new ElementalSwordItem(ElementalSwordItem.Kind.ICE_SWORD, Element.ACQUA, p),
@@ -68,6 +72,12 @@ public final class ModItems {
             new Item.Properties().sword(ELEMENTAL, 6.0F, -2.6F).rarity(Rarity.EPIC).fireResistant());
     public static final Item LANCIATORE_ACIDO = register("lanciatore_acido", AcidLauncherItem::new,
             new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
+
+    // version 1.1: the armoury of floor 4
+    public static final Item LANCIA_TEMPESTA = register("lancia_tempesta", StormSpearItem::new,
+            new Item.Properties().sword(ELEMENTAL, 6.0F, -2.6F).rarity(Rarity.EPIC).fireResistant());
+    public static final Item CANNONE_ORO = register("cannone_oro", GoldCannonItem::new,
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant());
 
     public static final Item CORONA_ELEMENTALE = register("corona_elementale", CrownItem::new,
             new Item.Properties().humanoidArmor(CROWN, ArmorType.HELMET).rarity(Rarity.EPIC).fireResistant());
@@ -82,6 +92,14 @@ public final class ModItems {
     public static final Item RE_MELMA_SPAWN_EGG = egg("re_melma", ModEntities.RE_MELMA);
     public static final Item GOLEM_ANCESTRALE_SPAWN_EGG = egg("golem_ancestrale", ModEntities.GOLEM_ANCESTRALE);
     public static final Item DIO_VUOTO_SPAWN_EGG = egg("dio_vuoto", ModEntities.DIO_VUOTO);
+    public static final Item SPIRITO_TEMPESTA_SPAWN_EGG = egg("spirito_tempesta", ModEntities.SPIRITO_TEMPESTA);
+    public static final Item SCORPIONE_SABBIA_SPAWN_EGG = egg("scorpione_sabbia", ModEntities.SCORPIONE_SABBIA);
+    public static final Item STATUA_ORO_SPAWN_EGG = egg("statua_oro", ModEntities.STATUA_ORO);
+    public static final Item FRAMMENTO_GLITCH_SPAWN_EGG = egg("frammento_glitch", ModEntities.FRAMMENTO_GLITCH);
+    public static final Item SIGNORE_TEMPESTA_SPAWN_EGG = egg("signore_tempesta", ModEntities.SIGNORE_TEMPESTA);
+    public static final Item VERME_SABBIE_SPAWN_EGG = egg("verme_sabbie", ModEntities.VERME_SABBIE);
+    public static final Item RE_ORO_SPAWN_EGG = egg("re_oro", ModEntities.RE_ORO);
+    public static final Item ERRORE_SPAWN_EGG = egg("errore", ModEntities.ERRORE);
 
     private static Item essence(Element e) {
         String name = switch (e) {
@@ -90,6 +108,10 @@ public final class ModItems {
             case ACIDO -> "essenza_acida";
             case NATURA -> "essenza_natura";
             case VUOTO -> "essenza_vuoto";
+            case TEMPESTA -> "essenza_tempesta";
+            case SABBIA -> "essenza_sabbia";
+            case ORO -> "essenza_oro";
+            case GLITCH -> "essenza_glitch";
         };
         return register(name, p -> new EssenceItem(e, p), new Item.Properties().rarity(Rarity.UNCOMMON));
     }
@@ -101,6 +123,10 @@ public final class ModItems {
             case ACIDO -> ESSENZA_ACIDA;
             case NATURA -> ESSENZA_NATURA;
             case VUOTO -> ESSENZA_VUOTO;
+            case TEMPESTA -> ESSENZA_TEMPESTA;
+            case SABBIA -> ESSENZA_SABBIA;
+            case ORO -> ESSENZA_ORO;
+            case GLITCH -> ESSENZA_GLITCH;
         };
     }
 

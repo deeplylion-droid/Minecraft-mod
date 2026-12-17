@@ -52,7 +52,7 @@ public class VoidGod extends ElementalBoss {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 520.0)
+                .add(Attributes.MAX_HEALTH, 780.0)
                 .add(Attributes.ATTACK_DAMAGE, 15.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.27)
                 .add(Attributes.ARMOR, 12.0)
@@ -79,7 +79,7 @@ public class VoidGod extends ElementalBoss {
 
     @Override
     public float baseHealth() {
-        return 520.0F;
+        return 780.0F;
     }
 
     @Override

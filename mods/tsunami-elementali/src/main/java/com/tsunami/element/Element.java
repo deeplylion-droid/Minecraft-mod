@@ -9,9 +9,9 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 
 /**
- * The five elements, in the order the titans come. Every number of a tsunami is here: how tall and fast
- * the wave is, how high the flood stands over the bunker's platform and for how long, how hard it presses
- * on the dome, and the colours the client paints it with.
+ * The nine elements, in the order the titans come (the last four arrived with version 1.1). Every number
+ * of a tsunami is here: how tall and fast the wave is, how high the flood stands over the bunker's platform
+ * and for how long, how hard it presses on the dome, and the colours the client paints it with.
  */
 public enum Element {
     //        name      wave  speed  flood  hold  recede  pressure  impact  colour      fog colour   fog end  dark
@@ -19,9 +19,17 @@ public enum Element {
     LAVA("lava",     30.0F, 6.5F,  16.0F, 70,   20,     1.40F,    10.0F,  0xFF7A1A,  0xC2410C,    3.5F,    0.0F),
     ACIDO("acido",   34.0F, 9.0F,  17.0F, 60,   14,     1.90F,    12.0F,  0x7CFF2A,  0x3E8F12,    9.0F,    0.0F),
     NATURA("natura", 46.0F, 7.0F,  18.0F, 55,   14,     2.00F,    15.0F,  0x4E7A2A,  0x2B3D16,    6.0F,    0.25F),
-    VUOTO("vuoto",   60.0F, 11.0F, 20.0F, 70,   16,     2.60F,    20.0F,  0x8A3CFF,  0x150A26,    8.0F,    0.0F);
+    VUOTO("vuoto",   60.0F, 11.0F, 20.0F, 70,   16,     2.60F,    20.0F,  0x8A3CFF,  0x150A26,    8.0F,    0.0F),
+    /** A rolling wall of thunderclouds: lightning on the village and on the dome, gales inside. */
+    TEMPESTA("tempesta", 66.0F, 12.0F, 21.0F, 60, 14,   3.00F,    22.0F,  0x7FDBFF,  0x22283A,    7.0F,    0.35F),
+    /** A towering sandstorm that buries the village under dunes; inside it you sink. */
+    SABBIA("sabbia", 74.0F, 7.5F,  22.0F, 65,   24,     3.30F,    24.0F,  0xE2B866,  0x9C7A44,    4.0F,    0.12F),
+    /** Molten gold with the Midas touch: the village turns to gold, who stays in it becomes a statue. */
+    ORO("oro",       82.0F, 8.5F,  22.0F, 70,   18,     3.60F,    26.0F,  0xFFC93A,  0xB8820F,    3.0F,    0.0F),
+    /** The game itself breaks: missing textures, static, corrupted blocks; inside you stutter and jump. */
+    GLITCH("glitch", 92.0F, 13.0F, 24.0F, 80,   16,     4.20F,    30.0F,  0xFF2BD6,  0x12001A,    6.0F,    0.4F);
 
-    /** The font with the essences' icons (glyph U+E000 + ordinal) and the HUD's other icons. */
+    /** The font with the essences' icons (see {@link #glyph()}) and the HUD's other icons. */
     public static final FontDescription ICONS = new FontDescription.Resource(Tsunami.id("icone"));
 
     public static final Element[] ALL = values();
@@ -75,6 +83,11 @@ public enum Element {
             case ACIDO -> LAVA;
             case NATURA -> LAVA;
             case VUOTO -> null;
+            // the ground swallows the lightning, water turns sand to mud, acid eats gold
+            case TEMPESTA -> SABBIA;
+            case SABBIA -> ACQUA;
+            case ORO -> ACIDO;
+            case GLITCH -> null;
         };
     }
 
@@ -111,9 +124,18 @@ public enum Element {
         return i >= 0 && i < ALL.length ? ALL[i] : null;
     }
 
-    /** The essence's icon in the {@link #ICONS} font. */
+    /**
+     * The essence's icon in the {@link #ICONS} font: U+E000 + ordinal for the first five, U+E010 + n for the
+     * ones of version 1.1 (U+E005 ... U+E00F are the HUD's other icons).
+     */
     public String glyph() {
-        return String.valueOf((char) (0xE000 + this.ordinal()));
+        int o = this.ordinal();
+        return String.valueOf((char) (o < 5 ? 0xE000 + o : 0xE010 + o - 5));
+    }
+
+    /** One of the four elements of version 1.1. */
+    public boolean isNew() {
+        return this.ordinal() >= TEMPESTA.ordinal();
     }
 
     public Style fontStyle() {

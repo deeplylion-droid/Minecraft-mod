@@ -19,15 +19,17 @@ public final class Layout {
     public static final int R = 10;
     /** Radius of the platform the dome stands on. */
     public static final int PLATFORM = 13;
-    /** Floors: 0 = the dome, 1-2 underground rooms, 3 = the core. */
-    public static final int FLOORS = 4;
+    /** Floors: 0 = the dome, 1-2 underground rooms, 3 = the core, 4-5 the deep floors of version 1.1. */
+    public static final int FLOORS = 6;
     /** Feet height of every floor (from the dome's floor). */
-    private static final int[] FEET = {0, -9, -18, -30};
+    private static final int[] FEET = {0, -9, -18, -30, -42, -55};
     /** Inside radius and height of every underground floor. */
-    private static final int[] INNER = {9, 11, 11, 13};
-    private static final int[] HEIGHT = {0, 7, 7, 10};
+    private static final int[] INNER = {9, 11, 11, 13, 12, 13};
+    private static final int[] HEIGHT = {0, 7, 7, 10, 8, 9};
     /** How far from the centre the pads are, on every floor. */
-    private static final int[] PAD_DISTANCE = {6, 7, 7, 8};
+    private static final int[] PAD_DISTANCE = {6, 7, 7, 8, 8, 8};
+    /** The deepest floor. */
+    public static final int DEEPEST = FLOORS - 1;
 
     public static int feet(int floor) {
         return FEET[floor];

@@ -23,7 +23,11 @@ import net.minecraft.util.Mth;
  * press its number, 0 for the tenth) to put it in the gauntlet; held B and let go on a power does the same.
  */
 public class PowerWheelScreen extends Screen {
-    private static final int RADIUS = 78;
+    /** Fourteen powers round the ring: room for each square. */
+    private static final int RADIUS = 96;
+    /** The keys after 1-9 and 0 (the eleventh to the fourteenth power). */
+    private static final int[] MORE_KEYS = {InputConstants.KEY_Q, InputConstants.KEY_E, InputConstants.KEY_R, InputConstants.KEY_T};
+    private static final String[] MORE_LABELS = {"Q", "E", "R", "T"};
     private final long openedAt = System.currentTimeMillis();
     private boolean letGo;
     private int ticks;
@@ -31,6 +35,10 @@ public class PowerWheelScreen extends Screen {
     public PowerWheelScreen() {
         super(Component.translatable("screen.tsunami.wheel"));
         this.letGo = !TsunamiClient.WHEEL.isDown();
+    }
+
+    private static String label(int i) {
+        return i < 10 ? String.valueOf((i + 1) % 10) : i - 10 < MORE_LABELS.length ? MORE_LABELS[i - 10] : "";
     }
 
     private static float angle(int i) {
@@ -81,9 +89,15 @@ public class PowerWheelScreen extends Screen {
             this.choose(Power.ALL[key - InputConstants.KEY_1]);
             return true;
         }
-        if (key == InputConstants.KEY_0) {
+        if (key == InputConstants.KEY_0 && Power.ALL.length > 9) {
             this.choose(Power.ALL[9]);
             return true;
+        }
+        for (int i = 0; i < MORE_KEYS.length; i++) {
+            if (key == MORE_KEYS[i] && Power.ALL.length > 10 + i) {
+                this.choose(Power.ALL[10 + i]);
+                return true;
+            }
         }
         if (TsunamiClient.WHEEL.matches(event)) {
             if (this.letGo) {
@@ -137,9 +151,9 @@ public class PowerWheelScreen extends Screen {
             float glow = 0.5F + 0.5F * Mth.sin(t * 0.12F - i * 0.3F);
             g.fill(x - 1, y - 1, x + 1, y + 1, ARGB.color((int) (120 + 120 * glow), (e.colour >> 16) & 255, (e.colour >> 8) & 255, e.colour & 255));
         }
-        g.centeredText(this.font, this.title, cx, cy - RADIUS - 42, 0xFFFFFFFF);
+        g.centeredText(this.font, this.title, cx, Math.max(3, cy - RADIUS - 42), 0xFFFFFFFF);
         g.pose().pushMatrix();
-        g.pose().translate(cx, cy - RADIUS - 31);
+        g.pose().translate(cx, Math.max(14, cy - RADIUS - 31));
         g.pose().scale(0.75F, 0.75F);
         g.centeredText(this.font, Component.translatable("screen.tsunami.wheel.hint"), 0, 0, 0xFFA0B0C0);
         g.pose().popMatrix();
@@ -159,7 +173,7 @@ public class PowerWheelScreen extends Screen {
             String icon = open ? p.id : "locked";
             g.blit(RenderPipelines.GUI_TEXTURED, Tsunami.id("textures/gui/power/" + icon + ".png"), x - size / 2, y - size / 2, 0, 0, size, size, 32, 32,
                     32, 32, open ? 0xFFFFFFFF : 0xFF909090);
-            g.text(this.font, Component.literal(String.valueOf((i + 1) % 10)), x - half + 2, y - half + 2, 0xFFB0B0B0);
+            g.text(this.font, Component.literal(label(i)), x - half + 2, y - half + 2, 0xFFB0B0B0);
         }
         if (hovered != null) {
             boolean open = unlocked(hovered);

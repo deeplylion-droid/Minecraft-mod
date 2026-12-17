@@ -31,6 +31,18 @@ public final class ModDamage {
     public static final ResourceKey<DamageType> FURY = key("fury");
     /** A turret of the bunker. */
     public static final ResourceKey<DamageType> TURRET = key("turret");
+    /** Struck in the storm flood. */
+    public static final ResourceKey<DamageType> STORM = key("storm");
+    /** Buried in the sand flood or swallowed by the quicksand. */
+    public static final ResourceKey<DamageType> SAND = key("sand");
+    /** Turned to gold (the gold flood, a statue that shatters). */
+    public static final ResourceKey<DamageType> GOLD = key("gold");
+    /** Deleted by the glitch. */
+    public static final ResourceKey<DamageType> GLITCH = key("glitch");
+    /** The storm spear (thrown or its lightning, with the player who threw it). */
+    public static final ResourceKey<DamageType> SPEAR = key("spear");
+    /** The gold cannon's coins (with the player who fired). */
+    public static final ResourceKey<DamageType> CANNON = key("cannon");
 
     private static ResourceKey<DamageType> key(String name) {
         return ResourceKey.create(Registries.DAMAGE_TYPE, Tsunami.id(name));

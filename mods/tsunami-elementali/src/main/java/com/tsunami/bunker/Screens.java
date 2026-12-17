@@ -10,4 +10,6 @@ public final class Screens {
     public static final int LAB = 2;
     public static final int WORKSHOP = 3;
     public static final int TERMINAL = 4;
+    /** The armoury of floor 4: the weapons of the storm and of the gold. */
+    public static final int ARMORY = 5;
 }

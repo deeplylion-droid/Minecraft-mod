@@ -101,6 +101,12 @@ public final class TsunamiCommand {
                                 .executes(c -> dome(c.getSource(), IntegerArgumentType.getInteger(c, "integrita")))))
                 .then(Commands.literal("assedio").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(c -> siege(c.getSource())))
+                .then(Commands.literal("dora").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("chi", net.minecraft.commands.arguments.EntityArgument.entities())
+                                .executes(c -> gild(c.getSource(), net.minecraft.commands.arguments.EntityArgument.getEntities(c, "chi")))))
+                .then(Commands.literal("lag").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("chi", net.minecraft.commands.arguments.EntityArgument.players())
+                                .executes(c -> lag(c.getSource(), net.minecraft.commands.arguments.EntityArgument.getPlayers(c, "chi")))))
                 .then(Commands.literal("boss").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .executes(c -> boss(c.getSource()))
                         .then(Commands.literal("attacco")
@@ -269,6 +275,32 @@ public final class TsunamiCommand {
         Game.forceBoss(src.getServer());
         src.sendSuccess(() -> Component.translatable("tsunami.command.boss"), true);
         return 1;
+    }
+
+    /** One level of gold on each target, as a coin of the Golden King does (the fifth makes a statue). */
+    private static int gild(CommandSourceStack src, java.util.Collection<? extends net.minecraft.world.entity.Entity> who) {
+        int n = 0;
+        for (net.minecraft.world.entity.Entity e : who) {
+            if (e instanceof net.minecraft.world.entity.LivingEntity l && e.level() instanceof ServerLevel level) {
+                com.tsunami.power.Gild.add(level, l, src.getEntity(), 1, 100, 0.0F);
+                n++;
+            }
+        }
+        int count = n;
+        src.sendSuccess(() -> Component.translatable("tsunami.command.gild", count), true);
+        return n;
+    }
+
+    /** The lag of the Error on the given players (frozen while the screen stutters). */
+    private static int lag(CommandSourceStack src, java.util.Collection<ServerPlayer> who) {
+        for (ServerPlayer p : who) {
+            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.tsunami.effect.ModEffects.LAG, com.tsunami.entity.ErrorBoss.LAG_TICKS, 0,
+                    false, false, true));
+            com.tsunami.net.Net.send(p, com.tsunami.util.Fx.fx(com.tsunami.util.Fx.LAG, p.getId(), com.tsunami.entity.ErrorBoss.LAG_TICKS, p.getX(),
+                    p.getY(), p.getZ(), 0, 0, 0, 1.0F));
+        }
+        src.sendSuccess(() -> Component.translatable("tsunami.command.lag", who.size()), true);
+        return who.size();
     }
 
     private static int attack(CommandSourceStack src, int which) throws CommandSyntaxException {

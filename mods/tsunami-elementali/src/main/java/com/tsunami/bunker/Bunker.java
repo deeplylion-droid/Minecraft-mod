@@ -274,12 +274,7 @@ public final class Bunker {
             Game.syncTeam(server);
             Game.sync(server);
         };
-        int floor = switch (u) {
-            case ASCENSORE -> 1;
-            case PIANO2 -> 2;
-            case PIANO3 -> 3;
-            default -> -1;
-        };
+        int floor = u.digsFloor();
         if (floor > 0) {
             d.building.add(u.id);
             Construction.start(u.id, level, floorBlocks(c, f, floor, d.has(Upgrade.LUCI)), 220, c.getX() + 0.5, c.getZ() + 0.5,
@@ -332,9 +327,10 @@ public final class Bunker {
             default -> {
             }
         }
-        if (u == Upgrade.ASCENSORE || u == Upgrade.PIANO2 || u == Upgrade.PIANO3) {
+        if (u.digsFloor() > 0) {
             lights(level, d, d.has(Upgrade.LUCI));
         }
+        Boosts.built(level, d, u);
     }
 
     public static MutableComponent price(int[] cost) {
@@ -514,7 +510,7 @@ public final class Bunker {
 
     public static void lights(ServerLevel level, TsunamiData d, boolean on) {
         BlockPos c = d.centre();
-        for (int y = Layout.feet(3) - 1; y <= Layout.R; y++) {
+        for (int y = Layout.feet(Layout.DEEPEST) - 1; y <= Layout.R; y++) {
             for (int x = -Layout.PLATFORM; x <= Layout.PLATFORM; x++) {
                 for (int z = -Layout.PLATFORM; z <= Layout.PLATFORM; z++) {
                     BlockPos p = c.offset(x, y, z);
@@ -666,7 +662,7 @@ public final class Bunker {
         int dx = pos.getX() - d.cx;
         int dz = pos.getZ() - d.cz;
         int dy = pos.getY() - d.base;
-        return dx * dx + dz * dz <= (Layout.PLATFORM + 2) * (Layout.PLATFORM + 2) && dy >= Layout.feet(3) - 3 && dy <= Layout.R + 8;
+        return dx * dx + dz * dz <= (Layout.PLATFORM + 2) * (Layout.PLATFORM + 2) && dy >= Layout.feet(Layout.DEEPEST) - 3 && dy <= Layout.R + 8;
     }
 
     /** The ground height where a bunker would stand at (x, z). */

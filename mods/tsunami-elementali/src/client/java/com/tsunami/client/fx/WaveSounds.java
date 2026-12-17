@@ -90,6 +90,10 @@ public final class WaveSounds {
                 case ACIDO -> 1.15F;
                 case NATURA -> 0.85F;
                 case VUOTO -> 0.6F;
+                case TEMPESTA -> 0.9F;
+                case SABBIA -> 0.55F;
+                case ORO -> 0.68F;
+                case GLITCH -> 0.5F + 0.4F * (float) Math.abs(Math.sin(now * 0.37));
             };
         }
         flood = keep(mc, flood, ModSounds.FLOOD_LOOP, floodVolume, pitch);

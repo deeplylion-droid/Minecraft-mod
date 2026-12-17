@@ -130,8 +130,9 @@ public class EssenceOrb extends Entity {
 
     private void collect(ServerLevel level, ServerPlayer p) {
         Element e = this.element();
-        int n = this.amount();
         TsunamiData d = TsunamiData.get(level.getServer());
+        // the essence refinery of floor 4 counts every essence twice
+        int n = com.tsunami.bunker.Boosts.essence(d, this.amount());
         d.bank[e.ordinal()] += n;
         d.earned[e.ordinal()] += n;
         d.changed();

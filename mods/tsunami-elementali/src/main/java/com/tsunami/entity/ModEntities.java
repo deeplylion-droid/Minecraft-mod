@@ -29,6 +29,18 @@ public final class ModEntities {
     public static final EntityType<VoidShade> OMBRA_VUOTO = register("ombra_vuoto",
             EntityType.Builder.<VoidShade>of(VoidShade::new, MobCategory.MONSTER).sized(0.8F, 2.6F).eyeHeight(2.35F).clientTrackingRange(10));
 
+    // the monsters of version 1.1
+    public static final EntityType<StormSpirit> SPIRITO_TEMPESTA = register("spirito_tempesta",
+            EntityType.Builder.<StormSpirit>of(StormSpirit::new, MobCategory.MONSTER).sized(0.9F, 2.4F).eyeHeight(2.1F).clientTrackingRange(10));
+    public static final EntityType<SandScorpion> SCORPIONE_SABBIA = register("scorpione_sabbia",
+            EntityType.Builder.<SandScorpion>of(SandScorpion::new, MobCategory.MONSTER).sized(1.6F, 1.2F).eyeHeight(0.8F).clientTrackingRange(10));
+    public static final EntityType<GoldStatue> STATUA_ORO = register("statua_oro",
+            EntityType.Builder.<GoldStatue>of(GoldStatue::new, MobCategory.MONSTER).sized(0.9F, 2.4F).eyeHeight(2.15F).fireImmune().clientTrackingRange(10));
+    public static final EntityType<GlitchFragment> FRAMMENTO_GLITCH = register("frammento_glitch",
+            EntityType.Builder.<GlitchFragment>of(GlitchFragment::new, MobCategory.MONSTER).sized(0.8F, 2.0F).eyeHeight(1.75F).clientTrackingRange(10));
+    public static final EntityType<ErrorClone> ERRORE_CLONE = register("errore_clone",
+            EntityType.Builder.<ErrorClone>of(ErrorClone::new, MobCategory.MONSTER).sized(3.6F, 9.5F).eyeHeight(8.3F).fireImmune().clientTrackingRange(16));
+
     // the five bosses
     public static final EntityType<IceGolem> GOLEM_GHIACCIO = register("golem_ghiaccio",
             EntityType.Builder.<IceGolem>of(IceGolem::new, MobCategory.MONSTER).sized(3.0F, 5.5F).eyeHeight(4.7F).clientTrackingRange(16));
@@ -41,6 +53,16 @@ public final class ModEntities {
     public static final EntityType<VoidGod> DIO_VUOTO = register("dio_vuoto",
             EntityType.Builder.<VoidGod>of(VoidGod::new, MobCategory.MONSTER).sized(3.6F, 9.0F).eyeHeight(7.8F).fireImmune().clientTrackingRange(16));
 
+    // the bosses of version 1.1
+    public static final EntityType<StormLord> SIGNORE_TEMPESTA = register("signore_tempesta",
+            EntityType.Builder.<StormLord>of(StormLord::new, MobCategory.MONSTER).sized(3.6F, 8.0F).eyeHeight(7.0F).fireImmune().clientTrackingRange(16));
+    public static final EntityType<Sandworm> VERME_SABBIE = register("verme_sabbie",
+            EntityType.Builder.<Sandworm>of(Sandworm::new, MobCategory.MONSTER).sized(4.0F, 10.5F).eyeHeight(9.5F).clientTrackingRange(16));
+    public static final EntityType<GoldKing> RE_ORO = register("re_oro",
+            EntityType.Builder.<GoldKing>of(GoldKing::new, MobCategory.MONSTER).sized(3.8F, 7.0F).eyeHeight(6.0F).fireImmune().clientTrackingRange(16));
+    public static final EntityType<ErrorBoss> ERRORE = register("errore",
+            EntityType.Builder.<ErrorBoss>of(ErrorBoss::new, MobCategory.MONSTER).sized(3.6F, 9.5F).eyeHeight(8.3F).fireImmune().clientTrackingRange(16));
+
     // the bunker
     public static final EntityType<Turret> TORRETTA = register("torretta",
             EntityType.Builder.<Turret>of(Turret::new, MobCategory.MISC).sized(1.0F, 1.3F).clientTrackingRange(10).updateInterval(2));
@@ -52,6 +74,8 @@ public final class ModEntities {
             EntityType.Builder.<ElementBolt>of(ElementBolt::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(2));
     public static final EntityType<EssenceOrb> ESSENCE_ORB = register("sfera_essenza",
             EntityType.Builder.<EssenceOrb>of(EssenceOrb::new, MobCategory.MISC).sized(0.35F, 0.35F).clientTrackingRange(8).updateInterval(2));
+    public static final EntityType<StormSpearEntity> LANCIA_TEMPESTA = register("lancia_tempesta",
+            EntityType.Builder.<StormSpearEntity>of(StormSpearEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(6).updateInterval(20));
     public static final EntityType<Debris> DEBRIS = register("detrito",
             EntityType.Builder.<Debris>of(Debris::new, MobCategory.MISC).sized(0.98F, 0.98F).clientTrackingRange(10).updateInterval(2));
 
@@ -68,6 +92,10 @@ public final class ModEntities {
             case ACIDO -> SLIME_ACIDO;
             case NATURA -> ALBERO_FURIOSO;
             case VUOTO -> OMBRA_VUOTO;
+            case TEMPESTA -> SPIRITO_TEMPESTA;
+            case SABBIA -> SCORPIONE_SABBIA;
+            case ORO -> STATUA_ORO;
+            case GLITCH -> FRAMMENTO_GLITCH;
         };
     }
 
@@ -79,6 +107,10 @@ public final class ModEntities {
             case ACIDO -> RE_MELMA;
             case NATURA -> GOLEM_ANCESTRALE;
             case VUOTO -> DIO_VUOTO;
+            case TEMPESTA -> SIGNORE_TEMPESTA;
+            case SABBIA -> VERME_SABBIE;
+            case ORO -> RE_ORO;
+            case GLITCH -> ERRORE;
         };
     }
 
@@ -93,5 +125,14 @@ public final class ModEntities {
         FabricDefaultAttributeRegistry.register(RE_MELMA, SlimeKing.createAttributes());
         FabricDefaultAttributeRegistry.register(GOLEM_ANCESTRALE, AncientGolem.createAttributes());
         FabricDefaultAttributeRegistry.register(DIO_VUOTO, VoidGod.createAttributes());
+        FabricDefaultAttributeRegistry.register(SPIRITO_TEMPESTA, StormSpirit.createAttributes());
+        FabricDefaultAttributeRegistry.register(SCORPIONE_SABBIA, SandScorpion.createAttributes());
+        FabricDefaultAttributeRegistry.register(STATUA_ORO, GoldStatue.createAttributes());
+        FabricDefaultAttributeRegistry.register(FRAMMENTO_GLITCH, GlitchFragment.createAttributes());
+        FabricDefaultAttributeRegistry.register(ERRORE_CLONE, ErrorClone.createAttributes());
+        FabricDefaultAttributeRegistry.register(SIGNORE_TEMPESTA, StormLord.createAttributes());
+        FabricDefaultAttributeRegistry.register(VERME_SABBIE, Sandworm.createAttributes());
+        FabricDefaultAttributeRegistry.register(RE_ORO, GoldKing.createAttributes());
+        FabricDefaultAttributeRegistry.register(ERRORE, ErrorBoss.createAttributes());
     }
 }

@@ -56,6 +56,12 @@ public class ElementBolt extends ThrowableProjectile {
     public static final int SHARD = 4;
     /** A turret's energy shot (it hurts only the elementals). */
     public static final int ENERGY = 5;
+    /** A spinning gold coin (the Gold King's rain, the gold cannon): every coin gilds who it hits. */
+    public static final int COIN = 6;
+
+    private static final ParticleOptions SAND_DUST = new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.FALLING_DUST,
+            net.minecraft.world.level.block.Blocks.SAND.defaultBlockState());
+    private static final ParticleOptions GLITCH_DUST = new net.minecraft.core.particles.DustColorTransitionOptions(0xFF2BD6, 0x1A0026, 1.3F);
 
     private static final EntityDataAccessor<Integer> DATA_ELEMENT = SynchedEntityData.defineId(ElementBolt.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_KIND = SynchedEntityData.defineId(ElementBolt.class, EntityDataSerializers.INT);
@@ -67,6 +73,8 @@ public class ElementBolt extends ThrowableProjectile {
     private int homing = -1;
     private boolean byPlayer;
     private boolean byTurret;
+    /** A weapon's shot (the gold cannon): its own damage type, not a power's. */
+    private net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> weapon;
 
     public ElementBolt(EntityType<? extends ElementBolt> type, Level level) {
         super(type, level);
@@ -117,6 +125,12 @@ public class ElementBolt extends ThrowableProjectile {
         return this;
     }
 
+    /** The shot of a weapon: it hurts with this damage type (a boss feels it all, unlike the powers). */
+    public ElementBolt weapon(net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> type) {
+        this.weapon = type;
+        return this;
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(DATA_ELEMENT, 0);
@@ -139,7 +153,7 @@ public class ElementBolt extends ThrowableProjectile {
     @Override
     protected double getDefaultGravity() {
         int k = this.kind();
-        return k == GLOB ? 0.045 : k == METEOR ? 0.06 : 0.0;
+        return k == GLOB ? 0.045 : k == METEOR ? 0.06 : k == COIN ? 0.012 : 0.0;
     }
 
     @Override
@@ -195,6 +209,9 @@ public class ElementBolt extends ThrowableProjectile {
         if (kind == SHARD) {
             return ParticleTypes.SNOWFLAKE;
         }
+        if (kind == COIN) {
+            return ParticleTypes.WAX_ON;
+        }
         if (e == null) {
             return null;
         }
@@ -204,6 +221,10 @@ public class ElementBolt extends ThrowableProjectile {
             case ACIDO -> ParticleTypes.ITEM_SLIME;
             case NATURA -> ParticleTypes.HAPPY_VILLAGER;
             case VUOTO -> ParticleTypes.REVERSE_PORTAL;
+            case TEMPESTA -> ParticleTypes.ELECTRIC_SPARK;
+            case SABBIA -> SAND_DUST;
+            case ORO -> ParticleTypes.WAX_ON;
+            case GLITCH -> GLITCH_DUST;
         };
     }
 
@@ -248,11 +269,19 @@ public class ElementBolt extends ThrowableProjectile {
             if (living instanceof ElementalBoss) {
                 k = Turret.BOSS_SHARE;
             }
+            if (com.tsunami.bunker.Boosts.battery(level.getServer())) {
+                // the laser battery of floor 5
+                k *= 2.0F;
+            }
         } else if (this.byPlayer) {
-            source = level.damageSources().source(ModDamage.POWER, this, owner);
+            source = level.damageSources().source(this.weapon != null ? this.weapon : ModDamage.POWER, this, owner);
             Element target = Elemental.of(living);
             if (target != null) {
                 k = target.hitBy(e);
+            }
+            if (this.weapon == null) {
+                // the arcane amplifier of floor 4
+                k *= com.tsunami.bunker.Boosts.powerDamage(level.getServer());
             }
         } else {
             source = owner == null ? level.damageSources().source(ModDamage.FURY) : level.damageSources().source(ModDamage.ELEMENTAL, this, owner);
@@ -263,12 +292,22 @@ public class ElementBolt extends ThrowableProjectile {
                     living.getHealth());
         }
         if (hurt) {
-            effects(level, living, e, this.kind(), this.position());
+            effects(level, living, e, this.kind(), this.position(), owner);
         }
     }
 
     /** What an elemental hit does besides the damage. */
     public static void effects(ServerLevel level, LivingEntity living, Element e, int kind, Vec3 from) {
+        effects(level, living, e, kind, from, null);
+    }
+
+    /** What an elemental hit does besides the damage; {@code by} is who threw it (the gold statues shatter in its name). */
+    public static void effects(ServerLevel level, LivingEntity living, Element e, int kind, Vec3 from, Entity by) {
+        if (kind == COIN) {
+            // a statue made by a player's coins shatters at the end
+            com.tsunami.power.Gild.add(level, living, by, 1, by instanceof Player ? 80 : 50, by instanceof Player ? 12.0F : 0.0F);
+            return;
+        }
         if (kind == SHARD) {
             living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
             living.setTicksFrozen(Math.min(living.getTicksRequiredToFreeze() + 40, living.getTicksFrozen() + 80));
@@ -296,7 +335,38 @@ public class ElementBolt extends ThrowableProjectile {
                 living.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
                 living.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 16, 0));
             }
+            case TEMPESTA -> com.tsunami.power.Storm.shock(living, 1.0F);
+            case SABBIA -> {
+                living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0));
+                living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1));
+            }
+            case ORO -> com.tsunami.power.Gild.add(level, living, by, 1, by instanceof Player ? 80 : 50, by instanceof Player ? 12.0F : 0.0F);
+            case GLITCH -> {
+                living.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0));
+                if (level.getRandom().nextFloat() < 0.3F) {
+                    glitchHop(level, living, 2.5 + level.getRandom().nextDouble() * 2.5);
+                }
+            }
         }
+    }
+
+    /** The glitch throws a creature a few blocks away, in a flicker (it never lands inside a block). */
+    public static boolean glitchHop(ServerLevel level, LivingEntity living, double distance) {
+        Vec3 from = living.position();
+        for (int i = 0; i < 8; i++) {
+            double a = level.getRandom().nextDouble() * Math.PI * 2.0;
+            double x = from.x + Math.cos(a) * distance;
+            double z = from.z + Math.sin(a) * distance;
+            if (living.randomTeleport(x, from.y + 1.0, z, false, state -> false)) {
+                com.tsunami.util.Fx.show(level, com.tsunami.util.Fx.GLITCH_PUFF, living, Element.GLITCH, from.x, from.y, from.z, living.getBbWidth(),
+                        living.getBbHeight(), 0, 0.0F);
+                com.tsunami.util.Fx.show(level, com.tsunami.util.Fx.GLITCH_PUFF, living, Element.GLITCH, living.getX(), living.getY(), living.getZ(),
+                        living.getBbWidth(), living.getBbHeight(), 0, 0.0F);
+                level.playSound(null, from.x, from.y, from.z, com.tsunami.ModSounds.GLITCH, SoundSource.HOSTILE, 0.9F, 0.8F + level.getRandom().nextFloat() * 0.6F);
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -313,7 +383,9 @@ public class ElementBolt extends ThrowableProjectile {
                     ? eh.getEntity().getType().toShortString() : result.getType(), at);
         }
         if (kind == METEOR) {
-            Zones.fireRing(level, this.getOwner(), at, 6.0F, 7.0F, this.byPlayer);
+            // a player's meteor says its own ring (the splash), the bosses' the old one
+            Zones.fireRing(level, this.getOwner(), at, this.splash > 0.0F ? this.splash : 6.0F, this.splash > 0.0F ? this.damage * 0.75F : 7.0F,
+                    this.byPlayer);
             level.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 3.0F, 0.7F);
             level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, at.x, at.y, at.z, 1, 0, 0, 0, 0);
             level.sendParticles(ParticleTypes.LAVA, at.x, at.y, at.z, 30, 1.5, 0.5, 1.5, 0.2);
@@ -329,6 +401,10 @@ public class ElementBolt extends ThrowableProjectile {
 
     private void splashAt(ServerLevel level, Vec3 at) {
         float r = this.splash;
+        if (this.byPlayer && !this.byTurret && this.weapon == null) {
+            // the arcane amplifier of floor 4
+            r *= com.tsunami.bunker.Boosts.powerRadius(level.getServer());
+        }
         List<LivingEntity> near = level.getEntitiesOfClass(LivingEntity.class, new AABB(at, at).inflate(r));
         Entity owner = this.getOwner();
         for (LivingEntity living : near) {
@@ -371,6 +447,8 @@ public class ElementBolt extends ThrowableProjectile {
             level.playSound(null, at.x, at.y, at.z, SoundEvents.LAVA_POP, SoundSource.HOSTILE, 1.0F, 1.0F);
         } else if (kind == SHARD) {
             level.playSound(null, at.x, at.y, at.z, SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 0.6F, 1.6F);
+        } else if (kind == COIN) {
+            level.playSound(null, at.x, at.y, at.z, com.tsunami.ModSounds.COIN, SoundSource.HOSTILE, 0.5F, 0.8F + level.getRandom().nextFloat() * 0.5F);
         }
     }
 

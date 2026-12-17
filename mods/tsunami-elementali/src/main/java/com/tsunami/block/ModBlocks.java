@@ -66,6 +66,21 @@ public final class ModBlocks {
             steel().noOcclusion().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 8 : 0));
     public static final Block WORKBENCH = block("banco_officina", p -> new FurnitureBlock(p, 16.0), steel().noOcclusion());
 
+    // ------------------------------------------------------------------ the rooms of floors 4 and 5 (version 1.1)
+    public static final Block WEAPON_RACK = block("rastrelliera_armi", p -> new TallFurnitureBlock(p, false), steel().noOcclusion().lightLevel(s -> 5));
+    public static final Block WEIGHT_BENCH = block("panca_pesi", p -> new FurnitureBlock(p, 10.0), steel().noOcclusion());
+    public static final Block TREADMILL = block("tapis_roulant", p -> new FurnitureBlock(p, 8.0), steel().noOcclusion().lightLevel(s -> 3));
+    public static final Block AMPLIFIER = block("amplificatore_arcano", CondenserBlock::new,
+            steel().noOcclusion().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 12 : 3));
+    public static final Block REFINERY = block("raffineria_essenze", p -> new LitFurnitureBlock(p, 16.0),
+            steel().noOcclusion().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 8 : 2));
+    public static final Block ARMOR_STAND = block("manichino_corazza", p -> new TallFurnitureBlock(p, false), steel().noOcclusion().lightLevel(s -> 3));
+    public static final Block LASER_BATTERY = block("batteria_laser", p -> new LitFurnitureBlock(p, 16.0),
+            steel().noOcclusion().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 9 : 2));
+    public static final Block FIELD_EMITTER = block("emettitore_campo", CondenserBlock::new,
+            steel().noOcclusion().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 12 : 3));
+    public static final Block REGEN_TANK = block("vasca_rigenerante", p -> new TallFurnitureBlock(p, false), steel().noOcclusion().lightLevel(s -> 10));
+
     // ------------------------------------------------------------------ what the tsunamis leave
     public static final Block ACID_PUDDLE = block("pozza_acida", AcidPuddleBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.2F).sound(SoundType.SLIME_BLOCK).noCollision()
@@ -85,6 +100,15 @@ public final class ModBlocks {
                     .lightLevel(s -> 10).pushReaction(PushReaction.POPPED));
     public static final Block VOID_CRACK = block("crepa_vuoto", VoidCrackBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(1.5F, 6.0F).sound(SoundType.DEEPSLATE).lightLevel(s -> 7));
+
+    // version 1.1
+    public static final Block FULGURITE = block("fulgurite", Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(0.6F).sound(SoundType.GLASS).lightLevel(s -> 4));
+    public static final Block QUICKSAND = block("sabbie_mobili", QuicksandBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.SAND).isSuffocating(Blocks::never)
+                    .isViewBlocking((st, g, ps, box) -> false).dynamicShape());
+    public static final Block GLITCH_BLOCK = block("blocco_glitch", Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_MAGENTA).strength(1.0F).sound(SoundType.AMETHYST).lightLevel(s -> 6));
 
     public static final BlockEntityType<SafeBlockEntity> SAFE_ENTITY = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE,
             Tsunami.id("cassaforte"), new BlockEntityType<>(SafeBlockEntity::new, Set.of(SAFE)));
@@ -115,6 +139,7 @@ public final class ModBlocks {
         return b == PLATE || b == WALL || b == FRAME || b == GLASS || b == REINFORCED_GLASS || b == LIGHT || b == DOOR || b == KEYPAD
                 || b == PAD || b == CONSOLE || b == ELEVATOR_PAD || b == ELEVATOR_PANEL || b == MED_POD || b == KITCHEN || b == POTIONS
                 || b == RADAR_TABLE || b == FORGE || b == LAB || b == PLANTER || b == TERMINAL || b == CONDENSER || b == SIREN || b == SAFE
-                || b == GENERATOR || b == WORKBENCH;
+                || b == GENERATOR || b == WORKBENCH || b == WEAPON_RACK || b == WEIGHT_BENCH || b == TREADMILL || b == AMPLIFIER || b == REFINERY
+                || b == ARMOR_STAND || b == LASER_BATTERY || b == FIELD_EMITTER || b == REGEN_TANK;
     }
 }

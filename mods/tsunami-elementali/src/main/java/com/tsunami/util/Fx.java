@@ -40,6 +40,31 @@ public final class Fx {
     public static final int HEAL = 13;
     public static final int ARRIVAL = 14;
     public static final int TREE = 15;
+    // version 1.1
+    /** A jagged lightning arc from (x, y, z) to (x2, y2, z2). */
+    public static final int ARC = 16;
+    /** Where a lightning will strike: a ring that pulses until it falls (zone). */
+    public static final int STRIKE = 17;
+    /** A tornado travelling from (x, y, z) to the zone's end (zone: x2 radius, y2 delay, z2 duration, value = yaw). */
+    public static final int TORNADO = 18;
+    /** Quicksand swirling on the ground (zone). */
+    public static final int QUICKSAND = 19;
+    /** A pool of molten gold (zone). */
+    public static final int GOLD_POOL = 20;
+    /** A cube of glitch that deletes what is inside (zone). */
+    public static final int DELETE = 21;
+    /** The sandworm bursting out of the ground (zone). */
+    public static final int WORM = 22;
+    /** The golden beam of the Midas touch, from (x, y, z) to (x2, y2, z2). */
+    public static final int MIDAS = 23;
+    /** The lag of the glitch on this player's screen ({@code other} = ticks). */
+    public static final int LAG = 24;
+    /** A black hole collapsing (zone end). */
+    public static final int COLLAPSE = 25;
+    /** A blinding white flash for who sees it ({@code value} = strength). */
+    public static final int FLASH = 26;
+    /** A puff of glitch pixels (a clone gone, a jump of the glitch). */
+    public static final int GLITCH_PUFF = 27;
 
     public static Net.Fx fx(int kind, int entity, int other, double x, double y, double z, double x2, double y2, double z2, float value) {
         return new Net.Fx(kind, entity, other, (float) x, (float) y, (float) z, (float) x2, (float) y2, (float) z2, value);
@@ -84,6 +109,11 @@ public final class Fx {
 
     public static void essence(ServerPlayer p, Element e, int amount) {
         Net.send(p, fx(ESSENCE, p.getId(), e.ordinal(), p.getX(), p.getY(), p.getZ(), 0, 0, 0, amount));
+    }
+
+    /** A lightning arc between two points (chain lightning, the storm spirits, the spear). */
+    public static void arc(ServerLevel level, double x, double y, double z, double x2, double y2, double z2) {
+        near(level, x, y, z, 160, fx(ARC, -1, Element.TEMPESTA.ordinal(), x, y, z, x2, y2, z2, 1.0F));
     }
 
     /** An effect seen by everybody near (powers, bosses). */

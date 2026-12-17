@@ -48,6 +48,7 @@ Gli altri eventi usano i file di Minecraft, a volte con un'altra intonazione (tr
 
 | Evento | File di Minecraft (intonazione) |
 |---|---|
+| `tsunami:arc` | `block/copper_bulb/toggle` (0,6) |
 | `tsunami:boss_acido_hurt` | `mob/slime/big1` (0,6), `mob/slime/big2` (0,6), `mob/slime/big3` (0,6), `mob/slime/big4` (0,6) |
 | `tsunami:boss_acido_special` | `mob/slime/attack1` (0,4), `mob/slime/attack2` (0,4) |
 | `tsunami:boss_acido_voice` | `mob/slime/big1` (0,45), `mob/slime/big2` (0,45), `mob/slime/big3` (0,45), `mob/slime/big4` (0,45) |
@@ -56,14 +57,26 @@ Gli altri eventi usano i file di Minecraft, a volte con un'altra intonazione (tr
 | `tsunami:boss_acqua_voice` | `mob/guardian/elder_idle1` (0,6), `mob/guardian/elder_idle2` (0,6), `mob/guardian/elder_idle3` (0,6), `mob/guardian/elder_idle4` (0,6) |
 | `tsunami:boss_arrive` | `mob/warden/emerge` (0,8) |
 | `tsunami:boss_death` | `mob/wither/death` (0,8) |
+| `tsunami:boss_glitch_hurt` | `mob/wither/hurt1` (1,4), `mob/wither/hurt2` (1,4), `mob/wither/hurt3` (1,4), `mob/wither/hurt4` (1,4) |
+| `tsunami:boss_glitch_special` | `mob/warden/sonic_boom1` (1,4), `mob/warden/sonic_boom2` (1,4), `mob/warden/sonic_boom3` (1,4), `mob/warden/sonic_boom4` (1,4) |
+| `tsunami:boss_glitch_voice` | `block/trial_spawner/ambient_ominous1` (0,6), `block/trial_spawner/ambient_ominous2` (0,6), `block/trial_spawner/ambient_ominous3` (0,6), `block/trial_spawner/ambient_ominous4` (0,6), `block/trial_spawner/ambient_ominous5` (0,6) |
 | `tsunami:boss_lava_hurt` | `mob/ghast/scream1` (0,5), `mob/ghast/scream2` (0,5), `mob/ghast/scream3` (0,5), `mob/ghast/scream4` (0,5), `mob/ghast/scream5` (0,5) |
 | `tsunami:boss_lava_special` | `mob/ghast/charge` (0,6) |
 | `tsunami:boss_lava_voice` | `mob/ghast/moan1` (0,5), `mob/ghast/moan2` (0,5), `mob/ghast/moan3` (0,5), `mob/ghast/moan4` (0,5), `mob/ghast/moan5` (0,5), `mob/ghast/moan6` (0,5), `mob/ghast/moan7` (0,5) |
 | `tsunami:boss_natura_hurt` | `dig/wood1` (0,4), `dig/wood2` (0,4), `dig/wood3` (0,4), `dig/wood4` (0,4) |
 | `tsunami:boss_natura_special` | `mob/ravager/roar1` (0,5), `mob/ravager/roar2` (0,5), `mob/ravager/roar3` (0,5), `mob/ravager/roar4` (0,5) |
 | `tsunami:boss_natura_voice` | `mob/creaking/creaking_idle1` (0,45), `mob/creaking/creaking_idle2` (0,45), `mob/creaking/creaking_idle3` (0,45), `mob/creaking/creaking_idle4` (0,45), `mob/creaking/creaking_idle5` (0,45) |
+| `tsunami:boss_oro_hurt` | `mob/piglin_brute/hurt1` (0,6), `mob/piglin_brute/hurt2` (0,6), `mob/piglin_brute/hurt3` (0,6), `mob/piglin_brute/hurt4` (0,6) |
+| `tsunami:boss_oro_special` | `block/bell/bell_use01` (0,6), `block/bell/bell_use02` (0,6) |
+| `tsunami:boss_oro_voice` | `mob/piglin_brute/idle1` (0,6), `mob/piglin_brute/idle2` (0,6), `mob/piglin_brute/idle3` (0,6), `mob/piglin_brute/idle4` (0,6) |
 | `tsunami:boss_roar` | `mob/ravager/roar1` (0,6), `mob/ravager/roar2` (0,6), `mob/ravager/roar3` (0,6), `mob/ravager/roar4` (0,6) |
+| `tsunami:boss_sabbia_hurt` | `mob/ravager/hurt1` (0,5), `mob/ravager/hurt2` (0,5), `mob/ravager/hurt3` (0,5), `mob/ravager/hurt4` (0,5) |
+| `tsunami:boss_sabbia_special` | `mob/ravager/roar1` (0,35), `mob/ravager/roar2` (0,35), `mob/ravager/roar3` (0,35), `mob/ravager/roar4` (0,35) |
+| `tsunami:boss_sabbia_voice` | `mob/ravager/idle1` (0,4), `mob/ravager/idle2` (0,4), `mob/ravager/idle3` (0,4), `mob/ravager/idle4` (0,4), `mob/ravager/idle5` (0,4), `mob/ravager/idle6` (0,4), `mob/ravager/idle7` (0,4), `mob/ravager/idle8` (0,4) |
 | `tsunami:boss_slam` | `mob/warden/attack_impact_1` (0,7), `mob/warden/attack_impact_2` (0,7), `item/mace/smash_ground_heavy` (0,8) |
+| `tsunami:boss_tempesta_hurt` | `mob/breeze/hurt1` (0,5), `mob/breeze/hurt2` (0,5), `mob/breeze/hurt3` (0,5) |
+| `tsunami:boss_tempesta_special` | `ambient/weather/thunder1` (0,9), `ambient/weather/thunder2` (0,9), `ambient/weather/thunder3` (0,9) |
+| `tsunami:boss_tempesta_voice` | `mob/breeze/idle_air1` (0,4), `mob/breeze/idle_air2` (0,4), `mob/breeze/idle_air3` (0,4), `mob/breeze/idle_air4` (0,4) |
 | `tsunami:boss_vuoto_hurt` | `mob/wither/hurt1` (0,6), `mob/wither/hurt2` (0,6), `mob/wither/hurt3` (0,6), `mob/wither/hurt4` (0,6) |
 | `tsunami:boss_vuoto_special` | `mob/warden/sonic_boom1` (0,7), `mob/warden/sonic_boom2` (0,7), `mob/warden/sonic_boom3` (0,7), `mob/warden/sonic_boom4` (0,7) |
 | `tsunami:boss_vuoto_voice` | `mob/warden/ambient_1` (0,7), `mob/warden/ambient_2` (0,7), `mob/warden/ambient_3` (0,7), `mob/warden/ambient_4` (0,7), `mob/warden/ambient_5` (0,7), `mob/warden/ambient_6` (0,7), `mob/warden/ambient_7` (0,7), `mob/warden/ambient_8` (0,7), `mob/warden/ambient_9` (0,7), `mob/warden/ambient_10` (0,7), `mob/warden/ambient_11` (0,7), `mob/warden/ambient_12` (0,7) |
@@ -71,6 +84,8 @@ Gli altri eventi usano i file di Minecraft, a volte con un'altra intonazione (tr
 | `tsunami:build_start` | `block/beacon/activate` (0,8) |
 | `tsunami:build_tick` | `block/copper_bulb/place1` (0,9), `block/copper_bulb/place2` (0,9), `block/copper_bulb/place3` (0,9), `block/copper_bulb/place4` (0,9) |
 | `tsunami:buy` | `block/beacon/power1` (1,4), `block/beacon/power2` (1,4), `block/beacon/power3` (1,4) |
+| `tsunami:cannon_shot` | `item/crossbow/shoot1` (0,75), `item/crossbow/shoot2` (0,75), `item/crossbow/shoot3` (0,75) |
+| `tsunami:coin` | `item/armor/equip_gold1` (1,5), `item/armor/equip_gold2` (1,5), `item/armor/equip_gold3` (1,5), `item/armor/equip_gold4` (1,5), `item/armor/equip_gold5` (1,5), `item/armor/equip_gold6` (1,5) |
 | `tsunami:console_open` | `block/vault/activate` (1,2) |
 | `tsunami:door_close` | `tile/piston/in` (0,55) |
 | `tsunami:door_open` | `tile/piston/out` (0,55) |
@@ -80,6 +95,10 @@ Gli altri eventi usano i file di Minecraft, a volte con un'altra intonazione (tr
 | `tsunami:elevator` | `block/beacon/activate` (1,5) |
 | `tsunami:elevator_arrive` | `note/bell` (1,2) |
 | `tsunami:essence` | `block/amethyst/resonate1` (1,2), `block/amethyst/resonate2` (1,2), `block/amethyst/resonate3` (1,2), `block/amethyst/resonate4` (1,2) |
+| `tsunami:glitch` | `note/bit` (1,8), `block/vault/insert_fail` (0,6) |
+| `tsunami:glitch_lag` | `block/trial_spawner/ominous_activate` (1,4) |
+| `tsunami:gold_shatter` | `random/glass1` (0,7), `random/glass2` (0,7), `random/glass3` (0,7) |
+| `tsunami:gold_statue` | `random/anvil_land` (1,6) |
 | `tsunami:heal` | `block/conduit/activate` (1,3) |
 | `tsunami:keypad` | `random/click` (1,8) |
 | `tsunami:keypad_error` | `note/bit` (0,5) |
@@ -93,6 +112,11 @@ Gli altri eventi usano i file di Minecraft, a volte con un'altra intonazione (tr
 | `tsunami:mob_acqua_cast` | `item/trident/riptide1` (1,5) |
 | `tsunami:mob_acqua_death` | `mob/drowned/water/death1` (0,8), `mob/drowned/water/death2` (0,8) |
 | `tsunami:mob_acqua_hurt` | `mob/drowned/water/hurt1` (0,8), `mob/drowned/water/hurt2` (0,8), `mob/drowned/water/hurt3` (0,8) |
+| `tsunami:mob_glitch_ambient` | `note/bit` (0,5), `note/bit` (0,8), `note/bit` (1,6) |
+| `tsunami:mob_glitch_attack` | `mob/endermen/portal` (1,8) |
+| `tsunami:mob_glitch_cast` | `block/beacon/deactivate` (1,8) |
+| `tsunami:mob_glitch_death` | `entity/shulker/death1` (1,4), `entity/shulker/death2` (1,4), `entity/shulker/death3` (1,4), `entity/shulker/death4` (1,4) |
+| `tsunami:mob_glitch_hurt` | `entity/shulker/hurt1` (1,6), `entity/shulker/hurt2` (1,6), `entity/shulker/hurt3` (1,6), `entity/shulker/hurt4` (1,6) |
 | `tsunami:mob_lava_ambient` | `mob/blaze/breathe1` (0,6), `mob/blaze/breathe2` (0,6), `mob/blaze/breathe3` (0,6), `mob/blaze/breathe4` (0,6) |
 | `tsunami:mob_lava_attack` | `liquid/lavapop` (0,7) |
 | `tsunami:mob_lava_cast` | `mob/ghast/fireball4` (1,1) |
@@ -103,6 +127,21 @@ Gli altri eventi usano i file di Minecraft, a volte con un'altra intonazione (tr
 | `tsunami:mob_natura_cast` | `block/rooted_dirt/break1` (0,7), `block/rooted_dirt/break2` (0,7), `block/rooted_dirt/break3` (0,7), `block/rooted_dirt/break4` (0,7) |
 | `tsunami:mob_natura_death` | `mob/creaking/creaking_death` (0,7) |
 | `tsunami:mob_natura_hurt` | `dig/wood1` (0,6), `dig/wood2` (0,6), `dig/wood3` (0,6), `dig/wood4` (0,6) |
+| `tsunami:mob_oro_ambient` | `block/grindstone/grindstone1` (0,6), `block/grindstone/grindstone2` (0,6), `block/grindstone/grindstone3` (0,6) |
+| `tsunami:mob_oro_attack` | `item/spear/attack1`, `item/spear/attack2`, `item/spear/attack3` |
+| `tsunami:mob_oro_cast` | `item/armor/equip_gold1` (0,9), `item/armor/equip_gold2` (0,9), `item/armor/equip_gold3` (0,9), `item/armor/equip_gold4` (0,9), `item/armor/equip_gold5` (0,9), `item/armor/equip_gold6` (0,9) |
+| `tsunami:mob_oro_death` | `mob/irongolem/death` (1,2) |
+| `tsunami:mob_oro_hurt` | `mob/irongolem/hit1` (1,2), `mob/irongolem/hit2` (1,2), `mob/irongolem/hit3` (1,2), `mob/irongolem/hit4` (1,2) |
+| `tsunami:mob_sabbia_ambient` | `mob/spider/say1` (1,2), `mob/spider/say2` (1,2), `mob/spider/say3` (1,2), `mob/spider/say4` (1,2) |
+| `tsunami:mob_sabbia_attack` | `mob/sheep/shear` (1,2) |
+| `tsunami:mob_sabbia_cast` | `mob/llama/spit1` (0,8), `mob/llama/spit2` (0,8) |
+| `tsunami:mob_sabbia_death` | `mob/spider/death` (1,1) |
+| `tsunami:mob_sabbia_hurt` | `mob/silverfish/hit1` (0,7), `mob/silverfish/hit2` (0,7), `mob/silverfish/hit3` (0,7) |
+| `tsunami:mob_tempesta_ambient` | `mob/breeze/idle1` (0,8), `mob/breeze/idle2` (0,8), `mob/breeze/idle3` (0,8), `mob/breeze/idle4` (0,8) |
+| `tsunami:mob_tempesta_attack` | `mob/breeze/shoot` (1,3) |
+| `tsunami:mob_tempesta_cast` | `item/trident/thunder1` (1,6) |
+| `tsunami:mob_tempesta_death` | `mob/breeze/death1` (0,8), `mob/breeze/death2` (0,8) |
+| `tsunami:mob_tempesta_hurt` | `mob/breeze/hurt1` (0,9), `mob/breeze/hurt2` (0,9), `mob/breeze/hurt3` (0,9) |
 | `tsunami:mob_vuoto_ambient` | `mob/endermen/idle1` (0,5), `mob/endermen/idle2` (0,5), `mob/endermen/idle3` (0,5), `mob/endermen/idle4` (0,5), `mob/endermen/idle5` (0,5) |
 | `tsunami:mob_vuoto_attack` | `mob/endermen/portal` (0,6) |
 | `tsunami:mob_vuoto_cast` | `mob/warden/sonic_charge1` (1,4), `mob/warden/sonic_charge2` (1,4), `mob/warden/sonic_charge3` (1,4), `mob/warden/sonic_charge4` (1,4) |
@@ -111,16 +150,27 @@ Gli altri eventi usano i file di Minecraft, a volte con un'altra intonazione (tr
 | `tsunami:power_acid` | `mob/slime/big1` (0,8), `mob/slime/big2` (0,8), `mob/slime/big3` (0,8), `mob/slime/big4` (0,8) |
 | `tsunami:power_black_hole` | `mob/warden/sonic_charge1` (0,6), `mob/warden/sonic_charge2` (0,6), `mob/warden/sonic_charge3` (0,6), `mob/warden/sonic_charge4` (0,6) |
 | `tsunami:power_cloud` | `random/fizz` (0,6) |
+| `tsunami:power_delete` | `block/beacon/deactivate` (1,6) |
 | `tsunami:power_fail` | `random/click` (0,5) |
 | `tsunami:power_fire` | `mob/ghast/fireball4` (0,9) |
 | `tsunami:power_ice` | `random/glass1` (1,6), `random/glass2` (1,6), `random/glass3` (1,6) |
+| `tsunami:power_lightning` | `item/trident/thunder1` (0,9), `item/trident/thunder2` (0,9) |
+| `tsunami:power_midas` | `block/bell/resonate` (1,5) |
 | `tsunami:power_roots` | `block/rooted_dirt/break1` (0,5), `block/rooted_dirt/break2` (0,5), `block/rooted_dirt/break3` (0,5), `block/rooted_dirt/break4` (0,5) |
 | `tsunami:power_step` | `mob/endermen/portal` (1,2), `mob/endermen/portal2` (1,2) |
 | `tsunami:power_tree` | `mob/creaking/creaking_activate` (0,8) |
 | `tsunami:power_volcano` | `random/explode1` (0,6), `random/explode2` (0,6), `random/explode3` (0,6), `random/explode4` (0,6) |
 | `tsunami:power_water` | `item/trident/riptide1` (1,4), `item/trident/riptide2` (1,4), `item/trident/riptide3` (1,4) |
+| `tsunami:power_worm` | `mob/ravager/roar1` (0,45), `mob/ravager/roar2` (0,45), `mob/ravager/roar3` (0,45), `mob/ravager/roar4` (0,45) |
+| `tsunami:quicksand` | `item/brush/brushing_sand1` (0,5), `item/brush/brushing_sand2` (0,5), `item/brush/brushing_sand3` (0,5), `item/brush/brushing_sand4` (0,5) |
 | `tsunami:reactor` | `block/beacon/activate` (0,6) |
+| `tsunami:room_boost` | `block/beacon/power1` (1,1), `block/beacon/power2` (1,1), `block/beacon/power3` (1,1) |
 | `tsunami:round_won` | `ui/toast/challenge_complete` |
+| `tsunami:spear_return` | `item/trident/return1` (0,9), `item/trident/return2` (0,9), `item/trident/return3` (0,9) |
+| `tsunami:spear_throw` | `item/trident/throw1` (0,8), `item/trident/throw2` (0,8) |
+| `tsunami:tornado` | `entity/wind_charge/wind_burst1` (0,5), `entity/wind_charge/wind_burst2` (0,5), `entity/wind_charge/wind_burst3` (0,5) |
 | `tsunami:turret_shot` | `entity/shulker/shoot1` (1,3), `entity/shulker/shoot2` (1,3), `entity/shulker/shoot3` (1,3), `entity/shulker/shoot4` (1,3) |
 | `tsunami:victory` | `ui/toast/challenge_complete` (0,8) |
 | `tsunami:wheel` | `item/spyglass/use` (1,3) |
+| `tsunami:worm_burrow` | `block/suspicious_sand/break1` (0,5), `block/suspicious_sand/break2` (0,5), `block/suspicious_sand/break3` (0,5), `block/suspicious_sand/break4` (0,5), `block/suspicious_sand/break5` (0,5), `block/suspicious_sand/break6` (0,5) |
+| `tsunami:worm_emerge` | `mob/warden/emerge` (1,15) |

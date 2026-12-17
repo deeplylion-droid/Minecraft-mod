@@ -119,11 +119,22 @@ public final class Destruction {
                 if (!weak(level, p, st, e) || r.nextFloat() > chance(e)) {
                     continue;
                 }
-                level.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS
+                BlockState to = replacement(e, st, r);
+                level.setBlock(p, to, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS
                         | Block.UPDATE_SKIP_BLOCK_ENTITY_SIDEEFFECTS);
                 budget--;
-                if (r.nextInt(9) == 0 && !st.is(BlockTags.LEAVES) && !st.canBeReplaced()) {
+                if (to.isAir() && r.nextInt(e == Element.TEMPESTA ? 5 : 9) == 0 && !st.is(BlockTags.LEAVES) && !st.canBeReplaced()) {
                     Debris.spawn(level, d, p.immutable(), st);
+                }
+                if (e == Element.TEMPESTA && r.nextInt(260) == 0) {
+                    // lightning in the storm front
+                    net.minecraft.world.entity.LightningBolt bolt = net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT.create(level,
+                            net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+                    if (bolt != null) {
+                        bolt.setVisualOnly(true);
+                        bolt.snapTo(x + 0.5, y, z + 0.5);
+                        level.addFreshEntity(bolt);
+                    }
                 }
             }
         }
@@ -136,7 +147,35 @@ public final class Destruction {
             case ACIDO -> 0.95F;
             case NATURA -> 0.75F;
             case VUOTO -> 1.0F;
+            case TEMPESTA -> 0.95F;
+            case SABBIA -> 0.9F;
+            case ORO -> 0.92F;
+            case GLITCH -> 1.0F;
         };
+    }
+
+    /** Blocks the glitch puts in the wrong places. */
+    static final Block[] WRONG = {Blocks.WOOL.magenta(), Blocks.CONCRETE.black(), Blocks.CONCRETE.magenta(), Blocks.CONCRETE.lime(), Blocks.SPONGE,
+            Blocks.NETHERRACK, Blocks.PURPUR_BLOCK, Blocks.DYED_TERRACOTTA.cyan(), Blocks.GLAZED_TERRACOTTA.magenta(), Blocks.OBSIDIAN};
+
+    /** What a torn block becomes: air, or gold for the gold, or a wrong block for the glitch. */
+    private static BlockState replacement(Element e, BlockState st, RandomSource r) {
+        return switch (e) {
+            case ORO -> r.nextFloat() < (house(st) ? 0.85F : 0.45F)
+                    ? (r.nextInt(4) == 0 ? Blocks.RAW_GOLD_BLOCK : Blocks.GOLD_BLOCK).defaultBlockState()
+                    : Blocks.AIR.defaultBlockState();
+            case GLITCH -> r.nextFloat() < (house(st) ? 0.7F : 0.55F)
+                    ? (r.nextInt(3) == 0 ? ModBlocks.GLITCH_BLOCK : WRONG[r.nextInt(WRONG.length)]).defaultBlockState()
+                    : Blocks.AIR.defaultBlockState();
+            default -> Blocks.AIR.defaultBlockState();
+        };
+    }
+
+    /** The stone of the houses (the void, the gold and the glitch take it too). */
+    private static boolean house(BlockState s) {
+        return s.is(Blocks.COBBLESTONE) || s.is(Blocks.MOSSY_COBBLESTONE) || s.is(BlockTags.STONE_BRICKS) || s.is(Blocks.BRICKS)
+                || s.is(Blocks.SMOOTH_SANDSTONE) || s.is(Blocks.CUT_SANDSTONE) || s.is(BlockTags.WALLS) || s.is(BlockTags.STAIRS)
+                || s.is(BlockTags.SLABS) || s.is(Blocks.TERRACOTTA);
     }
 
     /** The natural ground: the column stops here. */
@@ -167,9 +206,7 @@ public final class Destruction {
                 || s.is(Blocks.CARTOGRAPHY_TABLE) || s.is(Blocks.FLETCHING_TABLE) || s.is(Blocks.LOOM) || s.is(Blocks.SMITHING_TABLE)) {
             return true;
         }
-        // the void breaks the stone of the houses too
-        return e == Element.VUOTO && (s.is(Blocks.COBBLESTONE) || s.is(Blocks.MOSSY_COBBLESTONE) || s.is(BlockTags.STONE_BRICKS)
-                || s.is(Blocks.BRICKS) || s.is(Blocks.SMOOTH_SANDSTONE) || s.is(Blocks.CUT_SANDSTONE) || s.is(BlockTags.WALLS)
-                || s.is(BlockTags.STAIRS) || s.is(BlockTags.SLABS) || s.is(Blocks.TERRACOTTA));
+        // the void breaks the stone of the houses too, the gold and the glitch change it
+        return (e == Element.VUOTO || e == Element.ORO || e == Element.GLITCH) && house(s);
     }
 }

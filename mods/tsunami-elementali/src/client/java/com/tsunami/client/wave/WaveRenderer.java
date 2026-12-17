@@ -66,21 +66,44 @@ public final class WaveRenderer {
     /** How the element is drawn. */
     private static RenderType bodyType(Element e) {
         return switch (e) {
-            case ACQUA, ACIDO -> RenderTypes.entityTranslucent(texture(e));
-            case LAVA, NATURA -> RenderTypes.entityCutout(texture(e));
+            case ACQUA, ACIDO, TEMPESTA, SABBIA -> RenderTypes.entityTranslucent(texture(e));
+            case LAVA, NATURA, ORO, GLITCH -> RenderTypes.entityCutout(texture(e));
             case VUOTO -> RenderTypes.endPortal();
         };
     }
 
     private static RenderType foamType(Element e) {
         return switch (e) {
-            case LAVA, VUOTO -> RenderTypes.eyes(FOAM_TEX);
+            case LAVA, VUOTO, ORO, GLITCH -> RenderTypes.eyes(FOAM_TEX);
             default -> RenderTypes.entityTranslucent(FOAM_TEX);
         };
     }
 
     private static int light(Element e) {
-        return e == Element.LAVA ? LightCoordsUtil.pack(15, 15) : LightCoordsUtil.pack(0, 15);
+        if (e == Element.TEMPESTA && stormFlash > 0.0F) {
+            return LightCoordsUtil.pack(15, 15);
+        }
+        return e == Element.LAVA || e == Element.ORO || e == Element.GLITCH ? LightCoordsUtil.pack(15, 15) : LightCoordsUtil.pack(0, 15);
+    }
+
+    /** The storm's wall lights up from inside now and then (0 = dark, up to 1 at a flash). Set every frame. */
+    private static float stormFlash;
+    /** The glitch's wall changes colour in jumps (a new "frame" every few ticks). */
+    private static int glitchFrame;
+
+    private static void flicker(Element e, float now) {
+        stormFlash = 0.0F;
+        if (e == Element.TEMPESTA) {
+            // a few flashes a second, each a double blink
+            int slot = (int) (now / 7.0F);
+            long h = slot * 0x9E3779B97F4A7C15L;
+            h ^= h >>> 29;
+            if ((h & 3) == 0) {
+                float in = now / 7.0F - slot;
+                stormFlash = in < 0.25F ? 1.0F : in < 0.4F ? 0.0F : in < 0.55F ? 0.7F : 0.0F;
+            }
+        }
+        glitchFrame = (int) (now / 3.0F);
     }
 
     public static void submit(LevelRenderContext ctx) {
@@ -93,6 +116,7 @@ public final class WaveRenderer {
         }
         float partial = mc.getDeltaTracker().getGameTimeDeltaPartialTick(false);
         float now = level.getGameTime() + partial;
+        flicker(e, now);
         Vec3 cam = ctx.levelState().cameraRenderState.pos;
         PoseStack poseStack = ctx.poseStack();
         SubmitNodeCollector collector = ctx.submitNodeCollector();
@@ -332,7 +356,8 @@ public final class WaveRenderer {
 
     private static void foamQuad(WaveState w, Element e, Column a, Column b, int j0, int j1, float[] va, float[] vb, Vec3 cam, Mesh m, float strength) {
         int colour = foamColour(e, strength);
-        int light = e == Element.LAVA || e == Element.VUOTO ? LightCoordsUtil.pack(15, 15) : LightCoordsUtil.pack(0, 15);
+        int light = e == Element.LAVA || e == Element.VUOTO || e == Element.ORO || e == Element.GLITCH ? LightCoordsUtil.pack(15, 15)
+                : LightCoordsUtil.pack(0, 15);
         float ua = a.l / 10.0F;
         float ub = b.l / 10.0F;
         put(w, e, m, a.s[j0], a.l, a.y[j0] + 0.08F, ua, va[j0] * 1.3F, colour, light, cam);
@@ -396,6 +421,55 @@ public final class WaveRenderer {
         float light;
         float alpha;
         switch (e) {
+            case TEMPESTA -> {
+                // grey-blue thunderclouds, lit from inside by the lightning
+                r = 0.42F + 0.5F * stormFlash;
+                g = 0.47F + 0.48F * stormFlash;
+                b = 0.6F + 0.4F * stormFlash;
+                dark = 0.5F;
+                light = 0.35F;
+                alpha = Mth.lerp(t, 0.95F, 0.84F);
+            }
+            case SABBIA -> {
+                dark = 0.55F;
+                light = 0.25F;
+                alpha = 0.97F;
+            }
+            case ORO -> {
+                dark = 0.5F;
+                light = 0.5F;
+                alpha = 1.0F;
+            }
+            case GLITCH -> {
+                // bands of colour that jump every few ticks
+                int band = (int) (t * 9.0F) + glitchFrame * 7;
+                int k = Math.floorMod((band * 1103515245 + 12345) >> 9, 5);
+                switch (k) {
+                    case 0 -> {
+                        r = 1.0F;
+                        g = 0.17F;
+                        b = 0.84F;
+                    }
+                    case 1 -> {
+                        r = 0.09F;
+                        g = 0.95F;
+                        b = 1.0F;
+                    }
+                    case 2 -> {
+                        r = 0.15F;
+                        g = 0.15F;
+                        b = 0.15F;
+                    }
+                    default -> {
+                        r = 1.0F;
+                        g = 1.0F;
+                        b = 1.0F;
+                    }
+                }
+                dark = 0.8F;
+                light = 0.2F;
+                alpha = 1.0F;
+            }
             case ACQUA -> {
                 dark = 0.42F;
                 light = 0.32F;
@@ -442,6 +516,10 @@ public final class WaveRenderer {
             case ACIDO -> 0xE6FF9A;
             case NATURA -> 0xFFC8E8;
             case VUOTO -> 0xC890FF;
+            case TEMPESTA -> stormFlash > 0.0F ? 0xFFFFFF : 0xDCE6F2;
+            case SABBIA -> 0xF6E2B4;
+            case ORO -> 0xFFF3B0;
+            case GLITCH -> (glitchFrame & 1) == 0 ? 0xFF2BD6 : 0x16F2FF;
         };
         return (a << 24) | rgb;
     }
@@ -557,6 +635,21 @@ public final class WaveRenderer {
             case ACIDO -> {
                 mix = 0.35F;
                 a = 190;
+            }
+            case TEMPESTA -> {
+                // dark clouds pressed on the glass, white when the lightning flashes
+                int c = stormFlash > 0.0F ? 0xC8D8F0 : 0x3A4458;
+                return 0xFF000000 | c;
+            }
+            case SABBIA -> {
+                return 0xFF000000 | (height > 6.0F ? 0xB89458 : 0x8C6C3C);
+            }
+            case ORO -> {
+                return 0xFFE0A834;
+            }
+            case GLITCH -> {
+                // the texture shows itself: magenta and black squares, a tint that jumps
+                return (glitchFrame % 3) == 0 ? 0xFF7FF9FF : 0xFFFFFFFF;
             }
             default -> {
                 return 0xFF000000 | e.fogColour;

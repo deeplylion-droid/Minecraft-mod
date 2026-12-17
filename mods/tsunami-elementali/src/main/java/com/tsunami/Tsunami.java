@@ -42,6 +42,7 @@ public class Tsunami implements ModInitializer {
         ModRules.init();
         ModSounds.init();
         ModParticles.init();
+        com.tsunami.effect.ModEffects.init();
         ModBlocks.init();
         ModEntities.init();
         ModItems.init();
@@ -51,11 +52,17 @@ public class Tsunami implements ModInitializer {
         Game.init();
         Siren.init();
         Zones.init();
+        com.tsunami.power.Gild.init();
+        com.tsunami.bunker.Boosts.init();
         Powers.init();
         Elevator.init();
         Shop.init();
         TsunamiCommand.init();
-        ServerLifecycleEvents.SERVER_STARTING.register(server -> RoomTemplates.clear());
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+            RoomTemplates.clear();
+            Zones.clear();
+            com.tsunami.power.Gild.clear();
+        });
         ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, ok) -> RoomTemplates.clear());
         LOG.info("Tsunami Elementali: arriva l'onda");
     }

@@ -121,11 +121,17 @@ public class Turret extends Entity {
         this.entityData.set(DATA_PITCH, Mth.clamp(pitch, -45.0F, 30.0F));
         // only when the shot really gets there from the barrel (the target can step behind the dome between two checks)
         if (--this.reload <= 0 && Math.abs(Mth.wrapDegrees(this.headYaw - yaw)) < 8.0F && this.clear(level, muzzle, aim)) {
-            this.reload = RELOAD;
+            // the laser battery of floor 5 halves the reload
+            this.reload = com.tsunami.bunker.Boosts.battery(level.getServer()) ? RELOAD / 2 : RELOAD;
             ElementBolt.shoot(level, this, null, ElementBolt.ENERGY, muzzle, aim, 1.6F, DAMAGE, 0.3F);
             this.entityData.set(DATA_SHOT, this.tickCount);
             level.playSound(null, muzzle.x, muzzle.y, muzzle.z, ModSounds.TURRET_SHOT, SoundSource.BLOCKS, 1.0F, 0.9F + this.random.nextFloat() * 0.2F);
         }
+    }
+
+    /** How far it shoots: {@link #RANGE}, more with the laser battery of floor 5. */
+    public static double range(ServerLevel level) {
+        return RANGE + (com.tsunami.bunker.Boosts.battery(level.getServer()) ? com.tsunami.bunker.Boosts.TURRET_RANGE : 0.0);
     }
 
     public Vec3 muzzle() {
@@ -134,7 +140,8 @@ public class Turret extends Entity {
     }
 
     private boolean valid(ServerLevel level, LivingEntity e) {
-        return e.isAlive() && e.distanceToSqr(this) < RANGE * RANGE && (e instanceof ElementalMob || e instanceof AcidSlime || e instanceof ElementalBoss)
+        double range = range(level);
+        return e.isAlive() && e.distanceToSqr(this) < range * range && (e instanceof ElementalMob || e instanceof AcidSlime || e instanceof ElementalBoss)
                 && this.sees(level, e);
     }
 
@@ -155,9 +162,10 @@ public class Turret extends Entity {
     private LivingEntity find(ServerLevel level) {
         LivingEntity best = null;
         LivingEntity boss = null;
-        double bestD = RANGE * RANGE;
-        double bossD = RANGE * RANGE;
-        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(this.blockPosition()).inflate(RANGE))) {
+        double range = range(level);
+        double bestD = range * range;
+        double bossD = range * range;
+        for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, new AABB(this.blockPosition()).inflate(range))) {
             if (!(e instanceof Elemental) || !e.isAlive()) {
                 continue;
             }

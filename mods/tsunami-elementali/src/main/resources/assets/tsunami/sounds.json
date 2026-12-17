@@ -1376,5 +1376,860 @@
       }
     ],
     "subtitle": "subtitles.tsunami.wheel"
+  },
+  "power_lightning": {
+    "sounds": [
+      {
+        "name": "minecraft:item/trident/thunder1",
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:item/trident/thunder2",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.tsunami.power_lightning"
+  },
+  "power_worm": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/roar1",
+        "pitch": 0.45
+      },
+      {
+        "name": "minecraft:mob/ravager/roar2",
+        "pitch": 0.45
+      },
+      {
+        "name": "minecraft:mob/ravager/roar3",
+        "pitch": 0.45
+      },
+      {
+        "name": "minecraft:mob/ravager/roar4",
+        "pitch": 0.45
+      }
+    ],
+    "subtitle": "subtitles.tsunami.power_worm"
+  },
+  "power_midas": {
+    "sounds": [
+      {
+        "name": "minecraft:block/bell/resonate",
+        "pitch": 1.5
+      }
+    ],
+    "subtitle": "subtitles.tsunami.power_midas"
+  },
+  "power_delete": {
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/deactivate",
+        "pitch": 1.6
+      }
+    ],
+    "subtitle": "subtitles.tsunami.power_delete"
+  },
+  "arc": {
+    "sounds": [
+      {
+        "name": "minecraft:block/copper_bulb/toggle",
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.tsunami.arc"
+  },
+  "tornado": {
+    "sounds": [
+      {
+        "name": "minecraft:entity/wind_charge/wind_burst1",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:entity/wind_charge/wind_burst2",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:entity/wind_charge/wind_burst3",
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.tsunami.tornado"
+  },
+  "gold_statue": {
+    "sounds": [
+      {
+        "name": "minecraft:random/anvil_land",
+        "pitch": 1.6,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.tsunami.gold_statue"
+  },
+  "gold_shatter": {
+    "sounds": [
+      {
+        "name": "minecraft:random/glass1",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:random/glass2",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:random/glass3",
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.tsunami.gold_shatter"
+  },
+  "coin": {
+    "sounds": [
+      {
+        "name": "minecraft:item/armor/equip_gold1",
+        "pitch": 1.5,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:item/armor/equip_gold2",
+        "pitch": 1.5,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:item/armor/equip_gold3",
+        "pitch": 1.5,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:item/armor/equip_gold4",
+        "pitch": 1.5,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:item/armor/equip_gold5",
+        "pitch": 1.5,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:item/armor/equip_gold6",
+        "pitch": 1.5,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.tsunami.coin"
+  },
+  "cannon_shot": {
+    "sounds": [
+      {
+        "name": "minecraft:item/crossbow/shoot1",
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:item/crossbow/shoot2",
+        "pitch": 0.75
+      },
+      {
+        "name": "minecraft:item/crossbow/shoot3",
+        "pitch": 0.75
+      }
+    ],
+    "subtitle": "subtitles.tsunami.cannon_shot"
+  },
+  "spear_throw": {
+    "sounds": [
+      {
+        "name": "minecraft:item/trident/throw1",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:item/trident/throw2",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.tsunami.spear_throw"
+  },
+  "spear_return": {
+    "sounds": [
+      {
+        "name": "minecraft:item/trident/return1",
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:item/trident/return2",
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:item/trident/return3",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.tsunami.spear_return"
+  },
+  "worm_burrow": {
+    "sounds": [
+      {
+        "name": "minecraft:block/suspicious_sand/break1",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:block/suspicious_sand/break2",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:block/suspicious_sand/break3",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:block/suspicious_sand/break4",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:block/suspicious_sand/break5",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:block/suspicious_sand/break6",
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.tsunami.worm_burrow"
+  },
+  "worm_emerge": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/emerge",
+        "pitch": 1.15
+      }
+    ],
+    "subtitle": "subtitles.tsunami.worm_emerge"
+  },
+  "quicksand": {
+    "sounds": [
+      {
+        "name": "minecraft:item/brush/brushing_sand1",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:item/brush/brushing_sand2",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:item/brush/brushing_sand3",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:item/brush/brushing_sand4",
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.tsunami.quicksand"
+  },
+  "glitch": {
+    "sounds": [
+      {
+        "name": "minecraft:note/bit",
+        "pitch": 1.8,
+        "volume": 0.8
+      },
+      {
+        "name": "minecraft:block/vault/insert_fail",
+        "pitch": 0.6,
+        "volume": 0.8
+      }
+    ],
+    "subtitle": "subtitles.tsunami.glitch"
+  },
+  "glitch_lag": {
+    "sounds": [
+      {
+        "name": "minecraft:block/trial_spawner/ominous_activate",
+        "pitch": 1.4
+      }
+    ],
+    "subtitle": "subtitles.tsunami.glitch_lag"
+  },
+  "room_boost": {
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/power1",
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/beacon/power2",
+        "pitch": 1.1
+      },
+      {
+        "name": "minecraft:block/beacon/power3",
+        "pitch": 1.1
+      }
+    ],
+    "subtitle": "subtitles.tsunami.room_boost"
+  },
+  "mob_tempesta_ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/idle1",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/breeze/idle2",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/breeze/idle3",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/breeze/idle4",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_tempesta_ambient"
+  },
+  "mob_tempesta_hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/hurt1",
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:mob/breeze/hurt2",
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:mob/breeze/hurt3",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_tempesta_hurt"
+  },
+  "mob_tempesta_death": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/death1",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/breeze/death2",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_tempesta_death"
+  },
+  "mob_tempesta_attack": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/shoot",
+        "pitch": 1.3
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_tempesta_attack"
+  },
+  "mob_tempesta_cast": {
+    "sounds": [
+      {
+        "name": "minecraft:item/trident/thunder1",
+        "pitch": 1.6,
+        "volume": 0.5
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_tempesta_cast"
+  },
+  "boss_tempesta_voice": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/idle_air1",
+        "pitch": 0.4
+      },
+      {
+        "name": "minecraft:mob/breeze/idle_air2",
+        "pitch": 0.4
+      },
+      {
+        "name": "minecraft:mob/breeze/idle_air3",
+        "pitch": 0.4
+      },
+      {
+        "name": "minecraft:mob/breeze/idle_air4",
+        "pitch": 0.4
+      }
+    ],
+    "subtitle": "subtitles.tsunami.boss_tempesta_voice"
+  },
+  "boss_tempesta_hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/breeze/hurt1",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/hurt2",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:mob/breeze/hurt3",
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.tsunami.boss_tempesta_hurt"
+  },
+  "boss_tempesta_special": {
+    "sounds": [
+      {
+        "name": "minecraft:ambient/weather/thunder1",
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder2",
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:ambient/weather/thunder3",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.tsunami.boss_tempesta_special"
+  },
+  "mob_sabbia_ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/spider/say1",
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/spider/say2",
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/spider/say3",
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/spider/say4",
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_sabbia_ambient"
+  },
+  "mob_sabbia_hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/silverfish/hit1",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/silverfish/hit2",
+        "pitch": 0.7
+      },
+      {
+        "name": "minecraft:mob/silverfish/hit3",
+        "pitch": 0.7
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_sabbia_hurt"
+  },
+  "mob_sabbia_death": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/spider/death",
+        "pitch": 1.1
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_sabbia_death"
+  },
+  "mob_sabbia_attack": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/sheep/shear",
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_sabbia_attack"
+  },
+  "mob_sabbia_cast": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/llama/spit1",
+        "pitch": 0.8
+      },
+      {
+        "name": "minecraft:mob/llama/spit2",
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_sabbia_cast"
+  },
+  "boss_sabbia_voice": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/idle1",
+        "pitch": 0.4
+      },
+      {
+        "name": "minecraft:mob/ravager/idle2",
+        "pitch": 0.4
+      },
+      {
+        "name": "minecraft:mob/ravager/idle3",
+        "pitch": 0.4
+      },
+      {
+        "name": "minecraft:mob/ravager/idle4",
+        "pitch": 0.4
+      },
+      {
+        "name": "minecraft:mob/ravager/idle5",
+        "pitch": 0.4
+      },
+      {
+        "name": "minecraft:mob/ravager/idle6",
+        "pitch": 0.4
+      },
+      {
+        "name": "minecraft:mob/ravager/idle7",
+        "pitch": 0.4
+      },
+      {
+        "name": "minecraft:mob/ravager/idle8",
+        "pitch": 0.4
+      }
+    ],
+    "subtitle": "subtitles.tsunami.boss_sabbia_voice"
+  },
+  "boss_sabbia_hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/hurt1",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:mob/ravager/hurt2",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:mob/ravager/hurt3",
+        "pitch": 0.5
+      },
+      {
+        "name": "minecraft:mob/ravager/hurt4",
+        "pitch": 0.5
+      }
+    ],
+    "subtitle": "subtitles.tsunami.boss_sabbia_hurt"
+  },
+  "boss_sabbia_special": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/ravager/roar1",
+        "pitch": 0.35
+      },
+      {
+        "name": "minecraft:mob/ravager/roar2",
+        "pitch": 0.35
+      },
+      {
+        "name": "minecraft:mob/ravager/roar3",
+        "pitch": 0.35
+      },
+      {
+        "name": "minecraft:mob/ravager/roar4",
+        "pitch": 0.35
+      }
+    ],
+    "subtitle": "subtitles.tsunami.boss_sabbia_special"
+  },
+  "mob_oro_ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:block/grindstone/grindstone1",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/grindstone/grindstone2",
+        "pitch": 0.6,
+        "volume": 0.6
+      },
+      {
+        "name": "minecraft:block/grindstone/grindstone3",
+        "pitch": 0.6,
+        "volume": 0.6
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_oro_ambient"
+  },
+  "mob_oro_hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/hit1",
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/irongolem/hit2",
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/irongolem/hit3",
+        "pitch": 1.2
+      },
+      {
+        "name": "minecraft:mob/irongolem/hit4",
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_oro_hurt"
+  },
+  "mob_oro_death": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/irongolem/death",
+        "pitch": 1.2
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_oro_death"
+  },
+  "mob_oro_attack": {
+    "sounds": [
+      {
+        "name": "minecraft:item/spear/attack1"
+      },
+      {
+        "name": "minecraft:item/spear/attack2"
+      },
+      {
+        "name": "minecraft:item/spear/attack3"
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_oro_attack"
+  },
+  "mob_oro_cast": {
+    "sounds": [
+      {
+        "name": "minecraft:item/armor/equip_gold1",
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_gold2",
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_gold3",
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_gold4",
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_gold5",
+        "pitch": 0.9
+      },
+      {
+        "name": "minecraft:item/armor/equip_gold6",
+        "pitch": 0.9
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_oro_cast"
+  },
+  "boss_oro_voice": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/piglin_brute/idle1",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/piglin_brute/idle2",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/piglin_brute/idle3",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/piglin_brute/idle4",
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.tsunami.boss_oro_voice"
+  },
+  "boss_oro_hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/piglin_brute/hurt1",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/piglin_brute/hurt2",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/piglin_brute/hurt3",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:mob/piglin_brute/hurt4",
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.tsunami.boss_oro_hurt"
+  },
+  "boss_oro_special": {
+    "sounds": [
+      {
+        "name": "minecraft:block/bell/bell_use01",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:block/bell/bell_use02",
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.tsunami.boss_oro_special"
+  },
+  "mob_glitch_ambient": {
+    "sounds": [
+      {
+        "name": "minecraft:note/bit",
+        "pitch": 0.5,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:note/bit",
+        "pitch": 0.8,
+        "volume": 0.7
+      },
+      {
+        "name": "minecraft:note/bit",
+        "pitch": 1.6,
+        "volume": 0.7
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_glitch_ambient"
+  },
+  "mob_glitch_hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:entity/shulker/hurt1",
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:entity/shulker/hurt2",
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:entity/shulker/hurt3",
+        "pitch": 1.6
+      },
+      {
+        "name": "minecraft:entity/shulker/hurt4",
+        "pitch": 1.6
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_glitch_hurt"
+  },
+  "mob_glitch_death": {
+    "sounds": [
+      {
+        "name": "minecraft:entity/shulker/death1",
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:entity/shulker/death2",
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:entity/shulker/death3",
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:entity/shulker/death4",
+        "pitch": 1.4
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_glitch_death"
+  },
+  "mob_glitch_attack": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/endermen/portal",
+        "pitch": 1.8
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_glitch_attack"
+  },
+  "mob_glitch_cast": {
+    "sounds": [
+      {
+        "name": "minecraft:block/beacon/deactivate",
+        "pitch": 1.8
+      }
+    ],
+    "subtitle": "subtitles.tsunami.mob_glitch_cast"
+  },
+  "boss_glitch_voice": {
+    "sounds": [
+      {
+        "name": "minecraft:block/trial_spawner/ambient_ominous1",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:block/trial_spawner/ambient_ominous2",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:block/trial_spawner/ambient_ominous3",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:block/trial_spawner/ambient_ominous4",
+        "pitch": 0.6
+      },
+      {
+        "name": "minecraft:block/trial_spawner/ambient_ominous5",
+        "pitch": 0.6
+      }
+    ],
+    "subtitle": "subtitles.tsunami.boss_glitch_voice"
+  },
+  "boss_glitch_hurt": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/wither/hurt1",
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:mob/wither/hurt2",
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:mob/wither/hurt3",
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:mob/wither/hurt4",
+        "pitch": 1.4
+      }
+    ],
+    "subtitle": "subtitles.tsunami.boss_glitch_hurt"
+  },
+  "boss_glitch_special": {
+    "sounds": [
+      {
+        "name": "minecraft:mob/warden/sonic_boom1",
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_boom2",
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_boom3",
+        "pitch": 1.4
+      },
+      {
+        "name": "minecraft:mob/warden/sonic_boom4",
+        "pitch": 1.4
+      }
+    ],
+    "subtitle": "subtitles.tsunami.boss_glitch_special"
   }
 }

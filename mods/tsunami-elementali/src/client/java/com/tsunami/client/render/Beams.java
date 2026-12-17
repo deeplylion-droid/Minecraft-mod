@@ -59,6 +59,99 @@ public final class Beams {
         });
     }
 
+    /** The same strip with its own alpha (it can fade). */
+    public static void ribbonA(PoseStack poseStack, SubmitNodeCollector collector, Identifier texture, Vec3 from, Vec3 to, Vec3 cam, float width,
+            int argb, float scroll) {
+        if (width <= 0.001F || (argb >>> 24) == 0) {
+            return;
+        }
+        Vec3 axis = to.subtract(from);
+        double len = axis.length();
+        if (len < 1.0E-3) {
+            return;
+        }
+        Vec3 mid = from.add(to).scale(0.5);
+        Vec3 side = axis.cross(cam.subtract(mid));
+        if (side.lengthSqr() < 1.0E-8) {
+            side = axis.cross(new Vec3(0, 1, 0));
+            if (side.lengthSqr() < 1.0E-8) {
+                side = new Vec3(1, 0, 0);
+            }
+        }
+        side = side.normalize().scale(width * 0.5);
+        Vec3 a = from.add(side);
+        Vec3 b = from.subtract(side);
+        Vec3 c = to.subtract(side);
+        Vec3 d = to.add(side);
+        float v0 = -scroll;
+        float v1 = (float) (len / Math.max(0.2, width * 2.0)) - scroll;
+        collector.submitCustomGeometry(poseStack, RenderTypes.beaconBeam(texture, true), (pose, buffer) -> {
+            vertex(buffer, pose, a, argb, 0.0F, v0);
+            vertex(buffer, pose, b, argb, 1.0F, v0);
+            vertex(buffer, pose, c, argb, 1.0F, v1);
+            vertex(buffer, pose, d, argb, 0.0F, v1);
+            vertex(buffer, pose, d, argb, 0.0F, v1);
+            vertex(buffer, pose, c, argb, 1.0F, v1);
+            vertex(buffer, pose, b, argb, 1.0F, v0);
+            vertex(buffer, pose, a, argb, 0.0F, v0);
+        });
+    }
+
+    /**
+     * A round cone of light (a frustum, sides only, seen from both sides) from radius r0 at y0 to r1 at y1 around
+     * the pose's origin: the tornado's funnel, the cone of the Midas touch.
+     */
+    public static void frustum(PoseStack poseStack, SubmitNodeCollector collector, Identifier texture, float y0, float y1, float r0, float r1,
+            int argb, float scroll, int sides) {
+        if (y1 <= y0 || r0 < 0.0F || r1 < 0.0F || (argb >>> 24) == 0) {
+            return;
+        }
+        float vTop = (y1 - y0) / Math.max(0.5F, (float) (Math.PI * (r0 + r1))) - scroll;
+        float vBottom = -scroll;
+        collector.submitCustomGeometry(poseStack, RenderTypes.beaconBeam(texture, true), (pose, buffer) -> {
+            for (int i = 0; i < sides; i++) {
+                float a0 = (float) (i * Math.PI * 2 / sides);
+                float a1 = (float) ((i + 1) * Math.PI * 2 / sides);
+                float c0 = Mth.cos(a0);
+                float s0 = Mth.sin(a0);
+                float c1 = Mth.cos(a1);
+                float s1 = Mth.sin(a1);
+                float u0 = (float) i / sides;
+                float u1 = (float) (i + 1) / sides;
+                vertex(buffer, pose, c0 * r1, y1, s0 * r1, argb, u0, vTop);
+                vertex(buffer, pose, c0 * r0, y0, s0 * r0, argb, u0, vBottom);
+                vertex(buffer, pose, c1 * r0, y0, s1 * r0, argb, u1, vBottom);
+                vertex(buffer, pose, c1 * r1, y1, s1 * r1, argb, u1, vTop);
+                vertex(buffer, pose, c1 * r1, y1, s1 * r1, argb, u1, vTop);
+                vertex(buffer, pose, c1 * r0, y0, s1 * r0, argb, u1, vBottom);
+                vertex(buffer, pose, c0 * r0, y0, s0 * r0, argb, u0, vBottom);
+                vertex(buffer, pose, c0 * r1, y1, s0 * r1, argb, u0, vTop);
+            }
+        });
+    }
+
+    /** A box of light {@code h} blocks from its centre (the pose's origin) in every direction, all six faces from both sides. */
+    public static void box(PoseStack poseStack, SubmitNodeCollector collector, Identifier texture, float h, int argb, float scroll) {
+        if (h <= 0.001F || (argb >>> 24) == 0) {
+            return;
+        }
+        float[][] corners = {{-h, -h, -h}, {h, -h, -h}, {h, h, -h}, {-h, h, -h}, {-h, -h, h}, {h, -h, h}, {h, h, h}, {-h, h, h}};
+        int[][] faces = {{0, 1, 2, 3}, {5, 4, 7, 6}, {4, 0, 3, 7}, {1, 5, 6, 2}, {3, 2, 6, 7}, {4, 5, 1, 0}};
+        float[][] uv = {{0, 1}, {1, 1}, {1, 0}, {0, 0}};
+        collector.submitCustomGeometry(poseStack, RenderTypes.beaconBeam(texture, true), (pose, buffer) -> {
+            for (int[] f : faces) {
+                for (int i = 0; i < 4; i++) {
+                    float[] c = corners[f[i]];
+                    vertex(buffer, pose, c[0], c[1], c[2], argb, uv[i][0], uv[i][1] - scroll);
+                }
+                for (int i = 3; i >= 0; i--) {
+                    float[] c = corners[f[i]];
+                    vertex(buffer, pose, c[0], c[1], c[2], argb, uv[i][0], uv[i][1] - scroll);
+                }
+            }
+        });
+    }
+
     /** A round column of light from y0 to y1 around the pose's origin (sides only, open at both ends). */
     public static void column(PoseStack poseStack, SubmitNodeCollector collector, Identifier texture, float y0, float y1, float radius, int argb,
             float scroll, int sides) {

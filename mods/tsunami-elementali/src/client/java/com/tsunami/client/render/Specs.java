@@ -4,9 +4,13 @@ import com.tsunami.element.Element;
 import com.tsunami.entity.AncientGolem;
 import com.tsunami.entity.ElementalBoss;
 import com.tsunami.entity.ElementalMob;
+import com.tsunami.entity.ErrorBoss;
+import com.tsunami.entity.GoldKing;
 import com.tsunami.entity.IceGolem;
 import com.tsunami.entity.MagmaDemon;
+import com.tsunami.entity.Sandworm;
 import com.tsunami.entity.SlimeKing;
+import com.tsunami.entity.StormLord;
 import com.tsunami.entity.VoidGod;
 import java.util.Map;
 
@@ -37,6 +41,27 @@ public final class Specs {
     public static final AnimModel.Spec VOID_GOD = new AnimModel.Spec("dio_vuoto",
             Map.of(ElementalBoss.ATTACK, "attack1", VoidGod.CAST, "cast", VoidGod.BEAM, "beam", VoidGod.SUMMON, "summon"), 24.0F, 0.45F, 0.35F);
 
+    // version 1.1
+    public static final AnimModel.Spec STORM_SPIRIT = new AnimModel.Spec("spirito_tempesta", mob(), 9.4F, 0.6F, 0.5F);
+    public static final AnimModel.Spec SCORPION = new AnimModel.Spec("scorpione_sabbia", mob(), 7.0F, 0.4F, 0.3F);
+    public static final AnimModel.Spec GOLD_STATUE = new AnimModel.Spec("statua_oro", mob(), 9.0F, 0.4F, 0.3F);
+    public static final AnimModel.Spec GLITCH_FRAGMENT = new AnimModel.Spec("frammento_glitch", mob(), 9.0F, 0.7F, 0.5F);
+    /** The Error's fake copies use its model. */
+    public static final AnimModel.Spec STORM_LORD = new AnimModel.Spec("signore_tempesta",
+            Map.of(ElementalBoss.ATTACK, "attack1", StormLord.LIGHTNING, "lightning", StormLord.TORNADO, "tornado", StormLord.THUNDERCLAP,
+                    "thunderclap", StormLord.SUMMON, "summon"), 24.0F, 0.45F, 0.35F);
+    public static final AnimModel.Spec SANDWORM = new AnimModel.Spec("verme_sabbie",
+            Map.of(ElementalBoss.ATTACK, "attack1", Sandworm.BURROW, "burrow", Sandworm.SANDBLAST, "sandblast", Sandworm.SWALLOW, "swallow",
+                    Sandworm.SUMMON, "summon"), 10.0F, 0.3F, 0.3F);
+    public static final AnimModel.Spec GOLD_KING = new AnimModel.Spec("re_oro",
+            Map.of(ElementalBoss.ATTACK, "attack1", GoldKing.COINS, "coins", GoldKing.MIDAS, "midas", GoldKing.STOMP, "stomp", GoldKing.SUMMON,
+                    "summon"), 9.0F, 0.45F, 0.35F);
+    public static final AnimModel.Spec ERROR = new AnimModel.Spec("errore",
+            Map.of(ElementalBoss.ATTACK, "attack1", ErrorBoss.DELETE, "delete", ErrorBoss.CLONE, "clone", ErrorBoss.LAG, "lag", ErrorBoss.COPY, "copy"),
+            24.0F, 0.5F, 0.4F);
+    /** The Error's clones: its model, its attack only. */
+    public static final AnimModel.Spec ERROR_CLONE = new AnimModel.Spec("errore", mob(), 24.0F, 0.5F, 0.4F);
+
     public static AnimModel.Spec boss(Element e) {
         return switch (e) {
             case ACQUA -> ICE_GOLEM;
@@ -44,6 +69,10 @@ public final class Specs {
             case ACIDO -> SLIME_KING;
             case NATURA -> ANCIENT_GOLEM;
             case VUOTO -> VOID_GOD;
+            case TEMPESTA -> STORM_LORD;
+            case SABBIA -> SANDWORM;
+            case ORO -> GOLD_KING;
+            case GLITCH -> ERROR;
         };
     }
 }

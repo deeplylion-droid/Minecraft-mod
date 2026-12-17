@@ -66,6 +66,10 @@ public final class TsunamiHud {
             case ACIDO -> 0.38F;
             case NATURA -> 0.42F;
             case VUOTO -> 0.6F;
+            case TEMPESTA -> 0.5F;
+            case SABBIA -> 0.62F;
+            case ORO -> 0.58F;
+            case GLITCH -> 0.55F;
         };
         int c = e.fogColour;
         g.fill(0, 0, g.guiWidth(), g.guiHeight(), ARGB.color((int) (255 * strength * k), (c >> 16) & 255, (c >> 8) & 255, c & 255));

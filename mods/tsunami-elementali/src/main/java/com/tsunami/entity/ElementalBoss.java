@@ -58,6 +58,8 @@ public abstract class ElementalBoss extends Monster implements Elemental, Animat
      * wolves, other mobs), like {@link Turret#BOSS_SHARE} for the turrets: the players must fight it.
      */
     public static final float OTHERS_SHARE = 0.1F;
+    /** A boss takes this much of the damage of the gauntlet's powers (they have no cooldown since 1.1). */
+    public static final float POWER_SHARE = 0.5F;
 
     private static final EntityDataAccessor<Integer> DATA_ACTION = SynchedEntityData.defineId(ElementalBoss.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DATA_ACTION_START = SynchedEntityData.defineId(ElementalBoss.class, EntityDataSerializers.INT);
@@ -88,6 +90,9 @@ public abstract class ElementalBoss extends Monster implements Elemental, Animat
             case ACIDO -> BossEvent.BossBarColor.GREEN;
             case NATURA -> BossEvent.BossBarColor.YELLOW;
             case VUOTO -> BossEvent.BossBarColor.PURPLE;
+            case TEMPESTA -> BossEvent.BossBarColor.WHITE;
+            case SABBIA, ORO -> BossEvent.BossBarColor.YELLOW;
+            case GLITCH -> BossEvent.BossBarColor.PINK;
         };
     }
 
@@ -218,6 +223,16 @@ public abstract class ElementalBoss extends Monster implements Elemental, Animat
             this.angry = true;
             this.playSound(ModSounds.BOSS_ROAR, 6.0F, 0.8F);
             Fx.show(level, Fx.SHOCKWAVE, this, this.element(), this.getX(), this.getY() + 0.2, this.getZ(), 10.0, 0, 20, 0.0F);
+        }
+        if (com.tsunami.power.Gild.isStatue(this)) {
+            // a golden statue for a few seconds: everything waits
+            this.getNavigation().stop();
+            this.setDeltaMovement(0.0, Math.min(0.0, this.getDeltaMovement().y), 0.0);
+            if (this.action() != NONE && this.action() != ARRIVE) {
+                this.start(NONE);
+                this.pause = 20;
+            }
+            return;
         }
         LivingEntity target = this.getTarget();
         if (--this.retarget <= 0 || target == null || !target.isAlive() || !ElementalMob.isPrey(target)) {
@@ -410,6 +425,13 @@ public abstract class ElementalBoss extends Monster implements Elemental, Animat
             return false;
         }
         float k = Elemental.weaponScale(source, this.element());
+        if (com.tsunami.power.Gild.isStatue(this)) {
+            k *= com.tsunami.power.Gild.STATUE_DAMAGE;
+        }
+        if (source.is(ModDamage.POWER)) {
+            // the powers have no cooldown any more: a boss feels only part of them
+            k *= POWER_SHARE;
+        }
         if (source.getEntity() instanceof LivingEntity attacker && !(attacker instanceof Player)) {
             // a village's iron golem killed the Slime King on its own in half a minute
             k *= OTHERS_SHARE;
@@ -507,7 +529,8 @@ public abstract class ElementalBoss extends Monster implements Elemental, Animat
 
     @Override
     public boolean canBeAffected(MobEffectInstance effect) {
-        return false;
+        // only the gold: gilding and statue (a boss is a statue for a short time)
+        return effect.is(com.tsunami.effect.ModEffects.DORATURA) || effect.is(com.tsunami.effect.ModEffects.STATUA);
     }
 
     @Override

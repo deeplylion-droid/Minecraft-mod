@@ -79,6 +79,12 @@ public final class Shop {
                 }));
                 out.add(item("antidoto", Element.ACIDO, 2, () -> new ItemStack(Items.MILK_BUCKET)));
             }
+            case Screens.ARMORY -> {
+                out.add(item("lancia_tempesta", Element.TEMPESTA, 24, () -> new ItemStack(ModItems.LANCIA_TEMPESTA)));
+                out.add(item("cannone_oro", Element.ORO, 24, () -> new ItemStack(ModItems.CANNONE_ORO)));
+                out.add(item("totem", Element.SABBIA, 14, () -> new ItemStack(Items.TOTEM_OF_UNDYING)));
+                out.add(item("mele_oro", Element.ORO, 8, () -> new ItemStack(Items.GOLDEN_APPLE, 4)));
+            }
             case Screens.TERMINAL -> out.add(new Offer("chiama", Kind.CALL, cost(Element.ACQUA, 0), () -> new ItemStack(Items.BELL), null));
             default -> {
             }

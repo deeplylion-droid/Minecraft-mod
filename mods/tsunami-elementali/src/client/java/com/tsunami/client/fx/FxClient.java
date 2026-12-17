@@ -41,6 +41,11 @@ import net.minecraft.world.phys.Vec3;
  * and portals, particles, the shaking screen, the essence picked up.
  */
 public final class FxClient {
+    /** Sand dust and glitch static, the particles of two elements of version 1.1. */
+    static final ParticleOptions SAND = new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.FALLING_DUST,
+            net.minecraft.world.level.block.Blocks.SAND.defaultBlockState());
+    static final ParticleOptions GLITCH = new net.minecraft.core.particles.DustColorTransitionOptions(0xFF2BD6, 0x16F2FF, 1.2F);
+
     private FxClient() {
     }
 
@@ -52,7 +57,7 @@ public final class FxClient {
     /** Effects further than this from the camera are not drawn (the server sends them within 160 blocks). */
     private static final double DRAW_RANGE = 180.0;
 
-    private static final class Effect {
+    static final class Effect {
         final int kind;
         final int entity;
         final Element element;
@@ -93,7 +98,7 @@ public final class FxClient {
         }
     }
 
-    private static final List<Effect> ACTIVE = new ArrayList<>();
+    static final List<Effect> ACTIVE = new ArrayList<>();
 
     public static void reset() {
         ACTIVE.clear();
@@ -157,8 +162,7 @@ public final class FxClient {
             case Fx.ARRIVAL -> ACTIVE.add(new Effect(fx, now, Math.max(10, (int) fx.z2()) + 8));
             case Fx.SPIKES, Fx.ROOTS, Fx.TREE, Fx.CLOUD, Fx.BLACK_HOLE, Fx.ERUPTION, Fx.SHOCKWAVE ->
                     ACTIVE.add(new Effect(fx, now, (int) fx.y2() + (int) fx.z2() + 12));
-            default -> {
-            }
+            default -> ElementFx.receive(mc, level, fx, now);
         }
     }
 
@@ -356,8 +360,7 @@ public final class FxClient {
                     }
                 }
             }
-            default -> {
-            }
+            default -> ElementFx.tick(level, f, age);
         }
     }
 
@@ -374,8 +377,12 @@ public final class FxClient {
                 case ACIDO -> 0xB6FF6A;
                 case NATURA -> 0xC9F29B;
                 case VUOTO -> 0xB57CFF;
+                case TEMPESTA -> 0xBFD3E6;
+                case SABBIA -> 0xE8C98A;
+                case ORO -> 0xFFE07A;
+                case GLITCH -> (level.getRandom().nextBoolean() ? 0xFF2BD6 : 0x16F2FF);
             };
-            return f.look(rgb, bright || e == Element.LAVA || e == Element.VUOTO).shape(life, size);
+            return f.look(rgb, bright || e == Element.LAVA || e == Element.VUOTO || e == Element.ORO || e == Element.GLITCH).shape(life, size);
         }
         return null;
     }
@@ -394,6 +401,10 @@ public final class FxClient {
             case ACIDO -> ParticleTypes.ITEM_SLIME;
             case NATURA -> ParticleTypes.SPORE_BLOSSOM_AIR;
             case VUOTO -> ParticleTypes.REVERSE_PORTAL;
+            case TEMPESTA -> ParticleTypes.ELECTRIC_SPARK;
+            case SABBIA -> SAND;
+            case ORO -> ParticleTypes.WAX_ON;
+            case GLITCH -> GLITCH;
         };
         level.addParticle(p, x, y, z, 0.0, up, 0.0);
         if (e == Element.ACQUA) {
@@ -440,9 +451,31 @@ public final class FxClient {
                         level.addParticle(ParticleTypes.SQUID_INK, x + vx, y, z + vz, vx * 0.3, 0.05, vz * 0.3);
                     }
                 }
+                case TEMPESTA -> {
+                    level.addParticle(ParticleTypes.ELECTRIC_SPARK, x + vx, y, z + vz, vx * 2, vy, vz * 2);
+                    if (i % 3 == 0) {
+                        level.addParticle(ParticleTypes.CLOUD, x + vx, y + 0.3, z + vz, vx * 0.2, 0.02, vz * 0.2);
+                    }
+                }
+                case SABBIA -> {
+                    level.addParticle(SAND, x + vx * 2, y + vy, z + vz * 2, 0, 0, 0);
+                    level.addParticle(ParticleTypes.POOF, x + vx, y, z + vz, vx * 0.3, 0.04, vz * 0.3);
+                }
+                case ORO -> {
+                    level.addParticle(ParticleTypes.WAX_ON, x + vx, y, z + vz, vx * 2, vy, vz * 2);
+                    if (i % 3 == 0) {
+                        level.addParticle(ParticleTypes.FLAME, x + vx, y, z + vz, vx * 0.3, vy * 0.3, vz * 0.3);
+                    }
+                }
+                case GLITCH -> {
+                    level.addParticle(GLITCH, x + vx * 2, y + vy, z + vz * 2, 0, 0, 0);
+                    if (i % 4 == 0) {
+                        level.addParticle(ParticleTypes.ELECTRIC_SPARK, x + vx, y, z + vz, vx, vy, vz);
+                    }
+                }
             }
         }
-        if (e != Element.LAVA && e != Element.VUOTO) {
+        if (e != Element.LAVA && e != Element.VUOTO && e != Element.TEMPESTA) {
             for (int i = 0; i < n / 2; i++) {
                 puff(level, e, x + (r.nextDouble() - 0.5), y, z + (r.nextDouble() - 0.5), (r.nextDouble() - 0.5) * 0.1, 0.12, (r.nextDouble() - 0.5) * 0.1,
                         22, 0.45F, false);
@@ -535,8 +568,7 @@ public final class FxClient {
             case Fx.BLACK_HOLE -> drawBlackHole(f, age, ps, c, camera);
             case Fx.ERUPTION -> drawEruption(f, age, ps, c);
             case Fx.SHOCKWAVE -> drawShockwave(f, age, ps, c);
-            default -> {
-            }
+            default -> ElementFx.draw(level, f, age, ps, c, camera, cam);
         }
     }
 
@@ -877,13 +909,13 @@ public final class FxClient {
         ps.popPose();
     }
 
-    private static float ease(float t) {
+    static float ease(float t) {
         t = Mth.clamp(t, 0.0F, 1.0F);
         return 1.0F - (1.0F - t) * (1.0F - t);
     }
 
     /** Overshoots a little and settles (things that burst out of the ground). */
-    private static float backOut(float t) {
+    static float backOut(float t) {
         t = Mth.clamp(t, 0.0F, 1.0F);
         float s = 1.70158F;
         float u = t - 1.0F;

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "tsunami:block/panca_pesi"
+  },
+  "facing=east": {
+   "model": "tsunami:block/panca_pesi",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "tsunami:block/panca_pesi",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "tsunami:block/panca_pesi",
+   "y": 270
+  }
+ }
+}

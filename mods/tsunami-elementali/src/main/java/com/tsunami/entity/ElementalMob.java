@@ -185,6 +185,14 @@ public abstract class ElementalMob extends Monster implements Elemental, Animate
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
+        if (com.tsunami.power.Gild.isStatue(this)) {
+            // a golden statue does nothing at all
+            this.getNavigation().stop();
+            if (this.action() != NONE) {
+                this.startAction(NONE, null);
+            }
+            return;
+        }
         if (this.castCooldown > 0) {
             this.castCooldown--;
         }
@@ -248,7 +256,11 @@ public abstract class ElementalMob extends Monster implements Elemental, Animate
         if (source.is(ModDamage.WAVE)) {
             return false;
         }
-        return super.hurtServer(level, source, amount * Elemental.weaponScale(source, this.element()));
+        float k = Elemental.weaponScale(source, this.element());
+        if (com.tsunami.power.Gild.isStatue(this)) {
+            k *= com.tsunami.power.Gild.STATUE_DAMAGE;
+        }
+        return super.hurtServer(level, source, amount * k);
     }
 
     @Override
@@ -339,7 +351,7 @@ public abstract class ElementalMob extends Monster implements Elemental, Animate
         @Override
         public boolean canUse() {
             LivingEntity t = this.mob.getTarget();
-            return t != null && t.isAlive();
+            return t != null && t.isAlive() && !com.tsunami.power.Gild.isStatue(this.mob);
         }
 
         @Override

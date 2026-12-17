@@ -30,14 +30,25 @@ public enum Upgrade {
     TERMINALE("terminale", 3, 0, 0, 0, 0, 15, 0, PIANO3),
     PILASTRI("pilastri", 3, 1, 0, 0, 0, 30, 0, PIANO3),
     REATTORE("reattore", 3, 2, 0, 0, 0, 35, 0, PIANO3),
-    SCUDO("scudo", -1, -1, 0, 0, 0, 40, 0, REATTORE);
+    SCUDO("scudo", -1, -1, 0, 0, 0, 40, 0, REATTORE),
+    // version 1.1: floor 4 (paid with the storm) and floor 5 (the sand and the gold)
+    PIANO4("piano4", -1, -1, PIANO3, com.tsunami.element.Element.TEMPESTA, 35),
+    ARMERIA("armeria", 4, 0, PIANO4, com.tsunami.element.Element.TEMPESTA, 20),
+    PALESTRA("palestra", 4, 1, PIANO4, com.tsunami.element.Element.TEMPESTA, 25),
+    AMPLIFICATORE("amplificatore", 4, 2, PIANO4, com.tsunami.element.Element.TEMPESTA, 30),
+    RAFFINERIA("raffineria", 4, 3, PIANO4, com.tsunami.element.Element.TEMPESTA, 20),
+    PIANO5("piano5", -1, -1, PIANO4, com.tsunami.element.Element.SABBIA, 35),
+    CORAZZERIA("corazzeria", 5, 0, PIANO5, com.tsunami.element.Element.SABBIA, 25),
+    BATTERIA("batteria", 5, 1, PIANO5, com.tsunami.element.Element.SABBIA, 25),
+    STABILIZZATORE("stabilizzatore", 5, 2, PIANO5, com.tsunami.element.Element.ORO, 30),
+    RIGENERATORE("rigeneratore", 5, 3, PIANO5, com.tsunami.element.Element.ORO, 30);
 
     public final String id;
     /** The floor of its pad (0 = the dome, 1-3 underground), -1 = bought at the console. */
     public final int floor;
     /** The place of its pad on the floor (see the class), -1 = none. */
     public final int pad;
-    /** Essences of every element (water, lava, acid, nature, void). */
+    /** Essences of every element (one per element, in the order of {@link com.tsunami.element.Element}). */
     private final int[] cost;
     /** What must be bought first (null = nothing). */
     public final Upgrade needs;
@@ -46,8 +57,42 @@ public enum Upgrade {
         this.id = id;
         this.floor = floor;
         this.pad = pad;
-        this.cost = new int[] {water, lava, acid, nature, voidCost};
+        this.cost = new int[com.tsunami.element.Element.values().length];
+        int[] old = {water, lava, acid, nature, voidCost};
+        System.arraycopy(old, 0, this.cost, 0, old.length);
         this.needs = needs;
+    }
+
+    /** An upgrade paid with one element only. */
+    Upgrade(String id, int floor, int pad, Upgrade needs, com.tsunami.element.Element e, int amount) {
+        this.id = id;
+        this.floor = floor;
+        this.pad = pad;
+        this.cost = new int[com.tsunami.element.Element.values().length];
+        this.cost[e.ordinal()] = amount;
+        this.needs = needs;
+    }
+
+    /** The upgrade that digs a floor (1-5), or null. */
+    public static Upgrade digs(int floor) {
+        return switch (floor) {
+            case 1 -> ASCENSORE;
+            case 2 -> PIANO2;
+            case 3 -> PIANO3;
+            case 4 -> PIANO4;
+            case 5 -> PIANO5;
+            default -> null;
+        };
+    }
+
+    /** The floor this upgrade digs (1-5), or -1. */
+    public int digsFloor() {
+        for (int f = 1; f <= 5; f++) {
+            if (digs(f) == this) {
+                return f;
+            }
+        }
+        return -1;
     }
 
     public long bit() {

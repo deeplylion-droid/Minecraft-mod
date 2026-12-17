@@ -42,7 +42,7 @@ public class CreatureRenderer<T extends Mob & Animated> extends MobRenderer<T, A
             this.addLayer(new RenderLayer<>(this) {
                 @Override
                 public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, AnimState s, float yRot, float xRot) {
-                    if (s.isInvisible) {
+                    if (s.isInvisible || Golden.statue(s)) {
                         return;
                     }
                     collector.order(2).submitModel(CreatureRenderer.this.gel, s, poseStack, RenderTypes.entityTranslucent(CreatureRenderer.this.texture),
@@ -54,7 +54,7 @@ public class CreatureRenderer<T extends Mob & Animated> extends MobRenderer<T, A
             this.addLayer(new RenderLayer<>(this) {
                 @Override
                 public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, AnimState s, float yRot, float xRot) {
-                    if (s.isInvisible) {
+                    if (s.isInvisible || Golden.statue(s)) {
                         return;
                     }
                     collector.order(1).submitModel(CreatureRenderer.this.glow, s, poseStack, RenderTypes.eyes(CreatureRenderer.this.glowTexture),

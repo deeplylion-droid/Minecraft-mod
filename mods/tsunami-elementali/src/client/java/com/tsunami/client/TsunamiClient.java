@@ -70,6 +70,16 @@ public class TsunamiClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.RE_MELMA, c -> new BossRenderer<>(c, Specs.SLIME_KING, 2.6F));
         EntityRendererRegistry.register(ModEntities.GOLEM_ANCESTRALE, c -> new BossRenderer<>(c, Specs.ANCIENT_GOLEM, 2.4F));
         EntityRendererRegistry.register(ModEntities.DIO_VUOTO, c -> new BossRenderer<>(c, Specs.VOID_GOD, 1.6F));
+        EntityRendererRegistry.register(ModEntities.SPIRITO_TEMPESTA, c -> new CreatureRenderer<>(c, Specs.STORM_SPIRIT, 0.4F));
+        EntityRendererRegistry.register(ModEntities.SCORPIONE_SABBIA, c -> new CreatureRenderer<>(c, Specs.SCORPION, 0.8F));
+        EntityRendererRegistry.register(ModEntities.STATUA_ORO, c -> new CreatureRenderer<>(c, Specs.GOLD_STATUE, 0.5F));
+        EntityRendererRegistry.register(ModEntities.FRAMMENTO_GLITCH, c -> new CreatureRenderer<>(c, Specs.GLITCH_FRAGMENT, 0.4F));
+        EntityRendererRegistry.register(ModEntities.ERRORE_CLONE, c -> new CreatureRenderer<>(c, Specs.ERROR_CLONE, 1.6F));
+        EntityRendererRegistry.register(ModEntities.SIGNORE_TEMPESTA, c -> new BossRenderer<>(c, Specs.STORM_LORD, 1.6F));
+        EntityRendererRegistry.register(ModEntities.VERME_SABBIE, c -> new BossRenderer<>(c, Specs.SANDWORM, 2.4F));
+        EntityRendererRegistry.register(ModEntities.RE_ORO, c -> new BossRenderer<>(c, Specs.GOLD_KING, 2.2F));
+        EntityRendererRegistry.register(ModEntities.ERRORE, c -> new BossRenderer<>(c, Specs.ERROR, 1.6F));
+        EntityRendererRegistry.register(ModEntities.LANCIA_TEMPESTA, com.tsunami.client.render.StormSpearRenderer::new);
         EntityRendererRegistry.register(ModEntities.TORRETTA, TurretRenderer::new);
         EntityRendererRegistry.register(ModEntities.REATTORE, ReactorRenderer::new);
         EntityRendererRegistry.register(ModEntities.ELEMENT_BOLT, BoltRenderer::new);
@@ -84,6 +94,7 @@ public class TsunamiClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(Net.OpenScreen.TYPE, (p, context) -> Screens.open(p.kind()));
 
         net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
+            registerGold(renderer, helper);
             if (renderer instanceof net.minecraft.client.renderer.entity.player.AvatarRenderer<?> avatar) {
                 helper.register(new com.tsunami.client.render.CrownLayer(avatar, context.getResourceManager()));
             }
@@ -106,9 +117,11 @@ public class TsunamiClient implements ClientModInitializer {
         // the element's colour first (under the rest of the HUD), then the game's things
         HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS, Tsunami.id("tint"), TsunamiHud::tint);
         HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Tsunami.id("hud"), TsunamiHud::draw);
+        HudElementRegistry.attachElementAfter(Tsunami.id("hud"), Tsunami.id("screen_fx"), com.tsunami.client.hud.ScreenFx::draw);
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
             ClientGame.reset();
+            com.tsunami.client.hud.ScreenFx.reset();
             Submersion.reset();
             com.tsunami.client.fx.WaveSounds.stop();
             FxClient.reset();
@@ -118,5 +131,12 @@ public class TsunamiClient implements ClientModInitializer {
 
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(Tsunami.id("titans"),
                 (ResourceManagerReloadListener) manager -> TitanView.reload());
+    }
+
+    /** The golden coat of the Midas touch on every living creature. */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void registerGold(net.minecraft.client.renderer.entity.LivingEntityRenderer<?, ?, ?> renderer,
+            net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback.RegistrationHelper helper) {
+        helper.register(new com.tsunami.client.render.Golden.Layer((net.minecraft.client.renderer.entity.RenderLayerParent) renderer));
     }
 }

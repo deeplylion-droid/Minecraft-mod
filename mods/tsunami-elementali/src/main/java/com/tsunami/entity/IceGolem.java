@@ -27,7 +27,7 @@ public class IceGolem extends ElementalBoss {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 220.0)
+                .add(Attributes.MAX_HEALTH, 330.0)
                 .add(Attributes.ATTACK_DAMAGE, 12.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.26)
                 .add(Attributes.ARMOR, 8.0)
@@ -43,7 +43,7 @@ public class IceGolem extends ElementalBoss {
 
     @Override
     public float baseHealth() {
-        return 220.0F;
+        return 330.0F;
     }
 
     @Override

@@ -52,6 +52,25 @@ public final class ModSounds {
     public static final SoundEvent POWER_STEP = register("power_step");
     public static final SoundEvent POWER_FAIL = register("power_fail");
     public static final SoundEvent WHEEL = register("wheel");
+    // version 1.1: the new powers, weapons and elements
+    public static final SoundEvent POWER_LIGHTNING = register("power_lightning");
+    public static final SoundEvent POWER_WORM = register("power_worm");
+    public static final SoundEvent POWER_MIDAS = register("power_midas");
+    public static final SoundEvent POWER_DELETE = register("power_delete");
+    public static final SoundEvent ARC = register("arc");
+    public static final SoundEvent TORNADO = register("tornado");
+    public static final SoundEvent GOLD_STATUE = register("gold_statue");
+    public static final SoundEvent GOLD_SHATTER = register("gold_shatter");
+    public static final SoundEvent COIN = register("coin");
+    public static final SoundEvent CANNON_SHOT = register("cannon_shot");
+    public static final SoundEvent SPEAR_THROW = register("spear_throw");
+    public static final SoundEvent SPEAR_RETURN = register("spear_return");
+    public static final SoundEvent WORM_BURROW = register("worm_burrow");
+    public static final SoundEvent WORM_EMERGE = register("worm_emerge");
+    public static final SoundEvent QUICKSAND = register("quicksand");
+    public static final SoundEvent GLITCH = register("glitch");
+    public static final SoundEvent GLITCH_LAG = register("glitch_lag");
+    public static final SoundEvent ROOM_BOOST = register("room_boost");
     // the creatures
     public static final SoundEvent ELEMENTAL_AMBIENT = register("elemental_ambient");
     public static final SoundEvent ELEMENTAL_HURT = register("elemental_hurt");

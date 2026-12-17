@@ -54,7 +54,31 @@ public final class Zones {
         /** An eruption: fire all round the centre for the duration. */
         ERUPTION,
         /** A tree pops up: it throws everything up and heals the friends near. */
-        TREE
+        TREE,
+        // version 1.1
+        /** A lightning out of the sky after a pulsing warning ring. */
+        STRIKE,
+        /** A tornado that travels along {@code dir}: it lifts, spins and throws who it catches. */
+        TORNADO,
+        /** Quicksand: holds who is in it and pulls them down. */
+        QUICKSAND,
+        /** A pool of molten gold: who stands in it is gilded (five times = a statue). */
+        GOLD_POOL,
+        /** A cube of glitch that flickers, then deletes what is inside. */
+        DELETE,
+        /** The sandworm bursts out of the ground: everything is thrown up, then held in the quicksand. */
+        WORM
+    }
+
+    /** At most so many zones of a kind for each player at once: the oldest goes when a new one comes (no cooldown any more). */
+    private static int cap(Kind k) {
+        return switch (k) {
+            case BLACK_HOLE -> 2;
+            case ERUPTION, CLOUD, TREE, TORNADO, QUICKSAND, GOLD_POOL, DELETE, WORM -> 3;
+            case ROOTS -> 4;
+            case SPIKES, STRIKE -> 60;
+            case FIRE_RING, QUAKE -> 12;
+        };
     }
 
     private static final class Zone {
@@ -69,6 +93,8 @@ public final class Zones {
         final Entity owner;
         final boolean byPlayer;
         final Set<Integer> hit = new HashSet<>();
+        /** Where a travelling zone goes each tick (the tornado). */
+        Vec3 dir = Vec3.ZERO;
         int age;
 
         Zone(Kind kind, ServerLevel level, Vec3 at, float radius, int delay, int duration, float damage, Element element, Entity owner,
@@ -87,6 +113,8 @@ public final class Zones {
     }
 
     private static final List<Zone> ZONES = new ArrayList<>();
+    /** A player's black hole ends with a collapse of this many times its damage. */
+    public static final float COLLAPSE = 5.0F;
 
     public static void init() {
         ServerTickEvents.END_SERVER_TICK.register(Zones::tick);
@@ -94,8 +122,33 @@ public final class Zones {
 
     /** Starts a zone and tells the clients near what to draw. */
     public static void add(Kind kind, ServerLevel level, Entity owner, Element e, Vec3 at, float radius, int delay, int duration, float damage) {
+        add(kind, level, owner, e, at, radius, delay, duration, damage, Vec3.ZERO);
+    }
+
+    /** A zone; {@code dir} is how far a travelling zone (the tornado) moves each tick. */
+    public static void add(Kind kind, ServerLevel level, Entity owner, Element e, Vec3 at, float radius, int delay, int duration, float damage, Vec3 dir) {
         boolean byPlayer = owner instanceof Player || owner instanceof Turret;
-        ZONES.add(new Zone(kind, level, at, radius, delay, duration, damage, e, owner, byPlayer));
+        if (owner instanceof Player) {
+            // the arcane amplifier of floor 4 widens the gauntlet's areas
+            radius *= com.tsunami.bunker.Boosts.powerRadius(level.getServer());
+            // no cooldown any more: a player keeps a few of each kind, the oldest goes
+            int mine = 0;
+            Zone oldest = null;
+            for (Zone z : ZONES) {
+                if (z.kind == kind && z.owner == owner) {
+                    mine++;
+                    if (oldest == null || z.age > oldest.age) {
+                        oldest = z;
+                    }
+                }
+            }
+            if (mine >= cap(kind) && oldest != null) {
+                ZONES.remove(oldest);
+            }
+        }
+        Zone zone = new Zone(kind, level, at, radius, delay, duration, damage, e, owner, byPlayer);
+        zone.dir = dir;
+        ZONES.add(zone);
         int fx = switch (kind) {
             case SPIKES -> Fx.SPIKES;
             case ROOTS -> Fx.ROOTS;
@@ -104,8 +157,26 @@ public final class Zones {
             case BLACK_HOLE -> Fx.BLACK_HOLE;
             case ERUPTION -> Fx.ERUPTION;
             case TREE -> Fx.TREE;
+            case STRIKE -> Fx.STRIKE;
+            case TORNADO -> Fx.TORNADO;
+            case QUICKSAND -> Fx.QUICKSAND;
+            case GOLD_POOL -> Fx.GOLD_POOL;
+            case DELETE -> Fx.DELETE;
+            case WORM -> Fx.WORM;
         };
-        Fx.show(level, fx, owner, e, at.x, at.y, at.z, radius, delay, duration, kind == Kind.FIRE_RING ? 1.0F : 0.0F);
+        float value = switch (kind) {
+            case FIRE_RING -> 1.0F;
+            // a player's black hole collapses at the end
+            case BLACK_HOLE -> byPlayer ? 1.0F : 0.0F;
+            default -> 0.0F;
+        };
+        if (kind == Kind.TORNADO) {
+            // the client moves it the same way: from the start to the end in the duration (other = ticks, value = radius)
+            Vec3 end = at.add(dir.scale(duration));
+            Fx.near(level, at.x, at.y, at.z, 160, Fx.fx(fx, owner == null ? -1 : owner.getId(), duration, at.x, at.y, at.z, end.x, end.y, end.z, radius));
+            return;
+        }
+        Fx.show(level, fx, owner, e, at.x, at.y, at.z, radius, delay, duration, value);
     }
 
     /** A ring of fire around a point (meteors, the magma demon's slam, the fire bomb). */
@@ -244,6 +315,20 @@ public final class Zones {
                 if (t % 3 == 0) {
                     level.sendParticles(ParticleTypes.REVERSE_PORTAL, centre.x, centre.y, centre.z, 12, z.radius * 0.4, z.radius * 0.3, z.radius * 0.4, 0.4);
                 }
+                if (t == z.duration && z.byPlayer) {
+                    // a player's black hole collapses: one big blow to everything it pulled in
+                    sound(z, ModSounds.POWER_BLACK_HOLE, 3.0F, 0.6F);
+                    for (LivingEntity l : targets(z, z.radius * 0.6F, z.radius)) {
+                        if (hurt(z, l, z.damage * COLLAPSE)) {
+                            Vec3 out = l.position().subtract(centre);
+                            out = out.lengthSqr() < 1.0E-4 ? new Vec3(0, 1, 0) : out.normalize();
+                            l.setDeltaMovement(out.x * 1.2, 0.7, out.z * 1.2);
+                            l.needsSync = true;
+                        }
+                    }
+                    Fx.show(level, Fx.COLLAPSE, z.owner, Element.VUOTO, centre.x, centre.y, centre.z, z.radius, 0, 0, 1.0F);
+                    level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, centre.x, centre.y, centre.z, 1, 0, 0, 0, 0);
+                }
             }
             case ERUPTION -> {
                 if (t == 0) {
@@ -274,10 +359,125 @@ public final class Zones {
                     // the friends near are healed by the tree's sap
                     for (LivingEntity l : level.getEntitiesOfClass(LivingEntity.class, new AABB(z.at, z.at).inflate(z.radius + 2.0))) {
                         if (friendOf(z, l)) {
-                            l.heal(6.0F);
-                            l.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0));
+                            l.heal(z.byPlayer ? 10.0F : 6.0F);
+                            l.addEffect(new MobEffectInstance(MobEffects.REGENERATION, z.byPlayer ? 100 : 60, z.byPlayer ? 1 : 0));
                         }
                     }
+                }
+            }
+            case STRIKE -> {
+                if (t == 0) {
+                    Storm.strike(level, z.at, z.owner, z.byPlayer, z.damage, z.radius);
+                }
+            }
+            case TORNADO -> {
+                Vec3 c = z.at.add(z.dir.scale(t));
+                if (t % 20 == 0) {
+                    level.playSound(null, c.x, c.y, c.z, ModSounds.TORNADO, SoundSource.HOSTILE, 2.0F, 0.8F + level.getRandom().nextFloat() * 0.3F);
+                }
+                for (LivingEntity l : targetsAt(z, c, z.radius, 6.0)) {
+                    Vec3 rel = l.position().subtract(c);
+                    double d = Math.max(0.3, Math.sqrt(rel.x * rel.x + rel.z * rel.z));
+                    // round and round, pulled in and lifted up
+                    double tx = -rel.z / d;
+                    double tz = rel.x / d;
+                    Vec3 v = new Vec3(tx * 0.45 - rel.x / d * 0.12 + z.dir.x, Math.min(0.42, l.getDeltaMovement().y + 0.14), tz * 0.45 - rel.z / d * 0.12 + z.dir.z);
+                    l.setDeltaMovement(v);
+                    l.needsSync = true;
+                    l.fallDistance = 0.0F;
+                    if (t % 10 == 0) {
+                        hurt(z, l, z.damage);
+                    }
+                    z.hit.add(l.getId());
+                }
+                if (t == z.duration) {
+                    // it dies out and throws away who it carried
+                    for (int id : z.hit) {
+                        if (level.getEntity(id) instanceof LivingEntity l && l.isAlive() && l.distanceToSqr(c) < (z.radius + 4) * (z.radius + 4)) {
+                            Vec3 out = l.position().subtract(c);
+                            out = new Vec3(out.x, 0, out.z);
+                            out = out.lengthSqr() < 1.0E-4 ? z.dir.normalize() : out.normalize();
+                            l.setDeltaMovement(out.x * 1.3, 0.6, out.z * 1.3);
+                            l.needsSync = true;
+                            l.fallDistance = 0.0F;
+                        }
+                    }
+                }
+            }
+            case QUICKSAND, WORM -> {
+                if (t == 0) {
+                    sound(z, z.kind == Kind.WORM ? ModSounds.WORM_EMERGE : ModSounds.QUICKSAND, 2.5F, 0.9F);
+                    for (LivingEntity l : targets(z, z.radius, 3.0)) {
+                        if (z.kind == Kind.WORM) {
+                            if (hurt(z, l, z.damage)) {
+                                l.setDeltaMovement(l.getDeltaMovement().x * 0.3, 1.25, l.getDeltaMovement().z * 0.3);
+                                l.needsSync = true;
+                            }
+                        }
+                        z.hit.add(l.getId());
+                    }
+                }
+                if (z.kind == Kind.WORM && t < 14) {
+                    // they are still up in the air: the sand catches them when they fall
+                    break;
+                }
+                if (t % 5 == 0) {
+                    for (LivingEntity l : targets(z, z.radius, 3.0)) {
+                        z.hit.add(l.getId());
+                    }
+                }
+                for (int id : z.hit) {
+                    if (level.getEntity(id) instanceof LivingEntity l && l.isAlive() && horizontal(l, z.at) < (z.radius + 0.6) * (z.radius + 0.6)) {
+                        l.setDeltaMovement(l.getDeltaMovement().x * 0.2, Math.min(-0.04, l.getDeltaMovement().y), l.getDeltaMovement().z * 0.2);
+                        l.needsSync = true;
+                        if (t % 10 == 0) {
+                            l.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 15, 4));
+                        }
+                        if (t % 20 == 0) {
+                            hurt(z, l, z.kind == Kind.WORM ? z.damage * 0.2F : z.damage);
+                        }
+                    }
+                }
+                if (t % 3 == 0) {
+                    level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.FALLING_DUST,
+                            net.minecraft.world.level.block.Blocks.SAND.defaultBlockState()), z.at.x, z.at.y + 0.3, z.at.z, 6, z.radius * 0.5, 0.1, z.radius * 0.5, 0.0);
+                }
+            }
+            case GOLD_POOL -> {
+                if (t == 0) {
+                    sound(z, ModSounds.POWER_MIDAS, 2.0F, 0.7F);
+                }
+                if (t % 20 == 0) {
+                    for (LivingEntity l : targets(z, z.radius, 2.0)) {
+                        if (hurt(z, l, z.damage)) {
+                            l.igniteForSeconds(2.0F);
+                        }
+                        Gild.add(level, l, z.owner, 1, z.byPlayer ? 100 : 60, z.byPlayer ? z.damage * 4.0F : 0.0F);
+                        l.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 25, 1));
+                    }
+                }
+                if (t % 4 == 0) {
+                    level.sendParticles(ParticleTypes.WAX_ON, z.at.x, z.at.y + 0.2, z.at.z, 6, z.radius * 0.5, 0.05, z.radius * 0.5, 0.0);
+                }
+            }
+            case DELETE -> {
+                if (t == 0) {
+                    sound(z, ModSounds.POWER_DELETE, 3.0F, 1.0F);
+                    double r = z.radius;
+                    AABB cube = new AABB(z.at.x - r, z.at.y - 0.5, z.at.z - r, z.at.x + r, z.at.y + r * 2.0 - 0.5, z.at.z + r);
+                    for (LivingEntity l : z.level.getEntitiesOfClass(LivingEntity.class, cube)) {
+                        if (l.isAlive() && ElementBolt.canHurt(z.owner, l, z.byPlayer, z.owner instanceof Turret)) {
+                            // deleted: the small monsters are gone at once, the rest takes the blow
+                            float amount = z.byPlayer && l instanceof com.tsunami.entity.ElementalMob ? Math.max(z.damage, l.getMaxHealth() * 1.1F) : z.damage;
+                            l.setInvulnerableTime(0);
+                            if (hurt(z, l, amount)) {
+                                l.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0));
+                                l.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0));
+                            }
+                        }
+                    }
+                    level.sendParticles(new net.minecraft.core.particles.DustColorTransitionOptions(0xFF2BD6, 0x000000, 2.0F), z.at.x, z.at.y + r, z.at.z,
+                            90, r * 0.6, r * 0.6, r * 0.6, 0.0);
                 }
             }
         }
@@ -301,8 +501,42 @@ public final class Zones {
         return out;
     }
 
+    /** Like {@link #targets} round another centre (a zone that travels). */
+    private static List<LivingEntity> targetsAt(Zone z, Vec3 c, float radius, double height) {
+        AABB box = new AABB(c.x - radius, c.y - 1.5, c.z - radius, c.x + radius, c.y + height, c.z + radius);
+        List<LivingEntity> out = new ArrayList<>();
+        for (LivingEntity l : z.level.getEntitiesOfClass(LivingEntity.class, box)) {
+            double dx = l.getX() - c.x;
+            double dz = l.getZ() - c.z;
+            if (l.isAlive() && dx * dx + dz * dz <= radius * radius && ElementBolt.canHurt(z.owner, l, z.byPlayer, z.owner instanceof Turret)) {
+                out.add(l);
+            }
+        }
+        return out;
+    }
+
     private static boolean friendOf(Zone z, LivingEntity l) {
         return z.byPlayer ? l instanceof Player p && !p.isSpectator() : l instanceof Elemental;
+    }
+
+    /** The blow of a power or of a creature's attack outside the zones (the lightning, the cannon...), with the same rules. */
+    public static boolean damage(ServerLevel level, Entity owner, boolean byPlayer, Element e, LivingEntity l, float amount) {
+        return damage(level, owner, byPlayer, e, l, amount, null);
+    }
+
+    /** The same with a damage type of its own for a player's blow (a weapon: the storm spear), or null for a power's. */
+    public static boolean damage(ServerLevel level, Entity owner, boolean byPlayer, Element e, LivingEntity l, float amount,
+            net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> type) {
+        if (type != null && byPlayer && owner != null) {
+            float k = 1.0F;
+            Element target = Elemental.of(l);
+            if (target != null) {
+                k = target.hitBy(e);
+            }
+            return l.hurtServer(level, level.damageSources().source(type, owner), amount * k);
+        }
+        Zone z = new Zone(Kind.QUAKE, level, l.position(), 0.0F, 0, 0, amount, e, owner, byPlayer);
+        return hurt(z, l, amount);
     }
 
     private static boolean hurt(Zone z, LivingEntity l, float amount) {
@@ -313,6 +547,10 @@ public final class Zones {
             Element target = Elemental.of(l);
             if (target != null) {
                 k = target.hitBy(z.element);
+            }
+            if (!(z.owner instanceof Turret)) {
+                // the arcane amplifier of floor 4
+                k *= com.tsunami.bunker.Boosts.powerDamage(z.level.getServer());
             }
         } else {
             source = z.owner == null ? z.level.damageSources().source(ModDamage.FURY) : z.level.damageSources().source(ModDamage.ELEMENTAL, z.owner);

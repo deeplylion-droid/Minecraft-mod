@@ -223,6 +223,14 @@ public final class BunkerView {
             case TERMINALE -> Items.OBSERVER;
             case PILASTRI -> Items.LIGHTNING_ROD.weathering().unaffected();
             case REATTORE -> Items.BEACON;
+            case ARMERIA -> com.tsunami.item.ModItems.LANCIA_TEMPESTA;
+            case PALESTRA -> ModBlocks.WEIGHT_BENCH;
+            case AMPLIFICATORE -> Items.AMETHYST_CLUSTER;
+            case RAFFINERIA -> ModBlocks.REFINERY;
+            case CORAZZERIA -> Items.NETHERITE_CHESTPLATE;
+            case BATTERIA -> ModBlocks.LASER_BATTERY;
+            case STABILIZZATORE -> Items.CONDUIT;
+            case RIGENERATORE -> Items.HEART_OF_THE_SEA;
             default -> Items.IRON_BLOCK;
         };
     }

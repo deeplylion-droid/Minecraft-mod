@@ -48,6 +48,13 @@ public final class Rooms {
     private static final Map<UUID, Long> POD = new HashMap<>();
     private static final int PERK_KITCHEN = 1;
     private static final int PERK_POTION = 2;
+    private static final int PERK_GYM = 4;
+    private static final int PERK_ARMOUR = 8;
+    /** The regeneration tank of floor 5 heals the same player again after this long (much sooner than the pod). */
+    public static final int TANK_COOLDOWN = 400;
+    /** How long the gym's and the armour room's boosts of the round last. */
+    public static final int PERK_TICKS = 3600;
+    private static final Map<UUID, Long> TANK = new HashMap<>();
 
     public static void use(ServerPlayer p, BlockPos pos, BlockState state) {
         ServerLevel level = (ServerLevel) p.level();
@@ -115,10 +122,82 @@ public final class Rooms {
             } else {
                 p.sendOverlayMessage(Component.translatable("tsunami.room.planter", state.getValue(PlanterBlock.AGE), 3));
             }
+        } else if (b == ModBlocks.WEAPON_RACK) {
+            open(p, Screens.ARMORY);
+        } else if (b == ModBlocks.WEIGHT_BENCH || b == ModBlocks.TREADMILL) {
+            if (!perk(p, d, PERK_GYM)) {
+                p.sendOverlayMessage(Component.translatable("tsunami.room.gym_done").withStyle(ChatFormatting.YELLOW));
+                return;
+            }
+            // a training session: three minutes of strength and speed, on top of the gym's lasting boost
+            p.addEffect(new MobEffectInstance(MobEffects.STRENGTH, PERK_TICKS, 1));
+            p.addEffect(new MobEffectInstance(MobEffects.SPEED, PERK_TICKS, 1));
+            p.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, PERK_TICKS, 0));
+            level.playSound(null, pos, SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.BLOCKS, 1.0F, 0.7F);
+            level.playSound(null, pos, ModSounds.ROOM_BOOST, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.sendParticles(ParticleTypes.ANGRY_VILLAGER, p.getX(), p.getY() + 2.1, p.getZ(), 3, 0.3, 0.1, 0.3, 0.0);
+            p.sendOverlayMessage(Component.translatable("tsunami.room.gym").withStyle(ChatFormatting.GREEN));
+        } else if (b == ModBlocks.ARMOR_STAND) {
+            if (!perk(p, d, PERK_ARMOUR)) {
+                p.sendOverlayMessage(Component.translatable("tsunami.room.armour_done").withStyle(ChatFormatting.YELLOW));
+                return;
+            }
+            // the armour of the round: a shell of energy that takes the blows first
+            p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, PERK_TICKS, 3));
+            p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, PERK_TICKS, 0));
+            level.playSound(null, pos, SoundEvents.ARMOR_EQUIP_NETHERITE.value(), SoundSource.BLOCKS, 1.0F, 0.8F);
+            level.playSound(null, pos, ModSounds.ROOM_BOOST, SoundSource.BLOCKS, 1.0F, 0.8F);
+            Fx.show(level, Fx.HEAL, p, null, p.getX(), p.getY(), p.getZ(), 0, 0, 0, 1.0F);
+            p.sendOverlayMessage(Component.translatable("tsunami.room.armour").withStyle(ChatFormatting.AQUA));
+        } else if (b == ModBlocks.REGEN_TANK) {
+            Long last = TANK.get(p.getUUID());
+            if (last != null && now - last < TANK_COOLDOWN) {
+                p.sendOverlayMessage(Component.translatable("tsunami.room.pod_wait", (TANK_COOLDOWN - (now - last)) / 20).withStyle(ChatFormatting.YELLOW));
+                return;
+            }
+            TANK.put(p.getUUID(), now);
+            p.setHealth(p.getMaxHealth());
+            cleanse(p);
+            p.clearFire();
+            p.setAirSupply(p.getMaxAirSupply());
+            p.getFoodData().eat(20, 1.0F);
+            p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 300, 2));
+            p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 2400, 3));
+            level.playSound(null, pos, ModSounds.HEAL, SoundSource.BLOCKS, 1.0F, 0.8F);
+            level.playSound(null, pos, SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT, SoundSource.BLOCKS, 1.0F, 1.0F);
+            Fx.show(level, Fx.HEAL, p, null, p.getX(), p.getY(), p.getZ(), 0, 0, 0, 1.0F);
+            p.sendOverlayMessage(Component.translatable("tsunami.room.tank").withStyle(ChatFormatting.GREEN));
+        } else if (b == ModBlocks.AMPLIFIER) {
+            p.sendOverlayMessage(Component.translatable("tsunami.room.amplifier", Math.round((Boosts.AMP_DAMAGE - 1.0F) * 100),
+                    Math.round((Boosts.AMP_RADIUS - 1.0F) * 100)).withStyle(ChatFormatting.LIGHT_PURPLE));
+            level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1.0F, 1.0F);
+        } else if (b == ModBlocks.REFINERY) {
+            p.sendOverlayMessage(Component.translatable("tsunami.room.refinery").withStyle(ChatFormatting.GOLD));
+            level.playSound(null, pos, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 1.0F, 1.3F);
+        } else if (b == ModBlocks.LASER_BATTERY) {
+            p.sendOverlayMessage(Component.translatable("tsunami.room.battery", d.has(Upgrade.TORRETTE) ? 5 : 0,
+                    Math.round(com.tsunami.entity.Turret.RANGE + Boosts.TURRET_RANGE)).withStyle(ChatFormatting.RED));
+            level.playSound(null, pos, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.8F, 1.6F);
+        } else if (b == ModBlocks.FIELD_EMITTER) {
+            p.sendOverlayMessage(Component.translatable("tsunami.room.stabiliser", Math.round(d.integrity)).withStyle(ChatFormatting.AQUA));
+            level.playSound(null, pos, SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, 1.0F, 1.4F);
         } else if (b == ModBlocks.CONDENSER) {
             p.sendOverlayMessage(Component.translatable("tsunami.room.pillars"));
         } else if (b == ModBlocks.GENERATOR) {
             p.sendOverlayMessage(Component.translatable("tsunami.room.generator", Math.round(d.integrity)));
+        }
+    }
+
+    /** Takes away every harmful effect (the tank's wash). */
+    private static void cleanse(ServerPlayer p) {
+        java.util.List<net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>> bad = new java.util.ArrayList<>();
+        for (MobEffectInstance i : p.getActiveEffects()) {
+            if (i.getEffect().value().getCategory() == net.minecraft.world.effect.MobEffectCategory.HARMFUL) {
+                bad.add(i.getEffect());
+            }
+        }
+        for (net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> h : bad) {
+            p.removeEffect(h);
         }
     }
 
@@ -163,6 +242,22 @@ public final class Rooms {
                 p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 6000, 0));
                 p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 6000, 0));
             }
+            case TEMPESTA -> {
+                p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 6000, 1));
+                p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 6000, 0));
+            }
+            case SABBIA -> {
+                p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 6000, 0));
+                p.addEffect(new MobEffectInstance(MobEffects.SPEED, 6000, 1));
+            }
+            case ORO -> {
+                p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 6000, 0));
+                p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 6000, 0));
+            }
+            case GLITCH -> {
+                p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 6000, 0));
+                p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 6000, 0));
+            }
         }
     }
 
@@ -190,8 +285,9 @@ public final class Rooms {
         if (d.phase != Phase.FLOOD || d.breachStart != 0L) {
             return;
         }
-        d.bank[e.ordinal()] += 1;
-        d.earned[e.ordinal()] += 1;
+        int n = Boosts.essence(d, 1);
+        d.bank[e.ordinal()] += n;
+        d.earned[e.ordinal()] += n;
         d.changed();
         Game.syncTeam(level.getServer());
         BlockPos c = d.centre();

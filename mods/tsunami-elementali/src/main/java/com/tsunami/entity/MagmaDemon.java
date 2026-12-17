@@ -25,7 +25,7 @@ public class MagmaDemon extends ElementalBoss {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 300.0)
+                .add(Attributes.MAX_HEALTH, 450.0)
                 .add(Attributes.ATTACK_DAMAGE, 14.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.25)
                 .add(Attributes.ARMOR, 10.0)
@@ -41,7 +41,7 @@ public class MagmaDemon extends ElementalBoss {
 
     @Override
     public float baseHealth() {
-        return 300.0F;
+        return 450.0F;
     }
 
     @Override

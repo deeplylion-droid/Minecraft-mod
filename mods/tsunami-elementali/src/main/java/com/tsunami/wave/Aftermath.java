@@ -206,6 +206,131 @@ public final class Aftermath {
                     }
                 }
             }
+            case TEMPESTA -> {
+                if ((soil || stone) && f < 0.045F) {
+                    set(level, top, ModBlocks.FULGURITE.defaultBlockState());
+                } else if (soil && f < 0.16F) {
+                    set(level, top, r.nextBoolean() ? Blocks.COARSE_DIRT.defaultBlockState() : Blocks.GRAVEL.defaultBlockState());
+                } else if (free && f < 0.175F && soil) {
+                    set(level, above, Blocks.FIRE.defaultBlockState());
+                } else if (free && f < 0.19F && (soil || stone)) {
+                    // a lightning scar: a short line of fulgurite
+                    Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(r);
+                    for (int i = 0; i < 3 + r.nextInt(3); i++) {
+                        BlockPos p = top.relative(dir, i);
+                        if (!Bunker.protects(d, p) && level.getBlockState(p.above()).isAir() && !level.getBlockState(p).isAir()) {
+                            set(level, p, ModBlocks.FULGURITE.defaultBlockState());
+                        }
+                    }
+                }
+                stripLeaves(level, d, x, z, air);
+            }
+            case SABBIA -> {
+                if ((soil || stone) && f < 0.42F) {
+                    set(level, top, Blocks.SAND.defaultBlockState());
+                    if (free && r.nextInt(3) == 0) {
+                        // a dune: one or two blocks of sand more
+                        int h = 1 + (r.nextInt(3) == 0 ? 1 : 0);
+                        for (int i = 0; i < h; i++) {
+                            BlockPos p = above.above(i);
+                            if (!Bunker.protects(d, p) && level.getBlockState(p).isAir()) {
+                                set(level, p, Blocks.SAND.defaultBlockState());
+                            }
+                        }
+                    }
+                } else if ((soil || stone) && f < 0.47F) {
+                    set(level, top, ModBlocks.QUICKSAND.defaultBlockState());
+                } else if (free && f < 0.52F && soil) {
+                    set(level, top, Blocks.SAND.defaultBlockState());
+                    set(level, above, Blocks.DEAD_BUSH.defaultBlockState());
+                } else if (free && f < 0.524F && soil && level.getBlockState(above.above()).isAir()) {
+                    set(level, top, Blocks.SAND.defaultBlockState());
+                    set(level, above, Blocks.CACTUS.defaultBlockState());
+                } else if (free && f < 0.53F && (soil || stone)) {
+                    set(level, top, Blocks.SANDSTONE.defaultBlockState());
+                    set(level, above, Blocks.BONE_BLOCK.defaultBlockState());
+                }
+                stripLeaves(level, d, x, z, air);
+            }
+            case ORO -> {
+                if ((soil || stone) && f < 0.1F) {
+                    set(level, top, Blocks.GOLD_BLOCK.defaultBlockState());
+                } else if ((soil || stone) && f < 0.15F) {
+                    set(level, top, Blocks.RAW_GOLD_BLOCK.defaultBlockState());
+                } else if ((soil || stone) && f < 0.2F) {
+                    set(level, top, Blocks.DYED_TERRACOTTA.yellow().defaultBlockState());
+                } else if (free && f < 0.24F && (soil || stone)) {
+                    // gold coins on the ground
+                    set(level, above, Blocks.LIGHT_WEIGHTED_PRESSURE_PLATE.defaultBlockState());
+                } else if (free && f < 0.2415F && (soil || stone) && level.getBlockState(above.above()).isAir()) {
+                    goldStatue(level, above, r);
+                }
+                gildWood(level, d, x, z, air, r);
+            }
+            case GLITCH -> {
+                if ((soil || stone) && f < 0.05F) {
+                    set(level, top, ModBlocks.GLITCH_BLOCK.defaultBlockState());
+                } else if ((soil || stone) && f < 0.11F) {
+                    set(level, top, Destruction.WRONG[r.nextInt(Destruction.WRONG.length)].defaultBlockState());
+                } else if (f < 0.125F && (soil || stone)) {
+                    // a missing piece of the world
+                    for (int i = 0; i < 2 + r.nextInt(3); i++) {
+                        BlockPos p = top.below(i);
+                        if (!Bunker.protects(d, p) && !level.getBlockState(p).is(Blocks.BEDROCK)) {
+                            set(level, p, Blocks.AIR.defaultBlockState());
+                        }
+                    }
+                } else if (free && f < 0.14F && (soil || stone)) {
+                    // the ground copied in the wrong place: a column standing up, or a block floating
+                    if (r.nextBoolean()) {
+                        int h = 2 + r.nextInt(3);
+                        for (int i = 0; i < h; i++) {
+                            BlockPos p = above.above(i);
+                            if (!Bunker.protects(d, p) && level.getBlockState(p).isAir()) {
+                                set(level, p, i == h - 1 && r.nextBoolean() ? ModBlocks.GLITCH_BLOCK.defaultBlockState() : ground);
+                            }
+                        }
+                    } else {
+                        BlockPos up = above.above(2 + r.nextInt(6));
+                        if (level.getBlockState(up).isAir() && !Bunker.protects(d, up)) {
+                            set(level, up, r.nextInt(3) == 0 ? ModBlocks.GLITCH_BLOCK.defaultBlockState() : ground);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /** A golden statue standing in the town: an armour stand dressed in gold. */
+    private static void goldStatue(ServerLevel level, BlockPos at, RandomSource r) {
+        net.minecraft.world.entity.decoration.ArmorStand stand = net.minecraft.world.entity.EntityTypes.ARMOR_STAND.create(level,
+                net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+        if (stand == null) {
+            return;
+        }
+        stand.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, r.nextFloat() * 360.0F, 0.0F);
+        stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_HELMET));
+        stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_CHESTPLATE));
+        stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_LEGGINGS));
+        stand.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_BOOTS));
+        level.addFreshEntity(stand);
+    }
+
+    /** The wood left standing in the column turns to gold, the leaves fall. */
+    private static void gildWood(ServerLevel level, TsunamiData d, int x, int z, int air, RandomSource r) {
+        for (int y = air; y >= air - 12; y--) {
+            BlockPos p = new BlockPos(x, y, z);
+            if (Bunker.protects(d, p)) {
+                return;
+            }
+            BlockState s = level.getBlockState(p);
+            if ((s.is(BlockTags.LOGS) || s.is(BlockTags.PLANKS)) && r.nextInt(3) != 0) {
+                set(level, p, Blocks.GOLD_BLOCK.defaultBlockState());
+            } else if (s.is(BlockTags.LEAVES)) {
+                set(level, p, Blocks.AIR.defaultBlockState());
+            }
         }
     }
 

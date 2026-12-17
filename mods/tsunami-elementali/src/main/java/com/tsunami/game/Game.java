@@ -216,6 +216,14 @@ public final class Game {
             case VICTORY -> {
                 if (now < d.phaseEnd) {
                     Fx.fireworks(level, d, now);
+                } else if (d.element() != null) {
+                    // a world won before the new tsunamis (1.0 ended at the void): new titans rise
+                    setPhase(server, d, Phase.CALM, now, now + calmTicks(server));
+                    for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                        title(p, Component.translatable("tsunami.title.more").withStyle(ChatFormatting.RED),
+                                Component.translatable("tsunami.subtitle.more", d.element().title()));
+                    }
+                    syncTeam(server);
                 }
             }
         }
@@ -340,6 +348,10 @@ public final class Game {
             if (d.has(Upgrade.GENERATORE) && d.breachStart == 0L) {
                 d.integrity = Math.min(100.0F, d.integrity + 0.3F);
             }
+            if (d.has(Upgrade.STABILIZZATORE) && d.breachStart == 0L) {
+                // the field stabiliser of floor 5
+                d.integrity = Math.min(100.0F, d.integrity + com.tsunami.bunker.Boosts.STABILISER_MEND);
+            }
             if (d.has(Upgrade.PILASTRI) && now % 60 == 0) {
                 com.tsunami.bunker.Rooms.condense(level, d, e);
             }
@@ -397,6 +409,9 @@ public final class Game {
         }
         if (d.has(Upgrade.SCUDO)) {
             k *= 0.35F;
+        }
+        if (d.has(Upgrade.STABILIZZATORE)) {
+            k *= 0.5F;
         }
         float before = d.integrity;
         d.integrity = Math.max(0.0F, d.integrity - amount * k);

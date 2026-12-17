@@ -27,12 +27,12 @@ public class EssenceItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (level instanceof ServerLevel sl) {
             ItemStack stack = player.getItemInHand(hand);
-            int n = stack.getCount();
             TsunamiData d = TsunamiData.get(sl.getServer());
+            int n = com.tsunami.bunker.Boosts.essence(d, stack.getCount());
             d.bank[this.element.ordinal()] += n;
             d.earned[this.element.ordinal()] += n;
             d.changed();
-            stack.shrink(n);
+            stack.shrink(stack.getCount());
             Game.syncTeam(sl.getServer());
             sl.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.ESSENCE, SoundSource.PLAYERS, 0.8F, 1.0F);
             player.sendOverlayMessage(Component.translatable("tsunami.essence.got", this.element.amount(n), d.bank[this.element.ordinal()]));

@@ -177,6 +177,69 @@ public final class Flood {
                     living.hurtServer(level, level.damageSources().source(ModDamage.VOID), 3.0F);
                 }
             }
+            case TEMPESTA -> {
+                // inside the thundercloud: shocks, and outside the dome the gale throws you round
+                if (now % 30 == 0) {
+                    living.hurtServer(level, level.damageSources().source(ModDamage.STORM), 3.0F);
+                    com.tsunami.power.Storm.shock(living, 0.8F);
+                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK, living.getX(), living.getY() + living.getBbHeight() * 0.6, living.getZ(), 16, 0.4, 0.6,
+                            0.4, 0.4);
+                    if (living instanceof ServerPlayer p) {
+                        com.tsunami.net.Net.send(p, Fx.fx(Fx.FLASH, -1, Element.TEMPESTA.ordinal(), p.getX(), p.getY(), p.getZ(), 0, 0, 0, 0.45F));
+                    }
+                }
+                if (outside) {
+                    double a = (now / 40) * 2.399 + living.getId();
+                    living.push(Math.cos(a) * 0.09 + d.dx * 0.05, living.onGround() ? 0.08 : 0.0, Math.sin(a) * 0.09 + d.dz * 0.05);
+                    living.needsSync = true;
+                    living.fallDistance = 0.0F;
+                }
+            }
+            case SABBIA -> {
+                // buried in the sand: slow as a stone, blind without night vision
+                living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 3, true, false));
+                if (!living.hasEffect(MobEffects.NIGHT_VISION)) {
+                    living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, true, false));
+                }
+                living.setDeltaMovement(living.getDeltaMovement().multiply(0.6, 1.0, 0.6).add(0.0, -0.02, 0.0));
+                living.needsSync = true;
+                if (now % 20 == 0) {
+                    living.hurtServer(level, level.damageSources().source(ModDamage.SAND), 2.0F);
+                }
+                if (outside) {
+                    current(living, d, 0.02);
+                }
+            }
+            case ORO -> {
+                // molten gold: it burns and gilds, five times and you are a statue
+                boolean resists = living.hasEffect(MobEffects.FIRE_RESISTANCE);
+                if (!living.fireImmune()) {
+                    living.igniteForSeconds(3.0F);
+                }
+                if (now % 20 == 0) {
+                    living.hurtServer(level, level.damageSources().source(ModDamage.GOLD), resists || living.fireImmune() ? 1.0F : 3.0F);
+                }
+                if (now % (resists ? 60 : 40) == 0) {
+                    com.tsunami.power.Gild.add(level, living, null, 1, 60, 0.0F);
+                }
+                living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 30, 1, true, false));
+                if (outside) {
+                    current(living, d, 0.03);
+                }
+            }
+            case GLITCH -> {
+                // the world is broken in here: it hurts, it spins, it throws you somewhere else
+                living.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 120, 0, true, false));
+                if (now % 20 == 0) {
+                    living.hurtServer(level, level.damageSources().source(ModDamage.GLITCH), 2.0F);
+                }
+                if (now % 5 == 0 && level.getRandom().nextInt(12) == 0) {
+                    com.tsunami.entity.ElementBolt.glitchHop(level, living, 3.0 + level.getRandom().nextDouble() * 4.0);
+                }
+                if (living instanceof ServerPlayer p && now % 20 == 0 && level.getRandom().nextInt(4) == 0) {
+                    com.tsunami.net.Net.send(p, Fx.fx(Fx.LAG, p.getId(), 10, p.getX(), p.getY(), p.getZ(), 0, 0, 0, 0.6F));
+                }
+            }
         }
     }
 

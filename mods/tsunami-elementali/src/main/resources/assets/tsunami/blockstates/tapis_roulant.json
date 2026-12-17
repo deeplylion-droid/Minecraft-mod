@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "tsunami:block/tapis_roulant"
+  },
+  "facing=east": {
+   "model": "tsunami:block/tapis_roulant",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "tsunami:block/tapis_roulant",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "tsunami:block/tapis_roulant",
+   "y": 270
+  }
+ }
+}

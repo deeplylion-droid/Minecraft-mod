@@ -36,13 +36,13 @@ public final class Elevator {
 
     /** The deepest floor the elevator reaches now. */
     public static int deepest(TsunamiData d) {
-        if (d.has(Upgrade.PIANO3)) {
-            return 3;
+        for (int f = Layout.DEEPEST; f >= 1; f--) {
+            Upgrade u = Upgrade.digs(f);
+            if (u != null && d.has(u)) {
+                return f;
+            }
         }
-        if (d.has(Upgrade.PIANO2)) {
-            return 2;
-        }
-        return d.has(Upgrade.ASCENSORE) ? 1 : 0;
+        return 0;
     }
 
     /** Standing in the shaft, on the elevator's pad of a floor. */

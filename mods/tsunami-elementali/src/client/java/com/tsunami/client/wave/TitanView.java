@@ -53,7 +53,8 @@ public final class TitanView {
         }
     }
 
-    private static AnimModel[] models(Element e) {
+    /** The boss's model of this element: opaque, gel (or null), glow (or null). */
+    public static AnimModel[] models(Element e) {
         int i = e.ordinal();
         if (MODELS[i] == null) {
             var manager = Minecraft.getInstance().getResourceManager();
@@ -67,6 +68,16 @@ public final class TitanView {
             GLOWS[i] = hasGlow ? glow : null;
         }
         return MODELS[i];
+    }
+
+    public static Identifier texture(Element e) {
+        models(e);
+        return TEXTURES[e.ordinal()];
+    }
+
+    public static Identifier glow(Element e) {
+        models(e);
+        return GLOWS[e.ordinal()];
     }
 
     private static float smooth(float k) {
