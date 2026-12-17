@@ -1,0 +1,464 @@
+{
+  "alarm": {
+    "subtitle": "subtitles.prigioni.alarm",
+    "sounds": [
+      {
+        "name": "prigioni:alarm1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "raid_alarm": {
+    "subtitle": "subtitles.prigioni.raid_alarm",
+    "sounds": [
+      {
+        "name": "prigioni:raid_alarm1",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "riot": {
+    "subtitle": "subtitles.prigioni.riot",
+    "sounds": [
+      {
+        "name": "prigioni:riot1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "riot_end": {
+    "subtitle": "subtitles.prigioni.riot_end",
+    "sounds": [
+      {
+        "name": "prigioni:riot_end1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "bus_engine": {
+    "subtitle": "subtitles.prigioni.bus_engine",
+    "sounds": [
+      {
+        "name": "prigioni:bus_engine1",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "bus_horn": {
+    "subtitle": "subtitles.prigioni.bus_horn",
+    "sounds": [
+      {
+        "name": "prigioni:bus_horn1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "bus_door": {
+    "subtitle": "subtitles.prigioni.bus_door",
+    "sounds": [
+      {
+        "name": "prigioni:bus_door1"
+      }
+    ]
+  },
+  "van_engine": {
+    "subtitle": "subtitles.prigioni.van_engine",
+    "sounds": [
+      {
+        "name": "prigioni:van_engine1",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "van_door": {
+    "subtitle": "subtitles.prigioni.van_door",
+    "sounds": [
+      {
+        "name": "prigioni:van_door1"
+      }
+    ]
+  },
+  "plane_engine": {
+    "subtitle": "subtitles.prigioni.plane_engine",
+    "sounds": [
+      {
+        "name": "prigioni:plane_engine1",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "plane_touchdown": {
+    "subtitle": "subtitles.prigioni.plane_touchdown",
+    "sounds": [
+      {
+        "name": "prigioni:plane_touchdown1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "fire_siren": {
+    "subtitle": "subtitles.prigioni.fire_siren",
+    "sounds": [
+      {
+        "name": "prigioni:fire_siren1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "water_spray": {
+    "subtitle": "subtitles.prigioni.water_spray",
+    "sounds": [
+      {
+        "name": "prigioni:water_spray1"
+      }
+    ]
+  },
+  "extinguisher": {
+    "subtitle": "subtitles.prigioni.extinguisher",
+    "sounds": [
+      {
+        "name": "prigioni:extinguisher1"
+      },
+      {
+        "name": "prigioni:extinguisher2"
+      }
+    ]
+  },
+  "cash": {
+    "subtitle": "subtitles.prigioni.cash",
+    "sounds": [
+      {
+        "name": "prigioni:cash1"
+      },
+      {
+        "name": "prigioni:cash2"
+      },
+      {
+        "name": "prigioni:cash3"
+      }
+    ]
+  },
+  "cash_big": {
+    "subtitle": "subtitles.prigioni.cash_big",
+    "sounds": [
+      {
+        "name": "prigioni:cash_big1"
+      }
+    ]
+  },
+  "build": {
+    "subtitle": "subtitles.prigioni.build",
+    "sounds": [
+      {
+        "name": "prigioni:build1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "upgrade_done": {
+    "subtitle": "subtitles.prigioni.upgrade_done",
+    "sounds": [
+      {
+        "name": "prigioni:upgrade_done1",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "phone_ring": {
+    "subtitle": "subtitles.prigioni.phone_ring",
+    "sounds": [
+      {
+        "name": "prigioni:phone_ring1"
+      }
+    ]
+  },
+  "phone_tap": {
+    "subtitle": "subtitles.prigioni.phone_tap",
+    "sounds": [
+      {
+        "name": "prigioni:phone_tap1"
+      },
+      {
+        "name": "prigioni:phone_tap2"
+      }
+    ]
+  },
+  "phone_pickup": {
+    "subtitle": "subtitles.prigioni.phone_pickup",
+    "sounds": [
+      {
+        "name": "prigioni:phone_pickup1"
+      }
+    ]
+  },
+  "phone_hangup": {
+    "subtitle": "subtitles.prigioni.phone_hangup",
+    "sounds": [
+      {
+        "name": "prigioni:phone_hangup1"
+      }
+    ]
+  },
+  "shutter": {
+    "subtitle": "subtitles.prigioni.shutter",
+    "sounds": [
+      {
+        "name": "prigioni:shutter1"
+      },
+      {
+        "name": "prigioni:shutter2"
+      }
+    ]
+  },
+  "turret_shot": {
+    "subtitle": "subtitles.prigioni.turret_shot",
+    "sounds": [
+      {
+        "name": "prigioni:turret_shot1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "prigioni:turret_shot2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "prigioni:turret_shot3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "turret_turn": {
+    "subtitle": "subtitles.prigioni.turret_turn",
+    "sounds": [
+      {
+        "name": "prigioni:turret_turn1"
+      },
+      {
+        "name": "prigioni:turret_turn2"
+      }
+    ]
+  },
+  "rifle_shot": {
+    "subtitle": "subtitles.prigioni.rifle_shot",
+    "sounds": [
+      {
+        "name": "prigioni:rifle_shot1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "prigioni:rifle_shot2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "prigioni:rifle_shot3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "laser_hum": {
+    "subtitle": "subtitles.prigioni.laser_hum",
+    "sounds": [
+      {
+        "name": "prigioni:laser_hum1",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "laser_zap": {
+    "subtitle": "subtitles.prigioni.laser_zap",
+    "sounds": [
+      {
+        "name": "prigioni:laser_zap1"
+      },
+      {
+        "name": "prigioni:laser_zap2"
+      }
+    ]
+  },
+  "electric": {
+    "subtitle": "subtitles.prigioni.electric",
+    "sounds": [
+      {
+        "name": "prigioni:electric1"
+      },
+      {
+        "name": "prigioni:electric2"
+      }
+    ]
+  },
+  "cell_door_open": {
+    "subtitle": "subtitles.prigioni.cell_door_open",
+    "sounds": [
+      {
+        "name": "prigioni:cell_door_open1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "prigioni:cell_door_open2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "cell_door_close": {
+    "subtitle": "subtitles.prigioni.cell_door_close",
+    "sounds": [
+      {
+        "name": "prigioni:cell_door_close1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "prigioni:cell_door_close2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "door_break": {
+    "subtitle": "subtitles.prigioni.door_break",
+    "sounds": [
+      {
+        "name": "prigioni:door_break1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "prigioni:door_break2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "cuffs": {
+    "subtitle": "subtitles.prigioni.cuffs",
+    "sounds": [
+      {
+        "name": "prigioni:cuffs1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "prigioni:cuffs2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "baton": {
+    "subtitle": "subtitles.prigioni.baton",
+    "sounds": [
+      {
+        "name": "prigioni:baton1"
+      },
+      {
+        "name": "prigioni:baton2"
+      },
+      {
+        "name": "prigioni:baton3"
+      }
+    ]
+  },
+  "whistle": {
+    "subtitle": "subtitles.prigioni.whistle",
+    "sounds": [
+      {
+        "name": "prigioni:whistle1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "prigioni:whistle2",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "spoon_dig": {
+    "subtitle": "subtitles.prigioni.spoon_dig",
+    "sounds": [
+      {
+        "name": "prigioni:spoon_dig1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "prigioni:spoon_dig2",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "prigioni:spoon_dig3",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "nuke_whistle": {
+    "subtitle": "subtitles.prigioni.nuke_whistle",
+    "sounds": [
+      {
+        "name": "prigioni:nuke_whistle1",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "nuke_boom": {
+    "subtitle": "subtitles.prigioni.nuke_boom",
+    "sounds": [
+      {
+        "name": "prigioni:nuke_boom1",
+        "attenuation_distance": 256
+      }
+    ]
+  },
+  "jetpack": {
+    "subtitle": "subtitles.prigioni.jetpack",
+    "sounds": [
+      {
+        "name": "prigioni:jetpack1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "crowd_cheer": {
+    "subtitle": "subtitles.prigioni.crowd_cheer",
+    "sounds": [
+      {
+        "name": "prigioni:crowd_cheer1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "bell": {
+    "subtitle": "subtitles.prigioni.bell",
+    "sounds": [
+      {
+        "name": "prigioni:bell1",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "search": {
+    "subtitle": "subtitles.prigioni.search",
+    "sounds": [
+      {
+        "name": "prigioni:search1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "prigioni:search2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "typing": {
+    "subtitle": "subtitles.prigioni.typing",
+    "sounds": [
+      {
+        "name": "prigioni:typing1",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "prigioni:typing2",
+        "attenuation_distance": 12
+      }
+    ]
+  },
+  "ui_error": {
+    "subtitle": "subtitles.prigioni.ui_error",
+    "sounds": [
+      {
+        "name": "prigioni:ui_error1"
+      }
+    ]
+  }
+}

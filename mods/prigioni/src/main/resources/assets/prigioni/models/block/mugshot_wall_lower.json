@@ -1,0 +1,85 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "front": "prigioni:block/mugshot_wall_lower",
+  "side": "prigioni:block/mugshot_wall_side",
+  "particle": "prigioni:block/mugshot_wall_side"
+ },
+ "elements": [
+  {
+   "name": "wall",
+   "from": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "to": [
+    16.0,
+    16.0,
+    16.0
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#front",
+     "cullface": "north"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#side",
+     "cullface": "east"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#side",
+     "cullface": "south"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#side",
+     "cullface": "west"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#side",
+     "cullface": "up"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#side",
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

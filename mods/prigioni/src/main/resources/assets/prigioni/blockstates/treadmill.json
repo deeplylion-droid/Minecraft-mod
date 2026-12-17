@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "prigioni:block/treadmill"
+  },
+  "facing=east": {
+   "model": "prigioni:block/treadmill",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "prigioni:block/treadmill",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "prigioni:block/treadmill",
+   "y": 270
+  }
+ }
+}

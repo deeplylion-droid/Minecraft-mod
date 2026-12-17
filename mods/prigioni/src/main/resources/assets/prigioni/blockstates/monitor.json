@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "prigioni:block/monitor"
+  },
+  "facing=east": {
+   "model": "prigioni:block/monitor",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "prigioni:block/monitor",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "prigioni:block/monitor",
+   "y": 270
+  }
+ }
+}

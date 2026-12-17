@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "prigioni:laser_emitter"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "prigioni:blocks/laser_emitter"
+}

@@ -1,0 +1,15 @@
+{
+  "values": [
+    "prigioni:cell_door",
+    "prigioni:mugshot_wall",
+    "prigioni:security_camera",
+    "prigioni:monitor",
+    "prigioni:barbed_wire",
+    "prigioni:electric_fence",
+    "prigioni:bus_stop_sign",
+    "prigioni:laser_emitter",
+    "prigioni:bench_press",
+    "prigioni:treadmill",
+    "prigioni:runway_light"
+  ]
+}

@@ -1178,3 +1178,73 @@ Una **versione a parte di [Disabilità](#disabilità-modsdisabilities)**: le ste
 - **Comandi** (tutti quelli di Disabilità, più `/disabilita mescola`, da operatore): `/disabilita mescola` (mescola subito), `mescola pausa`, `mescola riprendi`, `mescola tra <secondi>` (la prossima tra quanti secondi), `mescola stato`. `/disabilita` da solo dice anche tra quanto si mescolano.
 - **Gamerule**: `/gamerule disabilities:shuffle_seconds 180` (ogni quanti secondi si mescolano: 180 = 3 minuti; 0 = mai; il minimo è 15), `disabilities:min_picks` e `disabilities:max_picks` (quante a testa: qui 3 e 3), più le altre di Disabilità (`unique`, `reroll_on_death`, `episodes`).
 - I suoni delle carte sono registrazioni vere (OpenGameArt, CC0), il ticchettio è quello dei blocchi musicali di Minecraft: crediti in [`mods/disabilita-mescolate/SOUNDS.md`](mods/disabilita-mescolate/SOUNDS.md). Le disabilità, le ricette (bastone bianco, inalatore, benda) e gli altri comandi sono quelli di [Disabilità](#disabilità-modsdisabilities).
+
+### Prigioni (`mods/prigioni/`)
+
+![La scelta con le quattro carte, il telefono del direttore, la chiamata del boss, il terminale, il market di Tonino, la mensa, la Piramide, i WGF che scendono dall'aereo, i banditi alla barriera laser e la bomba sulla baracca](docs/prigioni-preview.png)
+
+**La Prigione del Povero contro la Prigione del Ricco**, una di fronte all'altra sulla stessa strada, per un video: i due direttori fanno arrivare i detenuti col pullman, ogni detenuto chiuso in cella porta soldi, e con i soldi la prigione **si trasforma da sola** nel livello dopo, dalla baracca di legno fino alla **Piramide**. Il povero parte da una baracca e zero euro, il ricco dal Diamante con 250.000 € in cassa. Si possono fare anche i **detenuti** (giocatori veri): scavano col cucchiaio, gridano per far scoppiare la rivolta, scappano. Alla Piramide arriva in aereo la squadra dei **super criminali WGF**, e con il patto uno di loro vola sulla prigione rivale con la bomba. Per **Fabric 26.3** (con Fabric API). Jar: `prigioni-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
+
+**Come si comincia.** Un operatore si mette su un terreno piatto e largo (circa 180 × 75 blocchi davanti a sé) e scrive `/prigione prepara`: il complesso **si costruisce da solo** in una decina di secondi, con la strada, la Prigione del Povero a sinistra, il **market di Tonino** in mezzo e la Prigione del Ricco a destra. Poi a tutti si apre la scelta con **quattro carte**: Direttore povero, Direttore ricco, Detenuto del povero, Detenuto del ricco (passa sopra una carta per leggere cosa fa; si sceglie col clic o con i tasti 1-4). Finché non hai scelto non ti succede niente. Con `/prigione ruolo <giocatori> nessuno` chi riprende resta fuori dal gioco.
+
+In alto sullo schermo c'è il **tabellone** delle due prigioni (la tua ha il bordo d'oro): nome e livello, cassa, detenuti, guardie, rabbia dei detenuti, e le icone quando c'è un allarme, una rivolta, un assalto, un incendio o il boss.
+
+**I livelli.** Ogni detenuto chiuso in cella paga una volta sola (più è bella la prigione, più paga), resta dentro circa due minuti e mezzo e poi esce: la cella si libera per il prossimo pullman. Dal **terminale** (il computer verde nell'ufficio del direttore) si compra il livello dopo: tutti escono in strada, la prigione si smonta dall'alto e la nuova sale dal basso, poi i detenuti rientrano (il cibo della mensa, le torrette e i mobili comprati non si perdono).
+
+| Livello | Celle | Ogni detenuto paga | Per il livello dopo |
+|---|---|---|---|
+| 1. **Baracca** (legno e lamiere) | 3 | € 150 | € 1.000 |
+| 2. **Far West** | 8 | € 600 | € 5.000 |
+| 3. **Fortezza** | 20 | € 3.000 | € 40.000 |
+| 4. **Élite** | 24 | € 12.000 | € 150.000 |
+| 5. **Diamante** | 28 | € 40.000 | € 1.000.000 |
+| 6. **Piramide** (con la pista d'atterraggio) | 28 + 10 celle di vetro per i super criminali | € 100.000 (un super criminale € 500.000) | - |
+
+**Il direttore** ha il **telefono** (tasto **Z**, o tasto destro col telefono in mano), il **manganello**, 4 **manette**; il ricco anche il **fucile** e il **giubbotto antiproiettile**. Le app del telefono:
+
+| App | Cosa fa |
+|---|---|
+| **Bus** | Fa arrivare il pullman con da 1 a 10 detenuti nuovi (quanti ne entrano nelle celle libere). Scendono, si mettono in fila davanti al muro con le altezze, **foto segnaletica** col flash, una guardia li perquisisce, entrano in cella e pagano |
+| **Chiama** | Uno scherzo al direttore rivale: scrivi un nome falso e un messaggio, a lui squilla il telefono e legge il messaggio lettera per lettera |
+| **Telecamere** | Guardi la prigione dalle telecamere che hai messo (frecce o A/D per cambiare, Esc per tornare) |
+| **Pompieri** | Chiama il camion dei pompieri: arriva a sirene spiegate, alza la scala e spegne gli incendi uno per uno |
+| **Soffiata** | Avverti la mafia che nella prigione rivale c'è un boss: parte l'assalto dei banditi da loro |
+| **Aereo** (solo alla Piramide) | L'aereo dei super criminali WGF |
+
+**Il terminale**: il livello e i soldi che mancano per il prossimo (con la barra), **Migliora**, **Ripara** (quello che hanno rotto TNT, rivolte e banditi, a pagamento), **preleva banconote** (le banconote vere, da 100 a 1.000.000: tasto destro con le banconote in mano le rimette in cassa; si possono anche regalare... o usare per corrompere) e alla Piramide il **patto col super criminale**.
+
+**Il market di Tonino** sta in mezzo tra le due prigioni: suona il **campanello** sul bancone (o tasto destro su Tonino) e si apre il suo listino; sugli espositori ci sono alcune offerte (tasto destro per comprarle). Tonino compra anche blocchi di diamante, d'oro e di smeraldo, diamanti e lingotti d'oro: i soldi vanno nella cassa della tua prigione.
+
+| Cosa | Prezzo | A cosa serve |
+|---|---|---|
+| Guardia | € 300 | Sta al suo posto, perquisisce i nuovi, rincorre e ammanetta chi scappa, rimanda in cella chi fa la rivolta, combatte i banditi |
+| Guardia armata | € 5.000 | Sta su mura e torrette col fucile: stordisce chi scappa e spara ai banditi |
+| Torretta | € 20.000 | Gira la testa e spara raffiche: stordisce chi scappa, ferisce banditi e intrusi |
+| Laser (2 pali) | € 15.000 | Due pali uno davanti all'altro (fino a 12 blocchi): il raggio rosso dà la scossa a chi passa e non è della prigione |
+| Recinzione elettrica (16) | € 6.000 | Scossa a chi la tocca |
+| Filo spinato (16) | € 800 | Rallenta e punge |
+| Telecamera | € 1.000 | La guardi dal telefono |
+| Monitor | € 1.500 | Da appendere nell'ufficio |
+| Panca e tapis roulant | € 3.500 l'uno | I detenuti si sfogano e si arrabbiano meno |
+| Pizza (8), patate (16), pane (16) | € 400, 150, 250 | Vanno dritti nella dispensa della mensa |
+| Fucile, giubbotto, manganello, manette (4), estintore | € 9.000, 3.000, 300, 400, 800 | |
+| Porte da cella (2) | € 2.000 | |
+| TNT (4), acciarino | € 4.000, 1.500 | Per attaccare la prigione dell'altro: nella sua non puoi rompere niente a mano, ma esplosioni e fuoco funzionano (anche nella tua, attento) |
+| **Foto della bella vita** | € 25.000 | Mostrala (tasto destro) vicino alla prigione rivale: i detenuti vedono "la festa dall'altra parte" e scoppia subito la **rivolta** |
+
+**La vita in prigione.** Ogni tre minuti suona la campanella e i detenuti vanno in **mensa**: ognuno mangia una cosa dalla dispensa (all'inizio c'è cibo per qualche pasto). Se il cibo non basta hanno fame e si **arrabbiano**; anche le celle troppo piene li fanno arrabbiare, la palestra e le guardie li calmano. A rabbia piena scoppia la **rivolta**: escono dalle celle, gridano, spaccano. Le guardie li rimettono dentro col manganello. I detenuti vanno anche in cortile (flessioni, panca, tapis roulant). Ogni tanto uno prova a **scappare**: se esce dalla prigione suona l'allarme e le guardie lo rincorrono. I detenuti non muoiono mai: botte, spari ed esplosioni al massimo li lasciano a terra storditi.
+
+**Il boss.** Ogni tanto squilla il telefono del direttore: "ho un boss della mafia per te, paga cinque volte tanto". Se rispondi sì arriva col furgone nero... e con lui il rischio dell'**assalto**: i suoi amici banditi arrivano a ondate col furgone, con le pistole, e corrono alla sua cella; se qualcosa li ferma (una barriera laser, un muro) lo fanno saltare con la TNT, e se proprio non trovano la strada si arrampicano fino alla cella. Guardie armate e torrette servono a questo. Se lo liberano, il boss scappa con loro.
+
+**I detenuti giocatori.** Chi sceglie la carta del detenuto consegna tutto quello che ha (lo riavrà quando sarà libero), riceve la **divisa a righe** (sopra la sua skin) ed entra in cella. Può:
+- **scavare** col **cucchiaio** (tieni premuto il tasto destro su un blocco): piano piano si sbriciola e si apre un buco alto quanto la cella (anche se per arrivarci sei salito sul water o sul letto), giusto per passarci. Sbarre, porte delle celle, porte di ferro e recinzioni non si scavano; nella baracca il legno vuole circa 5 secondi, nelle prigioni migliori di più;
+- **gridare** (tasto **Z**): i detenuti vicini si arrabbiano di più, e se la rabbia arriva al massimo scoppia la rivolta (le celle si aprono anche per lui);
+- **scappare**: appena è fuori dalla cella è **in fuga** (suona l'allarme). Se arriva a 70 blocchi dalla prigione è **libero**: riprende le sue cose e sceglie di nuovo.
+
+Per riprenderlo il direttore lo **stordisce** (manganello: 7 secondi; fucile: 8 secondi; anche laser, torrette e guardie armate lo stordiscono) e poi lo **ammanetta** (tasto destro con le manette): torna in cella. Le guardie lo prendono da sole.
+
+**Il finale, alla Piramide.** Dal telefono (o col comando) arriva l'**aereo dei super criminali**: atterra sulla pista e dalla rampa scendono i **WGF** (LyonWGF, SpinaWGF, CicotobbiWGF, PiadinaCalda, Strecatto, TheBadGeorge, nameless24, AlexNauts_, piace, MetalMavio), con le loro skin vere e le manette d'oro, e salgono nelle celle di vetro in cima alla Piramide, ognuno col suo nome sopra la cella. Ognuno paga € 500.000. Dal terminale si fa il **patto**: uno di loro è libero, mette lo zaino a razzo, vola sulla prigione rivale e **sgancia la bomba**: lampo, onda d'urto, fungo atomico, e la prigione diventa **rovine** (chi è vicino salta in aria). Dalle rovine si riparte dal terminale con una baracca gratis.
+
+- **Comando** `/prigione` (tutti: come stanno le due prigioni e chi fa cosa). Da operatore: `prepara`, `scegli [giocatori]` (riapre la scelta), `ruolo <giocatori> <direttore_povero|direttore_ricco|detenuto_povero|detenuto_ricco|nessuno>`, `stato`, `vai <povera|ricca|market|strada|terminale_povera|terminale_ricca>`, e per ogni prigione (`povera` o `ricca`): `soldi <euro>`, `livello <0-6>`, `bus [quanti]`, `aereo`, `boss`, `chiamata` (l'offerta del boss), `assalto`, `rivolta`, `calma`, `fuga`, `incendio`, `pompieri`, `patto`, `bomba`, `ripara`. Utili per le riprese.
+- **Regole** (`/gamerule`, tutte `prigioni:`): `money_percent` (quanto pagano i detenuti, 100%), `start_poor` e `start_rich` (livelli di partenza, 1 e 5), `start_rich_cash` (soldi del ricco, 250.000), `sentence_seconds` (quanto resta dentro un detenuto, 150), `meal_seconds` (ogni quanto si mangia, 180), `escapes` (i detenuti provano a scappare, `true`), `riots` (rivolte, `true`), `boss_offers` (le telefonate col boss, `true`), `boss_minutes` (ogni quanti minuti, 8), `protect` (le prigioni le cambia solo il loro direttore, il market nessuno, `true`).
+- I suoni sono registrazioni vere (OpenGameArt, CC0 e CC-BY): crediti in [`mods/prigioni/SOUNDS.md`](mods/prigioni/SOUNDS.md).

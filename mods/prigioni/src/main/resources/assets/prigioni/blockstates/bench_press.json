@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "prigioni:block/bench_press"
+  },
+  "facing=east": {
+   "model": "prigioni:block/bench_press",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "prigioni:block/bench_press",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "prigioni:block/bench_press",
+   "y": 270
+  }
+ }
+}

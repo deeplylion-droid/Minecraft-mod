@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "prigioni",
+  "version": "${version}",
+  "name": "Prigioni",
+  "description": "Prigione del ricco contro prigione del povero: two prisons side by side on a road with a market in the middle. Directors buy guards, turrets and lasers, bring prisoners by bus, pay to rebuild the prison into the next level (from a wooden shack to a rainbow pyramid with an airstrip); prisoners escape, riot and dig with spoons; bandits raid, a mafia boss arrives in a black van, and at the top the super criminals land by plane.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/prigioni/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.prigioni.Prigioni"
+    ],
+    "client": [
+      "com.prigioni.client.PrigioniClient"
+    ]
+  },
+  "mixins": [
+    "prigioni.mixins.json",
+    {
+      "config": "prigioni.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "prigioni:block/security_camera"
+  },
+  "facing=east": {
+   "model": "prigioni:block/security_camera",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "prigioni:block/security_camera",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "prigioni:block/security_camera",
+   "y": 270
+  }
+ }
+}
