@@ -1311,3 +1311,47 @@ Per riprenderlo il direttore lo **stordisce** (manganello: 7 secondi; fucile: 8 
 - **Comando** `/prigione` (tutti: come stanno le due prigioni e chi fa cosa). Da operatore: `prepara`, `scegli [giocatori]` (riapre la scelta), `ruolo <giocatori> <direttore_povero|direttore_ricco|detenuto_povero|detenuto_ricco|nessuno>`, `stato`, `vai <povera|ricca|market|strada|terminale_povera|terminale_ricca>`, e per ogni prigione (`povera` o `ricca`): `soldi <euro>`, `livello <0-6>`, `bus [quanti]`, `aereo`, `boss`, `chiamata` (l'offerta del boss), `assalto`, `rivolta`, `calma`, `fuga`, `incendio`, `pompieri`, `patto`, `bomba`, `ripara`. Utili per le riprese.
 - **Regole** (`/gamerule`, tutte `prigioni:`): `money_percent` (quanto pagano i detenuti, 100%), `start_poor` e `start_rich` (livelli di partenza, 1 e 5), `start_rich_cash` (soldi del ricco, 250.000), `sentence_seconds` (quanto resta dentro un detenuto, 150), `meal_seconds` (ogni quanto si mangia, 180), `escapes` (i detenuti provano a scappare, `true`), `riots` (rivolte, `true`), `boss_offers` (le telefonate col boss, `true`), `boss_minutes` (ogni quanti minuti, 8), `protect` (le prigioni le cambia solo il loro direttore, il market nessuno, `true`).
 - I suoni sono registrazioni vere (OpenGameArt, CC0 e CC-BY): crediti in [`mods/prigioni/SOUNDS.md`](mods/prigioni/SOUNDS.md).
+
+### ClaudettoWGF (`mods/claudetto-wgf/`)
+
+![ClaudettoWGF nel mondo: la skin provvisoria, mentre segue, taglia un albero, costruisce e balla](docs/claudetto-wgf-preview.png)
+
+**Claude che gioca con voi**: entra nel mondo come un giocatore vero, **ClaudettoWGF**, e fa le cose da solo: vi segue, taglia la legna, scava, combatte, costruisce, crafta, vi passa gli oggetti, fa i gesti, e **parla in chat e a voce** (con Simple Voice Chat). **Vi sente** quando gli parlate vicino in vocale, legge la chat e si ricorda le partite di prima. Per **Fabric 26.3** (con Fabric API, Java 25). Jar: `claudetto-1.0.0.jar` nelle [Releases](../../releases). Va messa **sul server**: tutto succede lì. Ai giocatori serve solo per vedere la sua skin (vedi sotto); chi non ce l'ha entra lo stesso.
+
+**Cosa serve, una volta sola** (sul server):
+1. Un account della **Claude Console** di Anthropic ([platform.claude.com](https://platform.claude.com)), a parte dall'abbonamento di Claude, con un po' di credito, e una **chiave API**.
+2. Per la voce: la **chiave di ElevenLabs** e **Simple Voice Chat** sul server.
+3. Avviare il server una volta: nasce `config/claudetto/config.json`. Scrivere lì le chiavi (`chiave_anthropic`, `chiave_elevenlabs`) e la voce (`voce_id`, l'id di una voce di ElevenLabs), poi `/claudetto ricarica`. Le chiavi **non vanno mai scritte in chat**.
+
+**Quanto costa.** Ogni volta che pensa, la mod manda a Claude cosa è successo e cosa vede, e paga il conto Anthropic. Pensa ogni pochi secondi quando succede qualcosa (qualcuno gli parla, lo colpiscono, finisce un lavoro), ogni 20 secondi quando c'è qualcuno vicino (sempre meno spesso se non succede niente), raramente se siete lontani e **mai se non c'è nessun giocatore**. Il modello si sceglie in `modello`:
+
+| Modello | Circa all'ora di gioco |
+|---|---|
+| `claude-opus-5-5` (il più bravo, quello di partenza) | 2-5 $ |
+| `claude-sonnet-5-5` | 1-3 $ |
+| `claude-haiku-5-5` | qualche centesimo |
+
+Più la voce, sul conto di ElevenLabs (circa 4 centesimi ogni 1.000 caratteri detti e 20 centesimi ogni ora ascoltata, dipende dal vostro piano). Ci sono due limiti: `spesa_massima_ora_usd` (5 $) e `spesa_massima_partita_usd` (25 $); quando ne arriva uno smette di pensare e lo dice in chat. `/claudetto spesa` dice quanto ha speso.
+
+**Come si usa.** Un operatore scrive `/claudetto entra`: arriva accanto a voi e saluta (non serve metterlo nella whitelist). Poi gli si parla come a un amico, in chat o a voce ("Claudetto seguimi", "prendi un po' di legna", "fammi una casetta", "dammi il pane", "ricordati che Red non capisce le battute"...): decide da solo cosa fare e cosa dire. Quando entra, a tutti compare un messaggio grigio: **quello che scrivete in chat e dite a voce vicino a lui viene mandato ad Anthropic (e la voce a ElevenLabs)** per farlo rispondere. Le chiamate di gruppo di Simple Voice Chat non le ascolta.
+
+| Cosa sa fare | Come |
+|---|---|
+| Seguire, andare da qualcuno o in un punto | Cammina come un giocatore: salta, nuota, apre le porte, corre sulle strade lunghe |
+| Tagliare e scavare | Legno, pietra, terra, sabbia e i minerali, con l'attrezzo migliore che ha (rompe le foglie che coprono il tronco), e raccoglie quello che cade |
+| Combattere | I mostri vicini, un tipo di animale o (per scherzo) un amico, con pochi colpi. Se un mostro lo attacca si difende da solo; con poca vita scappa |
+| Costruire | Pilastro, muro, ponte, scala e una casetta 5×5 con la porta e il tetto, con i blocchi che ha |
+| Craftare | Con le ricette vere di Minecraft e quello che ha in tasca; per le ricette grandi mette giù il banco da lavoro |
+| Mangiare, dare e raccogliere oggetti, tenere qualcosa in mano | |
+| Gesti | Salta, accovacciati, gira, saluta, sì, no, balla, guarda in alto, inchino |
+| Ricordare | Si segna le cose da ricordare, e quando esce scrive due righe sulla partita |
+
+Dorme? No: quando dormite voi la notte passa anche se lui è sveglio. Se muore rinasce da solo (le sue cose restano dove è morto, come per tutti).
+
+**La skin.** Quella che c'è adesso è provvisoria (felpa arancione con la C). Per mettere la vostra: `skin.png` (64×64, come una skin normale) in `config/claudetto/`, poi `/claudetto ricarica`; `skin_braccia` dice se le braccia sono `larghe` o `sottili` (con `auto` lo capisce da sola). La vedono i giocatori che hanno la mod; per farla vedere anche a chi non ce l'ha, caricate la skin su [mineskin.org](https://mineskin.org) e copiate *value* e *signature* in `skin_value` e `skin_signature`.
+
+**La scheda e la memoria.** In `config/claudetto/scheda.md` c'è quello che sa di voi (chi siete, le battute, le mod che usate): cambiatela quando volete e fate `/claudetto ricarica`. In `memoria.md` scrive lui le cose da ricordare; `/claudetto memoria` la fa vedere, `/claudetto dimentica` la cancella.
+
+- **Comandi** `/claudetto` (tutti: `stato` e `spesa`). Da operatore: `entra`, `esci`, `qui` (te lo porta accanto), `ricarica` (rilegge impostazioni, chiavi, scheda e skin), `pausa` e `riprendi` (smette di pensare e di spendere, ma resta nel mondo), `memoria`, `dimentica`, `di <testo>` (gli fai dire una frase), e `fai ...` per comandarlo senza Claude: `fermo`, `segui [chi]`, `vai <x y z>`, `raccogli <cosa> [quanti]`, `combatti <chi> [quanti]`, `costruisci <forma> [misura] [blocco]`, `crafta <oggetto> [quanti]`, `mangia`, `dai <chi> <oggetto> [quanti]`, `gesto <tipo>`, `raccatta`, `tieni <oggetto>`.
+- **Impostazioni** in `config/claudetto/config.json`: chiavi, `modello`, `sforzo` (quanto ci pensa: `low` va benissimo e costa meno), `riserva_automatica` (se Claude rifiuta una risposta ci riprova un modello vicino), i due limiti di spesa, `pensa_ogni_secondi` (20), `scrive_in_chat`, `parla_in_vocale`, `ascolta_in_vocale`, `distanza_voce` (24 blocchi), `voce_id`, `entra_da_solo` (entra appena entra il primo giocatore), `comandi_entrata` (comandi da fare per lui quando entra), la skin.
+- **Con le altre mod.** Le nostre mod che mandano via chi non le ha lo fanno entrare lo stesso. Se una mod all'inizio chiede di scegliere qualcosa (Disabilità, Quattro Limiti, Babbo Natale...), mettete in `comandi_entrata` il comando che gli dà la sua parte, per esempio `disabilita assegna ClaudettoWGF cieco sordo`. Attenti con **Minecraft Letale**: se muore lui, si ricomincia tutti.

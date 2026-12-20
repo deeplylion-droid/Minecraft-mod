@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "claudetto",
+  "version": "${version}",
+  "name": "ClaudettoWGF",
+  "description": "ClaudettoWGF joins your world as a player: Claude plays with you, talks in chat and in Simple Voice Chat, follows you, gathers, fights and builds. Needs an Anthropic API key (and an ElevenLabs key for the voice) in config/claudetto/config.json on the server.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/claudetto/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.claudetto.Claudetto"
+    ],
+    "client": [
+      "com.claudetto.client.ClaudettoClient"
+    ],
+    "voicechat": [
+      "com.claudetto.voice.ClaudettoVoicePlugin"
+    ]
+  },
+  "mixins": [
+    "claudetto.mixins.json",
+    {
+      "config": "claudetto.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "voicechat": "*"
+  }
+}
