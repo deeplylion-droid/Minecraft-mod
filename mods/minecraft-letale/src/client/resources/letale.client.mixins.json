@@ -12,10 +12,12 @@
     "HeartTypeMixin",
     "HudMixin",
     "LivingEntityRendererMixin",
+    "LocalPlayerMixin",
     "PlayerMixin",
     "PlayerModelMixin",
     "QuadParticleGroupMixin",
-    "SkyRendererMixin"
+    "SkyRendererMixin",
+    "SoundEngineMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -1,6 +1,6 @@
 # Suoni di Minecraft Letale
 
-Tutti i file di `src/main/resources/assets/letale/sounds/` partono da **registrazioni vere** prese da OpenGameArt, con licenza **CC0** o **CC-BY 3.0**. Sono stati tagliati, cambiati di tono e di velocità, filtrati, mescolati: nessun suono è sintetizzato. Tre cose non si trovano registrate nelle librerie gratuite (un contatore Geiger, un monitor cardiaco, un proiettile che fischia): sono fatte con registrazioni vere di altre cose (lo scatto di un interruttore, il tono di linea di un telefono, un bastone di bambù agitato davanti al microfono), come si legge nella tabella. Tredici eventi usano invece i **suoni di Minecraft** (in fondo).
+Tutti i file di `src/main/resources/assets/letale/sounds/` partono da **registrazioni vere** prese da OpenGameArt, con licenza **CC0** o **CC-BY 3.0**. Sono stati tagliati, cambiati di tono e di velocità, filtrati, mescolati: nessun suono è sintetizzato da noi (l'unico suono non registrato è il cuscino delle scoregge di `fart1`, che l'autore della libreria ha fatto con dei circuiti). Tre cose non si trovano registrate nelle librerie gratuite (un contatore Geiger, un monitor cardiaco, un proiettile che fischia): sono fatte con registrazioni vere di altre cose (lo scatto di un interruttore, il tono di linea di un telefono, un bastone di bambù agitato davanti al microfono), come si legge nella tabella. Quattordici eventi usano invece i **suoni di Minecraft** (in fondo), e uno (`sniff`) mescola due file della mod con due suoni di Minecraft.
 
 Preparazione comune: mono, 44,1 kHz, OGG Vorbis q5. Ogni file ha un passa-alto che toglie il rombo che non serve: 18 Hz per l'esplosione nucleare e il colpo mortale, 22 Hz per l'onda d'urto, 28 Hz per la frana, 35 Hz per lo sparo e la roccia che scricchiola, 50 Hz per ossa e sanguisughe, 60 Hz per schegge, vomito e otturatore, 70 Hz per tosse e crepitio, 80 Hz per il respiro, la carica del mirino e il proiettile, 100 Hz per il gas, 150 Hz per il contatore Geiger e il monitor cardiaco, 200 Hz per il bip della bomba. Poi il silenzio è tolto all'inizio e alla fine (tranne nel contatore Geiger, dove anche il primo scatto deve restare), il picco è portato a -1 dB e le varianti più deboli di un evento sono state alzate con un limitatore (al massimo +6 dB: `bullet_whiz1`, `cave_creak2`, `cough2`, `nuke_explosion1`, `rifle_reload1`, `sniper_shot1`, `splinter1`, `splinter3`, `vomit1`), così le varianti hanno lo stesso volume. L'audio non è stato ascoltato (nel sandbox non si sente): è stato controllato con gli spettrogrammi e le misure di volume.
 
@@ -10,6 +10,7 @@ Preparazione comune: mono, 44,1 kHz, OGG Vorbis q5. Ogni file ha un passa-alto c
 - **InspectorJ** (www.jshaw.co.uk), "Thunder, Very Close, Rain, 01": https://opengameart.org/content/thunder-very-close-rain-01. Credito chiesto dall'autore: "Thunder, Very Close, Rain, 01.wav" by InspectorJ (www.jshaw.co.uk). Usato per il rombo dell'esplosione, dell'onda d'urto, della roccia che scricchiola e della frana.
 - **dklon**, "EM Fields Pack 1": https://opengameart.org/content/em-fields-pack-1. Usato per la carica del mirino laser e il crepitio elettrico.
 - **dklon**, "Super Foley Pack": https://opengameart.org/content/super-foley-pack. Usato per il vomito.
+- **dklon**, "Synthetic Farts": https://opengameart.org/content/synthetic-farts. Due cuscini delle scoregge fatti dall'autore con dei circuiti piegati: usato per il primo peto (`fart1`).
 - **Vincent Sevedge** (su OpenGameArt: Tabasco), "Gunshot Sounds": https://opengameart.org/content/gunshot-sounds. Sulla pagina è segnato CC0, ma il file `creativecommons.txt` dentro l'archivio dice CC-BY 3.0 ("Copyright (c) 2009 Vincent Sevedge"): per sicurezza lo citiamo. Usato per l'otturatore del fucile.
 
 ## Fonti
@@ -44,6 +45,12 @@ Preparazione comune: mono, 44,1 kHz, OGG Vorbis q5. Ogni file ha un passa-alto c
 | LAL | Various Sound Effects | laleksic | CC0 | https://opengameart.org/content/various-sound-effects |
 | BME | Electricity Sound Effects | BMacZero (Brian MacIntosh) | CC0 | https://opengameart.org/content/electricity-sound-effects-0 |
 | RAD | Radio Noise 1 | Kresiek The Furry (XeonFolf) | CC0 | https://opengameart.org/content/radio-noise-1 |
+| DKP | Synthetic Farts | dklon | CC-BY 3.0 | https://opengameart.org/content/synthetic-farts |
+| LFA | Gastric Distress | LFA, fatti con la bocca e con le mani | CC0 | https://opengameart.org/content/gastric-distress |
+| QSN | Genuine Sneeze Sound | qubodup (Iwan Gabovitch) | CC0 | https://opengameart.org/content/genuine-sneeze-sound |
+| ZSN | Sneeze | zarokima | CC0 | https://opengameart.org/content/sneeze |
+| QVS | 15 vocal male strain/hurt/pain/jump sounds | qubodup (Iwan Gabovitch) | CC0 | https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds |
+| FVI | Insect Sounds | fvcalderan | CC0 | https://opengameart.org/content/insect-sounds |
 
 ## File per file
 
@@ -90,6 +97,32 @@ Preparazione comune: mono, 44,1 kHz, OGG Vorbis q5. Ogni file ha un passa-alto c
 | `wake_gasp1` | `gasp1.wav` (OM1), un respiro vero | Il respiro dentro (0,08-0,62 s) e quello fuori (1,18-1,78 s) avvicinati, con una riduzione del fruscio (FFT): 1,0 s. |
 | `wake_gasp2` | `freakedbreath.wav` (OM1) | 0,18-1,2 s, con una riduzione del fruscio: 0,7 s. |
 
+| `sneeze1` | `sneeze.flac` (QSN), uno starnuto vero | Solo lo "ciù" (da 0,27 s), passa-alto 70 Hz: 0,55 s. |
+| `sneeze2` | `sneeze.ogg` (ZSN) | Solo lo "ciù" (da 0,39 s): 0,3 s. |
+| `sneeze3` | `sneeze.flac` (QSN) | Come `sneeze1`, accelerato a 1,12: 0,5 s. |
+| `sneeze_ah1` | `sneeze.flac` (QSN) | Il respiro prima dello starnuto (0-0,27 s), due volte: il secondo 0,55 s dopo, accelerato a 1,07 ("ah... AH..."): 0,8 s. |
+| `sneeze_ah2` | `sneeze.ogg` (ZSN) | Lo stesso con il respiro dell'altro starnuto (0,11-0,31 s), il secondo a 1,08: 0,7 s. |
+| `sniff1` | `nose.ogg` (RDC) | Passa-alto 150 Hz: 0,3 s. |
+| `sniff2` | `breath.ogg` (RDC) | I primi 0,32 s, accelerati a 1,15: 0,26 s. |
+| `fart1` | `whoopee_1.wav` (DKP) | +8 dB con un limitatore: 0,35 s. |
+| `fart2` | `gastricdistress.wav` (LFA) | 2,06-3,04 s, passa-alto 40 Hz: 1,0 s. |
+| `fart3` | `gastricdistress.wav` (LFA) | 11,90-13,16 s (tre di fila), +4 dB con un limitatore: 1,3 s. |
+| `fart4` | `gastricdistress.wav` (LFA) | 8,37-8,88 s: 0,5 s. |
+| `accident1` | `gastricdistress.wav` (LFA), `impactsplat01` e `impactsplat02` (Q8W) | Il pezzo lungo (4,40-6,70 s, dissolvenza di 0,25 s) con due schiaffi umidi dopo 0,35 s (-5 dB) e 1,6 s (-8 dB), +3 dB con un limitatore: 2,5 s. |
+| `accident2` | `gastricdistress.wav` (LFA), `impactsplat02` (Q8W) | 0,02-1,26 s, poi 16,97-17,66 s (-2 dB) e lo schiaffo umido dopo 0,25 s (-5 dB): 1,7 s. |
+| `stomach1-3` | `mud_18`, `mud_11`, `mud_03`, `mud_19`, `mud_14` (RDM), `gastricdistress.wav` (LFA) | Da 4 a 6 bolle di fango rallentate a 0,5 (un'ottava sotto) e scurite (passa-basso 1,1 kHz), sopra un brontolio: un pezzo di Gastric Distress (13,25-14,35 / 11,90-12,70 / 18,14-19,05 s) rallentato a 0,42, passa-basso 650 Hz, -4 dB: 2,6 / 1,9 / 2,3 s. |
+| `hiccup1-3` | `slightscream-02`, `-08`, `-12` (QVS) | Solo l'inizio della voce (170 ms dal primo suono), accelerato a 1,45, dissolvenza di 60 ms: un "hic!" di 0,13 s. |
+| `ouch1-3` | `slightscream-01`, `-03`, `-11` (QVS) | Accelerati a 1,04: 0,4 / 0,5 / 0,25 s. |
+| `flies1` | `insect0.ogg` (FVI) | Lo stesso ronzio due volte, il secondo 0,6 s dopo (-2 dB), dissolvenze morbide, passa-alto 200 Hz: 1,35 s. |
+| `flies2` | `insect2.ogg`, `insect5.ogg` (FVI) | Uno dopo l'altro (il secondo dopo 0,5 s, -1 dB): 1,0 s. |
+| `piece_pop1` | `plop_02.ogg`, `spring_03.ogg` (RD1) | Il "plop" con la molla dopo 50 ms (-4 dB), +7 dB con un limitatore: 0,4 s. |
+| `piece_pop2` | `plop_01.ogg`, `spring_04.ogg` (RD1) | Il "plop" con la molla accelerata a 1,15 dopo 40 ms (-5 dB), +8 dB con un limitatore: 0,33 s. |
+| `piece_bonk1` | `hit_01.ogg`, `spring_03.ogg` (RD1) | Il colpo con la molla a 1,4 (-8 dB), +5 dB con un limitatore: 0,28 s. |
+| `piece_bonk2` | `hit_03.ogg`, `spring_04.ogg` (RD1) | Il colpo con la molla a 1,6 (-9 dB): 0,24 s. |
+| `reattach1` | `impactsplat03` (Q8W), `plop_02.ogg` (RD1) | I primi 0,45 s dello schiaffo umido e il "plop" dopo 0,3 s (-3 dB): 0,46 s. |
+| `reattach2` | `impactsplat01` (Q8W), `plop_01.ogg` (RD1) | I primi 0,4 s e il "plop" rallentato a 0,9 dopo 0,26 s (-3 dB): 0,4 s. |
+| `leper_bell1-3` | `bell_01.ogg`, `bell_02.ogg`, `bell_03.ogg` (RD1), una campanella vera | Passa-alto 150 Hz; il primo +3 dB con un limitatore: 1,2 / 0,4 / 1,3 s (il terzo è la campanella scossa). |
+
 ## Eventi con suoni di Minecraft
 
 Questi eventi non hanno file nella mod: il `sounds.json` richiama i file di Minecraft stesso con un'intonazione diversa. Non servono crediti.
@@ -109,3 +142,5 @@ Questi eventi non hanno file nella mod: il `sounds.json` richiama i file di Mine
 | `letale:heart_unlock` | `random/levelup` (1,1 e 1,25), `block/amethyst/resonate1` (1,0), `block/amethyst/resonate2` (1,1) |
 | `letale:run_start` | `block/bell/bell_use01` (0,55), `block/bell/bell_use02` (0,5) |
 | `letale:victory` | `ui/toast/challenge_complete` (1,0): è stereo, quindi si sente uguale, senza attenuazione |
+| `letale:itch` | `item/brush/brushing_generic1-4` (1,35): il pennello dell'archeologia, come una grattata |
+| `letale:sniff` | oltre ai due file della mod, `mob/fox/sniff1` e `sniff3` (0,72) |

@@ -49,7 +49,23 @@ public final class ModData {
     public static final AttachmentType<Long> DEAD = AttachmentRegistry.create(Letale.id("dead"),
             b -> b.syncWith(ByteBufCodecs.VAR_LONG, AttachmentSyncPredicate.all()));
 
+    /** Leprosy (given on purpose): the pieces fallen off. Saved, kept at death and when everybody starts again; every client draws it. */
+    public static final AttachmentType<Leper> LEPER = AttachmentRegistry.create(Letale.id("leper"),
+            b -> b.persistent(Leper.CODEC).copyOnDeath().syncWith(Leper.STREAM_CODEC, AttachmentSyncPredicate.all()));
+
+    /** Chickenpox on the server: immunity (for the whole live), the hidden incubation. */
+    public static final AttachmentType<PoxState> POX = AttachmentRegistry.create(Letale.id("pox"),
+            b -> b.persistent(PoxState.CODEC).copyOnDeath());
+
     public static void init() {
+    }
+
+    public static @org.jspecify.annotations.Nullable Leper leper(Entity entity) {
+        return entity.getAttached(LEPER);
+    }
+
+    public static PoxState pox(Entity entity) {
+        return entity.getAttachedOrElse(POX, PoxState.NONE);
     }
 
     public static Look look(Entity entity) {

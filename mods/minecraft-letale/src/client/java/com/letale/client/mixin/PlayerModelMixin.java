@@ -14,5 +14,6 @@ public abstract class PlayerModelMixin {
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)V", at = @At("TAIL"))
     private void letale$pose(AvatarRenderState state, CallbackInfo ci) {
         Poses.apply((PlayerModel) (Object) this, state);
+        Poses.illness((PlayerModel) (Object) this, state);
     }
 }

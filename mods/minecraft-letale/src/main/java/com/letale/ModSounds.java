@@ -31,6 +31,22 @@ public final class ModSounds {
     public static final SoundEvent INFECTED_GROAN = register("infected_groan");
     public static final SoundEvent LEECH_ATTACH = register("leech_attach");
     public static final SoundEvent LEECH_BURN = register("leech_burn");
+    // the illnesses of 1.1
+    public static final SoundEvent SNEEZE = register("sneeze", 24);
+    public static final SoundEvent SNEEZE_AH = register("sneeze_ah", 16);
+    public static final SoundEvent SNIFF = register("sniff");
+    public static final SoundEvent STOMACH = register("stomach", 20);
+    public static final SoundEvent FART = register("fart", 24);
+    public static final SoundEvent ACCIDENT = register("accident", 40);
+    public static final SoundEvent ITCH = register("itch");
+    public static final SoundEvent HICCUP = register("hiccup", 20);
+    public static final SoundEvent OUCH = register("ouch", 20);
+    public static final SoundEvent FLIES = register("flies");
+    // leprosy
+    public static final SoundEvent PIECE_POP = register("piece_pop", 24);
+    public static final SoundEvent PIECE_BONK = register("piece_bonk", 20);
+    public static final SoundEvent LEPER_BELL = register("leper_bell", 28);
+    public static final SoundEvent REATTACH = register("reattach");
     // the world
     public static final SoundEvent STATIC_CRACKLE = register("static_crackle", 20);
     public static final SoundEvent CAVE_CREAK = register("cave_creak", 24);

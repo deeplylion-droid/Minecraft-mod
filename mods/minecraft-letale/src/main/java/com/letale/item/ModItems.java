@@ -17,7 +17,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.Equippable;
 
 /** The few new items: cures for the wounds, the hearts, and what the mobs leave behind. */
 public final class ModItems {
@@ -50,7 +54,19 @@ public final class ModItems {
     public static final Item LIGHTNING_FLASK = register("lightning_flask", p -> new ThrowItem(p, true),
             new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON));
     /** A spider's ball of web: whoever it hits is stuck for a moment. */
+    /** An equipment asset with a transparent layer: without one vanilla draws the mask item on top of the head (the mask itself is drawn by IllnessLayer). */
+    public static final ResourceKey<EquipmentAsset> MASK_ASSET = ResourceKey.create(EquipmentAssets.ROOT_ID, Letale.id("mask"));
     public static final Item WEB_BALL = register("web_ball", p -> new ThrowItem(p, false), new Item.Properties().stacksTo(16));
+    /** A paper mask on the face: much less cold and chickenpox in and out; you cannot eat or drink with it on. */
+    public static final Item MASK = register("mask", TipItem::new, new Item.Properties().stacksTo(16)
+            .component(DataComponents.EQUIPPABLE, Equippable.builder(EquipmentSlot.HEAD).setAsset(ModItems.MASK_ASSET)
+                    .setEquipSound(SoundEvents.ARMOR_EQUIP_LEATHER).setDamageOnHurt(false).build()));
+    /** Reads the temperature and what a player has (also what is still brewing). */
+    public static final Item THERMOMETER = register("thermometer", ThermometerItem::new, new Item.Properties().stacksTo(1));
+    /** The leper's bell: whoever gets it has leprosy. Not craftable. */
+    public static final Item LEPER_BELL = register("leper_bell", LeperBellItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
+    /** A piece of a leper ("Naso di Red"). */
+    public static final Item LEPER_PIECE = register("leper_piece", LeperPieceItem::new, new Item.Properties().stacksTo(1));
 
     private static Consumable wrap(float seconds) {
         return Consumable.builder().consumeSeconds(seconds).animation(ItemUseAnimation.BRUSH)
@@ -63,7 +79,8 @@ public final class ModItems {
     }
 
     public static List<Item> all() {
-        return List.of(LEAF_POULTICE, BANDAGE, SPLINT, SERUM, HEART_FRAGMENT, VITAL_HEART, SNIPER_RIFLE, LIGHTNING_FLASK, WEB_BALL);
+        return List.of(LEAF_POULTICE, BANDAGE, SPLINT, SERUM, HEART_FRAGMENT, VITAL_HEART, SNIPER_RIFLE, LIGHTNING_FLASK, WEB_BALL,
+                MASK, THERMOMETER, LEPER_BELL);
     }
 
     public static void init() {

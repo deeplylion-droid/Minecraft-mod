@@ -29,6 +29,8 @@ public final class ModDamage {
     public static final ResourceKey<DamageType> FOOD_POISONING = key("food_poisoning");
     public static final ResourceKey<DamageType> FEVER = key("fever");
     public static final ResourceKey<DamageType> BROKEN_LEG = key("broken_leg");
+    public static final ResourceKey<DamageType> PILES = key("piles");
+    public static final ResourceKey<DamageType> CALLUSES = key("calluses");
 
     private static ResourceKey<DamageType> key(String name) {
         return ResourceKey.create(Registries.DAMAGE_TYPE, Letale.id(name));

@@ -49,6 +49,7 @@ import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jspecify.annotations.Nullable;
 
 /**
  * /letale: everybody sees the attempt, the time, the record and the last deaths; operators start again,
@@ -63,8 +64,18 @@ public final class LetaleCommand {
 
     private static final List<String> TRIALS = List.of("nucleare", "cecchino", "infezione", "schegge", "sanguinamento", "fulmine",
             "temporale", "sanguisughe", "crollo", "gas", "gamba", "avvelenamento", "febbre", "radiazioni", "rabbia", "luna", "ragno", "strega",
-            "enderman");
+            "enderman", "starnuto", "scappa", "prurito", "hic");
     private static final SuggestionProvider<CommandSourceStack> TRIAL_NAMES = (c, b) -> SharedSuggestionProvider.suggest(TRIALS, b);
+    private static final SuggestionProvider<CommandSourceStack> ILLNESS_NAMES = (c, b) -> {
+        List<String> names = new ArrayList<>();
+        for (com.letale.illness.Illnesses.Kind k : com.letale.illness.Illnesses.Kind.values()) {
+            names.add(k.word);
+        }
+        names.add("nessuna");
+        return SharedSuggestionProvider.suggest(names, b);
+    };
+    private static final SuggestionProvider<CommandSourceStack> LEPER_ACTIONS = (c, b) -> SharedSuggestionProvider.suggest(
+            List.of("si", "no", "pezzo", "ricresci"), b);
     private static final SimpleCommandExceptionType UNKNOWN = new SimpleCommandExceptionType(Component.translatable("letale.command.unknown"));
     private static final SimpleCommandExceptionType CANNOT = new SimpleCommandExceptionType(Component.translatable("letale.command.cannot"));
 
@@ -87,6 +98,15 @@ public final class LetaleCommand {
                                 .executes(c -> trial(c.getSource(), StringArgumentType.getString(c, "cosa"), List.of(c.getSource().getPlayerOrException())))
                                 .then(Commands.argument("giocatori", EntityArgument.players())
                                         .executes(c -> trial(c.getSource(), StringArgumentType.getString(c, "cosa"), EntityArgument.getPlayers(c, "giocatori"))))));
+        root.then(Commands.literal("malattia").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.argument("giocatori", EntityArgument.players())
+                        .then(Commands.argument("nome", StringArgumentType.word()).suggests(ILLNESS_NAMES)
+                                .executes(c -> illness(c.getSource(), EntityArgument.getPlayers(c, "giocatori"), StringArgumentType.getString(c, "nome"))))));
+        root.then(Commands.literal("lebbra").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .then(Commands.argument("giocatori", EntityArgument.players())
+                        .executes(c -> leprosy(c.getSource(), EntityArgument.getPlayers(c, "giocatori"), "si"))
+                        .then(Commands.argument("cosa", StringArgumentType.word()).suggests(LEPER_ACTIONS)
+                                .executes(c -> leprosy(c.getSource(), EntityArgument.getPlayers(c, "giocatori"), StringArgumentType.getString(c, "cosa"))))));
         for (Consumer<LiteralArgumentBuilder<CommandSourceStack>> extra : EXTRA) {
             extra.accept(root);
         }
@@ -150,12 +170,69 @@ public final class LetaleCommand {
         return mob;
     }
 
+    /** /letale malattia: gives an illness (or "nessuna": takes them all away). */
+    private static int illness(CommandSourceStack source, Collection<ServerPlayer> players, String name) throws CommandSyntaxException {
+        boolean none = name.equalsIgnoreCase("nessuna");
+        com.letale.illness.Illnesses.Kind kind = none ? null : com.letale.illness.Illnesses.Kind.of(name);
+        if (!none && kind == null) {
+            throw UNKNOWN.create();
+        }
+        List<String> done = new ArrayList<>();
+        for (ServerPlayer p : players) {
+            if (none) {
+                com.letale.illness.Illnesses.clear(p);
+                done.add(p.getGameProfile().name());
+            } else if (com.letale.illness.Illnesses.give(p, kind)) {
+                done.add(p.getGameProfile().name());
+            }
+        }
+        report(source, done, none ? "letale.command.healed" : "letale.command.ill", name);
+        return done.size();
+    }
+
+    /** /letale lebbra: si (gives it), no (takes it away), pezzo (the next piece falls now), ricresci (whole again). */
+    private static int leprosy(CommandSourceStack source, Collection<ServerPlayer> players, String what) throws CommandSyntaxException {
+        List<String> done = new ArrayList<>();
+        for (ServerPlayer p : players) {
+            boolean ok = switch (what) {
+                case "si" -> com.letale.leprosy.Leprosy.give(p, source.getPlayer());
+                case "no" -> {
+                    boolean had = com.letale.leprosy.Leprosy.has(p);
+                    com.letale.leprosy.Leprosy.cure(p);
+                    yield had;
+                }
+                case "pezzo" -> com.letale.leprosy.Leprosy.fallNow(p);
+                case "ricresci" -> {
+                    boolean had = com.letale.leprosy.Leprosy.has(p);
+                    com.letale.leprosy.Leprosy.regrow(p);
+                    yield had;
+                }
+                default -> throw UNKNOWN.create();
+            };
+            if (ok) {
+                done.add(p.getGameProfile().name());
+            }
+        }
+        report(source, done, "letale.command.leprosy." + what, null);
+        return done.size();
+    }
+
+    /** "Done to: Mario, Luigi" (or "nothing changed"), for the commands that act on players. */
+    private static void report(CommandSourceStack source, List<String> names, String key, @Nullable String arg) {
+        if (names.isEmpty()) {
+            source.sendFailure(Component.translatable("letale.command.nobody"));
+            return;
+        }
+        Component who = Component.literal(String.join(", ", names));
+        source.sendSuccess(() -> arg == null ? Component.translatable(key, who) : Component.translatable(key, arg, who), true);
+    }
+
     private static int trial(CommandSourceStack source, String what, Collection<ServerPlayer> players) throws CommandSyntaxException {
         if (!TRIALS.contains(what)) {
             throw UNKNOWN.create();
         }
         MinecraftServer server = source.getServer();
-        int done = 0;
+        List<String> done = new ArrayList<>();
         for (ServerPlayer p : players) {
             ServerLevel level = p.level();
             switch (what) {
@@ -199,12 +276,20 @@ public final class LetaleCommand {
                 case "ragno" -> summon(p, EntityTypes.SPIDER, 8.0).setTarget(p);
                 case "strega" -> summon(p, EntityTypes.WITCH, 10.0).setTarget(p);
                 case "enderman" -> summon(p, EntityTypes.ENDERMAN, 4.0).setTarget(p);
+                case "starnuto" -> com.letale.illness.Colds.ahAh(p, com.letale.illness.Sick.of(p), level.getGameTime());
+                case "scappa" -> {
+                    if (!com.letale.illness.Diarrhea.urgeNow(p)) {
+                        com.letale.illness.Diarrhea.give(p, true);
+                        com.letale.illness.Diarrhea.urgeNow(p);
+                    }
+                }
+                case "prurito" -> com.letale.illness.Lice.scratch(p, level.getRandom().nextBoolean());
+                case "hic" -> com.letale.illness.Hiccups.hic(p);
                 default -> throw UNKNOWN.create();
             }
-            done++;
+            done.add(p.getGameProfile().name());
         }
-        int n = done;
-        source.sendSuccess(() -> Component.translatable("letale.command.tried", what, n), true);
-        return n;
+        report(source, done, "letale.command.tried", what);
+        return done.size();
     }
 }

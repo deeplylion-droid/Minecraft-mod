@@ -21,6 +21,13 @@ public final class States {
     public static final RenderStateDataKey<Look> LOOK = RenderStateDataKey.create(() -> "letale:look");
     /** Holds the sniper rifle in the main hand. */
     public static final RenderStateDataKey<Boolean> RIFLE = RenderStateDataKey.create(() -> "letale:rifle");
+    /** A leper: the pieces already gone (bits of {@link com.letale.leprosy.LeperPart}). */
+    public static final RenderStateDataKey<Integer> LEPER = RenderStateDataKey.create(() -> "letale:leper");
+    /** Wears the paper mask. */
+    public static final RenderStateDataKey<Boolean> MASK = RenderStateDataKey.create(() -> "letale:mask");
+    /** A villager with a cold (red nose), a village kid with chickenpox (spots). */
+    public static final RenderStateDataKey<Boolean> VILLAGER_COLD = RenderStateDataKey.create(() -> "letale:villager_cold");
+    public static final RenderStateDataKey<Boolean> VILLAGER_POX = RenderStateDataKey.create(() -> "letale:villager_pox");
 
     public static void extract(LivingEntity entity, LivingEntityRenderState state, float partial) {
         state.setData(RABID, Boolean.TRUE.equals(entity.getAttached(ModData.RABID)) ? Boolean.TRUE : null);
@@ -34,6 +41,17 @@ public final class States {
             state.outlineColor = (t / 2) % 3 == 0 ? 0xFFFFFFFF : 0xFF5CC8FF;
         }
         state.setData(RIFLE, entity.getMainHandItem().is(ModItems.SNIPER_RIFLE) ? Boolean.TRUE : null);
+        if (entity instanceof Player) {
+            com.letale.data.Leper leper = ModData.leper(entity);
+            state.setData(LEPER, leper == null ? null : leper.lost());
+            state.setData(MASK, entity.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).is(ModItems.MASK) ? Boolean.TRUE : null);
+        } else {
+            state.setData(LEPER, null);
+            state.setData(MASK, null);
+        }
+        boolean villager = entity instanceof net.minecraft.world.entity.npc.villager.Villager;
+        state.setData(VILLAGER_COLD, villager && com.letale.illness.Colds.villagerHasCold(entity) ? Boolean.TRUE : null);
+        state.setData(VILLAGER_POX, villager && com.letale.illness.Pox.kidHasPox(entity) ? Boolean.TRUE : null);
     }
 
     public static boolean is(LivingEntityRenderState state, RenderStateDataKey<Boolean> key) {

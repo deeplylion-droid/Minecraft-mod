@@ -24,7 +24,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 
 /**
  * The wounds and illnesses, as status effects (so they show in the inventory with their icon and the
- * time left). Milk does not cure the wounds nor the zombie infection: only food poisoning and fever.
+ * time left). Milk does not cure the wounds, the zombie infection nor the illnesses of 1.1: only food
+ * poisoning and fever.
  */
 public final class ModEffects {
     private ModEffects() {
@@ -229,6 +230,13 @@ public final class ModEffects {
         }
     }
 
+    /** An illness whose doings are all in com.letale.illness (and its look on the client): only the icon, the time left and some modifiers here. */
+    public static final class Plain extends MobEffect {
+        Plain(MobEffectCategory category, int color) {
+            super(category, color);
+        }
+    }
+
     public static final Holder<MobEffect> INFECTION = register("infection", new Infection());
     public static final Holder<MobEffect> SPLINTERS = register("splinters", new Splinters());
     public static final Holder<MobEffect> BLEEDING = register("bleeding", new Bleeding());
@@ -240,6 +248,39 @@ public final class ModEffects {
     public static final Holder<MobEffect> FEVER = register("fever", new Fever());
     public static final Holder<MobEffect> ELECTRIFIED = register("electrified", new Electrified());
 
+    // ------------------------------------------------------------------ the illnesses (1.1)
+
+    /** A cold: sneezes, the nose blocked (in chat m and n come out as b and d), a little slower at work. Contagious. */
+    public static final Holder<MobEffect> COLD = register("cold", new Plain(MobEffectCategory.HARMFUL, 0xE08A8A)
+            .addAttributeModifier(Attributes.BLOCK_BREAK_SPEED, Letale.id("effect.cold"), -0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+    /** Diarrhea: cramps in the belly, and now and then you have to go, now. Hungry twice as fast. */
+    public static final Holder<MobEffect> DIARRHEA = register("diarrhea", new Plain(MobEffectCategory.HARMFUL, 0x7A5230));
+    /** Soiled yourself: you stink (the others feel sick near you) until you wash. */
+    public static final Holder<MobEffect> STINK = register("stink", new Plain(MobEffectCategory.HARMFUL, 0x8DA03A));
+    /** Hemorrhoids: sitting, landing and crouching hurt; walking like a duck. */
+    public static final Holder<MobEffect> PILES = register("piles", new Plain(MobEffectCategory.HARMFUL, 0xC04878)
+            .addAttributeModifier(Attributes.MOVEMENT_SPEED, Letale.id("effect.piles"), -0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+    /** Blisters and calluses on the hands: clumsy and slow hands, the tools slip, punching hurts. */
+    public static final Holder<MobEffect> CALLUSES = register("calluses", new Plain(MobEffectCategory.HARMFUL, 0xE0C070)
+            .addAttributeModifier(Attributes.ATTACK_SPEED, Letale.id("effect.calluses"), -0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(Attributes.BLOCK_BREAK_SPEED, Letale.id("effect.calluses"), -0.15, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+    /** Lice: the head itches, and while you scratch your hands are busy. Contagious, head to head. */
+    public static final Holder<MobEffect> LICE = register("lice", new Plain(MobEffectCategory.HARMFUL, 0x3A3028));
+    /** Chickenpox: red spots, itching, a little fever. Very contagious; once had, never again. */
+    public static final Holder<MobEffect> POX = register("pox", new Plain(MobEffectCategory.HARMFUL, 0xE04848)
+            .addAttributeModifier(Attributes.ATTACK_DAMAGE, Letale.id("effect.pox"), -0.15, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(Attributes.MOVEMENT_SPEED, Letale.id("effect.pox"), -0.05, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+    /** Hiccups: a jolt every few seconds. A scare cures it. */
+    public static final Holder<MobEffect> HICCUPS = register("hiccups", new Plain(MobEffectCategory.HARMFUL, 0x80C0E0));
+    /** A cramp in the leg, swimming on a full stomach: it pulls you down. */
+    public static final Holder<MobEffect> CRAMP = register("cramp", new Plain(MobEffectCategory.HARMFUL, 0xB02020)
+            .addAttributeModifier(Attributes.MOVEMENT_SPEED, Letale.id("effect.cramp"), -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+
+    /** The illnesses of 1.1, for the commands and for starting again. */
+    public static List<Holder<MobEffect>> illnesses() {
+        return List.of(COLD, DIARRHEA, STINK, PILES, CALLUSES, LICE, POX, HICCUPS, CRAMP);
+    }
+
     private static Holder<MobEffect> register(String name, MobEffect effect) {
         return Registry.<MobEffect, MobEffect>registerForHolder(BuiltInRegistries.MOB_EFFECT, Letale.id(name), effect);
     }
@@ -247,7 +288,10 @@ public final class ModEffects {
     /** The effects milk does not take away. */
     public static List<MobEffectInstance> stubborn(LivingEntity entity) {
         List<MobEffectInstance> list = new ArrayList<>();
-        for (Holder<MobEffect> e : List.of(INFECTION, SPLINTERS, BLEEDING, RADIATION, BROKEN_LEG, SPLINTED, LEECHES, ELECTRIFIED)) {
+        List<Holder<MobEffect>> kept = new ArrayList<>(List.of(INFECTION, SPLINTERS, BLEEDING, RADIATION, BROKEN_LEG, SPLINTED, LEECHES, ELECTRIFIED));
+        // milk does not cure the illnesses either (and the diarrhea gets worse: com.letale.hazard.Food)
+        kept.addAll(illnesses());
+        for (Holder<MobEffect> e : kept) {
             MobEffectInstance inst = entity.getEffect(e);
             if (inst != null) {
                 list.add(new MobEffectInstance(inst));

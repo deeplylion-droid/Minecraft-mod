@@ -28,6 +28,8 @@ public final class ModParticles {
     public static final SimpleParticleType FALLOUT = register("fallout");
     /** A big puff of the mushroom cloud (seen from very far). */
     public static final SimpleParticleType MUSHROOM = register("mushroom");
+    /** A fly that buzzes round who stinks. */
+    public static final SimpleParticleType FLY = register("fly");
 
     private static SimpleParticleType register(String name) {
         return Registry.register(BuiltInRegistries.PARTICLE_TYPE, Letale.id(name), FabricParticleTypes.simple(true));

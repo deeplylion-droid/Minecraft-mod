@@ -45,6 +45,26 @@ public final class Fx {
     public static final int COUGH = 16;
     /** A web ball hits at x y z. */
     public static final int WEB = 17;
+    /** {@code entity} sneezes ({@code value} 0 = "ah... ah...", 1 = the sneeze). */
+    public static final int SNEEZE = 18;
+    /** {@code entity} scratches for {@code value} ticks (negative: the body, chickenpox; positive: the head, lice). */
+    public static final int SCRATCH = 19;
+    /** {@code entity} squats and does it (diarrhea, in time). */
+    public static final int RELIEF = 20;
+    /** {@code entity} did not make it (diarrhea): a brown cloud, flies. */
+    public static final int ACCIDENT = 21;
+    /** {@code entity} hiccups. */
+    public static final int HICCUP = 22;
+    /** A piece of a leper pops off at x y z ({@code value} = the part). */
+    public static final int PIECE_POP = 23;
+    /** A thrown piece hits someone at x y z. */
+    public static final int BONK = 24;
+    /** {@code entity}'s lice are cut away with shears. */
+    public static final int SNIP = 25;
+    /** To one player: you have to go, now ({@code value} = ticks to make it; 0 = over). */
+    public static final int URGE = 26;
+    /** {@code entity} feels a stab of pain (hemorrhoids, a cramp): hands to the hurt. */
+    public static final int OUCH = 27;
 
     /** To everybody within {@code range} blocks of {@code at}. */
     public static void send(ServerLevel level, int kind, @Nullable Entity entity, @Nullable Entity other, Vec3 at, Vec3 at2, float value, double range) {

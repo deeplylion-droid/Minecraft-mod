@@ -42,7 +42,7 @@ public class CureItem extends Item {
     private boolean needed(LivingEntity e) {
         return switch (this.kind) {
             case POULTICE -> e.hasEffect(ModEffects.BLEEDING);
-            case BANDAGE -> e.hasEffect(ModEffects.BLEEDING) || e.hasEffect(ModEffects.SPLINTERS);
+            case BANDAGE -> e.hasEffect(ModEffects.BLEEDING) || e.hasEffect(ModEffects.SPLINTERS) || e.hasEffect(ModEffects.CALLUSES);
             case SPLINT -> e.hasEffect(ModEffects.BROKEN_LEG);
             case SERUM -> e.hasEffect(ModEffects.INFECTION) || e.hasEffect(ModEffects.FEVER) || e.hasEffect(ModEffects.FOOD_POISONING);
         };
@@ -70,6 +70,8 @@ public class CureItem extends Item {
                         p.removeEffect(ModEffects.SPLINTERS);
                         level.playSound(null, p.getX(), p.getY(), p.getZ(), ModSounds.SPLINTER, SoundSource.PLAYERS, 0.6F, 1.6F);
                     }
+                    // the bandage on the calloused hands
+                    p.removeEffect(ModEffects.CALLUSES);
                 }
                 case SPLINT -> {
                     p.removeEffect(ModEffects.BROKEN_LEG);

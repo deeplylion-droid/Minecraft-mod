@@ -32,5 +32,6 @@ public abstract class AvatarRendererMixin {
     private void letale$hand(PoseStack poseStack, SubmitNodeCollector collector, int light, Identifier skin, ModelPart arm, boolean sleeve,
                              CallbackInfo ci) {
         AfflictionLayer.firstPerson((AvatarRenderer<?>) (Object) this, poseStack, collector, light, arm);
+        com.letale.client.leprosy.IllnessLayer.firstPerson((AvatarRenderer<?>) (Object) this, poseStack, collector, light, arm);
     }
 }

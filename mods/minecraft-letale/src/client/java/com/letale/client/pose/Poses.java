@@ -28,6 +28,10 @@ public final class Poses {
     /** {pitch in degrees, pivot height, how far the pivot is lowered}: the whole body tipped on its back. */
     public static final RenderStateDataKey<float[]> LIE = RenderStateDataKey.create(() -> "letale:lie");
     public static final int WAKE = 1, DEAD = 2, LIMP = 3;
+    /** {look flags, leper's lost pieces, gesture, its age, its length, walk position, walk speed, age in ticks}. */
+    public static final RenderStateDataKey<float[]> ILL = RenderStateDataKey.create(() -> "letale:ill");
+    /** The illnesses that change how the body moves. */
+    private static final int MOVING = Look.URGE | Look.PILES | Look.CRAMP;
     /** The hips of a player above the feet, and where they rest when the body lies on the ground. */
     public static final float HIP = 0.703F;
     public static final float REST = 0.2F;
@@ -74,8 +78,15 @@ public final class Poses {
     public static boolean extract(LivingEntity entity, LivingEntityRenderState state, float partial) {
         state.setData(KEY, null);
         state.setData(LIE, null);
+        state.setData(ILL, null);
         if (!(entity instanceof Player)) {
             return false;
+        }
+        com.letale.data.Leper leper = ModData.leper(entity);
+        int lost = leper == null ? 0 : leper.lost();
+        if (lost != 0) {
+            // whatever the body does, a piece that is gone stays gone
+            state.setData(ILL, new float[]{0, lost, 0, 0, 0, 0, 0, state.ageInTicks});
         }
         float dead = deadAge(entity, partial);
         if (dead >= 0.0F) {
@@ -98,6 +109,12 @@ public final class Poses {
         if (look.has(Look.LEG) || look.has(Look.SPLINT)) {
             state.setData(KEY, new float[]{LIMP, state.walkAnimationPos, state.walkAnimationSpeed, look.has(Look.SPLINT) ? 1.0F : 0.0F});
         }
+        float[] act = com.letale.client.illness.Acts.of(entity, partial);
+        int moving = look.flags() & MOVING;
+        if (moving != 0 || lost != 0 || act != null) {
+            state.setData(ILL, new float[]{moving, lost, act == null ? 0 : act[0], act == null ? 0 : act[1], act == null ? 1 : act[2],
+                    state.walkAnimationPos, state.walkAnimationSpeed, state.ageInTicks});
+        }
         return false;
     }
 
@@ -116,6 +133,137 @@ public final class Poses {
         part.xRot = Mth.rotLerpRad(k, part.xRot, x);
         part.yRot = Mth.rotLerpRad(k, part.yRot, y);
         part.zRot = Mth.rotLerpRad(k, part.zRot, z);
+    }
+
+    /** The illnesses on the body: how they walk, the gestures, and the leper's missing arm and leg. After {@link #apply}. */
+    public static void illness(PlayerModel m, AvatarRenderState s) {
+        float[] d = s.getData(ILL);
+        if (d == null) {
+            return;
+        }
+        int flags = (int) d[0];
+        int lost = (int) d[1];
+        int kind = (int) d[2];
+        float age = d[3];
+        float k = Mth.clamp(age / Math.max(1.0F, d[4]), 0.0F, 1.0F);
+        float pos = d[5] * 0.6662F;
+        float speed = d[6];
+        float t = d[7];
+        boolean noLeg = (lost & com.letale.leprosy.LeperPart.LEG.bit()) != 0;
+        boolean noArm = (lost & com.letale.leprosy.LeperPart.ARM.bit()) != 0;
+        if ((flags & Look.URGE) != 0) {
+            // holding it: knees together, little steps, hands behind, a shiver
+            m.rightLeg.xRot *= 0.4F;
+            m.leftLeg.xRot *= 0.4F;
+            m.rightLeg.zRot = -0.08F;
+            m.leftLeg.zRot = 0.08F;
+            m.rightArm.xRot = 0.55F + Mth.sin(t * 1.9F) * 0.05F;
+            m.rightArm.zRot = -0.25F;
+            m.leftArm.xRot = 0.55F + Mth.sin(t * 2.1F + 1.0F) * 0.05F;
+            m.leftArm.zRot = 0.25F;
+            m.head.xRot += 0.15F;
+            m.body.zRot += Mth.sin(t * 1.4F) * 0.03F;
+        } else if ((flags & Look.PILES) != 0) {
+            // the waddle: legs apart and stiff, the body rocking
+            m.rightLeg.xRot *= 0.55F;
+            m.leftLeg.xRot *= 0.55F;
+            m.rightLeg.zRot += 0.12F;
+            m.leftLeg.zRot -= 0.12F;
+            m.body.zRot += Mth.sin(pos) * 0.09F * speed;
+            m.head.zRot += Mth.sin(pos) * 0.06F * speed;
+        }
+        if ((flags & Look.CRAMP) != 0) {
+            // the leg is locked: he holds it with both hands
+            m.rightLeg.xRot = -1.0F + Mth.sin(t * 2.3F) * 0.05F;
+            m.rightArm.xRot = -0.85F;
+            m.rightArm.zRot = -0.2F;
+            m.leftArm.xRot = -0.85F;
+            m.leftArm.zRot = 0.35F;
+            m.head.xRot += 0.35F;
+        }
+        if (noLeg) {
+            // one leg: he hops, arms out to keep the balance
+            m.leftLeg.yScale = 0.25F;
+            m.leftLeg.xRot = 0.15F;
+            m.leftLeg.zRot = 0.0F;
+            m.rightLeg.xRot = Mth.cos(pos * 1.5F) * 0.45F * speed;
+            m.rightLeg.zRot = 0.0F;
+            m.rightArm.zRot += 0.45F * speed;
+            m.leftArm.zRot -= 0.45F * speed;
+        }
+        switch (kind) {
+            case com.letale.client.illness.Acts.AH -> {
+                // the sneeze comes: the head goes back, the eyes squeeze
+                m.head.xRot = Mth.lerp(smooth(k * 1.4F), m.head.xRot, -0.5F);
+                m.rightArm.xRot = Mth.lerp(smooth(k), m.rightArm.xRot, -0.6F);
+            }
+            case com.letale.client.illness.Acts.SNEEZE -> {
+                // ETCIU: the head snaps forward, the hands to the face
+                float snap = age < 3.0F ? age / 3.0F : Math.max(0.0F, 1.0F - (age - 3.0F) / 11.0F);
+                m.head.xRot = Mth.lerp(snap, m.head.xRot, 0.7F);
+                m.body.xRot += 0.28F * snap;
+                set(m.rightArm, snap, -1.75F, 0.0F, -0.45F);
+                set(m.leftArm, snap, -1.75F, 0.0F, 0.45F);
+            }
+            case com.letale.client.illness.Acts.SCRATCH_HEAD -> {
+                // scratching the head like mad
+                float in = Math.min(1.0F, Math.min(age, d[4] - age) / 4.0F);
+                set(m.rightArm, in, -2.65F + Mth.sin(age * 2.2F) * 0.18F, 0.0F, -0.4F + Mth.sin(age * 2.9F) * 0.14F);
+                m.head.zRot += 0.18F * in;
+                m.head.xRot += 0.1F * in;
+            }
+            case com.letale.client.illness.Acts.SCRATCH_BODY -> {
+                // belly and back at once
+                float in = Math.min(1.0F, Math.min(age, d[4] - age) / 4.0F);
+                set(m.rightArm, in, -0.75F + Mth.sin(age * 2.4F) * 0.25F, 0.0F, -0.55F);
+                set(m.leftArm, in, 0.65F + Mth.sin(age * 2.1F + 1.0F) * 0.25F, 0.0F, 0.45F);
+                m.body.yRot += Mth.sin(age * 1.7F) * 0.08F * in;
+            }
+            case com.letale.client.illness.Acts.RELIEF -> {
+                // sitting on an invisible toilet, arms on the knees, pushing
+                float in = Math.min(1.0F, Math.min(age, d[4] - age) / 5.0F);
+                set(m.rightLeg, in, -1.4137F, Mth.PI / 10.0F, 0.07F);
+                set(m.leftLeg, in, -1.4137F, -Mth.PI / 10.0F, -0.07F);
+                set(m.rightArm, in, -0.65F, 0.0F, -0.1F);
+                set(m.leftArm, in, -0.65F, 0.0F, 0.1F);
+                m.head.xRot += (0.25F + Mth.sin(age * 3.1F) * 0.04F) * in;
+            }
+            case com.letale.client.illness.Acts.ACCIDENT -> {
+                // too late: knees together, hands behind, the head down
+                float in = Math.min(1.0F, Math.min(age, d[4] - age) / 4.0F);
+                set(m.rightLeg, in, -0.25F, 0.0F, -0.12F);
+                set(m.leftLeg, in, -0.25F, 0.0F, 0.12F);
+                set(m.rightArm, in, 0.7F, 0.0F, -0.3F);
+                set(m.leftArm, in, 0.7F, 0.0F, 0.3F);
+                m.head.xRot = Mth.lerp(in, m.head.xRot, 0.6F);
+            }
+            case com.letale.client.illness.Acts.HICCUP -> {
+                // a jolt: up, shoulders up, the head back
+                float j = Mth.sin(k * Mth.PI);
+                m.root().y -= 1.1F * j;
+                m.head.xRot -= 0.3F * j;
+                m.rightArm.zRot += 0.18F * j;
+                m.leftArm.zRot -= 0.18F * j;
+            }
+            case com.letale.client.illness.Acts.OUCH_BUM -> {
+                // AHI: a jump, both hands to the bottom, the face to the sky
+                float j = Mth.sin(Math.min(1.0F, k * 1.6F) * Mth.PI);
+                float in = Math.min(1.0F, Math.min(age, d[4] - age) / 3.0F);
+                m.root().y -= 2.5F * j;
+                set(m.rightArm, in, 0.8F, 0.0F, -0.35F);
+                set(m.leftArm, in, 0.8F, 0.0F, 0.35F);
+                m.head.xRot = Mth.lerp(in, m.head.xRot, -0.45F);
+            }
+            default -> {
+            }
+        }
+        if (noArm) {
+            // a smooth stump at the shoulder
+            m.leftArm.yScale = 0.22F;
+            m.leftArm.xRot = 0.0F;
+            m.leftArm.yRot = 0.0F;
+            m.leftArm.zRot = -0.08F;
+        }
     }
 
     public static void apply(PlayerModel m, AvatarRenderState s) {

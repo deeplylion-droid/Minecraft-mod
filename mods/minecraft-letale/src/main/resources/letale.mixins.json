@@ -10,6 +10,7 @@
     "ConsumableMixin",
     "CreeperMixin",
     "EnderEyeItemMixin",
+    "ItemEntityMixin",
     "LargeFireballAccessor",
     "LivingEntityMixin",
     "MobAccessor",

@@ -37,6 +37,8 @@ import org.slf4j.LoggerFactory;
 public class Letale implements ModInitializer {
     public static final String MOD_ID = "letale";
     public static final Logger LOG = LoggerFactory.getLogger("Minecraft Letale");
+    /** More lines in the log, for the tests: the file {@code letale.debug} in the server folder, or {@code -Dletale.debug=true}. */
+    public static final boolean DEBUG = Boolean.getBoolean("letale.debug") || new java.io.File("letale.debug").exists();
 
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
@@ -68,6 +70,8 @@ public class Letale implements ModInitializer {
         Falls.init();
         Food.init();
         BloodMoon.init();
+        com.letale.illness.Illnesses.init();
+        com.letale.leprosy.Leprosy.init();
         LetaleCommand.init();
         WorldCommand.init();
         LOG.info("Minecraft Letale: buona fortuna");

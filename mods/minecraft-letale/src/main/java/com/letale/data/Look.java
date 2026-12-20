@@ -21,6 +21,26 @@ public record Look(int flags, int splinters, int leeches) {
     public static final int ELECTRIFIED = 1 << 8;
     /** The infection is in its last part: the skin is almost a zombie's. */
     public static final int TURNING = 1 << 9;
+    /** A cold: red nose, a drop at the nose. */
+    public static final int COLD = 1 << 10;
+    /** Diarrhea: now and then holding the belly. */
+    public static final int DIARRHEA = 1 << 11;
+    /** Has to go, now: holding it in, legs together, hands on the bottom. */
+    public static final int URGE = 1 << 12;
+    /** Soiled: green fumes and flies round them. */
+    public static final int STINK = 1 << 13;
+    /** Hemorrhoids: walks like a duck. */
+    public static final int PILES = 1 << 14;
+    /** Blisters and calluses on the hands. */
+    public static final int CALLUSES = 1 << 15;
+    /** Lice in the hair. */
+    public static final int LICE = 1 << 16;
+    /** Chickenpox: red spots all over. */
+    public static final int POX = 1 << 17;
+    /** Hiccups. */
+    public static final int HICCUPS = 1 << 18;
+    /** A cramp in the leg (in the water). */
+    public static final int CRAMP = 1 << 19;
 
     public static final Look NONE = new Look(0, 0, 0);
 

@@ -17,6 +17,9 @@ public final class ModEntities {
             EntityType.Builder.<WebBall>of(WebBall::new, MobCategory.MISC).sized(0.3F, 0.3F).clientTrackingRange(6).updateInterval(10).noSave());
     public static final EntityType<LightningFlask> LIGHTNING_FLASK = register("lightning_flask",
             EntityType.Builder.<LightningFlask>of(LightningFlask::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(6).updateInterval(10).noSave());
+    /** A piece fallen off a leper. */
+    public static final EntityType<LeperPiece> LEPER_PIECE = register("leper_piece",
+            EntityType.Builder.<LeperPiece>of(LeperPiece::new, MobCategory.MISC).sized(0.3F, 0.3F).clientTrackingRange(8).updateInterval(2).noSave());
 
     private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
         ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, Letale.id(name));

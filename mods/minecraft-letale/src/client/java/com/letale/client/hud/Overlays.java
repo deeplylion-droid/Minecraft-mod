@@ -203,6 +203,7 @@ public final class Overlays {
                 arrowTo(g, p, sniper, partial, ARGB.color((int) (230 * pulse), 255, 40, 40));
             }
         }
+        com.letale.client.illness.IllnessHud.draw(g, partial);
         if (red > 0.01F) {
             g.fill(0, 0, w, h, ARGB.color((int) (150 * Math.min(1.0F, red)), 190, 0, 0));
         }
@@ -282,6 +283,7 @@ public final class Overlays {
             g.text(font, c, -font.width(c) / 2, 0, color, true);
             g.pose().popMatrix();
         }
+        com.letale.client.illness.IllnessHud.hud(g, delta.getGameTimeDeltaPartialTick(false));
         if (scoping(p) && mc.options.getCameraType().isFirstPerson()) {
             // the reticle is in the scope; held still long enough, a red dot lights up in the middle
             boolean steady = p.getTicksUsingItem() >= SniperRifleItem.STEADY;

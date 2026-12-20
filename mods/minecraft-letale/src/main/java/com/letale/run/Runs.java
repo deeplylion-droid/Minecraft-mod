@@ -266,6 +266,7 @@ public final class Runs {
         com.letale.hazard.Mines.reset();
         com.letale.hazard.Storms.reset();
         com.letale.hazard.BloodMoon.reset(server);
+        com.letale.leprosy.Leprosy.clearPieces(server);
         LevelData.RespawnData spawn = server.getRespawnData();
         List<ServerPlayer> players = new ArrayList<>();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
@@ -346,6 +347,9 @@ public final class Runs {
         p.setAttached(ModData.ATTEMPT, run.attempt);
         p.removeAttached(ModData.LOOK);
         p.removeAttached(ModData.DEAD);
+        // the illnesses go with the attempt; the leper is whole again (the pieces start falling again)
+        com.letale.illness.Illnesses.reset(p);
+        com.letale.leprosy.Leprosy.regrow(p);
         Hearts.apply(p, false);
         p.setHealth(p.getMaxHealth());
         p.setRespawnPosition(null, false);

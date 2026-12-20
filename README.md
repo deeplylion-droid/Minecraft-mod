@@ -1057,7 +1057,7 @@ Ai ladri si possono prendere anche la **mazza da baseball**, la **bomboletta spr
 
 ![Il risveglio, il creeper con la bomba atomica, un maiale rabbioso, la luna di sangue, emorragia e infezione, le schegge nella mano, il fungo atomico, lo scheletro cecchino col laser, il filmato della morte](docs/minecraft-letale-preview.png)
 
-**Un Minecraft difficilissimo, da live lunghe**: pochi cuori, ogni mostro ha un trucco che lo rende letale, l'ambiente stesso cerca di ucciderti, e **quando muore uno ricominciate tutti**. L'obiettivo è **battere il drago**, con la guida a icone e il mondo veloce. Per **Fabric 26.3** (con Fabric API). Jar: `letale-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
+**Un Minecraft difficilissimo, da live lunghe**: pochi cuori, ogni mostro ha un trucco che lo rende letale, l'ambiente stesso cerca di ucciderti, e **quando muore uno ricominciate tutti**. L'obiettivo è **battere il drago**, con la guida a icone e il mondo veloce. Per **Fabric 26.3** (con Fabric API). Jar: `letale-1.1.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
 
 **Morte condivisa.** Se muore qualcuno, per tutti il mondo diventa rosso e grigio, la telecamera esce dal corpo e guarda il morto dall'alto, con il nome, cosa l'ha ucciso, quanto è durato il tentativo e il record. Poi nero, e **tutti ricominciano**: inventari, bauli dell'End ed esperienza vuoti, effetti tolti, guida da capo, alba, cielo sereno. Ogni tentativo parte **in un posto nuovo del mondo** (a 6000 blocchi dal precedente), e si apre con **gli occhi che si aprono**: schermo nero, "TENTATIVO 3", le palpebre che si alzano sul cielo, sdraiati per qualche secondo. Chi entra dopo si sveglia anche lui. In alto a destra: tentativo, tempo, record e morti. Il totem salva come sempre.
 
@@ -1090,22 +1090,51 @@ Ai ladri si possono prendere anche la **mazza da baseball**, la **bomboletta spr
 
 L'inizio di ogni tentativo è la parte più cattiva (più schegge, più animali rabbiosi, più temporali nei primi 15 minuti): è lì che si muore spesso, ed è il bello della live.
 
+**Le malattie** (dalla 1.1.0). Cose semplici e un po' ridicole, ma tutte con un effetto che dà fastidio, e si vedono anche dagli altri. Si prendono come nella vita vera: quelle contagiose passano con il fiato (davanti a chi starnutisce, o stando vicini) e con le cose, le altre vengono da quello che fai. Il latte non le toglie. La **mascherina** in testa ferma quasi tutto il contagio, in entrata e in uscita; il **termometro** (tasto destro su un amico, o su di te) dice la temperatura e cosa si ha.
+
+| Malattia | Come si prende | Cosa fa | Come passa |
+|---|---|---|---|
+| **Raffreddore** (contagioso) | Dagli starnuti e dal fiato di chi ce l'ha, dai villager raffreddati (uno su 12, naso rosso), stando bagnati al freddo (mai vicino al fuoco) | "Ah... ah..." e poi lo **starnuto**: gli occhi si chiudono, la testa scatta e quello che hai in mano può volare via. Un naso rosso da clown (si vede da tutti); in chat la m e la n diventano b e d | Una bella dormita; zuppe e miele lo accorciano. Da solo in 5-7 minuti |
+| **Cagarella** | Pollo crudo e carne marcia soprattutto, un po' l'altra carne e il pesce crudi, lo stufato sospetto, l'acqua dei fiumi, e il cibo buttato da chi ce l'ha e non si è lavato le mani | Ogni tanto **DEVI ANDARE**: hai 10 secondi per accovacciarti un paio di secondi. Se non ce la fai, te la fai addosso: lo sanno tutti e **puzzi** (chi ti sta vicino sta male, arrivano le mosche) finché non ti lavi in acqua o sotto la pioggia. Fame doppia | Il cibo secco (pane, alghe secche, patata al forno) aiuta, il latte peggiora. Da sola in 4-6 minuti; a volte lascia le emorroidi |
+| **Emorroidi** | Stare seduti troppo a lungo (barche, carrelli, cavalli) e dopo la cagarella | Sedersi, atterrare da un salto o accovacciarsi fa male: "AHI!", un saltello con le mani sul sedere. Si cammina come una papera | Il bagnetto: 10 secondi fermi nell'acqua (anche in un calderone pieno) |
+| **Calli** | Lavorare tanto a mani nude (rompere blocchi, prendere a pugni) | Mani gialle di vesciche, lente e goffe; i pugni fanno male e gli attrezzi scivolano di mano | Una **benda**, o 10 minuti |
+| **Pidocchi** (contagiosi) | Testa contro testa per un paio di secondi (l'elmo aiuta), il cappello di chi li ha, i letti dei villaggi | Si vedono correre nei capelli. Ogni venti secondi circa ti gratti la testa, e intanto le mani non fanno niente | Le **cesoie**: da un amico, o da solo (accovacciato + tasto destro) |
+| **Varicella** (molto contagiosa) | Da alcuni bambini dei villaggi (uno su 5, hanno le macchie) e da chi ce l'ha | Per qualche minuto niente (ma alla fine la passi già senza saperlo), poi macchie rosse dappertutto, prurito, un po' di febbre | Passa da sola in 6-8 minuti; poi sei immune per tutta la live |
+| **Singhiozzo** | Mangiare troppo in fretta (tre morsi in 10 secondi) o bere appena mangiato | Ogni pochi secondi "HIC!": un saltino (occhio ai burroni) e "*hic*" in chat | Uno spavento (un colpo, un creeper che soffia vicino), trattenere il fiato sott'acqua, un sorso d'acqua |
+| **Crampo** | Nuotare a pancia piena (entro 2 minuti dal pasto) | Ogni tanto la gamba si blocca per 7 secondi e ti tira giù | Aspettare due minuti dopo mangiato: la nonna aveva ragione |
+
+**La lebbra** (dalla 1.1.0), per un giocatore solo, scelto da voi: non è contagiosa e non viene da sola. Si dà con la **campanella del lebbroso** (tasto destro su un giocatore, oppure buttatela per terra e la raccoglie lui), che si prende dalla scheda della mod in creativa o con `/give @s letale:leper_bell`, oppure con `/letale lebbra <giocatore>`. Dopo 2 minuti, e poi ogni 3-5 minuti, gli si stacca un pezzo con un "pop" e rimbalza via, sempre in quest'ordine: l'orecchio sinistro, il naso, i denti, le dita, l'orecchio destro, l'occhio (un occhio finto che rotola e guarda chi passa), il braccio sinistro, la gamba sinistra. **Niente sangue**: i pezzi hanno il colore della sua pelle e al loro posto resta un buco liscio. Ogni pezzo che manca dà un fastidio:
+
+| Senza | Cosa cambia |
+|---|---|
+| un orecchio / tutti e due | Si sente il 30% meno / meno della metà |
+| il naso | Il cibo non sa di niente: sfama la metà |
+| i denti | In chat la s e la z diventano f ("fono fano come un pefce") |
+| le dita | Si scava più piano e ogni tanto quello che hai in mano scivola via |
+| l'occhio | Mezzo schermo al buio |
+| il braccio | Niente mano sinistra |
+| la gamba | Più lento, niente corsa, si saltella |
+
+I pezzi sono oggetti ("Naso di RedDrag0n_"): chiunque li può raccogliere e **tirare** agli altri (tasto destro: *bonk!*), e si rimettono a posto: lui da accovacciato con il tasto destro, un amico con il tasto destro su di lui, o tirandoglielo addosso. Un pezzo rimesso cade di nuovo dopo 1-2 minuti. Quando cammina suona la campanella che porta alla cintura e i villager scappano. A ogni tentativo nuovo torna intero, ma resta lebbroso: i pezzi ricominciano a cadere. `/letale lebbra <giocatore> no` la toglie.
+
 **Cure e oggetti** (tutte ricette senza forma):
 
 | Oggetto | Ricetta | A cosa serve |
 |---|---|---|
 | Impiastro di foglie | 4 foglie (di qualsiasi albero) | Ferma l'emorragia |
-| Benda (×2) | lana + spago (oppure 3 spaghi + carta = 1) | Ferma l'emorragia e toglie le schegge |
+| Benda (×2) | lana + spago (oppure 3 spaghi + carta = 1) | Ferma l'emorragia, toglie le schegge e copre i calli |
 | Stecca | 2 bastoni + impiastro di foglie | Gamba rotta: si torna a camminare |
 | Siero | carne marcia + farina d'ossa + bottiglia di vetro | Cura l'infezione zombie, la febbre e l'intossicazione |
 | Cuore vitale | 4 frammenti di cuore | Un cuore in più fino alla fine del tentativo |
+| Mascherina (×2) | 2 carta + spago | In testa: quasi niente contagio, né in entrata né in uscita |
+| Termometro | lastra di vetro + polvere di redstone + pepita di ferro | Tasto destro su un amico (o su di te): temperatura e malattie |
 
 Anche la **mela d'oro** ferma l'infezione e la **carota d'oro** la rallenta di 30 secondi. Il latte **non** toglie questi mali. Il **fucile da cecchino** degli scheletri si può usare: tieni premuto il tasto destro per mirare nel **cannocchiale** (dopo mezzo secondo si accende il puntino rosso: sei fermo), lascia per sparare; usa le frecce come proiettili, 14 di danno (alla testa 24,5), fino a 96 blocchi.
 
 **Il mondo "Letale"**: come nelle altre sfide, un tipo di mondo che sembra normale ma accorcia la strada verso il drago. Crealo con **Altre opzioni del mondo → Tipo di mondo → Letale** (su un server: `level-type=letale\:letale` nel `server.properties`, prima di creare il mondo). **In ogni zona** (cioè a ogni tentativo) si nasce in un **villaggio**, girati verso un **portale in rovina** con il baule pieno di **ossidiana e un acciarino**; dove porta il portale, nel Nether, c'è una **fortezza con il generatore di Blaze**; la **roccaforte** è vicina (gli occhi di ender volano lì) e il portale dell'End ha già **6 occhi su 12**; Blaze ed Enderman lasciano sempre bacchetta e perla. La **guida a icone** (in alto a sinistra, uguale per tutti) mostra la strada in 11 icone con la barra della tappa, una **bussola** con la distanza e **colonne di luce** sui posti giusti; a ogni morte riparte da capo. Nei mondi normali la mod funziona lo stesso (la guida cerca da sola fortezza e roccaforte, servono 12 occhi).
 
-- **Comando** `/letale` (tutti: tentativo, tempo, record, morti, i tuoi cuori) e `/letale morti` (l'elenco delle morti). Da operatore: `ricomincia [da_capo]` (un nuovo tentativo subito; `da_capo` azzera anche il conto), `tappa <n>` (sposta la guida), `prova <pericolo> [giocatori]` (per le riprese e le prove: `nucleare`, `cecchino`, `infezione`, `schegge`, `sanguinamento`, `fulmine`, `temporale`, `sanguisughe`, `crollo`, `gas`, `gamba`, `avvelenamento`, `febbre`, `radiazioni`, `rabbia`, `luna`, `ragno`, `strega`, `enderman`), `mondo` (dove stanno villaggio, portale, fortezza e roccaforte della zona) e `vai <villaggio|portale|fortezza|roccaforte|end>`.
-- **Regole** (`/gamerule`, tutte `letale:`): `shared_death` (morte condivisa, `true`), `new_zone` (ogni tentativo in un posto nuovo, `true`), `base_hearts` (4), `levels_per_heart` (5), `level_hearts` (6), `crafted_hearts` (4), `guide` (`true`), `infection_chance` (35), `infection_seconds` (60), `rabid_percent` (18), `storms` (`true`), `blood_moon` (`true`), `nuke_radius` (7), `early_minutes` (15), `hazards` (schegge, gas, frane, sanguisughe, gambe rotte e cibo avariato, `true`).
+- **Comando** `/letale` (tutti: tentativo, tempo, record, morti, i tuoi cuori) e `/letale morti` (l'elenco delle morti). Da operatore: `ricomincia [da_capo]` (un nuovo tentativo subito; `da_capo` azzera anche il conto), `tappa <n>` (sposta la guida), `prova <pericolo> [giocatori]` (per le riprese e le prove: `nucleare`, `cecchino`, `infezione`, `schegge`, `sanguinamento`, `fulmine`, `temporale`, `sanguisughe`, `crollo`, `gas`, `gamba`, `avvelenamento`, `febbre`, `radiazioni`, `rabbia`, `luna`, `ragno`, `strega`, `enderman`, `starnuto`, `scappa`, `prurito`, `hic`), `malattia <giocatori> <nome|nessuna>` (dà o toglie una malattia: `raffreddore`, `cagarella`, `puzza`, `emorroidi`, `calli`, `pidocchi`, `varicella`, `varicella_cova`, `singhiozzo`, `crampo`), `lebbra <giocatori> [si|no|pezzo|ricresci]` (dà o toglie la lebbra, fa cadere subito il prossimo pezzo, rimette tutto a posto), `mondo` (dove stanno villaggio, portale, fortezza e roccaforte della zona) e `vai <villaggio|portale|fortezza|roccaforte|end>`.
+- **Regole** (`/gamerule`, tutte `letale:`): `shared_death` (morte condivisa, `true`), `new_zone` (ogni tentativo in un posto nuovo, `true`), `base_hearts` (4), `levels_per_heart` (5), `level_hearts` (6), `crafted_hearts` (4), `guide` (`true`), `infection_chance` (35), `infection_seconds` (60), `rabid_percent` (18), `storms` (`true`), `blood_moon` (`true`), `nuke_radius` (7), `early_minutes` (15), `hazards` (schegge, gas, frane, sanguisughe, gambe rotte e cibo avariato, `true`), `illnesses` (le malattie, `true`).
 - I suoni sono registrazioni vere (OpenGameArt, CC0 e CC-BY) e suoni di Minecraft: crediti in [`mods/minecraft-letale/SOUNDS.md`](mods/minecraft-letale/SOUNDS.md).
 
 ### Tsunami Elementali (`mods/tsunami-elementali/`)

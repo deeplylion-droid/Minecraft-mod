@@ -65,6 +65,7 @@ public class LetaleClient implements ClientModInitializer {
             FxClient.reset();
             Ambience.reset();
             Shake.reset();
+            com.letale.client.illness.IllnessClient.reset();
         });
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             GuideClient.tick(mc);
@@ -75,6 +76,8 @@ public class LetaleClient implements ClientModInitializer {
             FxClient.tick(mc);
             Ambience.tick(mc);
             Shake.tick();
+            com.letale.client.illness.IllnessClient.tick(mc);
+            com.letale.client.illness.IllnessHud.tick();
         });
 
         HudElementRegistry.attachElementAfter(VanillaHudElements.BOSS_BAR, Letale.id("guide"), GuideClient::hud);
@@ -95,9 +98,11 @@ public class LetaleClient implements ClientModInitializer {
         particle(ModParticles.VOMIT, Kind.VOMIT);
         particle(ModParticles.FALLOUT, Kind.FALLOUT);
         particle(ModParticles.MUSHROOM, Kind.MUSHROOM);
+        particle(ModParticles.FLY, Kind.FLY);
 
         EntityRendererRegistry.register(ModEntities.WEB_BALL, ThrownItemRenderer::new);
         EntityRendererRegistry.register(ModEntities.LIGHTNING_FLASK, ThrownItemRenderer::new);
+        EntityRendererRegistry.register(ModEntities.LEPER_PIECE, com.letale.client.leprosy.LeperPieceRenderer::new);
 
         LivingEntityRenderLayerRegistrationCallback.EVENT.register(LetaleClient::layers);
     }
@@ -131,6 +136,10 @@ public class LetaleClient implements ClientModInitializer {
         }
         if (renderer instanceof AvatarRenderer<?> avatar) {
             helper.register(new AfflictionLayer(avatar));
+            helper.register(new com.letale.client.leprosy.IllnessLayer(avatar));
+        }
+        if (renderer instanceof net.minecraft.client.renderer.entity.VillagerRenderer villager) {
+            helper.register(new com.letale.client.leprosy.VillagerIllnessLayer(villager));
         }
     }
 }

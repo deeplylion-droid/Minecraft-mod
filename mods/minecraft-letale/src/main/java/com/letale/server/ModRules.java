@@ -41,6 +41,8 @@ public final class ModRules {
     public static final GameRule<Integer> EARLY_MINUTES = integer("early_minutes", 15, 0, 120);
     /** Splinters, leeches, cave-ins, gas, broken legs, food poisoning. */
     public static final GameRule<Boolean> HAZARDS = bool("hazards", true);
+    /** The illnesses: cold, diarrhea, hemorrhoids, calluses, lice, chickenpox, hiccups, cramps (leprosy is given on purpose and stays). */
+    public static final GameRule<Boolean> ILLNESSES = bool("illnesses", true);
 
     private static GameRule<Boolean> bool(String name, boolean value) {
         return GameRuleBuilder.forBoolean(value).category(GameRuleCategory.PLAYER).buildAndRegister(Letale.id(name));

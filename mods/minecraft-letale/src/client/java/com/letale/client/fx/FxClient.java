@@ -116,8 +116,7 @@ public final class FxClient {
                 }
             }
             case Fx.WEB -> burst(mc, level, at, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.COBWEB.defaultBlockState()), 30, 0.25);
-            default -> {
-            }
+            default -> com.letale.client.illness.IllnessClient.receive(fx);
         }
     }
 

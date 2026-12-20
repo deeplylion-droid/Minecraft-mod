@@ -21,7 +21,7 @@ import org.jspecify.annotations.Nullable;
  */
 public class LetaleParticle extends SingleQuadParticle {
     public enum Kind {
-        GAS, DUST, SPARK, FOAM, RADIATION, BLOOD, VOMIT, FALLOUT, MUSHROOM
+        GAS, DUST, SPARK, FOAM, RADIATION, BLOOD, VOMIT, FALLOUT, MUSHROOM, FLY
     }
 
     private static final FacingCameraMode FLAT = (target, camera, partial) -> target.set(new Quaternionf().rotationX(-Mth.HALF_PI));
@@ -59,6 +59,9 @@ public class LetaleParticle extends SingleQuadParticle {
     private boolean managed;
     /** Glowing: drawn at full brightness. */
     private boolean glow;
+    /** A fly circles round where it was born. */
+    private double homeX, homeY, homeZ;
+    private float orbit;
 
     public LetaleParticle(Kind kind, ClientLevel level, double x, double y, double z, double xd, double yd, double zd, SpriteSet sprites) {
         super(level, x, y, z, sprites.get(level.getRandom()));
@@ -127,6 +130,18 @@ public class LetaleParticle extends SingleQuadParticle {
                 this.spin = (r.nextFloat() - 0.5F) * 0.12F;
                 float g = 0.3F + r.nextFloat() * 0.25F;
                 this.setColor(g, g, g * 0.95F);
+            }
+            case FLY -> {
+                this.gravity = 0.0F;
+                this.friction = 0.6F;
+                this.lifetime = 40 + r.nextInt(40);
+                this.quadSize = 0.035F + r.nextFloat() * 0.015F;
+                this.hasPhysics = false;
+                this.homeX = x;
+                this.homeY = y;
+                this.homeZ = z;
+                this.orbit = r.nextFloat() * Mth.TWO_PI;
+                this.setColor(0.08F, 0.08F, 0.1F);
             }
             case MUSHROOM -> {
                 this.gravity = 0.0F;
@@ -234,6 +249,17 @@ public class LetaleParticle extends SingleQuadParticle {
                 this.xd += (this.random.nextFloat() - 0.5F) * 0.06F;
                 this.yd += (this.random.nextFloat() - 0.5F) * 0.06F;
                 this.zd += (this.random.nextFloat() - 0.5F) * 0.06F;
+            }
+            case FLY -> {
+                // round and round, with sudden turns
+                this.orbit += 0.45F + (this.random.nextFloat() - 0.5F) * 0.5F;
+                double r = 0.25 + 0.1 * Mth.sin(this.age * 0.3F);
+                double tx = this.homeX + Math.cos(this.orbit) * r;
+                double ty = this.homeY + Mth.sin(this.age * 0.21F) * 0.12;
+                double tz = this.homeZ + Math.sin(this.orbit) * r;
+                this.xd = (tx - this.x) * 0.5 + (this.random.nextFloat() - 0.5F) * 0.03F;
+                this.yd = (ty - this.y) * 0.5 + (this.random.nextFloat() - 0.5F) * 0.03F;
+                this.zd = (tz - this.z) * 0.5 + (this.random.nextFloat() - 0.5F) * 0.03F;
             }
             case MUSHROOM -> {
                 float k = Mth.clamp((float) this.age / Math.max(1, this.hotTicks * 2), 0.0F, 1.0F);

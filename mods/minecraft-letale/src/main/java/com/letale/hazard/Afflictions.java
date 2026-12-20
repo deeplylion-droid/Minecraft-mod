@@ -54,6 +54,37 @@ public final class Afflictions {
         if (p.hasEffect(ModEffects.ELECTRIFIED)) {
             flags |= Look.ELECTRIFIED;
         }
+        // the illnesses
+        if (p.hasEffect(ModEffects.COLD)) {
+            flags |= Look.COLD;
+        }
+        if (p.hasEffect(ModEffects.DIARRHEA)) {
+            flags |= Look.DIARRHEA;
+            if (com.letale.illness.Sick.of(p).urgeUntil > p.level().getGameTime()) {
+                flags |= Look.URGE;
+            }
+        }
+        if (p.hasEffect(ModEffects.STINK)) {
+            flags |= Look.STINK;
+        }
+        if (p.hasEffect(ModEffects.PILES)) {
+            flags |= Look.PILES;
+        }
+        if (p.hasEffect(ModEffects.CALLUSES)) {
+            flags |= Look.CALLUSES;
+        }
+        if (p.hasEffect(ModEffects.LICE)) {
+            flags |= Look.LICE;
+        }
+        if (p.hasEffect(ModEffects.POX)) {
+            flags |= Look.POX;
+        }
+        if (p.hasEffect(ModEffects.HICCUPS)) {
+            flags |= Look.HICCUPS;
+        }
+        if (p.hasEffect(ModEffects.CRAMP)) {
+            flags |= Look.CRAMP;
+        }
         return new Look(flags, splinters, ModEffects.count(p, ModEffects.LEECHES));
     }
 

@@ -19,7 +19,7 @@ In ordine di tempo. Per ognuna: cosa ha chiesto l'utente, cosa c'è, cosa è eme
 | Babbo Natale | `mods/babbo-natale/` | `natale` | Fabric 26.3 | 1.0.0 |
 | Negozio di Dolci | `mods/negozio-dolci/` | `dolci` | Forge 1.20.1 | 1.0.0 |
 | Poliziotti | `mods/poliziotti/` | `poliziotti` | Fabric 26.3 | 1.0.0 |
-| Minecraft Letale | `mods/minecraft-letale/` | `letale` | Fabric 26.3 | 1.0.0 |
+| Minecraft Letale | `mods/minecraft-letale/` | `letale` | Fabric 26.3 | 1.1.0 |
 | Tsunami Elementali | `mods/tsunami-elementali/` | `tsunami` | Fabric 26.3 | 1.1.0 |
 | Disabilità Mescolate | `mods/disabilita-mescolate/` | `mescolate` | Fabric 26.3 | 1.0.0 |
 | Prigioni | `mods/prigioni/` | `prigioni` | Fabric 26.3 | 1.0.0 |
@@ -205,6 +205,10 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - In 26.3 il cannocchiale di vanilla ha una finestra quadrata di legno: per un mirino tondo serve una texture propria e il mixin che toglie quella di vanilla.
   - Prove: `spreadplayers` non mette un giocatore sull'acqua (rifiuta con "troppe entità per l'area"): per mettere i giocatori in un posto preciso, `execute positioned X 0 Z positioned over motion_blocking_no_leaves run tp`, oppure una piattaforma nel cielo (anche il caso peggiore per un laser, il cielo chiaro). Un `tp` dentro una collina uccide (soffocati): con la morte condivisa fa ricominciare tutti.
 - **Stato**: provata con server e due client veri (quattro giri, anche sul mondo "Letale" con tre zone); non ancora provata in gioco dall'utente; non verificati l'audio (nel sandbox non si sente), una live vera di ore, il drago a 300, l'annegato, i ghast, i frammenti nei bauli e i mostri in più della luna di sangue.
+- **1.1.0**: le malattie ("cose semplici e divertenti, tipo raffreddore, emorroidi, calli nelle mani, cagarella... contagiose se lo sono davvero, con una probabilità di prenderle compatibile con il modo in cui si prendono davvero") e, scelte mie, pidocchi, varicella, singhiozzo e crampo, con mascherina e termometro; poi la **lebbra** per un amico preciso (RedDrag0n_), data da lui con un oggetto: "non la fare gore [...] gli si staccano i pezzi [...] che fa un po' ridere, in faccia anche". L'idea approvata: pezzi da cartone animato che saltano via con un pop (orecchie, naso, denti, dita, un occhio finto che guarda chi passa, un braccio, una gamba), ognuno con un fastidio, niente sangue (buchi lisci del colore della pelle), i pezzi si raccolgono, si tirano agli amici (*bonk*) e si rimettono; la campanella alla cintura suona e i villager scappano. Cosa ho imparato:
+  - A fine tick del server la posizione vecchia di un giocatore (`xo`) è già quella nuova, e un client lento manda una caduta intera in un colpo solo: per sapere quanto ha camminato un giocatore serve la sua posizione salvata dal tick prima; per le cadute, il punto in cui vanilla calcola il danno da caduta (`causeFallDamage`), non `fallDistance` letto dopo.
+  - Una texture disegnata sulla faccia (il naso rosso) finisce dove capita sulle skin degli altri: su quella di Red stava tra gli occhi e sembrava un terzo occhio. Per le cose sulla faccia meglio un pezzo 3D.
+  - Un oggetto equipaggiabile in testa senza un asset di equipaggiamento viene disegnato da vanilla sopra la testa come oggetto: serve un asset con un livello trasparente.
 
 ## Tsunami Elementali (Fabric 26.3)
 
