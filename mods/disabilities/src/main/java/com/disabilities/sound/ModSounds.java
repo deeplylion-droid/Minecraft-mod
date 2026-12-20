@@ -35,6 +35,21 @@ public final class ModSounds {
     public static final SoundEvent SLAP = register("slap");
     public static final SoundEvent WHOOSH = register("whoosh");
 
+    // 1.2.0 (Minecraft's own sounds, see sounds.json and SOUNDS.md)
+    public static final SoundEvent BONE_CRACK = register("bone_crack");
+    public static final SoundEvent BONE_GLASS = register("bone_glass");
+    public static final SoundEvent CAST_OFF = register("cast_off");
+    public static final SoundEvent AURA = register("aura");
+    public static final SoundEvent HEARTBEAT = register("heartbeat");
+    public static final SoundEvent VOMIT_RETCH = register("vomit_retch");
+    public static final SoundEvent VOMIT_SPLASH = register("vomit_splash");
+    public static final SoundEvent MUMBLE = register("mumble");
+    public static final SoundEvent INSULIN = register("insulin");
+    /** The new conditions dealt every 10 minutes: cards (free recordings, see SOUNDS.md). */
+    public static final SoundEvent CARD = register("card");
+    public static final SoundEvent SHUFFLE = register("shuffle");
+    public static final SoundEvent SHUFFLE_SHORT = register("shuffle_short");
+
     public static final SoundEvent[] VOCAL_TICS = {TIC_HM, TIC_WHISTLE, TIC_HEY, TIC_CLICK, TIC_SNIFF, TIC_GRUNT};
 
     private static SoundEvent register(String name) {

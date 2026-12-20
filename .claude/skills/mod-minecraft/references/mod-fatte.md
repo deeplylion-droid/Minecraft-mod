@@ -8,7 +8,7 @@ In ordine di tempo. Per ognuna: cosa ha chiesto l'utente, cosa c'è, cosa è eme
 | Yo-Yo Arcobaleno | `mods/rainbow-yoyo/` | `rainbowyoyo` | Forge 1.20.1 | 1.0.0 |
 | Sotto la Bedrock | `mods/below-bedrock/` | `belowbedrock` | Fabric 1.21.1 | 1.1.0 |
 | Jumpscare! | `mods/jumpscares/` | `jumpscares` | Fabric 1.21.1 | 1.0.0 |
-| Disabilità | `mods/disabilities/` | `disabilities` | Fabric 26.3 | 1.1.0 |
+| Disabilità | `mods/disabilities/` | `disabilities` | Fabric 26.3 | 1.2.0 |
 | Filo Rosso | `mods/filo-rosso/` | `filorosso` | Fabric 26.3 | 1.1.0 |
 | Chiappe Colossali | `mods/chiappe-colossali/` | `chiappe` | Fabric 26.3 | 1.0.0 |
 | Frusta Imperiale | `mods/frusta-imperiale/` | `frusta` | Forge 1.20.1 | 1.0.1 |
@@ -59,6 +59,7 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
 - **1.0.1**: nella 1.0.0 le carte della scelta non si cliccavano (solo *Casuale*): in 26.3 il tasto sinistro del mouse vale 1, non 0. Da allora le schermate si provano con clic veri.
 - Crash dell'utente all'avvio (driver NVIDIA in OpenGL): risolto con Vulkan. **Usata in live** con gli amici.
 - **1.1.0**: l'utente ha chiesto "6 disabilità nuove, rispettando gli standard di varietà e visibilità delle precedenti" e di poterne scegliere "anche 3/4" (scelta a opzioni: "da 2 a 4", con le gamerule per cambiarlo). Nuove: gigantismo (2,4 blocchi, porte solo accovacciato, terremoto quando atterra), strabismo (vede doppio, un colpo su quattro a vuoto), iperacusia (i rumori forti fanno male: mani sulle orecchie), cifosi (curvo con la gobba, non guarda in alto, schiena che si blocca), mano aliena (schiaffi, pugni, furti, occhi coperti), analgesia ("? ? ?" al posto dei cuori, gli altri vedono le ferite). Regola seguita: ogni disabilità ha un effetto per chi ce l'ha **e** uno ben visibile per gli altri (accessorio, posa o fumetto). Provata con server e due client in tre giri; le prove hanno trovato tre errori veri: lo shader della visione doppia che buttava fuori dal server (`#moj_import`), il furto che diceva "ha rubato Aria", e le esplosioni che non facevano male all'iperacusia oltre 5 blocchi. Non ancora provata in gioco dall'utente.
+- **1.2.0**: l'utente la usa **insieme a Minecraft Letale** ("le useremo in coppia") e ha chiesto 6 disabilità nuove, 3 a caso a testa e ogni 10 minuti altre 3 a caso, "non sommandole, sostituendole" (la versione con lo scambio ogni 3 minuti, Disabilità Mescolate, resta com'era). Nuove: ossa di vetro (cadute e colpi rompono gambe e braccia: gesso con le firme, stampelle, braccio al collo), diabete (zucchero che scende, dolci, svenimento: un amico ti imbocca; penna di insulina), claustrofobia (panico nei posti chiusi), emicrania (aura che scintilla, poi mal di testa col ghiaccio), cinetosi (schermo verde, vomito), sonnambulismo (cammini da solo a occhi chiusi, un amico ti sveglia). Le mani nuove arrivano con la scena delle carte di Mescolate (rifatta per le mani intere); con Letale le disabilità aspettano durante i filmati e gli aiuti tornano dopo il reset. Cosa ho imparato: un giocatore sdraiato (posa SLEEPING senza letto) ha un riquadro di 0,2 blocchi ai piedi, quasi impossibile da cliccare: per i clic degli amici serve un `getPickRadius` più grande; il primo sonnambulo andava a 2,4 blocchi al secondo e nessuno lo prendeva.
 
 ## Filo Rosso (Fabric 26.3)
 

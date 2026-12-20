@@ -31,7 +31,17 @@ public enum EpisodeKind {
     /** Alien hand: it covers your eyes ({@code arg} = ticks). */
     COVER,
     /** Hyperacusis: a noise that hurts (also when started by a command). */
-    EARS;
+    EARS,
+    /** Glass bones: a bone broke ({@code arg} = limb, see {@code Symptoms.ARM_R}...). */
+    CRACK,
+    /** Diabetes: you faint. */
+    FAINT,
+    /** Claustrophobia: a panic attack. */
+    PANIC,
+    /** Migraine: the aura starts. */
+    AURA,
+    /** Motion sickness: you throw up. */
+    VOMIT;
 
     public static EpisodeKind byOrdinal(int ordinal) {
         EpisodeKind[] all = values();

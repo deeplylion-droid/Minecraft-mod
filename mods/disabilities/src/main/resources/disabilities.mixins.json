@@ -6,6 +6,8 @@
   "mixins": [
     "AvatarMixin",
     "CommandsMixin",
+    "ConsumableMixin",
+    "InventoryMixin",
     "LivingEntityMixin",
     "PlayerMixin",
     "ServerGamePacketListenerImplMixin",

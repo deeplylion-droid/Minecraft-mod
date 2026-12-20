@@ -157,8 +157,10 @@ public final class Overlays {
         if (bonk > 0.0F) {
             stars(g, mc, t, bonk);
         }
+        MoreOverlays.vision(g, partial, t);
         if (!mc.debugEntries.isOverlayVisible() && !mc.gui.hud.isHidden()) {
             badges(g, picks);
+            MoreOverlays.hud(g, t);
         }
     }
 
@@ -209,11 +211,13 @@ public final class Overlays {
 
     /** The player's own conditions, small, top left. */
     private static void badges(GuiGraphicsExtractor g, Picks picks) {
-        if (picks.isEmpty()) {
+        // while the new cards are on screen, the icons wait for them to land here
+        if (picks.isEmpty() || com.disabilities.client.RerollClient.revealing()) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        int y = 4;
+        // with Minecraft Letale its guide is in this corner: the icons go under it
+        int y = com.disabilities.client.compat.LetaleClient.badgesTop();
         for (Condition c : picks.list()) {
             g.blit(RenderPipelines.GUI_TEXTURED, ChooserScreen.icon(c), 4, y, 0, 0, 12, 12, 16, 16, 16, 16, ARGB.white(0.85F));
             g.pose().pushMatrix();
@@ -223,6 +227,7 @@ public final class Overlays {
             g.pose().popMatrix();
             y += 14;
         }
+        RerollHud.timer(g, 4, y + 2);
     }
 
     /** Over everything else: sleep, blinks, the amnesia flash. */
@@ -233,6 +238,7 @@ public final class Overlays {
             return;
         }
         float partial = delta.getGameTimeDeltaPartialTick(false);
+        MoreOverlays.blackout(g, partial, ticks + partial);
         int w = g.guiWidth();
         int h = g.guiHeight();
         if (sleepStart >= 0) {

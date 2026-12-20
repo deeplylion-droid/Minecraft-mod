@@ -5,6 +5,7 @@ import com.disabilities.condition.Condition;
 import com.disabilities.condition.ModData;
 import com.disabilities.condition.Picks;
 import com.disabilities.condition.Status;
+import com.disabilities.condition.Symptoms;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
@@ -106,6 +107,52 @@ public final class Body {
             mul(sums, Attributes.MOVEMENT_SPEED, 0.65);
             mul(sums, Attributes.BLOCK_BREAK_SPEED, 0.7);
             mul(sums, Attributes.ATTACK_SPEED, 0.8);
+        }
+        // 1.2.0
+        Symptoms symptoms = ModData.symptoms(player);
+        int legs = symptoms.brokenLegs(now);
+        if (legs == 1) {
+            // a leg in plaster: on crutches
+            mul(sums, Attributes.MOVEMENT_SPEED, 0.62);
+            mul(sums, Attributes.JUMP_STRENGTH, 0.6);
+        } else if (legs == 2) {
+            mul(sums, Attributes.MOVEMENT_SPEED, 0.35);
+            mul(sums, Attributes.JUMP_STRENGTH, 0.0);
+        }
+        int arms = symptoms.brokenArms(now);
+        if (arms > 0) {
+            mul(sums, Attributes.BLOCK_BREAK_SPEED, arms == 2 ? 0.0 : 0.45);
+            mul(sums, Attributes.ATTACK_SPEED, arms == 2 ? 0.3 : 0.6);
+        }
+        if (symptoms.fainted(now)) {
+            mul(sums, Attributes.MOVEMENT_SPEED, 0.0);
+            mul(sums, Attributes.JUMP_STRENGTH, 0.0);
+        }
+        if (symptoms.sleepwalking(now)) {
+            // the client walks for you, slowly (about 1.7 blocks a second: a friend walking catches you)
+            mul(sums, Attributes.MOVEMENT_SPEED, 0.35);
+            mul(sums, Attributes.JUMP_STRENGTH, 0.0);
+        }
+        if (symptoms.headache(now)) {
+            mul(sums, Attributes.MOVEMENT_SPEED, 0.8);
+            mul(sums, Attributes.BLOCK_BREAK_SPEED, 0.6);
+            mul(sums, Attributes.ATTACK_SPEED, 0.75);
+        }
+        if (symptoms.panicAttack(now)) {
+            // run!
+            mul(sums, Attributes.MOVEMENT_SPEED, 1.15);
+        }
+        if (picks.has(Condition.DIABETES)) {
+            int band = MoreAilments.band(symptoms.sugar());
+            if (band == -2) {
+                mul(sums, Attributes.MOVEMENT_SPEED, 0.75);
+                mul(sums, Attributes.ATTACK_SPEED, 0.7);
+            } else if (band == -1) {
+                mul(sums, Attributes.MOVEMENT_SPEED, 0.9);
+            } else if (band == 2) {
+                mul(sums, Attributes.MOVEMENT_SPEED, 0.85);
+                mul(sums, Attributes.BLOCK_BREAK_SPEED, 0.8);
+            }
         }
         for (Map.Entry<Holder<Attribute>, Sum> e : sums.entrySet()) {
             AttributeInstance instance = player.getAttribute(e.getKey());

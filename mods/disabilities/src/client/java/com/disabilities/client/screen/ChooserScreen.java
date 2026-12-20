@@ -22,15 +22,15 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * The mandatory choice: 27 cards, pick from {@code min} to {@code max} (2-4 unless the operators
+ * The mandatory choice: 33 cards, pick from {@code min} to {@code max} (2-4 unless the operators
  * changed the rules) that go together and that nobody else has. Cannot be closed: it comes back until
  * the server confirms.
  */
 public class ChooserScreen extends Screen {
     private static final int COLUMNS = 9;
-    private static final int ROWS = 3;
+    private static final int ROWS = 4;
 
-    private int taken;
+    private long taken;
     private int min;
     private int max;
     /** Last time a click was refused because the hand was full (for the red counter). */
@@ -48,7 +48,7 @@ public class ChooserScreen extends Screen {
     private int gridY;
     private int infoY;
 
-    public ChooserScreen(int taken, int min, int max) {
+    public ChooserScreen(long taken, int min, int max) {
         super(Component.translatable("disabilities.chooser.title"));
         this.taken = taken;
         this.min = Math.max(1, min);
@@ -56,7 +56,7 @@ public class ChooserScreen extends Screen {
     }
 
     /** The server refused (someone took one of them meanwhile) or the rules changed: new list, choose again. */
-    public void update(int taken, int min, int max) {
+    public void update(long taken, int min, int max) {
         this.taken = taken;
         this.min = Math.max(1, min);
         this.max = Math.max(this.min, max);
@@ -151,8 +151,8 @@ public class ChooserScreen extends Screen {
         this.updateButtons();
     }
 
-    private int maskOf(List<Condition> list) {
-        int mask = 0;
+    private long maskOf(List<Condition> list) {
+        long mask = 0;
         for (Condition c : list) {
             mask |= c.bit();
         }
@@ -165,16 +165,16 @@ public class ChooserScreen extends Screen {
      */
     private void pickRandom() {
         Random random = new Random();
-        int free = Condition.allMask() & ~this.taken;
-        int mask = -1;
+        long free = Condition.allMask() & ~this.taken;
+        long mask = -1;
         if (this.selected.size() < this.min) {
-            int allowed = 0;
+            long allowed = 0;
             for (Condition c : Condition.values()) {
                 if ((free & c.bit()) != 0 && !this.selected.contains(c) && !this.blockedBySelection(c)) {
                     allowed |= c.bit();
                 }
             }
-            int more = Condition.randomSet(allowed, this.min - this.selected.size(), random);
+            long more = Condition.randomSet(allowed, this.min - this.selected.size(), random);
             if (more >= 0) {
                 mask = more | this.maskOf(this.selected);
             }
@@ -207,7 +207,7 @@ public class ChooserScreen extends Screen {
         if (this.selected.size() < this.min || this.selected.size() > this.max || this.waiting) {
             return;
         }
-        int mask = 0;
+        long mask = 0;
         for (Condition c : this.selected) {
             mask |= c.bit();
         }
@@ -223,16 +223,30 @@ public class ChooserScreen extends Screen {
         }
     }
 
+    /** The left edge of a row: the last one, not full, is centred. */
+    private int rowX(int row) {
+        int count = Math.min(COLUMNS, Condition.values().length - row * COLUMNS);
+        return this.gridX + (COLUMNS - count) * this.cardW / 2;
+    }
+
     private Condition cardAt(double mx, double my) {
-        if (mx < this.gridX || my < this.gridY) {
+        if (my < this.gridY) {
             return null;
         }
-        int col = (int) ((mx - this.gridX) / this.cardW);
         int row = (int) ((my - this.gridY) / this.cardH);
-        if (col >= COLUMNS || row >= ROWS) {
+        if (row >= ROWS) {
             return null;
         }
-        return Condition.byOrdinal(row * COLUMNS + col);
+        int x0 = this.rowX(row);
+        if (mx < x0) {
+            return null;
+        }
+        int col = (int) ((mx - x0) / this.cardW);
+        int index = row * COLUMNS + col;
+        if (col >= COLUMNS || index >= Condition.values().length) {
+            return null;
+        }
+        return Condition.byOrdinal(index);
     }
 
     @Override
@@ -273,13 +287,13 @@ public class ChooserScreen extends Screen {
         Component title = this.title.copy().append(Component.literal("  ")).append(this.rangeText().copy()
                 .withStyle(s -> s.withColor(full ? 0xFF5050 : 0xFFD24A)));
         g.centeredText(this.font, title, this.width / 2, 6, 0xFFFFFFFF);
-        g.centeredText(this.font, Component.translatable("disabilities.chooser.subtitle"), this.width / 2, 17, 0xFFB0B0B0);
+        g.centeredText(this.font, com.disabilities.client.RerollClient.chooserSubtitle(), this.width / 2, 17, 0xFFB0B0B0);
 
         Condition hovered = this.cardAt(mouseX, mouseY);
         for (Condition c : Condition.values()) {
             int col = c.ordinal() % COLUMNS;
             int row = c.ordinal() / COLUMNS;
-            int x = this.gridX + col * this.cardW;
+            int x = this.rowX(row) + col * this.cardW;
             int y = this.gridY + row * this.cardH;
             this.drawCard(g, c, x + 1, y + 1, this.cardW - 2, this.cardH - 2, c == hovered);
         }

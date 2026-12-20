@@ -25,6 +25,7 @@ public abstract class HudMixin {
     private void disabilities$blackout(GuiGraphicsExtractor graphics, DeltaTracker delta, CallbackInfo ci) {
         if (!(Minecraft.getInstance().gui.screen() instanceof LevelLoadingScreen)) {
             Overlays.blackout(graphics, delta);
+            com.disabilities.client.hud.RerollHud.draw(graphics, delta);
         }
     }
 }

@@ -319,6 +319,7 @@ public final class Fx {
                 shake = Math.max(shake, 0.25F);
                 mc.getSoundManager().play(SimpleSoundInstance.forUI(ModSounds.TINNITUS, 1.0F, 0.7F));
             }
+            case CRACK, FAINT, PANIC, AURA, VOMIT -> MoreFx.onEpisode(kind, arg);
         }
     }
 
@@ -406,7 +407,7 @@ public final class Fx {
     }
 
     public static float shake(float partial) {
-        return Mth.lerp(partial, shakeO, shake);
+        return Math.max(Mth.lerp(partial, shakeO, shake), MoreFx.shake(partial));
     }
 
     public static float bonk(float partial) {
@@ -446,7 +447,7 @@ public final class Fx {
     /** Camera roll in degrees: vertigo sway and the lurches. */
     public static float roll(float partial) {
         float t = time(partial);
-        float roll = Mth.lerp(partial, kickRollO, kickRoll);
+        float roll = Mth.lerp(partial, kickRollO, kickRoll) + MoreFx.roll(partial);
         if (Me.has(Condition.VERTIGO)) {
             float f = Mth.lerp(partial, fearO, fear);
             roll += Mth.sin(t * 0.045F) * 2.2F + Mth.sin(t * 0.11F + 1.0F) * 1.0F;
@@ -457,7 +458,7 @@ public final class Fx {
 
     /** FOV multiplier: the vertigo "dolly zoom" and the lurches. */
     public static float fov(float partial) {
-        float f = 1.0F + Mth.lerp(partial, kickFovO, kickFov);
+        float f = (1.0F + Mth.lerp(partial, kickFovO, kickFov)) * MoreFx.fov(partial);
         if (Me.has(Condition.VERTIGO)) {
             float fr = Mth.lerp(partial, fearO, fear);
             f *= 1.0F + fr * 0.22F * Mth.sin(time(partial) * 0.06F);

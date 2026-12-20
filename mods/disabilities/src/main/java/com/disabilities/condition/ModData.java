@@ -23,6 +23,14 @@ public final class ModData {
     public static final AttachmentType<Taken> TAKEN = AttachmentRegistry.create(Disabilities.id("taken"),
             b -> b.persistent(Taken.CODEC));
 
+    /** The 1.2.0 conditions at work (casts, sugar, sleepwalking...): not saved, known by every client. */
+    public static final AttachmentType<Symptoms> SYMPTOMS = AttachmentRegistry.create(Disabilities.id("symptoms"),
+            b -> b.syncWith(Symptoms.STREAM_CODEC, AttachmentSyncPredicate.all()));
+
+    /** On the overworld: the countdown to the next random conditions for everybody. */
+    public static final AttachmentType<RerollClock> CLOCK = AttachmentRegistry.create(Disabilities.id("reroll_clock"),
+            b -> b.persistent(RerollClock.CODEC));
+
     public static void init() {
     }
 
@@ -42,10 +50,23 @@ public final class ModData {
         return status(entity).asleep(entity.level().getGameTime());
     }
 
-    /** Asleep, frozen (Parkinson) or stuck with the back (kyphosis): no walking, no hands. */
+    /** Asleep, frozen (Parkinson), stuck with the back (kyphosis) or fainted (diabetes): no walking, no hands. */
     public static boolean frozen(Entity entity) {
         long now = entity.level().getGameTime();
         Status s = status(entity);
-        return s.asleep(now) || s.frozen(now) || s.spasm(now);
+        return s.asleep(now) || s.frozen(now) || s.spasm(now) || symptoms(entity).fainted(now);
+    }
+
+    public static Symptoms symptoms(Entity entity) {
+        return entity.getAttachedOrElse(SYMPTOMS, Symptoms.NONE);
+    }
+
+    /** Diabetes: fainted from low sugar (lying on the ground until somebody feeds you). */
+    public static boolean fainted(Entity entity) {
+        return symptoms(entity).fainted(entity.level().getGameTime());
+    }
+
+    public static boolean sleepwalking(Entity entity) {
+        return symptoms(entity).sleepwalking(entity.level().getGameTime());
     }
 }

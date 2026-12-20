@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 public final class Visuals {
     public static final RenderStateDataKey<Visuals> KEY = RenderStateDataKey.create(() -> "disabilities:visuals");
 
-    public int mask;
+    public long mask;
     public boolean asleep;
     public boolean frozen;
     public boolean winded;
@@ -38,6 +38,28 @@ public final class Visuals {
     public float handTime;
     /** Health, 0-1 (the analgesic player's wounds). */
     public float health = 1.0F;
+    /** Glass bones: the limbs in plaster. */
+    public boolean castArmR;
+    public boolean castArmL;
+    public boolean castLegR;
+    public boolean castLegL;
+    /** Diabetes: fainted from low sugar; the sugar band (-2 very low ... 2 very high). */
+    public boolean fainted;
+    public int sugarBand;
+    /** Sleepwalking: walking with closed eyes. */
+    public boolean sleepwalking;
+    /** Claustrophobia: a panic attack. */
+    public boolean panicAttack;
+    /** Migraine: the aura (seeing things) and the headache after it. */
+    public boolean aura;
+    public boolean headache;
+    /** Motion sickness: how sick (0-1), and a vomit in progress. */
+    public float queasy;
+    public boolean vomiting;
+
+    public boolean legInCast() {
+        return this.castLegR || this.castLegL;
+    }
 
     public boolean has(Condition condition) {
         return (this.mask & condition.bit()) != 0;

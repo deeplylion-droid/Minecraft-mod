@@ -8,7 +8,7 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * The 27 disabilities a player can pick. Each one has an icon (a glyph of the badge font, U+E000 + ordinal)
+ * The 33 disabilities a player can have. Each one has an icon (a glyph of the badge font, U+E000 + ordinal)
  * and a colour; some pairs make no sense together and are not allowed. New ones go at the end: the
  * ordinal is the glyph and the bit (saved worlds store the names, so they do not care).
  */
@@ -40,9 +40,18 @@ public enum Condition {
     HYPERACUSIS(0xFF8C1A, "iperacusia"),
     KYPHOSIS(0x8C64DC, "gobbo"),
     ALIEN_HAND(0x96F046, "mano"),
-    ANALGESIA(0x64DCA0, "insensibile");
+    ANALGESIA(0x64DCA0, "insensibile"),
+    // added in 1.2.0
+    FRAGILE_BONES(0xD2E6FA, "ossa"),
+    DIABETES(0x3C8CFF, "diabete"),
+    CLAUSTROPHOBIA(0xC0824E, "claustrofobia"),
+    MIGRAINE(0xFFB428, "emicrania"),
+    MOTION_SICKNESS(0x9ACD32, "cinetosi"),
+    SLEEPWALKING(0x7A88FF, "sonnambulo");
 
-    /** How many conditions a player picks, unless the game rules say otherwise. */
+    /** How many random conditions everybody gets (random mode), unless the game rules say otherwise. */
+    public static final int DEFAULT_PER_PLAYER = 3;
+    /** How many conditions a player picks in the chooser (random mode off), unless the game rules say otherwise. */
     public static final int DEFAULT_MIN = 2;
     public static final int DEFAULT_MAX = 4;
     /** The game rules can ask for 1 to this many. */
@@ -57,8 +66,9 @@ public enum Condition {
         this.command = command;
     }
 
-    public int bit() {
-        return 1 << this.ordinal();
+    /** The bit of this condition in a mask (a long: there are more than 32 of them). */
+    public long bit() {
+        return 1L << this.ordinal();
     }
 
     /** Lower-case id used in commands, translation keys and textures. */
@@ -83,7 +93,7 @@ public enum Condition {
         return Component.translatable("disabilities.condition." + this.id() + ".others");
     }
 
-    private static final Set<Condition> SIGHT = EnumSet.of(ACHROMATOPSIA, MYOPIA, ONE_EYE, ALBINISM, DYSLEXIA, STRABISMUS);
+    private static final Set<Condition> SIGHT = EnumSet.of(ACHROMATOPSIA, MYOPIA, ONE_EYE, ALBINISM, DYSLEXIA, STRABISMUS, MIGRAINE);
 
     /** False for pairs that cannot go together (blind and short-sighted, wheelchair and crutches...). */
     public boolean compatibleWith(Condition other) {
@@ -109,6 +119,10 @@ public enum Condition {
             case KYPHOSIS -> b == WHEELCHAIR || b == ONE_LEG;
             // the hand that moves on its own is the one an amputee is missing
             case ALIEN_HAND -> b == ONE_ARM;
+            // two ways of sleeping that would fight each other
+            case SLEEPWALKING -> b == NARCOLEPSY;
+            // the casts go on arms and legs that are there, and the crutches need a body that stands straight
+            case FRAGILE_BONES -> b == ONE_LEG || b == ONE_ARM || b == WHEELCHAIR || b == KYPHOSIS;
             default -> false;
         };
     }
@@ -125,7 +139,7 @@ public enum Condition {
     }
 
     /** True if all the conditions in the mask go together. */
-    public static boolean compatible(int mask) {
+    public static boolean compatible(long mask) {
         Condition[] all = values();
         for (int i = 0; i < all.length; i++) {
             if ((mask & all[i].bit()) == 0) {
@@ -141,17 +155,17 @@ public enum Condition {
     }
 
     /** Every condition, as a mask. */
-    public static int allMask() {
-        return (1 << values().length) - 1;
+    public static long allMask() {
+        return (1L << values().length) - 1;
     }
 
     /** True if {@code count} conditions that go together can be picked among {@code allowed}. */
-    public static boolean canPick(int allowed, int count) {
+    public static boolean canPick(long allowed, int count) {
         return pick(allowed, count, 0, 0) != -1;
     }
 
-    private static int pick(int allowed, int count, int from, int chosen) {
-        if (Integer.bitCount(chosen) == count) {
+    private static long pick(long allowed, int count, int from, long chosen) {
+        if (Long.bitCount(chosen) == count) {
             return chosen;
         }
         Condition[] all = values();
@@ -160,7 +174,7 @@ public enum Condition {
             if ((allowed & c.bit()) == 0 || !compatible(chosen | c.bit())) {
                 continue;
             }
-            int found = pick(allowed, count, i + 1, chosen | c.bit());
+            long found = pick(allowed, count, i + 1, chosen | c.bit());
             if (found != -1) {
                 return found;
             }
@@ -172,7 +186,7 @@ public enum Condition {
      * A random set of {@code count} conditions that go together, all among {@code allowed}; -1 if
      * there is none.
      */
-    public static int randomSet(int allowed, int count, java.util.Random random) {
+    public static long randomSet(long allowed, int count, java.util.Random random) {
         java.util.List<Condition> pool = new java.util.ArrayList<>();
         for (Condition c : values()) {
             if ((allowed & c.bit()) != 0) {
@@ -181,16 +195,16 @@ public enum Condition {
         }
         for (int attempt = 0; attempt < 40; attempt++) {
             java.util.Collections.shuffle(pool, random);
-            int mask = 0;
+            long mask = 0;
             for (Condition c : pool) {
-                if (Integer.bitCount(mask) == count) {
+                if (Long.bitCount(mask) == count) {
                     break;
                 }
                 if (compatible(mask | c.bit())) {
                     mask |= c.bit();
                 }
             }
-            if (Integer.bitCount(mask) == count) {
+            if (Long.bitCount(mask) == count) {
                 return mask;
             }
         }

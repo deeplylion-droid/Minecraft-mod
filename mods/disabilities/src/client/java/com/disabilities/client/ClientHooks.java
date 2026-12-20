@@ -29,15 +29,15 @@ public final class ClientHooks {
     }
 
     /** Everyone's conditions, from the server (players far away have no entity to read them from). */
-    private static Map<UUID, Integer> roster = new HashMap<>();
+    private static Map<UUID, Long> roster = new HashMap<>();
     private static long lastHint;
 
-    public static void setRoster(Map<UUID, Integer> masks) {
+    public static void setRoster(Map<UUID, Long> masks) {
         roster = new HashMap<>(masks);
     }
 
-    public static int rosterMask(UUID id) {
-        return roster.getOrDefault(id, 0);
+    public static long rosterMask(UUID id) {
+        return roster.getOrDefault(id, 0L);
     }
 
     /** Fills the visuals of a player about to be drawn. */
@@ -71,6 +71,19 @@ public final class ClientHooks {
             v.handTime = Math.max(0.0F, action.duration - (status.handUntil() - now) + partial);
         }
         v.health = player.getMaxHealth() > 0.0F ? Mth.clamp(player.getHealth() / player.getMaxHealth(), 0.0F, 1.0F) : 1.0F;
+        com.disabilities.condition.Symptoms sy = ModData.symptoms(player);
+        v.castArmR = sy.broken(com.disabilities.condition.Symptoms.ARM_R, now);
+        v.castArmL = sy.broken(com.disabilities.condition.Symptoms.ARM_L, now);
+        v.castLegR = sy.broken(com.disabilities.condition.Symptoms.LEG_R, now);
+        v.castLegL = sy.broken(com.disabilities.condition.Symptoms.LEG_L, now);
+        v.fainted = sy.fainted(now);
+        v.sugarBand = picks.has(Condition.DIABETES) ? com.disabilities.server.MoreAilments.band(sy.sugar()) : 0;
+        v.sleepwalking = sy.sleepwalking(now);
+        v.panicAttack = sy.panicAttack(now);
+        v.aura = sy.aura(now);
+        v.headache = sy.headache(now);
+        v.queasy = picks.has(Condition.MOTION_SICKNESS) ? Mth.clamp(sy.queasy() / 100.0F, 0.0F, 1.0F) : 0.0F;
+        v.vomiting = sy.vomiting(now);
         Bubbles.Gesturing gesturing = Bubbles.gesturing(player.getId());
         if (gesturing != null) {
             v.gesture = gesturing.gesture();
@@ -80,17 +93,30 @@ public final class ClientHooks {
         if (bubble == null && v.asleep) {
             bubble = Component.literal("Zzz").withStyle(ChatFormatting.AQUA);
         }
+        if (bubble == null && v.fainted) {
+            bubble = Component.literal("x_x").withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD);
+        }
+        if (bubble == null && v.sleepwalking) {
+            bubble = Component.literal("Zzz...").withStyle(ChatFormatting.BLUE);
+        }
         if (bubble == null && v.confused) {
             bubble = Component.literal("?").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD);
         }
         v.bubble = bubble;
         state.setData(Visuals.KEY, v);
+        if (v.asleep || v.fainted) {
+            // lying on the ground: what is in the hands would stick straight up out of the body
+            state.rightHandItemState.clear();
+            state.rightHandItemStack = net.minecraft.world.item.ItemStack.EMPTY;
+            state.leftHandItemState.clear();
+            state.leftHandItemStack = net.minecraft.world.item.ItemStack.EMPTY;
+        }
 
         if (v.has(Condition.WHEELCHAIR)) {
             state.isCrouching = false;
         }
-        // kyphosis: always bent over, as low as a crouch (the hitbox is too)
-        if (v.has(Condition.KYPHOSIS) && state.pose == net.minecraft.world.entity.Pose.STANDING && !state.isPassenger
+        // kyphosis: always bent over, as low as a crouch (the hitbox is too); vomiting bends you over too
+        if ((v.has(Condition.KYPHOSIS) || v.vomiting) && state.pose == net.minecraft.world.entity.Pose.STANDING && !state.isPassenger
                 && !state.isFallFlying && state.swimAmount <= 0.0F) {
             state.isCrouching = true;
         }
@@ -110,7 +136,7 @@ public final class ClientHooks {
     }
 
     /** What an amnesic player sees instead of a name. */
-    public static Component forgotten(int mask) {
+    public static Component forgotten(long mask) {
         StringBuilder glyphs = new StringBuilder();
         for (Condition c : Picks.list(mask)) {
             glyphs.append(c.glyph());
@@ -121,7 +147,7 @@ public final class ClientHooks {
 
     /** Tab list: badges after the names, "???" for an amnesic player. */
     public static Component tabName(Component name, UUID id) {
-        int mask = rosterMask(id);
+        long mask = rosterMask(id);
         LocalPlayer me = Me.player();
         if (me != null && !me.getUUID().equals(id) && Me.has(Condition.AMNESIA)) {
             return forgotten(mask);
@@ -143,6 +169,29 @@ public final class ClientHooks {
             return false;
         }
         if (Me.asleep()) {
+            return true;
+        }
+        long now = player.level().getGameTime();
+        com.disabilities.condition.Symptoms s = com.disabilities.condition.ModData.symptoms(player);
+        if (s.fainted(now) || s.sleepwalking(now)) {
+            return true;
+        }
+        if (s.panicAttack(now)) {
+            hint("disabilities.msg.panic_hands");
+            return true;
+        }
+        int arms = s.brokenArms(now);
+        if (arms == 2) {
+            hint("disabilities.msg.casts");
+            return true;
+        }
+        if (use && arms == 1 && (Ailments.twoHanded(player.getMainHandItem()) || Ailments.twoHanded(player.getOffhandItem()))) {
+            hint("disabilities.msg.two_hands");
+            return true;
+        }
+        if (s.brokenLegs(now) > 0 && moving(player) && !Me.has(Condition.WHEELCHAIR)) {
+            // on crutches: stop to use your hands
+            hint("disabilities.msg.crutches");
             return true;
         }
         if (Me.has(Condition.ONE_LEG) && moving(player)) {
@@ -171,6 +220,11 @@ public final class ClientHooks {
     /** Can the local player sprint? */
     public static boolean canSprint(LocalPlayer player) {
         if (Me.frozen() || Me.has(Condition.ONE_LEG)) {
+            return false;
+        }
+        long now = player.level().getGameTime();
+        com.disabilities.condition.Symptoms s = com.disabilities.condition.ModData.symptoms(player);
+        if (s.brokenLegs(now) > 0 || s.sleepwalking(now) || s.headache(now)) {
             return false;
         }
         if (Me.status().winded(Me.now())) {

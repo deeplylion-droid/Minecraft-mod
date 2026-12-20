@@ -14,6 +14,7 @@ final class Animations {
             case Accessories.WHEELCHAIR -> model.animate(Animations::wheelchair);
             case Accessories.CRUTCHES -> model.animate(Animations::crutches);
             case Accessories.CROSSED_EYES -> model.animate(Animations::crossedEyes);
+            case Accessories.NIGHTCAP -> model.animate(Animations::nightcap);
             default -> model;
         };
     }
@@ -56,6 +57,21 @@ final class Animations {
         if (left != null) {
             left.x += -0.85F + Mth.sin(t * 0.9F) * 0.06F;
             left.y += Mth.sin(t * 0.8F) * 0.05F;
+        }
+    }
+
+    /** Sleepwalking: the tip of the nightcap swings with the steps, the pompom a little more. */
+    private static void nightcap(AccessoryModel model, AvatarRenderState state) {
+        float t = state.ageInTicks;
+        float step = Mth.sin(state.walkAnimationPos * 0.6662F) * Math.min(1.0F, state.walkAnimationSpeed * 1.5F);
+        float sway = Mth.sin(t * 0.08F) * 0.05F + step * 0.12F;
+        String[] chain = {"cone1", "cone2", "cone3", "pom"};
+        for (int i = 0; i < chain.length; i++) {
+            ModelPart part = model.part(chain[i]);
+            if (part != null) {
+                part.zRot += sway * (0.5F + i * 0.35F);
+                part.xRot += Mth.sin(t * 0.06F + i * 0.7F) * 0.04F * (i + 1);
+            }
         }
     }
 

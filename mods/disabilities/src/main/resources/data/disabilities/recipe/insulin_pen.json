@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_nugget",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "disabilities:insulin_pen"
+  }
+}

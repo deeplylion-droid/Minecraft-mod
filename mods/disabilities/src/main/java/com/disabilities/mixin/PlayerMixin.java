@@ -25,14 +25,23 @@ public abstract class PlayerMixin {
         }
     }
 
-    /** Narcolepsy: lying on the ground while asleep. */
+    /** Narcolepsy: lying on the ground while asleep. Diabetes: fainted. */
     @Inject(method = "updatePlayerPose", at = @At("HEAD"), cancellable = true)
     private void disabilities$asleep(CallbackInfo ci) {
         Player self = (Player) (Object) this;
-        if (ModData.asleep(self) && !self.isPassenger() && !self.isSpectator()) {
+        if ((ModData.asleep(self) || ModData.fainted(self)) && !self.isPassenger() && !self.isSpectator()) {
             self.setPose(Pose.SLEEPING);
             ci.cancel();
         }
+    }
+
+    /**
+     * Lying on the ground (asleep or fainted) a player is a tiny square at the feet: a wider pick box there
+     * (under the name tag) so a friend can click them to wake or feed them. Not in a bed.
+     */
+    public float getPickRadius() {
+        Player self = (Player) (Object) this;
+        return self.getPose() == Pose.SLEEPING && !self.isSleeping() ? 0.6F : 0.0F;
     }
 
     /** Badges after the name: in chat, above the head, in death messages. */

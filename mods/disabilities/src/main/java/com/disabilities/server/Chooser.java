@@ -79,6 +79,7 @@ public final class Chooser {
     private static void ready(ServerPlayer player) {
         Picks picks = ModData.picks(player);
         Body.refresh(player);
+        Reroll.sendTo(player);
         if (!picks.isEmpty()) {
             // keep the name in the list up to date (also sends the roster)
             setTaken(player.level().getServer(), player.getUUID(), player.getGameProfile().name(), picks.mask());
@@ -95,9 +96,13 @@ public final class Chooser {
     }
 
     public static void open(ServerPlayer player) {
+        if (Reroll.randomMode(player.level().getServer())) {
+            dealFirst(player);
+            return;
+        }
         if (ServerPlayNetworking.canSend(player, Net.OpenChooser.TYPE)) {
             MinecraftServer server = player.level().getServer();
-            int taken = takenFor(player);
+            long taken = takenFor(player);
             if (taken == 0 && server.getGameRules().get(ModRules.UNIQUE) && taken(server).maskExcept(player.getUUID()) != 0) {
                 player.sendSystemMessage(Component.translatable("disabilities.chooser.all_taken").withStyle(ChatFormatting.GOLD));
             }
@@ -109,12 +114,12 @@ public final class Chooser {
      * Conditions this player cannot pick because someone else has them (0 if the rule is off, or if
      * the free ones are not enough for a valid choice any more: then everything is allowed).
      */
-    public static int takenFor(ServerPlayer player) {
+    public static long takenFor(ServerPlayer player) {
         MinecraftServer server = player.level().getServer();
         if (!server.getGameRules().get(ModRules.UNIQUE)) {
             return 0;
         }
-        int taken = taken(server).maskExcept(player.getUUID());
+        long taken = taken(server).maskExcept(player.getUUID());
         if (!Condition.canPick(Condition.allMask() & ~taken, ModRules.minPicks(server))) {
             return 0;
         }
@@ -125,7 +130,7 @@ public final class Chooser {
         return server.overworld().getAttachedOrElse(ModData.TAKEN, Taken.EMPTY);
     }
 
-    private static void setTaken(MinecraftServer server, UUID id, String name, int mask) {
+    private static void setTaken(MinecraftServer server, UUID id, String name, long mask) {
         Taken before = taken(server);
         Taken after = before.with(id, name, mask);
         if (!after.equals(before)) {
@@ -150,7 +155,7 @@ public final class Chooser {
 
     /** Sends everyone's conditions to every client (tab list badges). */
     public static void broadcastRoster(MinecraftServer server) {
-        Map<UUID, Integer> masks = new HashMap<>();
+        Map<UUID, Long> masks = new HashMap<>();
         for (Map.Entry<UUID, Taken.Entry> e : taken(server).entries().entrySet()) {
             masks.put(e.getKey(), e.getValue().mask());
         }
@@ -162,7 +167,7 @@ public final class Chooser {
         }
     }
 
-    private static void choose(ServerPlayer player, int mask) {
+    private static void choose(ServerPlayer player, long mask) {
         if (!isChoosing(player)) {
             return;
         }
@@ -179,9 +184,70 @@ public final class Chooser {
         assign(player, mask, true);
     }
 
+    /**
+     * Random mode: the server deals the conditions instead of opening the chooser (when a player joins
+     * for the first time, after {@code /disabilita scegli}, after a death with reroll_on_death).
+     */
+    public static void dealFirst(ServerPlayer player) {
+        MinecraftServer server = player.level().getServer();
+        long before = ModData.picks(player).mask();
+        long mask = Reroll.randomHand(server, player, Reroll.perPlayer(server), before);
+        if (mask == -1L) {
+            return;
+        }
+        Reroll.sendDealt(player, 0, before, mask, null);
+        takeAids(player, before & ~mask);
+        assign(player, mask, true);
+        Reroll.effects(player, mask);
+    }
+
+    /**
+     * New conditions dealt every few minutes: the aids of the conditions the player lost go away (the
+     * new holder gets their own), so nobody ends up with a pile of canes.
+     */
+    public static void deal(ServerPlayer player, long mask) {
+        long before = ModData.picks(player).mask();
+        // the old aids go first, so a new one can take the slot that was freed
+        takeAids(player, before & ~mask);
+        assign(player, mask, false);
+    }
+
+    /** Takes away the cane, the inhaler, the bandages and the insulin pen of conditions the player no longer has. */
+    public static void takeAids(ServerPlayer player, long lost) {
+        List<Item> items = new ArrayList<>();
+        if ((lost & Condition.BLIND.bit()) != 0) {
+            items.add(ModItems.WHITE_CANE);
+        }
+        if ((lost & Condition.ASTHMA.bit()) != 0) {
+            items.add(ModItems.INHALER);
+        }
+        if ((lost & Condition.HEMOPHILIA.bit()) != 0) {
+            items.add(ModItems.BANDAGE);
+        }
+        if ((lost & Condition.DIABETES.bit()) != 0) {
+            items.add(ModItems.INSULIN_PEN);
+        }
+        if (items.isEmpty()) {
+            return;
+        }
+        var inv = player.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            if (items.contains(inv.getItem(i).getItem())) {
+                inv.setItem(i, ItemStack.EMPTY);
+            }
+        }
+        if (items.contains(player.containerMenu.getCarried().getItem())) {
+            player.containerMenu.setCarried(ItemStack.EMPTY);
+        }
+    }
+
     /** Gives the player these conditions (and the aids that come with them). */
-    public static void assign(ServerPlayer player, int mask, boolean announce) {
+    public static void assign(ServerPlayer player, long mask, boolean announce) {
+        // the aids of the conditions that go away go too (the cane, the inhaler...)
+        takeAids(player, ModData.picks(player).mask() & ~mask);
         player.setAttached(ModData.PICKS, new Picks(mask, true));
+        player.setAttached(ModData.SYMPTOMS, com.disabilities.condition.Symptoms.NONE);
+        MoreAilments.forget(player);
         player.setAttached(ModData.STATUS, Status.NONE);
         MinecraftServer server = player.level().getServer();
         setTaken(server, player.getUUID(), player.getGameProfile().name(), mask);
@@ -197,8 +263,8 @@ public final class Chooser {
                 }
                 names.append(describe(list.get(i)));
             }
-            server.getPlayerList().broadcastSystemMessage(
-                    Component.translatable("disabilities.announce", player.getDisplayName(), names).withStyle(ChatFormatting.GRAY), false);
+            server.getPlayerList().broadcastSystemMessage(Component.translatable(Reroll.randomMode(server) ? "disabilities.announce_random"
+                    : "disabilities.announce", player.getDisplayName(), names).withStyle(ChatFormatting.GRAY), false);
         }
         for (Condition c : list) {
             player.sendSystemMessage(Component.empty().append(describe(c)).append(Component.literal(": ").withStyle(ChatFormatting.GRAY))
@@ -208,8 +274,16 @@ public final class Chooser {
 
     /** Removes the conditions; with {@code reopen} the player must choose again, otherwise they stay without. */
     public static void clear(ServerPlayer player, boolean reopen) {
+        if (reopen && Reroll.randomMode(player.level().getServer())) {
+            // random mode: straight to a new random hand (the old one is avoided)
+            dealFirst(player);
+            return;
+        }
+        takeAids(player, ModData.picks(player).mask());
         player.setAttached(ModData.PICKS, new Picks(0, !reopen));
         player.setAttached(ModData.STATUS, Status.NONE);
+        player.setAttached(ModData.SYMPTOMS, com.disabilities.condition.Symptoms.NONE);
+        MoreAilments.forget(player);
         setTaken(player.level().getServer(), player.getUUID(), player.getGameProfile().name(), 0);
         Ailments.forget(player);
         Body.refresh(player);
@@ -250,6 +324,9 @@ public final class Chooser {
         }
         if (picks.has(Condition.HEMOPHILIA) && !onlyEssentials) {
             aids.add(new ItemStack(ModItems.BANDAGE, 8));
+        }
+        if (picks.has(Condition.DIABETES)) {
+            aids.add(new ItemStack(ModItems.INSULIN_PEN));
         }
         for (ItemStack stack : aids) {
             if (hasItem(player, stack.getItem())) {

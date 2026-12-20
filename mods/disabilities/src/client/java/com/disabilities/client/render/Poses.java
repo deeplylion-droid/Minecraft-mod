@@ -215,8 +215,144 @@ public final class Poses {
             alienHand(m, v, v.missingLeftArm ? leftFree : rightFree, t);
         }
 
+        glassBones(m, s, v, special);
+        if (!special) {
+            newConditions(m, v, t, rightFree, leftFree);
+        }
+
         if (v.gesture != null && !special) {
             gesture(m, s, v, rightFree, leftFree);
+        }
+    }
+
+    /**
+     * Glass bones: an arm in plaster rests in its sling across the belly and does not swing; a leg in
+     * plaster stays stiff and a little forward, and the player walks on crutches.
+     */
+    private static void glassBones(PlayerModel m, AvatarRenderState s, Visuals v, boolean special) {
+        if (v.castArmR) {
+            m.rightArm.xRot = -0.95F;
+            m.rightArm.yRot = -0.55F;
+            m.rightArm.zRot = 0.08F;
+        }
+        if (v.castArmL) {
+            m.leftArm.xRot = -0.95F;
+            m.leftArm.yRot = 0.55F;
+            m.leftArm.zRot = -0.08F;
+        }
+        if (!v.legInCast() || special) {
+            return;
+        }
+        float swing = crutchSwing(s);
+        boolean both = v.castLegR && v.castLegL;
+        if (v.castLegR) {
+            m.rightLeg.xRot = both ? 0.05F + swing * 0.2F : -0.22F;
+            m.rightLeg.yRot = 0.0F;
+            m.rightLeg.zRot = 0.03F;
+        } else {
+            m.rightLeg.xRot = swing * 0.9F;
+        }
+        if (v.castLegL) {
+            m.leftLeg.xRot = both ? 0.05F - swing * 0.2F : -0.22F;
+            m.leftLeg.yRot = 0.0F;
+            m.leftLeg.zRot = -0.03F;
+        } else {
+            m.leftLeg.xRot = swing * 0.9F;
+        }
+        // the arms on the crutches (an arm in plaster stays in its sling)
+        if (!v.castArmR && freeArm(s, true)) {
+            m.rightArm.xRot = -0.22F - swing * 0.85F;
+            m.rightArm.yRot = 0.0F;
+            m.rightArm.zRot = 0.14F;
+        }
+        if (!v.castArmL && freeArm(s, false)) {
+            m.leftArm.xRot = -0.22F - swing * 0.85F;
+            m.leftArm.yRot = 0.0F;
+            m.leftArm.zRot = -0.14F;
+        }
+    }
+
+    /**
+     * Diabetes (shaking when the sugar is very low), sleepwalking (arms out in front, head down),
+     * the panic attack (hands on the head, shaking), the migraine (a hand rubbing the eyes during the
+     * aura, a hand on the forehead during the headache), motion sickness (a hand on the belly, the head
+     * swaying, bent over when vomiting).
+     */
+    private static void newConditions(PlayerModel m, Visuals v, float t, boolean rightFree, boolean leftFree) {
+        boolean right = rightFree && !v.castArmR && !(v.has(Condition.ONE_ARM) && !v.missingLeftArm);
+        boolean left = leftFree && !v.castArmL && !(v.has(Condition.ONE_ARM) && v.missingLeftArm);
+        if (v.sugarBand <= -2) {
+            long seed = v.seed + 17;
+            m.head.xRot += Noise.tremor(seed, t * 0.7F) * 0.04F;
+            m.rightArm.xRot += Noise.tremor(seed + 1, t * 0.8F) * 0.1F;
+            m.leftArm.xRot += Noise.tremor(seed + 2, t * 0.8F) * 0.1F;
+        }
+        if (v.sleepwalking) {
+            float sway = Mth.sin(t * 0.09F) * 0.06F;
+            if (right) {
+                m.rightArm.xRot = -1.45F + sway;
+                m.rightArm.yRot = -0.08F;
+                m.rightArm.zRot = 0.0F;
+            }
+            if (left) {
+                m.leftArm.xRot = -1.45F - sway;
+                m.leftArm.yRot = 0.08F;
+                m.leftArm.zRot = 0.0F;
+            }
+            // nodding: the head drops and comes back up
+            m.head.xRot = 0.35F + Math.max(0.0F, Mth.sin(t * 0.07F)) * 0.25F;
+            m.head.zRot += Mth.sin(t * 0.05F) * 0.08F;
+        }
+        if (v.panicAttack) {
+            float shiver = Mth.sin(t * 2.6F) * 0.08F;
+            if (right) {
+                m.rightArm.xRot = -2.75F + shiver;
+                m.rightArm.yRot = 0.1F;
+                m.rightArm.zRot = 0.55F;
+            }
+            if (left) {
+                m.leftArm.xRot = -2.75F - shiver;
+                m.leftArm.yRot = -0.1F;
+                m.leftArm.zRot = -0.55F;
+            }
+            m.head.xRot += 0.25F + Mth.sin(t * 1.9F) * 0.05F;
+            m.head.yRot += Mth.sin(t * 1.3F) * 0.3F;
+            m.body.xRot += 0.05F + Mth.sin(t * 2.2F) * 0.03F;
+        }
+        if (v.aura && !v.panicAttack && right) {
+            // rubbing the eyes: the shapes do not go away
+            m.rightArm.xRot = -2.05F + Mth.sin(t * 0.9F) * 0.08F;
+            m.rightArm.yRot = -0.5F;
+            m.rightArm.zRot = 0.12F + Mth.sin(t * 1.4F) * 0.06F;
+            m.head.xRot += 0.12F;
+        }
+        if (v.headache && !v.aura && !v.panicAttack) {
+            if (right) {
+                // a hand pressed on the forehead
+                m.rightArm.xRot = -2.3F;
+                m.rightArm.yRot = -0.62F;
+                m.rightArm.zRot = 0.1F;
+            }
+            m.head.xRot += 0.28F + Mth.sin(t * 0.25F) * 0.04F;
+        }
+        if ((v.queasy >= 0.4F || v.vomiting) && !v.sleepwalking && !v.panicAttack) {
+            if (left) {
+                // a hand on the belly
+                m.leftArm.xRot = -0.75F;
+                m.leftArm.yRot = 0.6F;
+                m.leftArm.zRot = 0.1F;
+            }
+            if (v.vomiting) {
+                m.head.xRot += 0.75F;
+                m.head.yRot += Mth.sin(t * 2.0F) * 0.05F;
+                if (right) {
+                    m.rightArm.xRot = -0.55F;
+                    m.rightArm.yRot = 0.0F;
+                }
+            } else {
+                m.head.zRot += Mth.sin(t * 0.11F) * 0.12F * v.queasy;
+                m.head.xRot += 0.1F * v.queasy;
+            }
         }
     }
 

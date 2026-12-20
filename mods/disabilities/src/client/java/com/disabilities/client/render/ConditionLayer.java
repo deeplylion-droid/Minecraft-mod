@@ -43,7 +43,11 @@ public class ConditionLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
         boolean aids = v.has(Condition.DEAF);
         boolean crossed = v.has(Condition.STRABISMUS) && glasses == null;
         boolean muffs = v.has(Condition.HYPERACUSIS);
-        if (glasses != null || patch || aids || crossed || muffs) {
+        boolean helmet = !state.headEquipment.isEmpty();
+        boolean ice = v.headache && !helmet;
+        boolean nightcap = v.sleepwalking && !helmet;
+        boolean mask = v.sleepwalking;
+        if (glasses != null || patch || aids || crossed || muffs || ice || nightcap || mask) {
             poseStack.pushPose();
             this.getParentModel().root().translateAndRotate(poseStack);
             this.getParentModel().getHead().translateAndRotate(poseStack);
@@ -62,7 +66,50 @@ public class ConditionLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
             if (muffs) {
                 draw(Accessories.EAR_DEFENDERS, poseStack, collector, light, overlay, state);
             }
+            if (ice) {
+                draw(Accessories.ICE_PACK, poseStack, collector, light, overlay, state);
+            }
+            if (nightcap) {
+                draw(Accessories.NIGHTCAP, poseStack, collector, light, overlay, state);
+            }
+            if (mask) {
+                draw(Accessories.SLEEP_MASK, poseStack, collector, light, overlay, state);
+            }
             poseStack.popPose();
+        }
+        if (v.queasy >= 0.4F || v.vomiting) {
+            // the face goes green (the same model again, only the face painted)
+            collector.submitModel(this.getParentModel(), state, poseStack, RenderTypes.entityTranslucent(SICK_FACE), light, overlay, -1,
+                    null, state.outlineColor);
+        }
+
+        boolean slim = state.skin.model() == PlayerModelType.SLIM;
+        // glass bones: the plaster casts (the left ones are the right ones mirrored)
+        if (v.castArmR) {
+            this.onArm(false, slim ? Accessories.CAST_ARM_SLIM : Accessories.CAST_ARM, 0.0F, poseStack, collector, light, overlay, state);
+        }
+        if (v.castArmL) {
+            this.onArm(true, slim ? Accessories.CAST_ARM_SLIM : Accessories.CAST_ARM, 0.0F, poseStack, collector, light, overlay, state);
+        }
+        if (v.castLegR || v.castLegL) {
+            for (int side = 0; side < 2; side++) {
+                boolean leftLeg = side == 1;
+                if (leftLeg ? !v.castLegL : !v.castLegR) {
+                    continue;
+                }
+                poseStack.pushPose();
+                this.getParentModel().root().translateAndRotate(poseStack);
+                (leftLeg ? this.getParentModel().leftLeg : this.getParentModel().rightLeg).translateAndRotate(poseStack);
+                if (leftLeg) {
+                    poseStack.scale(-1.0F, 1.0F, 1.0F);
+                }
+                draw(Accessories.CAST_LEG, poseStack, collector, light, overlay, state);
+                poseStack.popPose();
+            }
+        }
+        // diabetes: the sugar sensor on the back of the left arm (under the plaster when it is broken)
+        if (v.has(Condition.DIABETES) && !v.castArmL && !(v.has(Condition.ONE_ARM) && v.missingLeftArm)) {
+            this.onArm(true, Accessories.GLUCOSE_SENSOR, slim ? 1.0F : 0.0F, poseStack, collector, light, overlay, state);
         }
 
         if (v.has(Condition.KYPHOSIS)) {
@@ -74,7 +121,7 @@ public class ConditionLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
                     state.outlineColor);
             poseStack.popPose();
         }
-        if (v.has(Condition.ALIEN_HAND) && !v.has(Condition.ONE_ARM)) {
+        if (v.has(Condition.ALIEN_HAND) && !v.has(Condition.ONE_ARM) && !(v.missingLeftArm ? v.castArmL : v.castArmR)) {
             poseStack.pushPose();
             this.getParentModel().root().translateAndRotate(poseStack);
             (v.missingLeftArm ? this.getParentModel().leftArm : this.getParentModel().rightArm).translateAndRotate(poseStack);
@@ -82,7 +129,6 @@ public class ConditionLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
                 // the glove is made for the right arm
                 poseStack.scale(-1.0F, 1.0F, 1.0F);
             }
-            boolean slim = state.skin.model() == PlayerModelType.SLIM;
             draw(slim ? Accessories.ALIEN_GLOVE_SLIM : Accessories.ALIEN_GLOVE, poseStack, collector, light, overlay, state);
             poseStack.popPose();
         }
@@ -100,12 +146,30 @@ public class ConditionLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
             draw(Accessories.WHEELCHAIR, poseStack, collector, light, overlay, state);
             poseStack.popPose();
         }
-        if (v.has(Condition.ONE_LEG) && !state.isPassenger && !lying) {
+        if ((v.has(Condition.ONE_LEG) || v.legInCast()) && !state.isPassenger && !lying) {
             poseStack.pushPose();
             this.getParentModel().root().translateAndRotate(poseStack);
             draw(Accessories.CRUTCHES, poseStack, collector, light, overlay, state);
             poseStack.popPose();
         }
+    }
+
+    private static final Identifier SICK_FACE = Disabilities.id("textures/entity/sick_face.png");
+
+    /** An accessory made for the right arm, on the right arm or mirrored on the left one; {@code inward} px towards the arm (slim arms). */
+    private void onArm(boolean left, String name, float inward, PoseStack poseStack, SubmitNodeCollector collector, int light, int overlay,
+                       AvatarRenderState state) {
+        poseStack.pushPose();
+        this.getParentModel().root().translateAndRotate(poseStack);
+        (left ? this.getParentModel().leftArm : this.getParentModel().rightArm).translateAndRotate(poseStack);
+        if (left) {
+            poseStack.scale(-1.0F, 1.0F, 1.0F);
+        }
+        if (inward != 0.0F) {
+            poseStack.translate(inward / 16.0F, 0.0F, 0.0F);
+        }
+        draw(name, poseStack, collector, light, overlay, state);
+        poseStack.popPose();
     }
 
     private static final Identifier[] WOUNDS = {

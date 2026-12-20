@@ -7,7 +7,8 @@ import net.minecraft.world.level.gamerules.GameRuleCategory;
 
 /**
  * /gamerule disabilities:unique, disabilities:reroll_on_death, disabilities:episodes,
- * disabilities:min_picks, disabilities:max_picks.
+ * disabilities:min_picks, disabilities:max_picks, disabilities:random, disabilities:per_player,
+ * disabilities:reroll_minutes.
  */
 public final class ModRules {
     private ModRules() {
@@ -34,6 +35,21 @@ public final class ModRules {
     public static final GameRule<Integer> MAX_PICKS = GameRuleBuilder.forInteger(com.disabilities.condition.Condition.DEFAULT_MAX)
             .range(1, com.disabilities.condition.Condition.MOST).category(GameRuleCategory.PLAYER)
             .buildAndRegister(Disabilities.id("max_picks"));
+
+    /**
+     * 1.2.0: nobody chooses, everybody gets {@link #PER_PLAYER} random conditions (default on). Off =
+     * the chooser of 1.1, with min_picks and max_picks.
+     */
+    public static final GameRule<Boolean> RANDOM = GameRuleBuilder.forBoolean(true).category(GameRuleCategory.PLAYER)
+            .buildAndRegister(Disabilities.id("random"));
+    /** How many random conditions everybody gets (default 3). */
+    public static final GameRule<Integer> PER_PLAYER = GameRuleBuilder.forInteger(com.disabilities.condition.Condition.DEFAULT_PER_PLAYER)
+            .range(1, com.disabilities.condition.Condition.MOST).category(GameRuleCategory.PLAYER)
+            .buildAndRegister(Disabilities.id("per_player"));
+    /** Every this many minutes everybody's conditions are replaced by new random ones (default 10, 0 = never). */
+    public static final GameRule<Integer> REROLL_MINUTES = GameRuleBuilder.forInteger(Reroll.DEFAULT_MINUTES)
+            .range(0, 1440).category(GameRuleCategory.PLAYER)
+            .buildAndRegister(Disabilities.id("reroll_minutes"));
 
     public static void init() {
     }

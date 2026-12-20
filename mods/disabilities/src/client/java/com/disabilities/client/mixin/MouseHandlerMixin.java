@@ -34,10 +34,11 @@ public abstract class MouseHandlerMixin {
         }
     }
 
-    /** Asleep: you cannot look around. */
+    /** Asleep, fainted or sleepwalking: you cannot look around (the sleepwalker's head turns on its own). */
     @Inject(method = "turnPlayer", at = @At("HEAD"), cancellable = true)
     private void disabilities$asleep(double mousea, CallbackInfo ci) {
-        if (Me.asleep()) {
+        if (Me.asleep() || this.minecraft.player != null && com.disabilities.condition.ModData.fainted(this.minecraft.player)
+                || com.disabilities.client.MoreFx.sleepwalking()) {
             ci.cancel();
         }
     }

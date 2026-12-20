@@ -19,10 +19,10 @@ public final class Net {
      * Server to client: pick your conditions now, from {@code min} to {@code max} of them
      * ({@code taken} = conditions other players already have).
      */
-    public record OpenChooser(int taken, int min, int max) implements CustomPacketPayload {
+    public record OpenChooser(long taken, int min, int max) implements CustomPacketPayload {
         public static final Type<OpenChooser> TYPE = new Type<>(Disabilities.id("open_chooser"));
         public static final StreamCodec<ByteBuf, OpenChooser> CODEC = StreamCodec.composite(
-                ByteBufCodecs.VAR_INT, OpenChooser::taken,
+                ByteBufCodecs.VAR_LONG, OpenChooser::taken,
                 ByteBufCodecs.VAR_INT, OpenChooser::min,
                 ByteBufCodecs.VAR_INT, OpenChooser::max,
                 OpenChooser::new);
@@ -34,10 +34,10 @@ public final class Net {
     }
 
     /** Client to server: the conditions picked in the chooser. */
-    public record Choose(int mask) implements CustomPacketPayload {
+    public record Choose(long mask) implements CustomPacketPayload {
         public static final Type<Choose> TYPE = new Type<>(Disabilities.id("choose"));
         public static final StreamCodec<ByteBuf, Choose> CODEC = StreamCodec.composite(
-                ByteBufCodecs.VAR_INT, Choose::mask, Choose::new);
+                ByteBufCodecs.VAR_LONG, Choose::mask, Choose::new);
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
@@ -105,10 +105,10 @@ public final class Net {
     }
 
     /** Server to clients: everybody's conditions (for the tab list, also for players far away). */
-    public record Roster(java.util.Map<java.util.UUID, Integer> masks) implements CustomPacketPayload {
+    public record Roster(java.util.Map<java.util.UUID, Long> masks) implements CustomPacketPayload {
         public static final Type<Roster> TYPE = new Type<>(Disabilities.id("roster"));
         public static final StreamCodec<ByteBuf, Roster> CODEC = StreamCodec.composite(
-                ByteBufCodecs.map(java.util.HashMap::new, net.minecraft.core.UUIDUtil.STREAM_CODEC, ByteBufCodecs.VAR_INT), Roster::masks,
+                ByteBufCodecs.map(java.util.HashMap::new, net.minecraft.core.UUIDUtil.STREAM_CODEC, ByteBufCodecs.VAR_LONG), Roster::masks,
                 Roster::new);
 
         @Override
@@ -141,6 +141,69 @@ public final class Net {
         }
     }
 
+    /** Client to server (motion sickness): how sick the motion makes you, 0-100, measured by your own client. */
+    public record Queasy(int level) implements CustomPacketPayload {
+        public static final Type<Queasy> TYPE = new Type<>(Disabilities.id("queasy"));
+        public static final StreamCodec<ByteBuf, Queasy> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Queasy::level, Queasy::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Client to server (motion sickness): too much, you throw up. */
+    public record Vomit() implements CustomPacketPayload {
+        public static final Vomit INSTANCE = new Vomit();
+        public static final Type<Vomit> TYPE = new Type<>(Disabilities.id("vomit"));
+        public static final StreamCodec<ByteBuf, Vomit> CODEC = StreamCodec.unit(INSTANCE);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /**
+     * Server to clients: the countdown to the next new conditions, sent every second and whenever it
+     * stops or starts again. {@code mode}: one of the {@code Reroll.MODE_*} values.
+     */
+    public record Countdown(int left, int period, int mode, int round) implements CustomPacketPayload {
+        public static final Type<Countdown> TYPE = new Type<>(Disabilities.id("countdown"));
+        public static final StreamCodec<ByteBuf, Countdown> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Countdown::left,
+                ByteBufCodecs.VAR_INT, Countdown::period,
+                ByteBufCodecs.VAR_INT, Countdown::mode,
+                ByteBufCodecs.VAR_INT, Countdown::round,
+                Countdown::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /**
+     * Server to the player concerned: new conditions were dealt to you ({@code round} 0 = the first
+     * ones, when you join). {@code from} has, for each new condition in the order of
+     * {@code Picks.list(after)}, the name of the player who had it before ("" = nobody).
+     */
+    public record Dealt(int round, long before, long after, java.util.List<String> from) implements CustomPacketPayload {
+        public static final Type<Dealt> TYPE = new Type<>(Disabilities.id("dealt"));
+        public static final StreamCodec<ByteBuf, Dealt> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Dealt::round,
+                ByteBufCodecs.VAR_LONG, Dealt::before,
+                ByteBufCodecs.VAR_LONG, Dealt::after,
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()), Dealt::from,
+                Dealt::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     public static void init() {
         PayloadTypeRegistry.clientboundPlay().register(OpenChooser.TYPE, OpenChooser.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(Choose.TYPE, Choose.CODEC);
@@ -151,5 +214,9 @@ public final class Net {
         PayloadTypeRegistry.clientboundPlay().register(Roster.TYPE, Roster.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(Bonk.TYPE, Bonk.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(Noise.TYPE, Noise.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(Queasy.TYPE, Queasy.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(Vomit.TYPE, Vomit.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(Countdown.TYPE, Countdown.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(Dealt.TYPE, Dealt.CODEC);
     }
 }

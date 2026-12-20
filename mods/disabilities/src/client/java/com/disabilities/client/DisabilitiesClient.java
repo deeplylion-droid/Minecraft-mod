@@ -49,11 +49,13 @@ public class DisabilitiesClient implements ClientModInitializer {
     /** The chooser the server asked for, opened as soon as nothing else is on screen. */
     private static Net.OpenChooser pendingChooser;
     /** Last known conditions of each player, to refresh their size when they change. */
-    private static final Map<Integer, Integer> SEEN = new HashMap<>();
+    private static final Map<Integer, Long> SEEN = new HashMap<>();
 
     @Override
     public void onInitializeClient() {
         Sided.sonar = player -> Fx.sonar();
+        RerollClient.init();
+        MoreFx.init();
 
         ClientPlayNetworking.registerGlobalReceiver(Net.OpenChooser.TYPE, (payload, context) -> {
             if (context.client().gui.screen() instanceof ChooserScreen chooser) {
@@ -78,6 +80,8 @@ public class DisabilitiesClient implements ClientModInitializer {
             SEEN.clear();
             Bubbles.clear();
             Fx.reset();
+            MoreFx.reset();
+            RerollClient.reset();
             ClientHooks.setRoster(Map.of());
         });
 
@@ -131,7 +135,9 @@ public class DisabilitiesClient implements ClientModInitializer {
 
     private static void tick(Minecraft mc) {
         Fx.tick(mc);
+        MoreFx.tick(mc);
         Overlays.tick(mc);
+        RerollClient.tick(mc);
         LocalPlayer player = mc.player;
         if (player == null || mc.level == null) {
             return;
@@ -146,8 +152,8 @@ public class DisabilitiesClient implements ClientModInitializer {
         }
         // players whose conditions changed get their size recomputed (wheelchair)
         for (Player p : mc.level.players()) {
-            int mask = ModData.picks(p).mask();
-            Integer seen = SEEN.put(p.getId(), mask);
+            long mask = ModData.picks(p).mask();
+            Long seen = SEEN.put(p.getId(), mask);
             if (seen == null || seen != mask) {
                 p.refreshDimensions();
             }

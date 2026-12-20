@@ -55,8 +55,8 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 import java.util.UUID;
+import java.util.Random;
 
 /**
  * Everything the server does over time: sleep attacks, tics, freezes, stumbles, sneezes, bleeding,
@@ -116,6 +116,8 @@ public final class Ailments {
         long pendingHandAt;
         // analgesia
         long lastCalm;
+        // the 1.2.0 conditions that change the body (casts, fainting, headache...)
+        int body = -1;
     }
 
     /** Gigantism: blocks walked between two heavy steps. */
@@ -128,7 +130,11 @@ public final class Ailments {
     public static void init() {
         ServerTickEvents.END_SERVER_TICK.register(Ailments::tick);
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> Chooser.onJoin(handler.player));
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> TRACKERS.remove(handler.player.getUUID()));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            TRACKERS.remove(handler.player.getUUID());
+            MoreAilments.forget(handler.player);
+        });
+        MoreAilments.init();
         ServerPlayNetworking.registerGlobalReceiver(Net.Bonk.TYPE, (payload, context) -> bonk(context.player()));
         ServerPlayNetworking.registerGlobalReceiver(Net.Noise.TYPE, (payload, context) -> earPain(context.player()));
 
@@ -138,11 +144,14 @@ public final class Ailments {
         ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damage, blocked) -> {
             if (entity instanceof ServerPlayer player && damage > 0.0F) {
                 afterDamage(player, source, damage);
+                MoreAilments.afterDamage(player, source, damage);
             }
         });
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
             TRACKERS.remove(newPlayer.getUUID());
+            MoreAilments.forget(newPlayer);
             newPlayer.setAttached(ModData.STATUS, Status.NONE);
+            newPlayer.setAttached(ModData.SYMPTOMS, com.disabilities.condition.Symptoms.NONE);
             MinecraftServer server = newPlayer.level().getServer();
             if (!alive && server.getGameRules().get(ModRules.REROLL_ON_DEATH) && !ModData.picks(newPlayer).isEmpty()) {
                 Chooser.clear(newPlayer, true);
@@ -153,12 +162,20 @@ public final class Ailments {
                 Chooser.giveAids(newPlayer, true);
             }
         });
-        // right-click a sleeping friend to wake them up
+        // right-click a sleeping friend (or a sleepwalker) to wake them up, a fainted one to feed them
         UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
-            if (!level.isClientSide() && entity instanceof ServerPlayer target && player instanceof ServerPlayer waker
-                    && ModData.asleep(target)) {
-                wake(target, waker);
-                return InteractionResult.SUCCESS;
+            if (!level.isClientSide() && entity instanceof ServerPlayer target && player instanceof ServerPlayer waker) {
+                if (ModData.asleep(target)) {
+                    wake(target, waker);
+                    return InteractionResult.SUCCESS;
+                }
+                if (ModData.sleepwalking(target)) {
+                    MoreAilments.wakeWalker(target, waker);
+                    return InteractionResult.SUCCESS;
+                }
+                if (ModData.fainted(target) && hand == InteractionHand.MAIN_HAND) {
+                    return MoreAilments.feed(target, waker, hand);
+                }
             }
             return InteractionResult.PASS;
         });
@@ -167,6 +184,7 @@ public final class Ailments {
     /** Resets the timers (new conditions, respawn). */
     public static void forget(ServerPlayer player) {
         TRACKERS.remove(player.getUUID());
+        MoreAilments.forget(player);
     }
 
     private static Tracker tracker(ServerPlayer player) {
@@ -181,8 +199,35 @@ public final class Ailments {
         return player.level().getServer().getGameRules().get(ModRules.EPISODES);
     }
 
+    /** Players whose inventory another mod has just emptied (a new game: Minecraft Letale). */
+    private static final java.util.Set<UUID> WIPED = new java.util.HashSet<>();
+
+    /** From the mixin on Inventory.clearContent: next tick, a fresh start for the conditions and the aids back. */
+    public static void afterWipe(ServerPlayer player) {
+        WIPED.add(player.getUUID());
+    }
+
+    private static void freshStart(MinecraftServer server) {
+        if (WIPED.isEmpty()) {
+            return;
+        }
+        for (UUID id : WIPED) {
+            ServerPlayer player = server.getPlayerList().getPlayer(id);
+            if (player == null || ModData.picks(player).isEmpty()) {
+                continue;
+            }
+            player.setAttached(ModData.STATUS, Status.NONE);
+            player.setAttached(ModData.SYMPTOMS, com.disabilities.condition.Symptoms.NONE);
+            forget(player);
+            Body.refresh(player);
+            Chooser.giveAids(player, false);
+        }
+        WIPED.clear();
+    }
+
     private static void tick(MinecraftServer server) {
         Chooser.tick(server);
+        freshStart(server);
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (player.isSpectator() || !player.isAlive()) {
                 continue;
@@ -203,6 +248,10 @@ public final class Ailments {
         ServerLevel level = player.level();
         long now = level.getGameTime();
         RandomSource random = player.getRandom();
+        // Minecraft Letale is holding everybody still (death cinematic, waking up): the conditions wait
+        if (com.disabilities.compat.Letale.holding(player)) {
+            return;
+        }
         boolean episodes = episodesOn(player);
 
         if (t.hasLast) {
@@ -230,6 +279,12 @@ public final class Ailments {
             t.episodes = bits;
             Body.refresh(player);
         }
+        int body = MoreAilments.bodyBits(player, now);
+        if (body != t.body) {
+            t.body = body;
+            Body.refresh(player);
+        }
+        MoreAilments.tick(player, picks, now, episodes);
 
         if (picks.has(Condition.BLIND)) {
             tickBlind(player, t);
@@ -1155,7 +1210,7 @@ public final class Ailments {
         player.setAttached(ModData.STATUS, status);
     }
 
-    private static void send(ServerPlayer player, CustomPacketPayload payload) {
+    static void send(ServerPlayer player, CustomPacketPayload payload) {
         if (ServerPlayNetworking.canSend(player, payload.type())) {
             ServerPlayNetworking.send(player, payload);
         }

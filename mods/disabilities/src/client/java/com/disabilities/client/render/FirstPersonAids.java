@@ -32,7 +32,7 @@ public final class FirstPersonAids {
             return;
         }
         boolean chair = Me.has(Condition.WHEELCHAIR);
-        boolean crutches = Me.has(Condition.ONE_LEG);
+        boolean crutches = Me.has(Condition.ONE_LEG) || ModData.symptoms(player).brokenLegs(player.level().getGameTime()) > 0;
         if (!chair && !crutches) {
             return;
         }

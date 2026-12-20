@@ -35,6 +35,7 @@ public class Disabilities implements ModInitializer {
         Net.init();
         Chooser.init();
         Ailments.init();
+        com.disabilities.server.Reroll.init();
         Speech.init();
         DisabilityCommand.init();
     }

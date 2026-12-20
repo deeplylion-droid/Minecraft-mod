@@ -26,6 +26,12 @@ public abstract class KeyboardInputMixin extends ClientInput {
             this.keyPresses = Input.EMPTY;
             return;
         }
+        if (com.disabilities.client.MoreFx.sleepwalking()) {
+            // the legs walk on their own, slowly (the speed is lowered by the server)
+            this.moveVector = com.disabilities.client.MoreFx.sleepwalkInput();
+            this.keyPresses = new Input(true, false, false, false, false, false, false);
+            return;
+        }
         if (Fx.forcedCrouch()) {
             Input k = this.keyPresses;
             this.keyPresses = new Input(k.forward(), k.backward(), k.left(), k.right(), k.jump(), true, false);

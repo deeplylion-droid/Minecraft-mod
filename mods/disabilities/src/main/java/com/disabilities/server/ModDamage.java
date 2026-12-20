@@ -16,4 +16,6 @@ public final class ModDamage {
     public static final ResourceKey<DamageType> BONK = ResourceKey.create(Registries.DAMAGE_TYPE, Disabilities.id("bonk"));
     /** Alien hand: slapped by your own hand. */
     public static final ResourceKey<DamageType> SLAP = ResourceKey.create(Registries.DAMAGE_TYPE, Disabilities.id("slap"));
+    /** Diabetes: far too much sugar in the blood. */
+    public static final ResourceKey<DamageType> HYPERGLYCEMIA = ResourceKey.create(Registries.DAMAGE_TYPE, Disabilities.id("hyperglycemia"));
 }

@@ -45,8 +45,16 @@ public final class Accessories implements ResourceManagerReloadListener {
     public static final String EAR_DEFENDERS = "ear_defenders";
     public static final String ALIEN_GLOVE = "alien_glove";
     public static final String ALIEN_GLOVE_SLIM = "alien_glove_slim";
+    public static final String CAST_ARM = "cast_arm";
+    public static final String CAST_ARM_SLIM = "cast_arm_slim";
+    public static final String CAST_LEG = "cast_leg";
+    public static final String GLUCOSE_SENSOR = "glucose_sensor";
+    public static final String ICE_PACK = "ice_pack";
+    public static final String NIGHTCAP = "nightcap";
+    public static final String SLEEP_MASK = "sleep_mask";
     private static final String[] ALL = {DARK_GLASSES, TINTED_GLASSES, THICK_GLASSES, EYE_PATCH, HEARING_AIDS, WHEELCHAIR, CRUTCHES,
-            CROSSED_EYES, EAR_DEFENDERS, ALIEN_GLOVE, ALIEN_GLOVE_SLIM};
+            CROSSED_EYES, EAR_DEFENDERS, ALIEN_GLOVE, ALIEN_GLOVE_SLIM, CAST_ARM, CAST_ARM_SLIM, CAST_LEG, GLUCOSE_SENSOR, ICE_PACK,
+            NIGHTCAP, SLEEP_MASK};
 
     private static final Map<String, AccessoryModel> MODELS = new HashMap<>();
 
