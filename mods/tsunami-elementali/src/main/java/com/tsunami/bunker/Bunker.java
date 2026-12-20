@@ -46,6 +46,21 @@ public final class Bunker {
     // ------------------------------------------------------------------ building
 
     /** Builds a new bunker here (the old one, if any, stays where it is: it is just not the bunker any more). */
+    /** True when (x, z) is on the bunker's platform or within {@code margin} blocks of its edge. */
+    public static boolean onPlatform(net.minecraft.world.level.Level level, double x, double z, double margin) {
+        if (level.getServer() == null || level != level.getServer().overworld()) {
+            return false;
+        }
+        TsunamiData d = TsunamiData.get(level.getServer());
+        if (d == null || !d.bunker) {
+            return false;
+        }
+        double dx = x - (d.cx + 0.5);
+        double dz = z - (d.cz + 0.5);
+        double r = Layout.PLATFORM + margin;
+        return dx * dx + dz * dz < r * r;
+    }
+
     public static void create(ServerLevel level, BlockPos centre, Direction facing) {
         MinecraftServer server = level.getServer();
         TsunamiData d = TsunamiData.get(server);

@@ -103,7 +103,7 @@ public final class Powers {
                     Vec3 spread = look.add((player.getRandom().nextDouble() - 0.5) * 0.14, (player.getRandom().nextDouble() - 0.5) * 0.1,
                             (player.getRandom().nextDouble() - 0.5) * 0.14);
                     ElementBolt.shoot(level, player, Element.ACQUA, ElementBolt.BOLT, eyes.add(look.scale(0.8)).add(0, -0.2, 0),
-                            eyes.add(spread.scale(24.0)), 1.4F + i * 0.06F, 5.0F, 0.7F).splash(1.4F).life(32);
+                            eyes.add(spread.scale(24.0)), 1.4F + i * 0.06F, 4.0F, 0.7F).splash(1.4F).life(32).stream();
                 }
                 sound(level, player, ModSounds.POWER_WATER);
             }
@@ -202,7 +202,9 @@ public final class Powers {
     private static void step(ServerLevel level, ServerPlayer player) {
         Vec3 from = player.position();
         Vec3 look = player.getLookAngle();
-        Vec3 dir = new Vec3(look.x, Math.max(-0.2, Math.min(0.35, look.y)), look.z).normalize();
+        // on the ground a glance a little down must not dash into the ground (it stopped after a few blocks)
+        double down = player.onGround() ? 0.0 : -0.2;
+        Vec3 dir = new Vec3(look.x, Math.max(down, Math.min(0.35, look.y)), look.z).normalize();
         Vec3 to = from.add(dir.scale(STEP_LENGTH));
         BlockHitResult hit = level.clip(new ClipContext(from.add(0, 0.6, 0), to.add(0, 0.6, 0), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
         if (hit.getType() != HitResult.Type.MISS) {

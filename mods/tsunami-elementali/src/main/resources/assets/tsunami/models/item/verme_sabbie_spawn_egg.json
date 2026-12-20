@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "tsunami:item/verme_sabbie_spawn_egg"
+ }
+}

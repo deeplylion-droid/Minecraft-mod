@@ -103,7 +103,7 @@ public class GoldStatue extends ElementalMob {
 
     @Override
     protected Vec3 castModelPoint() {
-        // the right hand thrown forward at the release (from the model's manifest)
-        return new Vec3(-6.0, 24.0, 12.0);
+        // the right fist at the release of the cast, 0.6 s (from the model's manifest)
+        return new Vec3(1.7, 23.2, 15.2);
     }
 }

@@ -61,8 +61,10 @@ public class GoldCannonItem extends Item implements ElementalWeapon {
         Vec3 look = user.getLookAngle();
         Vec3 spread = look.add((server.getRandom().nextDouble() - 0.5) * 0.05, (server.getRandom().nextDouble() - 0.5) * 0.04,
                 (server.getRandom().nextDouble() - 0.5) * 0.05);
-        Vec3 side = new Vec3(-look.z, 0.0, look.x).normalize().scale(user.getUsedItemHand() == InteractionHand.MAIN_HAND ? 0.3 : -0.3);
-        ElementBolt.shoot(server, user, Element.ORO, ElementBolt.COIN, eyes.add(look.scale(1.0)).add(side).add(0.0, -0.25, 0.0),
+        // near the muzzle as it is seen in first person (0.52 right, 0.30 down, 1.51 ahead of the eyes), but not so
+        // far ahead that the coins start behind a wall you stand close to
+        Vec3 side = new Vec3(-look.z, 0.0, look.x).normalize().scale(user.getUsedItemHand() == InteractionHand.MAIN_HAND ? 0.45 : -0.45);
+        ElementBolt.shoot(server, user, Element.ORO, ElementBolt.COIN, eyes.add(look.scale(1.0)).add(side).add(0.0, -0.28, 0.0),
                 eyes.add(spread.scale(RANGE)), 1.6F, COIN_DAMAGE, 0.45F).weapon(ModDamage.CANNON).life(40);
         server.playSound(null, user.getX(), user.getY(), user.getZ(), ModSounds.CANNON_SHOT, SoundSource.PLAYERS, 0.8F,
                 0.9F + server.getRandom().nextFloat() * 0.25F);

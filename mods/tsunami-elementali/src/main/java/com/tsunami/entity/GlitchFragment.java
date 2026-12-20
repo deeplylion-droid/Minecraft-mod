@@ -90,7 +90,8 @@ public class GlitchFragment extends ElementalMob {
                 Vec3 step = to.scale(Math.min(4.0, d - 2.0) / d);
                 Vec3 side = new Vec3(-to.z, 0.0, to.x).normalize().scale((this.random.nextDouble() - 0.5) * 4.0);
                 Vec3 from = this.position();
-                if (this.randomTeleport(from.x + step.x + side.x, from.y + 1.0, from.z + step.z + side.z, false, state -> false)) {
+                boolean blocked = com.tsunami.bunker.Bunker.onPlatform(level, from.x + step.x + side.x, from.z + step.z + side.z, 0.5);
+                if (!blocked && this.randomTeleport(from.x + step.x + side.x, from.y + 1.0, from.z + step.z + side.z, false, state -> false)) {
                     com.tsunami.util.Fx.show(level, com.tsunami.util.Fx.GLITCH_PUFF, this, Element.GLITCH, from.x, from.y, from.z, this.getBbWidth(),
                             this.getBbHeight(), 0, 0.0F);
                     level.playSound(null, from.x, from.y, from.z, com.tsunami.ModSounds.GLITCH, this.getSoundSource(), 0.7F,
@@ -109,7 +110,7 @@ public class GlitchFragment extends ElementalMob {
 
     @Override
     protected Vec3 castModelPoint() {
-        // the hands in front of the chest at the release (from the model's manifest)
-        return new Vec3(0.0, 22.0, 9.0);
+        // the point between the hands at the release of the cast, 0.5 s (from the model's manifest)
+        return new Vec3(0.7, 16.1, 20.1);
     }
 }

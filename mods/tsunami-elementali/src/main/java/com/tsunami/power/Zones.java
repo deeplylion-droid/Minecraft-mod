@@ -469,7 +469,7 @@ public final class Zones {
                         if (l.isAlive() && ElementBolt.canHurt(z.owner, l, z.byPlayer, z.owner instanceof Turret)) {
                             // deleted: the small monsters are gone at once, the rest takes the blow
                             float amount = z.byPlayer && l instanceof com.tsunami.entity.ElementalMob ? Math.max(z.damage, l.getMaxHealth() * 1.1F) : z.damage;
-                            l.setInvulnerableTime(0);
+                            l.damageCooldownTime = 0;
                             if (hurt(z, l, amount)) {
                                 l.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0));
                                 l.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0));

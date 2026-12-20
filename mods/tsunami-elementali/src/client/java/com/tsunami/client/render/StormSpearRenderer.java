@@ -26,9 +26,12 @@ public class StormSpearRenderer extends EntityRenderer<StormSpearEntity, StormSp
      * How the item's model lies: its tip points along the model's (TIP_X, TIP_Y) diagonal in the item's
      * square; turned so that it points along +X (the direction of flight after the yaw and pitch).
      */
-    static final float TIP_ANGLE = -135.0F;
-    /** From the model's centre to its tip, in blocks once scaled (the tip ends 0.3 blocks ahead of the entity). */
-    static final float HALF = 15.0F * Mth.SQRT_OF_TWO / 2.0F / 16.0F * SCALE;
+    static final float TIP_ANGLE = -45.0F;
+    /**
+     * From the model's centre to its tip, in blocks once scaled (the tip ends 0.3 blocks ahead of the
+     * entity): the tip is at (18.18, 18.18) px of the model, 14.4 px from the centre along the diagonal.
+     */
+    static final float HALF = 14.4F / 16.0F * SCALE;
     private final ItemModelResolver items;
 
     public static class State extends EntityRenderState {

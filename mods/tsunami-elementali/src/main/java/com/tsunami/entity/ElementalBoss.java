@@ -342,6 +342,41 @@ public abstract class ElementalBoss extends Monster implements Elemental, Animat
     }
 
     /** The players near (who its blows and specials hurt). */
+    /**
+     * Where a boss may come out of the ground or appear near (x, z): never on the bunker (the heightmap
+     * there is the top of the dome, and in the elevator's shaft the bottom of the deepest floor), but just
+     * past the platform, on the boss's own side.
+     */
+    protected Vec3 groundOutsideBunker(double x, double z) {
+        com.tsunami.game.TsunamiData d = com.tsunami.game.TsunamiData.get(this.level().getServer());
+        if (d != null && d.bunker) {
+            double cx = d.cx + 0.5;
+            double cz = d.cz + 0.5;
+            double edge = com.tsunami.bunker.Layout.PLATFORM + 1.0 + this.getBbWidth() * 0.5;
+            double tx = x - cx;
+            double tz = z - cz;
+            if (tx * tx + tz * tz < edge * edge) {
+                double ox = this.getX() - cx;
+                double oz = this.getZ() - cz;
+                double l = Math.sqrt(ox * ox + oz * oz);
+                if (l < 1.0E-3) {
+                    ox = tx;
+                    oz = tz;
+                    l = Math.sqrt(ox * ox + oz * oz);
+                }
+                if (l < 1.0E-3) {
+                    ox = 1.0;
+                    oz = 0.0;
+                    l = 1.0;
+                }
+                x = cx + ox / l * edge;
+                z = cz + oz / l * edge;
+            }
+        }
+        int y = this.level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+        return new Vec3(x, y, z);
+    }
+
     protected List<LivingEntity> preyNear(double range) {
         List<LivingEntity> out = new ArrayList<>();
         for (Player p : this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(range))) {
@@ -405,9 +440,10 @@ public abstract class ElementalBoss extends Monster implements Elemental, Animat
             }
             double a = this.random.nextDouble() * Math.PI * 2;
             double r = this.getBbWidth() * 0.6 + 2.0 + this.random.nextDouble() * 2.0;
-            double x = this.getX() + Math.cos(a) * r;
-            double z = this.getZ() + Math.sin(a) * r;
-            int y = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+            Vec3 spot = this.groundOutsideBunker(this.getX() + Math.cos(a) * r, this.getZ() + Math.sin(a) * r);
+            double x = spot.x;
+            double z = spot.z;
+            double y = spot.y;
             m.snapTo(x, y, z, this.random.nextFloat() * 360.0F, 0.0F);
             m.addTag(ElementalMob.SIEGE_TAG);
             m.setPersistenceRequired();

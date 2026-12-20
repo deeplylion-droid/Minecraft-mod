@@ -68,8 +68,8 @@ public final class ModBlocks {
 
     // ------------------------------------------------------------------ the rooms of floors 4 and 5 (version 1.1)
     public static final Block WEAPON_RACK = block("rastrelliera_armi", p -> new TallFurnitureBlock(p, false), steel().noOcclusion().lightLevel(s -> 5));
-    public static final Block WEIGHT_BENCH = block("panca_pesi", p -> new FurnitureBlock(p, 10.0), steel().noOcclusion());
-    public static final Block TREADMILL = block("tapis_roulant", p -> new FurnitureBlock(p, 8.0), steel().noOcclusion().lightLevel(s -> 3));
+    public static final Block WEIGHT_BENCH = block("panca_pesi", p -> new FurnitureBlock(p, 16.0), steel().noOcclusion());
+    public static final Block TREADMILL = block("tapis_roulant", p -> new FurnitureBlock(p, 14.0, 3.0), steel().noOcclusion().lightLevel(s -> 3));
     public static final Block AMPLIFIER = block("amplificatore_arcano", CondenserBlock::new,
             steel().noOcclusion().lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 12 : 3));
     public static final Block REFINERY = block("raffineria_essenze", p -> new LitFurnitureBlock(p, 16.0),

@@ -125,7 +125,7 @@ public class StormLord extends ElementalBoss {
                 LivingEntity p = near.get(this.random.nextInt(near.size()));
                 double a = this.random.nextDouble() * Math.PI * 2.0;
                 double r = 1.5 + this.random.nextDouble() * 4.5;
-                this.strikeAt(level, p.getX() + Math.cos(a) * r, p.getZ() + Math.sin(a) * r, 2.5F, 18, 8.0F);
+                this.strikeAt(level, p.getX() + Math.cos(a) * r, p.getZ() + Math.sin(a) * r, p.getY(), 2.5F, 18, 8.0F);
             }
         }
     }
@@ -142,7 +142,7 @@ public class StormLord extends ElementalBoss {
                         if (n++ >= 4) {
                             break;
                         }
-                        this.strikeAt(level, p.getX(), p.getZ(), 3.0F, STRIKE_WARNING, 12.0F);
+                        this.strikeAt(level, p.getX(), p.getZ(), p.getY(), 3.0F, STRIKE_WARNING, 12.0F);
                     }
                     for (int i = 0; i < 4; i++) {
                         Vec3 c = target != null ? target.position() : this.position();
@@ -195,7 +195,16 @@ public class StormLord extends ElementalBoss {
 
     /** A bolt from the sky on the ground at x, z, after a warning ring. */
     private void strikeAt(ServerLevel level, double x, double z, float radius, int warning, float damage) {
-        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+        this.strikeAt(level, x, z, Double.MAX_VALUE, radius, warning, damage);
+    }
+
+    /** As above; {@code floorY} is the height of the player it is meant for: under the dome it strikes there, like the other attacks. */
+    private void strikeAt(ServerLevel level, double x, double z, double floorY, float radius, int warning, float damage) {
+        double y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+        if (floorY < y - 2.0 && y - floorY < 14.0) {
+            // under the dome (not deep underground: the floors below are safe from the sky)
+            y = Math.floor(floorY);
+        }
         Zones.add(Zones.Kind.STRIKE, level, this, Element.TEMPESTA, new Vec3(x, y, z), radius, warning, 1, damage);
     }
 

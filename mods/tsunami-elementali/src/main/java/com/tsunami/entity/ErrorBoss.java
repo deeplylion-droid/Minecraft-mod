@@ -133,8 +133,8 @@ public class ErrorBoss extends ElementalBoss {
     /** Gone here, there in a flicker of pixels. */
     private boolean jump(ServerLevel level, double x, double z) {
         Vec3 from = this.position();
-        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
-        if (this.randomTeleport(x, y + 1.0, z, false, state -> false)) {
+        Vec3 to = this.groundOutsideBunker(x, z);
+        if (this.randomTeleport(to.x, to.y + 1.0, to.z, false, state -> false)) {
             Fx.show(level, Fx.GLITCH_PUFF, this, Element.GLITCH, from.x, from.y, from.z, this.getBbWidth(), this.getBbHeight(), 0, 1.0F);
             Fx.show(level, Fx.GLITCH_PUFF, this, Element.GLITCH, this.getX(), this.getY(), this.getZ(), this.getBbWidth(), this.getBbHeight(), 0, 1.0F);
             level.playSound(null, from.x, from.y, from.z, ModSounds.GLITCH, SoundSource.HOSTILE, 4.0F, 0.6F);
@@ -209,9 +209,10 @@ public class ErrorBoss extends ElementalBoss {
             }
             double a = Math.PI * 2.0 * i / CLONES + this.random.nextDouble() * 0.6;
             double r = 7.0 + this.random.nextDouble() * 3.0;
-            double x = this.getX() + Math.cos(a) * r;
-            double z = this.getZ() + Math.sin(a) * r;
-            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+            Vec3 spot = this.groundOutsideBunker(this.getX() + Math.cos(a) * r, this.getZ() + Math.sin(a) * r);
+            double x = spot.x;
+            double z = spot.z;
+            double y = spot.y;
             c.snapTo(x, y, z, this.getYRot(), 0.0F);
             c.yBodyRot = this.getYRot();
             c.setTarget(this.getTarget());

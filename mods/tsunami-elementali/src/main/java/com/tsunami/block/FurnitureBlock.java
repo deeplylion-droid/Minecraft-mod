@@ -21,10 +21,17 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** A piece of furniture of a room that looks somewhere: a click makes the room do its job. */
 public class FurnitureBlock extends HorizontalDirectionalBlock {
     private final VoxelShape shape;
+    private final VoxelShape collision;
 
     public FurnitureBlock(BlockBehaviour.Properties properties, double height) {
+        this(properties, height, height);
+    }
+
+    /** The outline is {@code height} px tall, but you stand on it at {@code collision} px (the treadmill's belt). */
+    public FurnitureBlock(BlockBehaviour.Properties properties, double height, double collision) {
         super(properties);
         this.shape = Block.box(0.0, 0.0, 0.0, 16.0, height, 16.0);
+        this.collision = collision == height ? this.shape : Block.box(0.0, 0.0, 0.0, 16.0, collision, 16.0);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
@@ -41,6 +48,11 @@ public class FurnitureBlock extends HorizontalDirectionalBlock {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return this.shape;
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return this.collision;
     }
 
     @Override

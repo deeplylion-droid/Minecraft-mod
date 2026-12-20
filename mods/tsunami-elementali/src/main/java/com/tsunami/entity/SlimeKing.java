@@ -165,30 +165,7 @@ public class SlimeKing extends ElementalBoss {
      * just past the platform, on its own side.
      */
     private Vec3 landingFor(Vec3 to) {
-        TsunamiData d = TsunamiData.get(this.level().getServer());
-        if (d == null || !d.bunker) {
-            return to;
-        }
-        double cx = d.cx + 0.5;
-        double cz = d.cz + 0.5;
-        double edge = Layout.PLATFORM + 1.0 + this.getBbWidth() * 0.5;
-        double tx = to.x - cx;
-        double tz = to.z - cz;
-        if (tx * tx + tz * tz >= edge * edge) {
-            return to;
-        }
-        double ox = this.getX() - cx;
-        double oz = this.getZ() - cz;
-        double l = Math.sqrt(ox * ox + oz * oz);
-        if (l < 1.0E-3) {
-            ox = 1.0;
-            oz = 0.0;
-            l = 1.0;
-        }
-        double x = cx + ox / l * edge;
-        double z = cz + oz / l * edge;
-        int y = this.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
-        return new Vec3(x, y, z);
+        return this.groundOutsideBunker(to.x, to.z);
     }
 
     private void landing(ServerLevel level) {

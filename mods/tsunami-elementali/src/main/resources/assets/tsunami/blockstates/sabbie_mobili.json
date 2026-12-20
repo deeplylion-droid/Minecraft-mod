@@ -1,0 +1,21 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "tsunami:block/sabbie_mobili"
+   },
+   {
+    "model": "tsunami:block/sabbie_mobili",
+    "y": 90
+   },
+   {
+    "model": "tsunami:block/sabbie_mobili",
+    "y": 180
+   },
+   {
+    "model": "tsunami:block/sabbie_mobili",
+    "y": 270
+   }
+  ]
+ }
+}

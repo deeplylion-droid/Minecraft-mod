@@ -1098,7 +1098,11 @@ Anche la **mela d'oro** ferma l'infezione e la **carota d'oro** la rallenta di 3
 
 ![Il titano di lava dietro il villaggio, la cupola sotto la lava vista da dentro, il piano sotterraneo, la ruota dei poteri, il Golem di ghiaccio e il Demone di magma; sotto: l'onda di lava che travolge il villaggio, il Golem ancestrale e il Dio del vuoto](docs/tsunami-elementali-preview.png)
 
-**Sopravvivere a cinque tsunami elementali dentro un bunker**, per un video solo: un titano gigante si alza all'orizzonte, ruggisce, sbatte le braccia a terra e parte un'onda alta come un palazzo che spazza via tutto; il bunker con la cupola di vetro resiste... se l'avete potenziato. Se la cupola cede, l'elemento entra e si scappa giù con l'ascensore. Dopo ogni inondazione escono i mostri dell'elemento e poi il boss. Per **Fabric 26.3** (con Fabric API). Jar: `tsunami-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
+**Sopravvivere a nove tsunami elementali dentro un bunker**, per un video solo: un titano gigante si alza all'orizzonte, ruggisce, sbatte le braccia a terra e parte un'onda alta come un palazzo che spazza via tutto; il bunker con la cupola di vetro resiste... se l'avete potenziato. Se la cupola cede, l'elemento entra e si scappa giù con l'ascensore. Dopo ogni inondazione escono i mostri dell'elemento e poi il boss. Per **Fabric 26.3** (con Fabric API). Jar: `tsunami-1.1.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
+
+**Novità della 1.1:** quattro tsunami nuovi dopo il Vuoto (**Tempesta**, **Sabbia**, **Oro** e **Glitch**, ognuno con i suoi mostri e il suo boss), due piani sotterranei nuovi con otto stanze che **potenziano davvero tutta la squadra** (danno, vita, armatura, poteri, torrette, cupola, essenze, rigenerazione), i poteri del guanto **senza ricarica** e molto più forti, quattro poteri nuovi e due armi nuove (lancia della tempesta e cannone d'oro). Un mondo già vinto con la 1.0 riparte dalla Tempesta.
+
+![Il Signore della Tempesta, il villaggio indorato dopo lo tsunami d'oro, il Re d'Oro con le sue guardie; sotto: l'onda glitch, l'armeria e la palestra del piano -4, l'Errore con una sua copia](docs/tsunami-elementali-1.1-preview.png)
 
 **Come si gioca.** Finché il bunker non c'è, chi entra riceve il **Kit del bunker** (una volta sola): usatelo (tasto destro) su un terreno largo e piatto e il bunker **si costruisce da solo** in una decina di secondi, con la porta verso chi l'ha usato. Una piattaforma d'acciaio, una **cupola di vetro** di 10 blocchi di raggio, una **porta stagna** con il tastierino (tasto destro: si apre e si chiude) e la **console** dentro. Se c'è un villaggio vicino, il primo titano arriva da dietro il villaggio: la prima onda lo travolge davanti ai vostri occhi.
 
@@ -1119,8 +1123,12 @@ Ogni round ha le sue fasi (in alto al centro c'è sempre la fase e il tempo che 
 | **Acido** | 34 | 9 | 60 s | alta | Slime acidi (si dividono) | **Re Melma**: salti enormi con l'onda d'urto e l'acido, raffiche di sputi, slime che si staccano dal corpo |
 | **Natura** | 46 | 7 | 55 s | alta | Alberi furiosi | **Golem ancestrale**: radici che corrono sul terreno, ruggito che respinge e indebolisce, terremoto, la mano che afferra e lancia via; il fuoco gli fa più male |
 | **Vuoto** | 60 | 11 | 70 s | altissima (serve lo **scudo**) | Ombre del vuoto | **Dio del vuoto**: buchi neri dalle mani, raggio dai sette occhi che ti insegue, ombre dal portale nella pancia, sparisce e ricompare; lascia la **corona elementale** |
+| **Tempesta** | 66 | 12 | 60 s | altissima (serve lo scudo o lo stabilizzatore) | Spiriti della tempesta (scossa con l'artiglio, arco di fulmine da lontano, scatto come una raffica) | **Signore della Tempesta**: un gigante di nuvole su un tornado; fulmini su ogni giocatore (un anello a terra avvisa dove cadono), tornado che ti portano via, battito di mani che acceca, chiama gli spiriti; il cielo colpisce intorno a lui |
+| **Sabbia** | 74 | 7,5 | 65 s | altissima (serve lo scudo o lo stabilizzatore) | Scorpioni delle sabbie (le chele rallentano, il pungiglione acceca, scavano e escono sotto i piedi) | **Verme delle sabbie**: si tuffa sotto la sabbia (lì non si può colpire) ed esce sotto un giocatore dopo un cerchio di sabbie mobili, soffia sabbia che acceca, ti inghiotte e ti risputa, chiama gli scorpioni |
+| **Oro** | 82 | 8,5 | 70 s | enorme (serve lo scudo o lo stabilizzatore) | Statue d'oro (la lancia indora, lanciano monete, lo scudo para i colpi da davanti) | **Re d'Oro**: pioggia di monete d'oro su tutti (ogni moneta indora), il raggio di Mida dallo scettro che ti fa diventare una **statua d'oro**, una pozza d'oro fuso, chiama le sue guardie |
+| **Glitch** | 92 | 13 | 80 s | la più alta (serve lo scudo o lo stabilizzatore) | Frammenti glitch (saltano di qualche blocco in un lampo, il tocco fa girare il mondo, sfere che ti seguono) | **L'Errore**: cancella un cubo di mondo intorno a te (un riquadro che sfarfalla avvisa), fa copie finte di sé che scoppiano al primo colpo, blocca tutti nel **lag** e ti compare dietro, copia gli attacchi dei boss di prima, salta da un posto all'altro |
 
-Dopo il Dio del vuoto: **vittoria**.
+Dopo l'Errore: **vittoria**. **Indorato**: ogni moneta d'oro aggiunge un livello d'oro (la pelle diventa dorata e si rallenta); al quinto si diventa una **statua d'oro** per qualche secondo (fermi, non si può fare niente, e ogni colpo fa più male). L'oro se ne va da solo dopo 8 secondi senza monete nuove. Il **lag** dell'Errore ferma lo schermo a scatti e il giocatore per qualche secondo.
 
 **Le essenze.** I mostri lasciano sfere di **essenza** del loro elemento (1-5), i boss 24: si raccolgono passandoci sopra e vanno nella **cassa della squadra** (in alto a sinistra, uguale per tutti). Con le essenze si compra tutto. Le stanze si comprano dalle **piazzole** con l'ologramma (accovacciati + tasto destro sulla piazzola; senza accovacciarsi dice cosa c'è e quanto costa), il resto dalla **console**:
 
@@ -1134,6 +1142,10 @@ Dopo il Dio del vuoto: **vittoria**.
 | Torrette | 30 lava | 5 torrette sulla piattaforma sparano da sole ai mostri (ai boss fanno pochissimo: il boss va combattuto) |
 | Terzo piano | 35 acido | Scava il piano -3 |
 | Scudo | 40 natura | Un campo di forza sulla cupola: la pressione la consuma il 65% più piano. Senza, il Vuoto la rompe |
+| Quarto piano | 35 tempesta | Scava il piano -4 |
+| Quinto piano | 35 sabbia | Scava il piano -5, il più profondo |
+
+La console ha due schede (tasti **1** e **2**): la prima con le cose della 1.0, la seconda con quelle nuove.
 
 | Piano | Stanze (piazzole) |
 |---|---|
@@ -1141,25 +1153,33 @@ Dopo il Dio del vuoto: **vittoria**.
 | -1 | **Infermeria** (20 acqua: la capsula cura tutto, una volta al minuto), **Cucina** (15 acqua: un pasto a testa a ogni round), **Pozioni** (20 lava: protezione contro il prossimo elemento), **Magazzino** (15 lava: una cassaforte da 54 posti) |
 | -2 | **Forgia** (25 lava: martello e tridente di magma, diamanti), **Generatore** (20 lava: ripara la cupola durante l'inondazione), **Laboratorio** (25 acido: lanciatore d'acido, pozioni di cura, antidoti), **Serra** (20 acido: carote d'oro e mele d'oro) |
 | -3 | **Terminale** (15 natura: chiama subito il prossimo tsunami), **Pilastri** (30 natura: durante l'inondazione tirano fuori essenza dall'elemento), **Reattore** (35 natura: serve per lo scudo) |
+| -4 | **Armeria** (20 tempesta: tutta la squadra fa **+2 di danno**; vende la lancia della tempesta e il cannone d'oro), **Palestra** (25 tempesta: tutta la squadra ha **3 cuori in più** e il 10% di velocità; sulla panca o sul tapis roulant Forza II e Velocità II per 3 minuti), **Amplificatore arcano** (30 tempesta: i poteri fanno **+50% di danno** e coprono il 25% di area in più), **Raffineria** (20 tempesta: ogni essenza raccolta vale **doppio**) |
+| -5 | **Corazzeria** (25 sabbia: tutta la squadra ha **+6 di armatura**, +4 di robustezza e meno spinta; il manichino dà uno scudo di energia per 3 minuti), **Batteria laser** (25 sabbia: le torrette fanno il **doppio** del danno, sparano il doppio e arrivano 10 blocchi più lontano), **Stabilizzatore** (30 oro: la cupola sente **metà della pressione** e si ripara durante l'inondazione), **Vasca rigenerante** (30 oro: nel bunker **Rigenerazione II** e cibo per tutti; la vasca cura tutto ogni 20 secondi) |
 
-**Il guanto elementale e i poteri.** All'officina si compra il **guanto** (10 acqua) e si sbloccano i **10 poteri**, due per elemento. **B** apre la ruota dei poteri (clic sul potere, o il suo numero; tieni premuto B, punta e lascia), **tasto destro** col guanto in mano lancia il potere scelto.
+I potenziamenti delle stanze valgono per **tutta la squadra**, dentro e fuori dal bunker (la vasca solo dentro), e si vedono subito: cuori, armatura e danno in più.
+
+**Il guanto elementale e i poteri.** All'officina si compra il **guanto** (10 acqua) e si sbloccano i **14 poteri**: due per ognuno dei primi cinque elementi, uno per ognuno dei quattro nuovi. **B** apre la ruota dei poteri (clic sul potere, o il suo numero; i quattro nuovi con **Q**, **E**, **R** e **T**; tieni premuto B, punta e lascia), **tasto destro** col guanto in mano lancia il potere scelto. Dalla 1.1 **non c'è ricarica**: tenendo premuto il tasto destro si lancia di continuo.
 
 | Potere | Costo | Cosa fa |
 |---|---|---|
-| Getto d'acqua | 8 acqua | Cinque getti d'acqua dritti davanti a te |
-| Lance di ghiaccio | 12 acqua | Una fila di spuntoni di ghiaccio esce dal terreno: lancia in aria e rallenta |
-| Bomba di lava | 10 lava | Una meteora che esplode dove miri |
-| Vulcano | 16 lava | Colonne di lava eruttano tutto intorno a te |
-| Nube acida | 10 acido | Una nube velenosa dove miri |
-| Sputo acido | 8 acido | Tre palle d'acido a ventaglio |
-| Radici | 10 natura | Radici giganti escono dal terreno e tengono fermi i mostri |
-| Albero | 14 natura | Un albero gigante lancia in aria i mostri e cura chi ti sta vicino |
-| Buco nero | 14 vuoto | Risucchia i mostri dove miri e li schiaccia |
-| Passo del vuoto | 8 vuoto | Uno scatto di 12 blocchi attraverso i mostri |
+| Getto d'acqua | 8 acqua | Sei getti d'acqua potenti che schizzano dove colpiscono |
+| Lance di ghiaccio | 12 acqua | Tre file di spuntoni di ghiaccio a ventaglio escono dal terreno: lanciano in aria e rallentano |
+| Bomba di lava | 10 lava | Una meteora che esplode dove miri in un grande anello di fuoco |
+| Vulcano | 16 lava | Un vulcano erutta intorno a te e fa piovere bombe di lava |
+| Nube acida | 10 acido | Una grande nube velenosa dove miri |
+| Sputo acido | 8 acido | Cinque grosse palle d'acido a ventaglio |
+| Radici | 10 natura | Radici giganti escono dal terreno, stritolano e tengono fermi i mostri |
+| Albero | 14 natura | Un albero gigante lancia in aria i mostri e cura e rigenera la squadra |
+| Buco nero | 14 vuoto | Risucchia i mostri dove miri, li schiaccia e alla fine collassa in un'esplosione |
+| Passo del vuoto | 8 vuoto | Uno scatto di 20 blocchi attraverso i mostri: li ferisce, li lascia al buio e all'arrivo fa tremare la terra |
+| **Ira del cielo** (Q) | 14 tempesta | Un fulmine enorme dove miri e un anello di sei fulmini intorno; poi la scarica salta da un mostro all'altro |
+| **Morso del verme** (E) | 16 sabbia | Un verme delle sabbie esce dal terreno dove miri, morde, lancia in aria e lascia sabbie mobili |
+| **Tocco di Mida** (R) | 16 oro | Un cono di luce d'oro: chi ci sta dentro diventa una statua d'oro che poi va in pezzi |
+| **Cancella** (T) | 18 glitch | Un cubo di glitch si chiude dove miri: i mostri piccoli spariscono, i grandi prendono un colpo enorme |
 
-Poteri e armi fanno il **doppio** ai mostri deboli a quell'elemento e la **metà** a quelli dello stesso elemento: l'acqua batte la lava, la lava batte acido e natura, la natura batte l'acqua; il vuoto non ha punti deboli. **Armi**: spada di ghiaccio marino (officina: rallenta e congela, doppio danno alle creature di lava), martello di magma (forgia: brucia e respinge; colpendo dall'alto apre un'onda d'urto), tridente di magma (forgia: brucia; tasto destro lancia un dardo di lava), lanciatore d'acido (laboratorio: palle d'acido che schizzano dove cadono). La **corona elementale** del Dio del vuoto, in testa, dà rigenerazione, resistenza, resistenza al fuoco, respirazione sott'acqua e velocità.
+Poteri e armi fanno il **doppio** ai mostri deboli a quell'elemento e la **metà** a quelli dello stesso elemento: l'acqua batte la lava, la lava batte acido e natura, la natura batte l'acqua; il vuoto non ha punti deboli. **Armi**: spada di ghiaccio marino (officina: rallenta e congela, doppio danno alle creature di lava), martello di magma (forgia: brucia e respinge; colpendo dall'alto apre un'onda d'urto), tridente di magma (forgia: brucia; tasto destro lancia un dardo di lava), lanciatore d'acido (laboratorio: palle d'acido che schizzano dove cadono), **lancia della tempesta** (armeria, 24 tempesta: tieni premuto e lascia per scagliarla, 12 di danno a chi colpisce, poi un fulmine da 16 dove cade che salta su altri tre mostri, e torna in mano), **cannone d'oro** (armeria, 24 oro: tieni premuto, una raffica di monete d'oro da 5 di danno fino a 30 blocchi; ogni moneta indora e alla quinta il mostro diventa una statua che va in pezzi). La **corona elementale** del Dio del vuoto, in testa, dà rigenerazione, resistenza, resistenza al fuoco, respirazione sott'acqua e velocità.
 
-- **Comando** `/tsunami` (tutti: fase, tempo, cupola, essenze). Da operatore: `prossimo` (il titano subito), `salta` (salta la fase), `elemento <acqua|lava|acido|natura|vuoto>`, `ricomincia [tutto]`, `essenze <elemento|tutte> <quante>`, `compra <stanza|tutto>`, `bunker` (dov'è), `poteri` (sblocca tutti i poteri), `cupola <0-100>`, `assedio`, `boss`, `boss attacco <0-4>`, `boss muori`. Utili per le riprese.
+- **Comando** `/tsunami` (tutti: fase, tempo, cupola, essenze). Da operatore: `prossimo` (il titano subito), `salta` (salta la fase), `elemento <acqua|lava|acido|natura|vuoto|tempesta|sabbia|oro|glitch>`, `ricomincia [tutto]`, `essenze <elemento|tutte> <quante>`, `compra <stanza|tutto>`, `bunker` (dov'è), `poteri` (sblocca tutti i poteri), `cupola <0-100>`, `assedio`, `boss`, `boss attacco <0-4>`, `boss muori`, `dora <chi>` (un livello d'oro, al quinto la statua), `lag <chi>` (il lag dell'Errore). Utili per le riprese.
 - **Regole** (`/gamerule`, tutte `tsunami:`): `calm_seconds` (secondi di calma, 150), `auto` (gli tsunami arrivano da soli, `true`; spento solo con il comando o il terminale), `dome_breaks` (la cupola può cedere, `true`), `destruction` (le onde distruggono e lasciano i segni, `true`), `monsters` (quanti mostri, 100%), `boss_health` (vita dei boss, 100%).
 - I suoni sono registrazioni vere (OpenGameArt, CC0) e suoni di Minecraft: crediti in [`mods/tsunami-elementali/SOUNDS.md`](mods/tsunami-elementali/SOUNDS.md).
 

@@ -103,7 +103,13 @@ public class SandScorpion extends ElementalMob {
         Vec3 from = this.position();
         double a = this.random.nextDouble() * Math.PI * 2.0;
         double r = 1.5 + this.random.nextDouble() * 1.5;
-        if (this.randomTeleport(target.getX() + Math.cos(a) * r, target.getY() + 1.0, target.getZ() + Math.sin(a) * r, false, state -> false)) {
+        double x = target.getX() + Math.cos(a) * r;
+        double z = target.getZ() + Math.sin(a) * r;
+        if (com.tsunami.bunker.Bunker.onPlatform(level, x, z, 1.0)) {
+            // the bunker stops it: it does not dig its way in
+            return;
+        }
+        if (this.randomTeleport(x, target.getY() + 1.0, z, false, state -> false)) {
             BlockParticleOption sand = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState());
             level.sendParticles(sand, from.x, from.y + 0.2, from.z, 40, 0.7, 0.2, 0.7, 0.15);
             level.sendParticles(sand, this.getX(), this.getY() + 0.2, this.getZ(), 50, 0.8, 0.3, 0.8, 0.25);
@@ -121,8 +127,8 @@ public class SandScorpion extends ElementalMob {
 
     @Override
     protected Vec3 castModelPoint() {
-        // the tip of the stinger over the back at the release (from the model's manifest)
-        return new Vec3(0.0, 22.0, 2.0);
+        // the tip of the stinger at the release, 0.55 s into "cast" (right, up, forward in px, from the model's manifest)
+        return new Vec3(0.0, 31.7, 18.5);
     }
 
     @Override

@@ -137,7 +137,7 @@ public class StormSpirit extends ElementalMob {
 
     @Override
     protected Vec3 castModelPoint() {
-        // the raised right hand at the release of the cast (from the model's manifest)
-        return new Vec3(-7.0, 30.0, 6.0);
+        // the front claw tip at the release of the cast, 0.55 s (from the model's manifest)
+        return new Vec3(2.4, 22.7, 26.9);
     }
 }

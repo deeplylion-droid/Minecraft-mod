@@ -184,8 +184,8 @@ public class Sandworm extends ElementalBoss {
         if (t == WARN_AT) {
             // the quicksand opens where it will come out: run!
             Vec3 at = target != null ? target.position() : this.position().add(this.forward().scale(10.0));
-            int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(at.x), Mth.floor(at.z));
-            this.burstAt = new Vec3(at.x, y, at.z);
+            // never under the bunker: it would come out inside the deepest floor
+            this.burstAt = this.groundOutsideBunker(at.x, at.z);
             Zones.add(Zones.Kind.QUICKSAND, level, this, Element.SABBIA, this.burstAt, BITE_RADIUS, 0, BITE_AT - WARN_AT, 1.0F);
         }
         if (t == MOVE_AT && this.burstAt != null) {

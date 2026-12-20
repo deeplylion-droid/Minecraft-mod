@@ -87,6 +87,9 @@ public class VoidShade extends ElementalMob {
     private void blinkBehind(ServerLevel level, LivingEntity target) {
         Vec3 back = Vec3.directionFromRotation(0.0F, target.getYRot()).scale(-2.6);
         Vec3 from = this.position();
+        if (com.tsunami.bunker.Bunker.onPlatform(level, target.getX() + back.x, target.getZ() + back.z, 0.5)) {
+            return; // never through the dome: it stays outside and goes on hitting the glass
+        }
         if (this.randomTeleport(target.getX() + back.x, target.getY(), target.getZ() + back.z, false, state -> false)) {
             level.sendParticles(ParticleTypes.REVERSE_PORTAL, from.x, from.y + 1.3, from.z, 30, 0.4, 0.9, 0.4, 0.05);
             level.sendParticles(ParticleTypes.PORTAL, this.getX(), this.getY() + 1.3, this.getZ(), 30, 0.4, 0.9, 0.4, 0.3);

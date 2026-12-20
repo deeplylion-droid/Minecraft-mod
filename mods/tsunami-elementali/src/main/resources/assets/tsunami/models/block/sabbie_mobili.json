@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/cube_bottom_top",
+ "textures": {
+  "top": "tsunami:block/sabbie_mobili_top",
+  "bottom": "tsunami:block/sabbie_mobili",
+  "side": "tsunami:block/sabbie_mobili",
+  "particle": "tsunami:block/sabbie_mobili"
+ }
+}

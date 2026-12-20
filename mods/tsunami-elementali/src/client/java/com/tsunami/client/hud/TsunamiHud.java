@@ -18,6 +18,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -93,27 +94,36 @@ public final class TsunamiHud {
 
     // ------------------------------------------------------------------ the essences
 
+    private static final int BANK_PER_ROW = 5;
+    private static final int BANK_CELL = 38;
+    private static final int BANK_ROW = 11;
+
     private static void bank(GuiGraphicsExtractor g, Font font, float now) {
         if (ClientGame.phase() == Phase.IDLE && !ClientGame.wave.hasBunker()) {
             return;
         }
-        int x = 4;
-        int y = 4;
-        g.fill(x - 2, y - 2, x + 5 * 30 + 1, y + 11, 0x70000000);
+        // two rows of five, so the row never runs into the banner in the middle
+        int rows = (Element.ALL.length + BANK_PER_ROW - 1) / BANK_PER_ROW;
+        g.fill(2, 2, 4 + BANK_PER_ROW * BANK_CELL + 1, 4 + rows * BANK_ROW - 1, 0x70000000);
         for (Element e : Element.ALL) {
-            int n = ClientGame.team.bank(e.ordinal());
-            MutableComponent c = Component.literal(e.glyph()).withStyle(e.fontStyle()).append(Component.literal(" " + n));
+            int i = e.ordinal();
+            int x = 4 + (i % BANK_PER_ROW) * BANK_CELL;
+            int y = 4 + (i / BANK_PER_ROW) * BANK_ROW;
+            int n = ClientGame.team.bank(i);
+            // the icon in its font, the number in the normal one (a child would inherit the icon font: boxes)
+            MutableComponent c = Component.empty().append(Component.literal(e.glyph()).withStyle(e.fontStyle()))
+                    .append(Component.literal(" " + n).withStyle(Style.EMPTY.withColor(0xFFFFFF)));
             g.text(font, c, x, y, 0xFFFFFFFF);
-            float age = now - gainAt[e.ordinal()];
-            if (gainAt[e.ordinal()] > 0 && age >= 0.0F && age < POPUP_TICKS) {
+            float age = now - gainAt[i];
+            if (gainAt[i] > 0 && age >= 0.0F && age < POPUP_TICKS) {
                 float k = age / POPUP_TICKS;
                 int a = (int) (255 * (1.0F - k * k));
                 if (a > 8) {
-                    g.text(font, Component.literal("+" + gain[e.ordinal()]), x + 4, y + 12 + (int) (k * 10.0F),
+                    // "+N" next to the number, rising a little while it fades
+                    g.text(font, Component.literal("+" + gain[i]), x + font.width(c) + 2, y - (int) (k * 3.0F),
                             ARGB.color(a, (e.colour >> 16) & 255, (e.colour >> 8) & 255, e.colour & 255));
                 }
             }
-            x += 30;
         }
     }
 

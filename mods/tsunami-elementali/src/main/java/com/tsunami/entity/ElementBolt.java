@@ -69,6 +69,8 @@ public class ElementBolt extends ThrowableProjectile {
 
     private float damage = 4.0F;
     private float splash;
+    /** One of many bolts fired together (see {@link #stream()}). */
+    private boolean stream;
     private int life = 100;
     private int homing = -1;
     private boolean byPlayer;
@@ -112,6 +114,12 @@ public class ElementBolt extends ThrowableProjectile {
 
     public ElementBolt splash(float radius) {
         this.splash = radius;
+        return this;
+    }
+
+    /** A bolt of a torrent: every bolt that hits counts, not only the first of the half second. */
+    public ElementBolt stream() {
+        this.stream = true;
         return this;
     }
 
@@ -255,6 +263,10 @@ public class ElementBolt extends ThrowableProjectile {
     protected void onHitEntity(EntityHitResult hit) {
         super.onHitEntity(hit);
         if (this.level() instanceof ServerLevel level && hit.getEntity() instanceof LivingEntity living) {
+            if (this.stream) {
+                // only the direct hit: its own splash right after stays inside the half second and adds nothing
+                living.damageCooldownTime = 0;
+            }
             this.hurt(level, living, this.damage);
         }
     }
@@ -285,6 +297,10 @@ public class ElementBolt extends ThrowableProjectile {
             }
         } else {
             source = owner == null ? level.damageSources().source(ModDamage.FURY) : level.damageSources().source(ModDamage.ELEMENTAL, this, owner);
+        }
+        if (this.weapon == ModDamage.CANNON) {
+            // a stream of coins: every coin counts (the usual half second after a hit would swallow two in three)
+            living.damageCooldownTime = 0;
         }
         boolean hurt = living.hurtServer(level, source, amount * k);
         if (Tsunami.DEBUG) {
@@ -357,6 +373,9 @@ public class ElementBolt extends ThrowableProjectile {
             double a = level.getRandom().nextDouble() * Math.PI * 2.0;
             double x = from.x + Math.cos(a) * distance;
             double z = from.z + Math.sin(a) * distance;
+            if (com.tsunami.bunker.Bunker.onPlatform(level, x, z, 0.5) != com.tsunami.bunker.Bunker.onPlatform(level, from.x, from.z, 0.5)) {
+                continue; // never into the bunker from outside, nor out of it
+            }
             if (living.randomTeleport(x, from.y + 1.0, z, false, state -> false)) {
                 com.tsunami.util.Fx.show(level, com.tsunami.util.Fx.GLITCH_PUFF, living, Element.GLITCH, from.x, from.y, from.z, living.getBbWidth(),
                         living.getBbHeight(), 0, 0.0F);

@@ -43,9 +43,9 @@ public final class Specs {
 
     // version 1.1
     public static final AnimModel.Spec STORM_SPIRIT = new AnimModel.Spec("spirito_tempesta", mob(), 9.4F, 0.6F, 0.5F);
-    public static final AnimModel.Spec SCORPION = new AnimModel.Spec("scorpione_sabbia", mob(), 7.0F, 0.4F, 0.3F);
-    public static final AnimModel.Spec GOLD_STATUE = new AnimModel.Spec("statua_oro", mob(), 9.0F, 0.4F, 0.3F);
-    public static final AnimModel.Spec GLITCH_FRAGMENT = new AnimModel.Spec("frammento_glitch", mob(), 9.0F, 0.7F, 0.5F);
+    public static final AnimModel.Spec SCORPION = new AnimModel.Spec("scorpione_sabbia", mob(), 3.75F, 0.4F, 0.3F);
+    public static final AnimModel.Spec GOLD_STATUE = new AnimModel.Spec("statua_oro", mob(), 5.5F, 0.4F, 0.3F);
+    public static final AnimModel.Spec GLITCH_FRAGMENT = new AnimModel.Spec("frammento_glitch", mob(), 5.5F, 0.7F, 0.5F);
     /** The Error's fake copies use its model. */
     public static final AnimModel.Spec STORM_LORD = new AnimModel.Spec("signore_tempesta",
             Map.of(ElementalBoss.ATTACK, "attack1", StormLord.LIGHTNING, "lightning", StormLord.TORNADO, "tornado", StormLord.THUNDERCLAP,

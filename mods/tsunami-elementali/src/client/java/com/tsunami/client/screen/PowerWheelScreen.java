@@ -31,6 +31,9 @@ public class PowerWheelScreen extends Screen {
     private final long openedAt = System.currentTimeMillis();
     private boolean letGo;
     private int ticks;
+    /** Where the pointer was when the wheel opened: letting go of B picks a power only if the pointer moved to it. */
+    private double startX = Double.NaN;
+    private double startY = Double.NaN;
 
     public PowerWheelScreen() {
         super(Component.translatable("screen.tsunami.wheel"));
@@ -69,6 +72,15 @@ public class PowerWheelScreen extends Screen {
     @Override
     public void tick() {
         this.ticks++;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        if (Double.isNaN(this.startX) && this.minecraft != null) {
+            this.startX = this.minecraft.mouseHandler.getScaledXPos(this.minecraft.getWindow());
+            this.startY = this.minecraft.mouseHandler.getScaledYPos(this.minecraft.getWindow());
+        }
     }
 
     @Override
@@ -114,7 +126,9 @@ public class PowerWheelScreen extends Screen {
             this.letGo = true;
             double mx = this.minecraft.mouseHandler.getScaledXPos(this.minecraft.getWindow());
             double my = this.minecraft.mouseHandler.getScaledYPos(this.minecraft.getWindow());
-            Power p = this.at(mx, my);
+            // a quick tap of B leaves the wheel open (then a click or a key); only a pointer that moved picks on release
+            boolean moved = Double.isNaN(this.startX) || Math.abs(mx - this.startX) + Math.abs(my - this.startY) > 6.0;
+            Power p = moved ? this.at(mx, my) : null;
             if (p != null) {
                 this.choose(p);
             } else if (System.currentTimeMillis() - this.openedAt > 350) {

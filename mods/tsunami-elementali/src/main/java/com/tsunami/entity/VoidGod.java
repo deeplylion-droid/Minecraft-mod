@@ -133,7 +133,8 @@ public class VoidGod extends ElementalBoss {
             double a = this.random.nextDouble() * Math.PI * 2;
             double r = 9.0 + this.random.nextDouble() * 6.0;
             Vec3 from = this.position();
-            if (this.randomTeleport(target.getX() + Math.cos(a) * r, target.getY(), target.getZ() + Math.sin(a) * r, false, state -> false)) {
+            Vec3 to = this.groundOutsideBunker(target.getX() + Math.cos(a) * r, target.getZ() + Math.sin(a) * r);
+            if (this.randomTeleport(to.x, to.y + 1.0, to.z, false, state -> false)) {
                 level.sendParticles(ParticleTypes.REVERSE_PORTAL, from.x, from.y + 4.0, from.z, 120, 1.5, 3.0, 1.5, 0.1);
                 level.sendParticles(ParticleTypes.PORTAL, this.getX(), this.getY() + 4.0, this.getZ(), 120, 1.5, 3.0, 1.5, 0.6);
                 level.playSound(null, from.x, from.y, from.z, SoundEvents.ENDERMAN_TELEPORT, this.getSoundSource(), 4.0F, 0.4F);

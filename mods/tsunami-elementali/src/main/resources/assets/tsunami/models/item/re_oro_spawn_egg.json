@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "tsunami:item/re_oro_spawn_egg"
+ }
+}

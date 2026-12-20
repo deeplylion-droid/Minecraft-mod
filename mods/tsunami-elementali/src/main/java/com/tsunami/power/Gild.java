@@ -163,7 +163,7 @@ public final class Gild {
                 living.getBbWidth() * 0.5, 0.25);
         boolean byPlayer = by instanceof Player;
         var source = byPlayer ? level.damageSources().source(ModDamage.POWER, by) : level.damageSources().source(ModDamage.GOLD);
-        living.setInvulnerableTime(0);
+        living.damageCooldownTime = 0;
         living.hurtServer(level, source, damage);
     }
 }
