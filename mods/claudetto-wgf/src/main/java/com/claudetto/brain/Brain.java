@@ -284,6 +284,32 @@ public final class Brain {
         EVENTS.add("Le tue istruzioni sono state ricaricate.", true);
     }
 
+    /**
+     * A new Anthropic key (/claudetto chiave claude): if he is in the game he thinks with it from now on, in a new
+     * conversation. If he had no key before he never greeted anyone nor told them about Anthropic: he does it now.
+     */
+    public static void keyChanged(MinecraftServer s) {
+        server = s;
+        if (Bots.bot(s) == null || !Config.get().hasAnthropicKey()) return;
+        boolean first = thinker == null;
+        startThinking(s, first ? null : "Ti hanno appena dato una chiave nuova: continua a giocare da dove eri.");
+        if (first) {
+            EVENTS.add("Adesso puoi pensare e parlare: saluta in modo breve chi c'è.", true);
+            for (ServerPlayer p : s.getPlayerList().getPlayers()) tellAboutPrivacy(p);
+        }
+    }
+
+    /** The first ElevenLabs key: from now on what they say near him in the voice chat goes to ElevenLabs too. */
+    public static void voiceKeyAdded(MinecraftServer s) {
+        Config c = Config.get();
+        if (Bots.bot(s) == null || !c.ascolta_in_vocale || !Voice.available()) return;
+        Component text = Component.literal("Da adesso " + c.nome + " vi sente anche in vocale: quello che dite vicino a lui va a ElevenLabs "
+                + "(per scriverlo) e poi ad Anthropic.").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
+        for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+            if (!Bots.isBot(p)) p.sendSystemMessage(text);
+        }
+    }
+
     /** /claudetto dimentica: empties memoria.md and starts a new conversation. */
     public static void forget() {
         Memory.clear();

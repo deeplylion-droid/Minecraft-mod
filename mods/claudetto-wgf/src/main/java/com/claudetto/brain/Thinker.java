@@ -152,8 +152,9 @@ final class Thinker implements Runnable {
         failures++;
         if (status == 401 || status == 403) {
             keyRejected = true;
-            Claudetto.LOG.error("The Anthropic API refused the key (HTTP {}): he stops thinking until /claudetto ricarica", status);
-            Brain.tellOperators("La chiave di Anthropic non funziona (errore " + status + "): ClaudettoWGF non pensa più. Controlla config/claudetto/config.json e scrivi /claudetto ricarica.");
+            Claudetto.LOG.error("The Anthropic API refused the key (HTTP {}): he stops thinking until a new key or /claudetto ricarica", status);
+            Brain.tellOperators("La chiave di Anthropic non funziona (errore " + status + "): ClaudettoWGF non pensa più. "
+                    + "Dagli una chiave nuova con /claudetto chiave claude <chiave> (o correggila nel config e scrivi /claudetto ricarica).");
             backoffUntil = Long.MAX_VALUE;
             return;
         }

@@ -3,6 +3,7 @@ package com.claudetto;
 import com.claudetto.bot.BotSkin;
 import com.claudetto.bot.Bots;
 import com.claudetto.brain.Brain;
+import com.claudetto.brain.Keys;
 import com.claudetto.command.ClaudettoCommand;
 import com.claudetto.config.Config;
 import com.claudetto.net.SkinPayload;
@@ -43,5 +44,6 @@ public final class Claudetto implements ModInitializer {
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> Bots.onDisconnected(handler.player));
         ServerLifecycleEvents.SERVER_STOPPING.register(Bots::onStopping);
         Brain.registerEvents();
+        Keys.registerChatGuard();
     }
 }

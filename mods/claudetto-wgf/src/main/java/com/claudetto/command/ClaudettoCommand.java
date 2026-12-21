@@ -6,7 +6,9 @@ import com.claudetto.body.Task;
 import com.claudetto.bot.BotSkin;
 import com.claudetto.bot.Bots;
 import com.claudetto.brain.Brain;
+import com.claudetto.brain.Keys;
 import com.claudetto.config.Config;
+import com.claudetto.config.Secrets;
 import com.claudetto.voice.Voice;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -55,6 +57,7 @@ public final class ClaudettoCommand {
             Brain.reloadSheet();
             return say(ctx.getSource(), "Impostazioni, scheda e skin ricaricate.");
         }));
+        root.then(chiave());
         root.then(Commands.literal("pausa").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
             Brain.setPaused(true);
             return say(ctx.getSource(), "ClaudettoWGF non pensa più (resta in gioco, non costa niente).");
@@ -80,6 +83,28 @@ public final class ClaudettoCommand {
                 })));
         root.then(fai());
         dispatcher.register(root);
+    }
+
+    /**
+     * /claudetto chiave [claude|elevenlabs <chiave>] (1.0.3): the API keys given from the game, see {@link Keys}. Only
+     * operators; the key is never written back, only its last 4 characters.
+     */
+    private static LiteralArgumentBuilder<CommandSourceStack> chiave() {
+        // Open to everyone, the check is inside: if Brigadier refused it, vanilla would write the rest of the line
+        // (the key) back to whoever typed it, in red
+        LiteralArgumentBuilder<CommandSourceStack> chiave = Commands.literal("chiave")
+                .executes(ctx -> Keys.showStatus(ctx.getSource()));
+        String[][] words = {{"claude", "CLAUDE"}, {"anthropic", "CLAUDE"}, {"elevenlabs", "ELEVENLABS"}, {"11labs", "ELEVENLABS"}, {"voce", "ELEVENLABS"}};
+        for (String[] w : words) {
+            Secrets.Service service = Secrets.Service.valueOf(w[1]);
+            chiave.then(Commands.literal(w[0])
+                    .executes(ctx -> Keys.tell(ctx.getSource(), "Incolla la chiave dopo: /claudetto chiave " + w[0] + " <chiave>"))
+                    .then(Commands.argument("chiave", StringArgumentType.greedyString()).executes(ctx -> {
+                        Keys.give(ctx.getSource(), service, StringArgumentType.getString(ctx, "chiave"));
+                        return 1;
+                    })));
+        }
+        return chiave;
     }
 
     /** /claudetto fai ...: the same actions the brain can choose, to try them or to drive him by hand. */
@@ -152,8 +177,8 @@ public final class ClaudettoCommand {
         ServerPlayer bot = Bots.join(server, near);
         if (bot == null) return say(ctx.getSource(), "Non riesco a farlo entrare: c'è già un giocatore con il suo nome?");
         if (!Config.get().hasAnthropicKey()) {
-            say(ctx.getSource(), "Attenzione: manca la chiave di Anthropic in config/claudetto/config.json, quindi non pensa e non parla. "
-                    + "Si muove solo con /claudetto fai.");
+            say(ctx.getSource(), "Attenzione: manca la chiave di Claude, quindi non pensa e non parla (si muove solo con /claudetto fai). "
+                    + "Dagliela con /claudetto chiave claude <chiave>, a live spenta.");
         }
         return 1;
     }

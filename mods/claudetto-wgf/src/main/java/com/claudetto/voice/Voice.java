@@ -51,4 +51,20 @@ public final class Voice {
     public static void configReloaded() {
         ElevenLabs.forgetRefusal();
     }
+
+    /**
+     * What ElevenLabs answered to a key: {@code code} 200 = it works; with {@code spareOnly} the chosen voice
+     * ({@code voice}) was refused with that code but the spare one works. {@code defaultVoice}: it is Chris Basetta.
+     */
+    public record KeyCheck(int code, boolean spareOnly, String detail, boolean defaultVoice, String voice) {}
+
+    /** /claudetto chiave elevenlabs: tries the key with a 3-character line (blocking: call it off the server thread). */
+    public static KeyCheck checkKey(String key) throws java.io.IOException, InterruptedException {
+        return ElevenLabs.check(key);
+    }
+
+    /** The key of that check is now in the settings: he uses the spare voice at once if the chosen one was refused. */
+    public static void keyAccepted(KeyCheck check) {
+        ElevenLabs.keyAccepted(check);
+    }
 }

@@ -54,12 +54,13 @@ final class ElevenLabs {
         Config c = Config.get();
         String chosen = c.voce_id == null || c.voce_id.isBlank() ? DEFAULT_VOICE : c.voce_id.strip();
         String voice = chosen.equals(refused) ? SPARE_VOICE : chosen;
-        HttpResponse<byte[]> response = sendText(text, voice);
+        String key = c.chiave_elevenlabs.strip();
+        HttpResponse<byte[]> response = sendText(text, voice, key);
         int code = response.statusCode();
         if (code != 200 && code >= 400 && code < 500 && code != 429 && !voice.equals(SPARE_VOICE)) {
             // Maybe this account cannot use that voice (a library voice on the free plan, a voice its owner removed):
             // if the ready-made voice works, the voice was the problem, not the key or the credits
-            HttpResponse<byte[]> spare = sendText(text, SPARE_VOICE);
+            HttpResponse<byte[]> spare = sendText(text, SPARE_VOICE, key);
             if (spare.statusCode() == 200) {
                 refused = chosen;
                 Claudetto.LOG.warn("ElevenLabs refused the voice {} ({}: {}): using the spare voice", chosen, code, shortText(response.body()));
@@ -74,7 +75,50 @@ final class ElevenLabs {
         return upsample(toSamples(response.body()));
     }
 
-    private static HttpResponse<byte[]> sendText(String text, String voice) throws IOException, InterruptedException {
+    /**
+     * /claudetto chiave elevenlabs: a very short line ("Ok.", 3 characters of the quota) said with this key and the
+     * chosen voice, and if ElevenLabs refuses the voice, with the spare one. The audio is thrown away.
+     */
+    static Voice.KeyCheck check(String key) throws IOException, InterruptedException {
+        Config c = Config.get();
+        String chosen = c.voce_id == null || c.voce_id.isBlank() ? DEFAULT_VOICE : c.voce_id.strip();
+        boolean isDefault = chosen.equals(DEFAULT_VOICE);
+        HttpResponse<byte[]> r = sendText("Ok.", chosen, key);
+        int code = r.statusCode();
+        if (code == 200) return new Voice.KeyCheck(200, false, "", isDefault, chosen);
+        String detail = message(r.body());
+        if (code >= 400 && code < 500 && code != 429 && !chosen.equals(SPARE_VOICE)) {
+            HttpResponse<byte[]> spare = sendText("Ok.", SPARE_VOICE, key);
+            if (spare.statusCode() == 200) return new Voice.KeyCheck(code, true, detail, isDefault, chosen);
+            return new Voice.KeyCheck(spare.statusCode(), false, message(spare.body()), isDefault, chosen);
+        }
+        return new Voice.KeyCheck(code, false, detail, isDefault, chosen);
+    }
+
+    /** After a new key: the chosen voice is tried again, unless the check just saw ElevenLabs refuse it. */
+    static void keyAccepted(Voice.KeyCheck k) {
+        refused = k.spareOnly() ? k.voice() : "";
+    }
+
+    /** The reason in an ElevenLabs error ({"detail": {"status": ..., "message": ...}}), short. */
+    private static String message(byte[] body) {
+        try {
+            com.google.gson.JsonElement json = JsonParser.parseString(new String(body, StandardCharsets.UTF_8));
+            if (json.isJsonObject() && json.getAsJsonObject().has("detail")) {
+                com.google.gson.JsonElement d = json.getAsJsonObject().get("detail");
+                String text = d.isJsonPrimitive() ? d.getAsString()
+                        : d.isJsonObject() && d.getAsJsonObject().has("message") ? d.getAsJsonObject().get("message").getAsString()
+                        : d.isJsonObject() && d.getAsJsonObject().has("status") ? d.getAsJsonObject().get("status").getAsString() : d.toString();
+                return text.length() > 160 ? text.substring(0, 160) + "..." : text;
+            }
+        } catch (RuntimeException ignored) {
+            // not JSON
+        }
+        String s = shortText(body);
+        return s.length() > 160 ? s.substring(0, 160) + "..." : s;
+    }
+
+    private static HttpResponse<byte[]> sendText(String text, String voice, String key) throws IOException, InterruptedException {
         Config c = Config.get();
         JsonObject body = new JsonObject();
         body.addProperty("text", text);
@@ -83,7 +127,7 @@ final class ElevenLabs {
         HttpRequest request = HttpRequest.newBuilder(URI.create(base() + "/v1/text-to-speech/" + URLEncoder.encode(voice, StandardCharsets.UTF_8)
                         + "?output_format=pcm_24000"))
                 .timeout(Duration.ofSeconds(30))
-                .header("xi-api-key", c.chiave_elevenlabs.strip())
+                .header("xi-api-key", key)
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(body.toString(), StandardCharsets.UTF_8))
                 .build();

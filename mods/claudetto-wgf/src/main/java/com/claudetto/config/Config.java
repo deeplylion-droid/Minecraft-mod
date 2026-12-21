@@ -25,7 +25,8 @@ import java.util.stream.Collectors;
 
 /**
  * config/claudetto/config.json on the server. The keys are in Italian because the user edits this file by hand.
- * The two API keys live only here: never in chat, never in the repository.
+ * The two API keys live only here, never in the repository; an operator can write them here from the game with
+ * /claudetto chiave (Secrets: a key typed in the public chat is stopped).
  */
 public final class Config {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
@@ -131,6 +132,38 @@ public final class Config {
             copyDefault("memoria.md");
         } catch (IOException e) {
             Claudetto.LOG.error("Cannot read or write config/claudetto", e);
+        }
+    }
+
+    /**
+     * /claudetto chiave: puts the key in config.json, read again from the disk so that nothing else in it changes (any
+     * other edit made by hand is read too, as with /claudetto ricarica). False if the file cannot be read or written.
+     */
+    public static synchronized boolean setKey(Secrets.Service service, String key) {
+        Path json = dir().resolve("config.json");
+        try {
+            Files.createDirectories(dir());
+            Config cfg = null;
+            if (Files.exists(json)) {
+                try (Reader r = Files.newBufferedReader(json, StandardCharsets.UTF_8)) {
+                    cfg = GSON.fromJson(r, Config.class);
+                } catch (RuntimeException e) {
+                    Claudetto.LOG.error("config/claudetto/config.json is not valid JSON: the new key was not saved ({})", e.getMessage());
+                    return false;
+                }
+            }
+            cfg = cfg != null ? cfg.fill() : new Config();
+            cfg.upgrade();
+            if (service == Secrets.Service.CLAUDE) cfg.chiave_anthropic = key;
+            else cfg.chiave_elevenlabs = key;
+            try (Writer w = Files.newBufferedWriter(json, StandardCharsets.UTF_8)) {
+                GSON.toJson(cfg, w);
+            }
+            current = cfg;
+            return true;
+        } catch (IOException e) {
+            Claudetto.LOG.error("Cannot write config/claudetto/config.json: the new key was not saved", e);
+            return false;
         }
     }
 

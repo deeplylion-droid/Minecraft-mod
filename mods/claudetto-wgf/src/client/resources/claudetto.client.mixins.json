@@ -4,7 +4,8 @@
   "package": "com.claudetto.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
-    "PlayerInfoMixin"
+    "PlayerInfoMixin",
+    "ChatComponentMixin"
   ],
   "injectors": {
     "defaultRequire": 1
