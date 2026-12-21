@@ -46,4 +46,9 @@ public final class Voice {
         Backend b = backend;
         if (b != null) b.stop();
     }
+
+    /** /claudetto ricarica: a voice ElevenLabs refused before is tried again. */
+    public static void configReloaded() {
+        ElevenLabs.forgetRefusal();
+    }
 }

@@ -103,7 +103,7 @@ final class Tools {
                 case "costruisci" -> start(body, Actions.build(bot, s(in, "forma"), (int) clamp(n(in, "misura", 0), 0, 24), s(in, "blocco")));
                 case "crafta" -> start(body, Actions.craft(bot, s(in, "oggetto"), (int) clamp(n(in, "quanti", 1), 1, 64)));
                 case "mangia" -> start(body, Actions.eat(bot, s(in, "cibo")));
-                case "dai" -> start(body, Actions.give(bot, s(in, "giocatore"), s(in, "oggetto"), (int) clamp(n(in, "quanti", 1), 1, 64)));
+                case "dai" -> start(body, Actions.give(bot, s(in, "giocatore"), s(in, "oggetto"), (int) clamp(n(in, "quanti", 1), 1, 64), startedInThisAnswer));
                 case "gesto" -> start(body, Actions.emote(bot, s(in, "tipo"), s(in, "verso")));
                 case "raccatta" -> start(body, Actions.collect(bot));
                 case "tieni" -> Answer.ok(Actions.hold(bot, s(in, "oggetto")));
@@ -127,8 +127,21 @@ final class Tools {
         }
     }
 
+    /** Whether a task was already started in this answer: the next ones wait for it (craft, then give). */
+    private static boolean startedInThisAnswer;
+
+    /** Called before the tools of one answer of the brain are run (on the server thread). */
+    static void beginAnswer() {
+        startedInThisAnswer = false;
+    }
+
     private static Answer start(Body body, Actions.Result r) {
         if (r.task() == null) return Answer.no(r.message());
+        if (startedInThisAnswer) {
+            body.then(r.task());
+            return Answer.ok("Ok: " + r.message() + ", dopo il compito di prima. Quando finisci te lo dico negli eventi.");
+        }
+        startedInThisAnswer = true;
         body.start(r.task());
         return Answer.ok("Ok: " + r.message() + ". Quando finisci te lo dico negli eventi.");
     }

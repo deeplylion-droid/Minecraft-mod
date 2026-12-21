@@ -12,10 +12,16 @@ import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
+import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * config/claudetto/config.json on the server. The keys are in Italian because the user edits this file by hand.
@@ -60,7 +66,7 @@ public final class Config {
     // ---- voice (Simple Voice Chat + ElevenLabs)
     public boolean parla_in_vocale = true;
     public boolean ascolta_in_vocale = true;
-    /** ElevenLabs voice id; empty = a ready-made voice that speaks Italian (ElevenLabs.DEFAULT_VOICE). */
+    /** ElevenLabs voice id; empty = "Chris Basetta - Smiley and Engaging", a young Italian man (ElevenLabs.DEFAULT_VOICE). */
     public String voce_id = "";
     public String voce_modello = "eleven_flash_v2_5";
     public String trascrizione_modello = "scribe_v2";
@@ -164,12 +170,34 @@ public final class Config {
         versione_config = CONFIG_VERSION;
     }
 
+    /**
+     * The sheets that older versions wrote (SHA-256 of the text without trailing spaces and line endings). One of these
+     * on the server was never edited, so the new sheet takes its place; a sheet the players wrote stays as it is.
+     */
+    private static final Set<String> OLD_SHEETS = Set.of(
+            "617d3e929ac05c061fabdcd70470cd783980e3ffbc88efda33eb429d855608dd"); // 1.0.0 and 1.0.1
+
     private static void copyDefault(String name) throws IOException {
         Path target = dir().resolve(name);
-        if (Files.exists(target)) return;
+        boolean replace = false;
+        if (Files.exists(target)) {
+            if (!name.equals("scheda.md") || !OLD_SHEETS.contains(sha256(Files.readString(target, StandardCharsets.UTF_8)))) return;
+            replace = true;
+        }
         try (InputStream in = Config.class.getResourceAsStream("/claudetto/" + name)) {
-            if (in != null) Files.copy(in, target);
-            else Files.writeString(target, "", StandardCharsets.UTF_8);
+            if (in != null) Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
+            else if (!replace) Files.writeString(target, "", StandardCharsets.UTF_8);
+        }
+        if (replace) Claudetto.LOG.info("config/claudetto/{} was the sheet of an older version, never edited: replaced with the new one", name);
+    }
+
+    private static String sha256(String text) {
+        String norm = text.replace("\r\n", "\n").replace('\r', '\n').lines().map(String::stripTrailing)
+                .collect(Collectors.joining("\n")).strip();
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(norm.getBytes(StandardCharsets.UTF_8)));
+        } catch (NoSuchAlgorithmException e) {
+            return "";
         }
     }
 

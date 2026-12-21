@@ -68,6 +68,15 @@ public final class Body {
                     task = paused;
                     paused = null;
                     walker.clear();
+                } else if (!next.isEmpty()) {
+                    // The next thing asked in the same answer; after a failure the rest makes no sense
+                    if (status == Task.Status.FAILED) {
+                        report("Non faccio il resto (" + String.join(", ", next.stream().map(Task::describe).toList()) + "): prima non è andata.");
+                        next.clear();
+                    } else {
+                        task = next.poll();
+                        walker.clear();
+                    }
                 }
             }
         } else {
@@ -85,7 +94,8 @@ public final class Body {
     /** With nothing to do he looks at the nearest player, now and then somewhere else. */
     private void idle(ServerPlayer p) {
         idleTicks++;
-        Player near = p.level().getNearestPlayer(p, 12);
+        // getNearestPlayer(p, 12) would find himself (distance 0): until 1.0.1 he stared to the east instead of at the players
+        Player near = p.level().getNearestPlayer(p.getX(), p.getY(), p.getZ(), 12, e -> e != p && !e.isSpectator());
         if (near != null && idleTicks % 200 < 150) {
             look(p, near.getEyePosition(), 12f);
         } else {
@@ -119,8 +129,21 @@ public final class Body {
         task = now;
     }
 
+    /** Tasks asked in the same answer of the brain, done one after the other (craft, then give). */
+    private final java.util.ArrayDeque<Task> next = new java.util.ArrayDeque<>();
+
+    /** After the current task (or now, if he is doing nothing). */
+    public void then(Task newTask) {
+        if (task == null && paused == null) {
+            start(newTask);
+            return;
+        }
+        next.add(newTask);
+    }
+
     public void start(Task newTask) {
         paused = null;
+        next.clear();
         Task old = task;
         if (old != null) old.stop(this);
         walker.clear();
@@ -129,6 +152,7 @@ public final class Body {
 
     public void stop() {
         paused = null;
+        next.clear();
         Task old = task;
         task = null;
         if (old != null) old.stop(this);

@@ -223,6 +223,11 @@ public final class Brain {
         s.execute(() -> s.getPlayerList().broadcastSystemMessage(Component.literal(text).withStyle(ChatFormatting.GRAY), false));
     }
 
+    /** A red line to the operators online, and the same in the log (for the parts of the mod outside the brain). */
+    public static void warnOperators(String text) {
+        tellOperators(text);
+    }
+
     static void tellOperators(String text) {
         MinecraftServer s = server;
         if (s == null) return;

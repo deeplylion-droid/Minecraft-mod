@@ -25,14 +25,23 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 /**
  * Crafts with the ingredients in his bag, using the game's own recipes. Recipes that do not fit a 2x2 grid need a
- * crafting table within 6 blocks: if he has one in the bag he puts it down first.
+ * crafting table within 6 blocks: if he has one in the bag he puts it down first. A missing ingredient he makes
+ * himself when he can (torches from coal and logs: first the planks, then the sticks), up to {@link #MAX_DEPTH} steps back.
  */
 public final class CraftTask implements Task {
+    /** How far back he goes for a missing ingredient: torch <- stick <- planks <- log is two steps. */
+    private static final int MAX_DEPTH = 3;
+    /** At most this many crafts on the way (so two recipes that undo each other cannot go on forever). */
+    private static final int MAX_STEPS = 40;
     /** What he may make: the item asked for first, then the same thing in other woods (birch planks instead of oak). */
     private final List<Item> items;
     private final String name;
@@ -42,6 +51,14 @@ public final class CraftTask implements Task {
     private @Nullable String madeName;
     private @Nullable String outcome;
     private @Nullable List<RecipeHolder<CraftingRecipe>> recipes;
+    /** The recipes that make something an ingredient accepts (found once per ingredient). */
+    private final Map<Ingredient, List<CraftingRecipe>> makers = new IdentityHashMap<>();
+    /** What he made on the way, in order ("oak_planks", "stick"), for the outcome. */
+    private final List<String> steps = new ArrayList<>();
+    private int stepCount;
+    /** The deepest ingredient he could not find nor make, for the outcome. */
+    private @Nullable String deepLack;
+    private int deepDepth;
 
     public CraftTask(List<Item> items, String name, int wanted) {
         this.items = items;
@@ -60,32 +77,29 @@ public final class CraftTask implements Task {
             }
         }
         if (made >= wanted) {
-            outcome = "Ho craftato " + made + " " + (madeName != null ? madeName : name) + ".";
+            outcome = "Ho craftato " + made + " " + (madeName != null ? madeName : name) + stepsText() + ".";
             return Status.DONE;
         }
         if (++ticks % 6 != 0) return Status.RUNNING;
         String missing = null;
         String missingIngredient = null;
+        // First what he can craft straight away, then (one batch per tick) the missing ingredients of the others
+        List<Ingredient> lackingNow = new ArrayList<>();
         for (RecipeHolder<CraftingRecipe> holder : recipes) {
             CraftingRecipe recipe = holder.value();
-            int w = 2, h = 2;
-            if (recipe instanceof ShapedRecipe shaped) {
-                w = shaped.getWidth();
-                h = shaped.getHeight();
-            } else {
-                int n = recipe.placementInfo().ingredients().size();
-                if (n > 4) w = h = 3;
-            }
-            if ((w > 2 || h > 2) && !nearTable(level, p)) {
+            int[] size = gridSize(recipe);
+            if ((size[0] > 2 || size[1] > 2) && !nearTable(level, p)) {
                 if (!placeTable(level, p)) {
                     missing = "un banco da lavoro";
                     continue;
                 }
             }
             String[] lacking = new String[1];
-            Plan plan = plan(p, recipe, lacking);
+            Ingredient[] lackingIngredient = new Ingredient[1];
+            Plan plan = plan(p, recipe, lacking, lackingIngredient);
             if (plan == null) {
                 if (missingIngredient == null) missingIngredient = lacking[0];
+                if (lackingIngredient[0] != null) lackingNow.add(lackingIngredient[0]);
                 continue;
             }
             if (!recipe.matches(plan.input, level)) continue;
@@ -101,11 +115,21 @@ public final class CraftTask implements Task {
             Body.swing(p);
             return Status.RUNNING;
         }
+        for (Ingredient need : lackingNow) {
+            if (stepCount >= MAX_STEPS) break;
+            if (makeOne(level, p, need, 1, new HashSet<>(items))) {
+                stepCount++;
+                return Status.RUNNING;
+            }
+        }
         if (made > 0) {
-            outcome = "Ho craftato " + made + " " + (madeName != null ? madeName : name) + " (poi mi sono finiti gli ingredienti).";
+            outcome = "Ho craftato " + made + " " + (madeName != null ? madeName : name) + stepsText() + " (poi mi sono finiti gli ingredienti).";
             return Status.DONE;
         }
-        if (missingIngredient != null) outcome = "Non posso craftare " + name + ": mi manca " + missingIngredient + ".";
+        if (missingIngredient != null) {
+            outcome = "Non posso craftare " + name + ": mi manca " + missingIngredient
+                    + (deepLack != null && !deepLack.equals(missingIngredient) ? " (e per farlo mi manca " + deepLack + ")" : "") + ".";
+        }
         else if (missing != null) outcome = "Non posso craftare " + name + ": mi serve un banco da lavoro (qui vicino non c'è e non ne ho uno).";
         else outcome = "Non posso craftare " + name + ".";
         return Status.FAILED;
@@ -131,10 +155,99 @@ public final class CraftTask implements Task {
         return found;
     }
 
+    /**
+     * Crafts one batch of something the ingredient accepts, from the bag; if that needs an ingredient he lacks too,
+     * makes that first (deeper). True when something was crafted (the caller tries again next time).
+     */
+    private boolean makeOne(ServerLevel level, ServerPlayer p, Ingredient need, int depth, Set<Item> chain) {
+        if (depth > MAX_DEPTH) return false;
+        List<CraftingRecipe> deeper = new ArrayList<>();
+        List<Ingredient> deeperNeeds = new ArrayList<>();
+        for (CraftingRecipe recipe : makersOf(level, need)) {
+            ItemStack result = resultOf(level, recipe);
+            // Never through something already on the way (ingot <- nugget <- ingot)
+            if (result.isEmpty() || chain.contains(result.getItem())) continue;
+            int[] size = gridSize(recipe);
+            if ((size[0] > 2 || size[1] > 2) && !nearTable(level, p) && !placeTable(level, p)) continue;
+            String[] lacking = new String[1];
+            Ingredient[] lackingIngredient = new Ingredient[1];
+            Plan plan = plan(p, recipe, lacking, lackingIngredient);
+            if (plan == null) {
+                // A storage block undone (9 nuggets from an ingot...) is no news: what is missing is the thing itself
+                if (result.getCount() != 9 && depth > deepDepth) {
+                    deepDepth = depth;
+                    deepLack = lacking[0];
+                }
+                if (lackingIngredient[0] != null) {
+                    deeper.add(recipe);
+                    deeperNeeds.add(lackingIngredient[0]);
+                }
+                continue;
+            }
+            if (!recipe.matches(plan.input, level)) continue;
+            ItemStack out = recipe.assemble(plan.input);
+            if (out.isEmpty()) continue;
+            NonNullList<ItemStack> remaining = recipe.getRemainingItems(plan.input);
+            Inventory inv = p.getInventory();
+            for (int slot : plan.slots) inv.getItem(slot).shrink(1);
+            for (ItemStack r : remaining) give(p, r);
+            String id = Things.id(out);
+            if (!steps.contains(id)) steps.add(id);
+            give(p, out);
+            Body.swing(p);
+            return true;
+        }
+        for (int i = 0; i < deeper.size(); i++) {
+            Item through = resultOf(level, deeper.get(i)).getItem();
+            chain.add(through);
+            try {
+                if (makeOne(level, p, deeperNeeds.get(i), depth + 1, chain)) return true;
+            } finally {
+                chain.remove(through);
+            }
+        }
+        return false;
+    }
+
+    private List<CraftingRecipe> makersOf(ServerLevel level, Ingredient need) {
+        return makers.computeIfAbsent(need, n -> {
+            List<CraftingRecipe> found = new ArrayList<>();
+            for (RecipeHolder<?> holder : level.getServer().getRecipeManager().getRecipes()) {
+                if (holder.value() instanceof CraftingRecipe recipe) {
+                    ItemStack result = resultOf(level, recipe);
+                    if (!result.isEmpty() && n.test(result)) found.add(recipe);
+                }
+            }
+            // Oak first: what he says is missing is then "oak_log (o simili)", not some rare wood
+            found.sort(java.util.Comparator.comparing(r -> !Things.id(resultOf(level, r)).startsWith("oak_")));
+            return found;
+        });
+    }
+
+    private static ItemStack resultOf(ServerLevel level, CraftingRecipe recipe) {
+        ContextMap context = SlotDisplayContext.fromLevel(level);
+        for (RecipeDisplay display : recipe.display()) {
+            ItemStack result = display.result().resolveForFirstStack(context);
+            if (!result.isEmpty()) return result;
+        }
+        return ItemStack.EMPTY;
+    }
+
+    /** Width and height of the grid the recipe needs. */
+    private static int[] gridSize(CraftingRecipe recipe) {
+        if (recipe instanceof ShapedRecipe shaped) return new int[]{shaped.getWidth(), shaped.getHeight()};
+        int n = recipe.placementInfo().ingredients().size();
+        return n > 4 ? new int[]{3, 3} : new int[]{2, 2};
+    }
+
+    private String stepsText() {
+        return steps.isEmpty() ? "" : " (prima ho fatto " + String.join(" e ", steps) + ")";
+    }
+
     private record Plan(CraftingInput input, int[] slots) {}
 
     /** Which bag slots go in which grid cell; null if something is missing. */
-    private static @Nullable Plan plan(ServerPlayer p, CraftingRecipe recipe, String[] lacking) {
+    private static @Nullable Plan plan(ServerPlayer p, CraftingRecipe recipe, String[] lacking, Ingredient[] lackingIngredient) {
         List<Optional<Ingredient>> cells = new ArrayList<>();
         int w, h;
         if (recipe instanceof ShapedRecipe shaped) {
@@ -168,6 +281,7 @@ public final class CraftTask implements Task {
             }
             if (found < 0) {
                 lacking[0] = describe(cell.get());
+                lackingIngredient[0] = cell.get();
                 return null;
             }
             used[found]++;

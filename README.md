@@ -1314,14 +1314,16 @@ Per riprenderlo il direttore lo **stordisce** (manganello: 7 secondi; fucile: 8 
 
 ### ClaudettoWGF (`mods/claudetto-wgf/`)
 
-![ClaudettoWGF nel mondo: la skin provvisoria, mentre segue, taglia un albero, costruisce e balla](docs/claudetto-wgf-preview.png)
+![ClaudettoWGF con la skin fatta da voi: vi segue, taglia un albero, costruisce, vi passa le torce, corre e parla in chat](docs/claudetto-wgf-1.0.2-preview.png)
 
-**Claude che gioca con voi**: entra nel mondo come un giocatore vero, **ClaudettoWGF**, e fa le cose da solo: vi segue, taglia la legna, scava, combatte, costruisce, crafta, vi passa gli oggetti, fa i gesti, e **parla in chat e a voce** (con Simple Voice Chat). **Vi sente** quando gli parlate vicino in vocale, legge la chat e si ricorda le partite di prima. Per **Fabric 26.3** (con Fabric API, Java 25). Jar: `claudetto-1.0.1.jar` nelle [Releases](../../releases). Va messa **sul server**: tutto succede lì. Ai giocatori serve solo per vedere la sua skin (vedi sotto); chi non ce l'ha entra lo stesso.
+**Claude che gioca con voi**: entra nel mondo come un giocatore vero, **ClaudettoWGF**, e fa le cose da solo: vi segue, taglia la legna, scava, combatte, costruisce, crafta, vi passa gli oggetti, fa i gesti, e **parla in chat e a voce** (con Simple Voice Chat). **Vi sente** quando gli parlate vicino in vocale, legge la chat e si ricorda le partite di prima. Per **Fabric 26.3** (con Fabric API, Java 25). Jar: `claudetto-1.0.2.jar` nelle [Releases](../../releases). Va messa **sul server**: tutto succede lì. Ai giocatori serve solo per vedere la sua skin (vedi sotto); chi non ce l'ha entra lo stesso.
 
 **Cosa serve, una volta sola** (sul server):
 1. Un account della **Claude Console** di Anthropic ([platform.claude.com](https://platform.claude.com)), a parte dall'abbonamento di Claude, con un po' di credito, e una **chiave API**.
-2. Per la voce: la **chiave di ElevenLabs** e **Simple Voice Chat** sul server.
-3. Avviare il server una volta: nasce `config/claudetto/config.json`. Scrivere lì le chiavi (`chiave_anthropic`, `chiave_elevenlabs`) e la voce (`voce_id`, l'id di una voce di ElevenLabs), poi `/claudetto ricarica`. Le chiavi **non vanno mai scritte in chat**.
+2. Per la voce: la **chiave di ElevenLabs** (se la create con i permessi limitati, lasciate accesi *Text to Speech*, per parlare, e *Speech to Text*, per sentirvi) e **Simple Voice Chat** sul server.
+3. Avviare il server una volta: nasce `config/claudetto/config.json`. Scrivere lì le chiavi (`chiave_anthropic`, `chiave_elevenlabs`), poi `/claudetto ricarica`. Le chiavi **non vanno mai scritte in chat** (e quel file non va mostrato in live).
+
+**La voce** è **Chris Basetta** della libreria di ElevenLabs (italiana, maschile, giovane); un'altra si mette in `voce_id` (l'id di una voce di ElevenLabs). Le voci della libreria vogliono un piano di ElevenLabs a pagamento: con il piano gratis parla da solo con una voce di riserva e lo scrive agli operatori.
 
 **Quanto costa.** Ogni volta che pensa, la mod manda a Claude cosa è successo e cosa vede, e paga il conto Anthropic. Pensa ogni pochi secondi quando succede qualcosa (qualcuno gli parla, lo colpiscono, finisce un lavoro), ogni 20 secondi quando c'è qualcuno vicino (sempre meno spesso se non succede niente), raramente se siete lontani e **mai se non c'è nessun giocatore**. Il modello si sceglie in `modello`:
 
@@ -1341,14 +1343,18 @@ Più la voce, sul conto di ElevenLabs (circa 4 centesimi ogni 1.000 caratteri de
 | Tagliare e scavare | Legno, pietra, terra, sabbia e i minerali, con l'attrezzo migliore che ha (rompe le foglie che coprono il tronco), e raccoglie quello che cade |
 | Combattere | I mostri vicini, un tipo di animale o (per scherzo) un amico, con pochi colpi. Se un mostro lo attacca si difende da solo; con poca vita scappa |
 | Costruire | Pilastro, muro, ponte, scala e una casetta 5×5 con la porta e il tetto, con i blocchi che ha |
-| Craftare | Con le ricette vere di Minecraft e quello che ha in tasca; per le ricette grandi mette giù il banco da lavoro |
+| Craftare | Con le ricette vere di Minecraft e quello che ha in tasca; i pezzi che mancano li fa da solo (le torce con carbone e tronchi: prima assi e bastoncini); per le ricette grandi mette giù il banco da lavoro |
 | Mangiare, dare e raccogliere oggetti, tenere qualcosa in mano | |
 | Gesti | Salta, accovacciati, gira, saluta, sì, no, balla, guarda in alto, inchino |
 | Ricordare | Si segna le cose da ricordare, e quando esce scrive due righe sulla partita |
 
+Più cose di fila si chiedono insieme, per esempio "fammi delle torce e passamele": prima le crafta, poi ve le lancia.
+
+**Il carattere.** È un po' salty e sarcastico: se lo picchiate, lo uccidete, lo insultate o gli date ordini come a uno schiavo, vi risponde per le righe e se la lega al dito (se lo ricorda anche nelle partite dopo). Risponde a parole, mai a botte: non attacca nessuno di sua iniziativa. Niente parolacce pesanti né cattiverie vere: è pensato per le live. Il carattere è scritto nella scheda (`config/claudetto/scheda.md`): se lo volete diverso, cambiatela.
+
 Dorme? No: quando dormite voi la notte passa anche se lui è sveglio. Se muore rinasce da solo (le sue cose restano dove è morto, come per tutti).
 
-**La skin.** Quella che c'è adesso è provvisoria (felpa arancione con la C). Per mettere la vostra: `skin.png` (64×64, come una skin normale) in `config/claudetto/`, poi `/claudetto ricarica`; `skin_braccia` dice se le braccia sono `larghe` o `sottili` (con `auto` lo capisce da sola). La vedono i giocatori che hanno la mod; per farla vedere anche a chi non ce l'ha, caricate la skin su [mineskin.org](https://mineskin.org) e copiate *value* e *signature* in `skin_value` e `skin_signature`.
+**La skin** è quella che avete fatto voi (felpa arancione con il logo di Claude). Per cambiarla: `skin.png` (64×64, come una skin normale) in `config/claudetto/`, poi `/claudetto ricarica`; `skin_braccia` dice se le braccia sono `larghe` o `sottili` (con `auto` lo capisce da sola). La vedono i giocatori che hanno la mod; per farla vedere anche a chi non ce l'ha, caricate la skin su [mineskin.org](https://mineskin.org) e copiate *value* e *signature* in `skin_value` e `skin_signature`.
 
 **La scheda e la memoria.** In `config/claudetto/scheda.md` c'è quello che sa di voi (chi siete, le battute, le mod che usate): cambiatela quando volete e fate `/claudetto ricarica`. In `memoria.md` scrive lui le cose da ricordare; `/claudetto memoria` la fa vedere, `/claudetto dimentica` la cancella.
 

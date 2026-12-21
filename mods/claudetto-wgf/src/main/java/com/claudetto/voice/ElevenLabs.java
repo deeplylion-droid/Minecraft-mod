@@ -1,6 +1,7 @@
 package com.claudetto.voice;
 
 import com.claudetto.Claudetto;
+import com.claudetto.brain.Brain;
 import com.claudetto.config.Config;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -24,8 +25,15 @@ import java.util.UUID;
  */
 final class ElevenLabs {
     private static final String API = "https://api.elevenlabs.io";
-    /** A ready-made voice that speaks Italian well, used until the players choose theirs (voce_id). */
-    static final String DEFAULT_VOICE = "JBFqnCBsd6RMkjVDRZzb";
+    /**
+     * His voice when the players choose none (voce_id): "Chris Basetta - Smiley and Engaging" from the ElevenLabs Voice
+     * Library, a young Italian man (chosen by the user in 1.0.2). Library voices need a paid plan.
+     */
+    static final String DEFAULT_VOICE = "t3hJ92dgZhDVtsff084B";
+    /** A ready-made ElevenLabs voice (until 1.0.1 the default): every account can use it, so it is the spare one. */
+    static final String SPARE_VOICE = "JBFqnCBsd6RMkjVDRZzb";
+    /** The chosen voice the account refused while the spare one worked: skipped until the settings are reloaded. */
+    private static volatile String refused = "";
 
     private static final HttpClient HTTP = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
 
@@ -36,10 +44,38 @@ final class ElevenLabs {
         return b == null || b.isBlank() ? API : b.strip().replaceAll("/+$", "");
     }
 
+    /** After /claudetto ricarica the chosen voice is tried again (the players may have changed it, or their plan). */
+    static void forgetRefusal() {
+        refused = "";
+    }
+
     /** The line as 48 kHz mono samples. */
     static short[] speak(String text) throws IOException, InterruptedException {
         Config c = Config.get();
-        String voice = c.voce_id == null || c.voce_id.isBlank() ? DEFAULT_VOICE : c.voce_id.strip();
+        String chosen = c.voce_id == null || c.voce_id.isBlank() ? DEFAULT_VOICE : c.voce_id.strip();
+        String voice = chosen.equals(refused) ? SPARE_VOICE : chosen;
+        HttpResponse<byte[]> response = sendText(text, voice);
+        int code = response.statusCode();
+        if (code != 200 && code >= 400 && code < 500 && code != 429 && !voice.equals(SPARE_VOICE)) {
+            // Maybe this account cannot use that voice (a library voice on the free plan, a voice its owner removed):
+            // if the ready-made voice works, the voice was the problem, not the key or the credits
+            HttpResponse<byte[]> spare = sendText(text, SPARE_VOICE);
+            if (spare.statusCode() == 200) {
+                refused = chosen;
+                Claudetto.LOG.warn("ElevenLabs refused the voice {} ({}: {}): using the spare voice", chosen, code, shortText(response.body()));
+                Brain.warnOperators("ElevenLabs non fa usare a " + c.nome + " la voce scelta (errore " + code + "): parla con la voce di riserva. "
+                        + "Le voci della libreria di ElevenLabs vogliono un piano a pagamento; la voce si cambia con voce_id nel config e /claudetto ricarica.");
+                response = spare;
+            }
+        }
+        if (response.statusCode() != 200) {
+            throw new IOException("ElevenLabs text to speech answered " + response.statusCode() + ": " + shortText(response.body()));
+        }
+        return upsample(toSamples(response.body()));
+    }
+
+    private static HttpResponse<byte[]> sendText(String text, String voice) throws IOException, InterruptedException {
+        Config c = Config.get();
         JsonObject body = new JsonObject();
         body.addProperty("text", text);
         body.addProperty("model_id", c.voce_modello);
@@ -51,11 +87,7 @@ final class ElevenLabs {
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(body.toString(), StandardCharsets.UTF_8))
                 .build();
-        HttpResponse<byte[]> response = HTTP.send(request, HttpResponse.BodyHandlers.ofByteArray());
-        if (response.statusCode() != 200) {
-            throw new IOException("ElevenLabs text to speech answered " + response.statusCode() + ": " + shortText(response.body()));
-        }
-        return upsample(toSamples(response.body()));
+        return HTTP.send(request, HttpResponse.BodyHandlers.ofByteArray());
     }
 
     /** What was said in these 16 kHz mono samples (empty if nothing understandable). */

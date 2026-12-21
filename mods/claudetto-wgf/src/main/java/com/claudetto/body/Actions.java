@@ -105,11 +105,16 @@ public final class Actions {
     }
 
     public static Result give(ServerPlayer bot, String who, String what, int count) {
+        return give(bot, who, what, count, false);
+    }
+
+    /** {@code later}: after another task of the same answer (craft, then give), so what he has now does not count yet. */
+    public static Result give(ServerPlayer bot, String who, String what, int count, boolean later) {
         ServerPlayer p = player(bot, who);
         if (p == null) return Result.no("Non c'è nessun giocatore che si chiama " + who + ".");
         Predicate<ItemStack> items = Things.items(what);
         if (items == null) return Result.no("Non so cosa sia \"" + what + "\".");
-        if (Body.count(bot, items) == 0) return Result.no("Non ho " + what + " nell'inventario.");
+        if (!later && Body.count(bot, items) == 0) return Result.no("Non ho " + what + " nell'inventario.");
         return Result.ok(new GiveTask(p.getUUID(), p.getPlainTextName(), items, what, count <= 0 ? 1 : count));
     }
 

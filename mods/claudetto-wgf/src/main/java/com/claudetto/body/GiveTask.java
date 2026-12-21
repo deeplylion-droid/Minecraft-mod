@@ -11,6 +11,8 @@ import java.util.function.Predicate;
 
 /** Walks to a player and throws him some items. */
 public final class GiveTask implements Task {
+    /** From this close he throws even if he cannot walk nearer (items thrown from the hand fly about 3 blocks). */
+    private static final double THROW_RANGE = 4.5;
     private final UUID target;
     private final String name;
     private final Predicate<ItemStack> what;
@@ -43,13 +45,19 @@ public final class GiveTask implements Task {
             outcome = "Non riesco ad arrivare da " + name + ".";
             return Status.FAILED;
         }
-        if (p.distanceTo(t) > 2.8) {
-            Status s = b.walker.walk(b, p, t.blockPosition(), 2);
-            if (s == Status.FAILED) {
-                outcome = "Non riesco ad arrivare da " + name + ".";
-                return Status.FAILED;
+        double distance = p.distanceTo(t);
+        if (distance > 2.8) {
+            Status s = b.walker.walk(b, p, t.blockPosition(), 1);
+            if (s == Status.RUNNING) return Status.RUNNING;
+            // The walker is as close as it gets (the player stands on something, or a block corner is in the way):
+            // from a few blocks away a throw still gets there
+            if (distance > THROW_RANGE) {
+                if (s == Status.FAILED) {
+                    outcome = "Non riesco ad arrivare da " + name + ".";
+                    return Status.FAILED;
+                }
+                return Status.RUNNING;
             }
-            return Status.RUNNING;
         }
         b.lookAt(p, t, 30f);
         if (Body.angleTo(p, t.getEyePosition()) > 15 || ticks % 4 != 0) return Status.RUNNING;

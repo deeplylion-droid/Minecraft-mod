@@ -221,6 +221,10 @@ final class Thinker implements Runnable {
         boolean cut = stop.equals(BetaStopReason.MAX_TOKENS);
         boolean acted = answer.content().stream().anyMatch(BetaContentBlock::isToolUse);
         quiet = nothingNew && !acted ? quiet + 1 : 0;
+        if (acted) onServer(() -> {
+            Tools.beginAnswer();
+            return null;
+        });
         for (BetaContentBlock block : answer.content()) {
             block.text().ifPresent(t -> {
                 if (Claudetto.DEBUG && !t.text().isBlank()) Claudetto.LOG.info("[text] {}", t.text());

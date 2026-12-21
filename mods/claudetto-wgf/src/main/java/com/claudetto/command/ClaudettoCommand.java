@@ -7,6 +7,7 @@ import com.claudetto.bot.BotSkin;
 import com.claudetto.bot.Bots;
 import com.claudetto.brain.Brain;
 import com.claudetto.config.Config;
+import com.claudetto.voice.Voice;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -48,6 +49,7 @@ public final class ClaudettoCommand {
         }));
         root.then(Commands.literal("ricarica").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS)).executes(ctx -> {
             Config.load();
+            Voice.configReloaded();
             BotSkin.load();
             BotSkin.sendToAll(ctx.getSource().getServer());
             Brain.reloadSheet();
