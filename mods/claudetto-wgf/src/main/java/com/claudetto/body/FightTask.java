@@ -125,7 +125,10 @@ public final class FightTask implements Task {
             fleeing = 20 * 6;
             return Status.RUNNING;
         }
+        ItemStack inHand = p.getMainHandItem();
         holdWeapon(p);
+        // A weapon just taken counts from the next tick (see EntityTask.hit)
+        boolean swapped = p.getMainHandItem() != inHand;
         AABB box = t.getBoundingBox();
         double reach = p.entityInteractionRange();
         double dist = Math.sqrt(box.distanceToSqr(p.getEyePosition()));
@@ -147,8 +150,10 @@ public final class FightTask implements Task {
         // A small jump when almost charged: the hit lands while falling and is critical
         if (charge > 0.75f && charge < 0.85f && p.onGround() && p.getRandom().nextInt(3) == 0) b.jump = true;
         boolean falling = !p.onGround() && p.getDeltaMovement().y < 0;
-        if (charge >= 0.95f && Body.angleTo(p, aim) < 25 && (falling || p.onGround() || charge >= 1f)) {
+        if (!swapped && charge >= 0.95f && Body.angleTo(p, aim) < 25 && (falling || p.onGround() || charge >= 1f)) {
             p.attack(t);
+            // As the client's punch packet does after every click: the next hit waits for the arm to charge again
+            p.resetAttackStrengthTicker();
             Body.swing(p);
             hits++;
             if (maxHits > 0 && hits >= maxHits) {

@@ -183,6 +183,11 @@ public final class Brain {
         };
     }
 
+    /** Something his senses noticed, for the next thought (it does not wake him up). */
+    public static void observe(String line) {
+        EVENTS.add(line, false);
+    }
+
     /** What a player said near him on the voice chat (already written down by the transcription). */
     public static void heard(String speaker, String text, double distance) {
         if (text == null || text.isBlank()) return;

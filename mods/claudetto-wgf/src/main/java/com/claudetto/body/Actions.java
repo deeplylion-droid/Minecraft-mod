@@ -10,7 +10,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.Nullable;
 
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.Predicate;
 
 /**
@@ -125,6 +127,19 @@ public final class Actions {
         return Result.ok(new EmoteTask(k, target));
     }
 
+    /**
+     * Takes the others to a place (from "cerca", or coordinates): walks ahead and waits for them, and digs a staircase
+     * when the place is under the ground and {@code dig} is true.
+     */
+    public static Result lead(ServerPlayer bot, @Nullable BlockPos target, String what, boolean dig, boolean wait) {
+        if (target == null) return Result.no("Non so dove: prima cerca il posto con \"cerca\" (o dammi x, y, z).");
+        double dx = target.getX() + 0.5 - bot.getX(), dz = target.getZ() + 0.5 - bot.getZ();
+        double flat = Math.sqrt(dx * dx + dz * dz);
+        if (flat > 1500) return Result.no("È troppo lontano per arrivarci a piedi (" + Math.round(flat) + " blocchi).");
+        // Without a pickaxe it still starts: it only matters if the place is under the ground, and the task says so then
+        return Result.ok(new LeadTask(target, what.isBlank() ? target.toShortString() : what, dig, wait));
+    }
+
     public static Result collect(ServerPlayer bot) {
         return Result.ok(new CollectTask(10));
     }
@@ -135,6 +150,186 @@ public final class Actions {
         if (items == null) return "Non so cosa sia \"" + what + "\".";
         return Body.hold(bot, items) ? "Adesso ho in mano " + bot.getMainHandItem().getHoverName().getString() + "."
                 : "Non ho " + what + " nell'inventario.";
+    }
+
+    // ---- the small actions: with these the brain works things out by itself
+
+    /** A direction in Italian or English (nord, sud, est, ovest, su/sopra, giu/sotto); null if empty or unknown. */
+    public static net.minecraft.core.@Nullable Direction direction(@Nullable String word) {
+        if (word == null) return null;
+        return switch (word.trim().toLowerCase(Locale.ROOT)) {
+            case "nord", "north", "n" -> net.minecraft.core.Direction.NORTH;
+            case "sud", "south", "s" -> net.minecraft.core.Direction.SOUTH;
+            case "est", "east", "e" -> net.minecraft.core.Direction.EAST;
+            case "ovest", "west", "o", "w" -> net.minecraft.core.Direction.WEST;
+            case "su", "sopra", "alto", "up", "top" -> net.minecraft.core.Direction.UP;
+            case "giu", "giù", "sotto", "basso", "down", "bottom" -> net.minecraft.core.Direction.DOWN;
+            default -> null;
+        };
+    }
+
+    private static @Nullable String far(ServerPlayer bot, BlockPos pos) {
+        if (Math.sqrt(bot.blockPosition().distSqr(pos)) > 64) return "È troppo lontano da te (" + Math.round(Math.sqrt(bot.blockPosition().distSqr(pos))) + " blocchi): vai prima più vicino.";
+        return null;
+    }
+
+    public static Result breakAt(ServerPlayer bot, BlockPos pos, boolean collect) {
+        String far = far(bot, pos);
+        return far != null ? Result.no(far) : Result.ok(BlockTask.breakBlock(pos, collect));
+    }
+
+    public static Result placeAt(ServerPlayer bot, BlockPos pos, String what, String against, String facing) {
+        String far = far(bot, pos);
+        if (far != null) return Result.no(far);
+        Predicate<ItemStack> items = Things.items(what);
+        if (items == null) return Result.no("Non so cosa sia \"" + what + "\" (usa l'id: cobblestone, oak_planks, torch, crafting_table...).");
+        if (Body.count(bot, items) == 0) return Result.no("Non ho " + what + " nell'inventario.");
+        if (!against.isBlank() && direction(against) == null) return Result.no("Appoggio: sotto, sopra, nord, sud, est o ovest.");
+        if (!facing.isBlank() && (direction(facing) == null || direction(facing).getAxis().isVertical())) return Result.no("Verso: nord, sud, est o ovest.");
+        return Result.ok(BlockTask.place(pos, items, what, direction(against), direction(facing)));
+    }
+
+    public static Result useAt(ServerPlayer bot, BlockPos pos, String what, String face, boolean sneak) {
+        String far = far(bot, pos);
+        if (far != null) return Result.no(far);
+        Predicate<ItemStack> items = null;
+        if (what != null && !what.isBlank()) {
+            items = Things.items(what);
+            if (items == null) return Result.no("Non so cosa sia \"" + what + "\".");
+            if (Body.count(bot, items) == 0) return Result.no("Non ho " + what + " nell'inventario.");
+        }
+        if (face != null && !face.isBlank() && direction(face) == null) return Result.no("Faccia: sopra, sotto, nord, sud, est o ovest.");
+        return Result.ok(BlockTask.use(pos, items, what == null ? "" : what, direction(face), sneak));
+    }
+
+    public static Result containerAt(ServerPlayer bot, BlockPos pos, String action, String what, int count, boolean fuel) {
+        String far = far(bot, pos);
+        if (far != null) return Result.no(far);
+        BlockTask.Box box = switch (action == null ? "" : action.trim().toLowerCase(Locale.ROOT)) {
+            case "", "guarda", "apri", "vedi" -> BlockTask.Box.LOOK;
+            case "prendi", "togli", "take" -> BlockTask.Box.TAKE;
+            case "metti", "lascia", "put" -> BlockTask.Box.PUT;
+            default -> null;
+        };
+        if (box == null) return Result.no("Azione: guarda, prendi o metti.");
+        boolean all = what == null || what.isBlank() || what.equalsIgnoreCase("tutto");
+        Predicate<ItemStack> items = all ? null : Things.items(what);
+        if (!all && items == null) return Result.no("Non so cosa sia \"" + what + "\".");
+        if (box == BlockTask.Box.PUT && items != null && Body.count(bot, items) == 0) return Result.no("Non ho " + what + " nell'inventario.");
+        return Result.ok(BlockTask.container(pos, box, items, all ? "tutto" : what, count <= 0 ? 64 * 36 : count, fuel));
+    }
+
+    public static Result interactWith(ServerPlayer bot, String who, String what, boolean sneak) {
+        if (who == null || who.isBlank()) return Result.no("Dimmi con chi (un giocatore, un nome o un tipo di creatura: cow, sheep, villager...).");
+        EntityType<?> type = Things.entity(who);
+        Predicate<ItemStack> items = null;
+        if (what != null && !what.isBlank()) {
+            items = Things.items(what);
+            if (items == null) return Result.no("Non so cosa sia \"" + what + "\".");
+            if (Body.count(bot, items) == 0) return Result.no("Non ho " + what + " nell'inventario.");
+        }
+        return Result.ok(EntityTask.interact(who, type, items, what == null ? "" : what, sneak));
+    }
+
+    /** A few hits on one creature or thing (not a fight to the death): also for what the mods take apart by hitting it. */
+    public static Result hitEntity(ServerPlayer bot, String who, String what, int times, boolean sneak) {
+        if (who == null || who.isBlank()) return Result.no("Dimmi chi o cosa colpire (un tipo, un nome o un giocatore).");
+        EntityType<?> type = Things.entity(who);
+        Predicate<ItemStack> items = null;
+        if (what != null && !what.isBlank()) {
+            items = Things.items(what);
+            if (items == null) return Result.no("Non so cosa sia \"" + what + "\".");
+            if (Body.count(bot, items) == 0) return Result.no("Non ho " + what + " nell'inventario.");
+        }
+        return Result.ok(EntityTask.hit(who, type, items, what == null ? "" : what, times <= 0 ? 1 : times, sneak));
+    }
+
+    /** The item used in the air (a right-click not on a block): thrown, shot, drunk, blown, a mod's gadget... */
+    public static Result useItem(ServerPlayer bot, String what, String who, net.minecraft.world.phys.@Nullable Vec3 point, double seconds, boolean sneak) {
+        Predicate<ItemStack> items;
+        String name = what == null ? "" : what.trim();
+        if (name.isEmpty() || name.equalsIgnoreCase("mano")) {
+            ItemStack held = bot.getMainHandItem();
+            if (held.isEmpty()) return Result.no("Non ho niente in mano: dimmi quale oggetto usare.");
+            net.minecraft.world.item.Item it = held.getItem();
+            items = s -> s.is(it);
+            name = Things.id(held);
+        } else {
+            items = Things.items(name);
+            if (items == null) return Result.no("Non so cosa sia \"" + name + "\".");
+            if (Body.count(bot, items) == 0) return Result.no("Non ho " + name + " nell'inventario.");
+        }
+        EntityType<?> type = who == null || who.isBlank() ? null : Things.entity(who);
+        return Result.ok(new UseItemTask(items, name, who == null ? "" : who, type, point, seconds, sneak));
+    }
+
+    public static Result tradeWith(ServerPlayer bot, String who, int offer, int times) {
+        String w = who == null || who.isBlank() ? "villager" : who;
+        EntityType<?> type = Things.entity(w);
+        if (offer <= 0) return Result.no("Dimmi il numero dell'offerta (le vedi con \"creature\" vicino al villager).");
+        return Result.ok(EntityTask.trade(w, type, offer, times <= 0 ? 1 : times));
+    }
+
+    public static Result throwItems(ServerPlayer bot, String what, int count, @Nullable BlockPos at) {
+        Predicate<ItemStack> items = Things.items(what);
+        if (items == null) return Result.no("Non so cosa sia \"" + what + "\".");
+        if (Body.count(bot, items) == 0) return Result.no("Non ho " + what + " nell'inventario.");
+        if (at != null) {
+            String far = far(bot, at);
+            if (far != null) return Result.no(far);
+        }
+        return Result.ok(new DropTask(items, what, count <= 0 ? 1 : count, at));
+    }
+
+    public static Result waitFor(int seconds) {
+        return Result.ok(new WaitTask(seconds));
+    }
+
+    /**
+     * A building drawn by the brain: layers from the bottom up, each a list of rows from north to south, each row a
+     * character per block from west to east, starting at the north-west bottom corner {@code origin}; the legend says
+     * which block every character is ('.' or a space: leave it as it is, '_': empty it).
+     */
+    public static Result blueprint(ServerPlayer bot, BlockPos origin, List<List<String>> layers, Map<String, String> legend, String name) {
+        String far = far(bot, origin);
+        if (far != null) return Result.no(far);
+        if (layers.isEmpty()) return Result.no("Il disegno è vuoto: dammi almeno uno strato.");
+        if (layers.size() > 24) return Result.no("Al massimo 24 strati.");
+        Map<Character, net.minecraft.world.level.block.Block> blocks = new java.util.HashMap<>();
+        for (Map.Entry<String, String> e : legend.entrySet()) {
+            if (e.getKey().length() != 1) return Result.no("Nella legenda ogni chiave è un carattere solo (\"" + e.getKey() + "\" non va).");
+            char ch = e.getKey().charAt(0);
+            if (ch == '.' || ch == ' ' || ch == '_') continue;
+            Item it = Things.item(e.getValue());
+            if (it == null || !(it instanceof net.minecraft.world.item.BlockItem bi)) {
+                return Result.no("\"" + e.getValue() + "\" (per '" + ch + "') non è un blocco che si può mettere: usa l'id di un blocco (cobblestone, oak_planks, glass...).");
+            }
+            blocks.put(ch, bi.getBlock());
+        }
+        List<BlueprintTask.Cell> cells = new java.util.ArrayList<>();
+        for (int ly = 0; ly < layers.size(); ly++) {
+            List<String> rows = layers.get(ly);
+            if (rows.size() > 32) return Result.no("Al massimo 32 righe per strato.");
+            for (int rz = 0; rz < rows.size(); rz++) {
+                String row = rows.get(rz);
+                if (row.length() > 32) return Result.no("Al massimo 32 caratteri per riga.");
+                for (int cx = 0; cx < row.length(); cx++) {
+                    char ch = row.charAt(cx);
+                    if (ch == '.' || ch == ' ') continue;
+                    BlockPos pos = origin.offset(cx, ly, rz);
+                    if (ch == '_') {
+                        cells.add(new BlueprintTask.Cell(pos, null));
+                        continue;
+                    }
+                    var block = blocks.get(ch);
+                    if (block == null) return Result.no("Il carattere '" + ch + "' (strato " + (ly + 1) + ", riga " + (rz + 1) + ") non è nella legenda.");
+                    cells.add(new BlueprintTask.Cell(pos, block));
+                }
+            }
+        }
+        if (cells.isEmpty()) return Result.no("Il disegno non ha blocchi da mettere né da togliere.");
+        if (cells.size() > 1024) return Result.no("Troppi blocchi (" + cells.size() + "): al massimo 1024 alla volta, fallo a pezzi.");
+        return Result.ok(new BlueprintTask(name == null || name.isBlank() ? "il progetto" : name, cells));
     }
 
     public static @Nullable Entity nearestOf(ServerPlayer bot, EntityType<?> type, double range) {

@@ -64,6 +64,10 @@ public final class Config {
     public String indirizzo_elevenlabs = "";
     public boolean scrive_in_chat = true;
 
+    // ---- senses (1.0.4)
+    /** He warns at once (in chat and aloud) whoever has a creeper right behind them, without waiting for the brain. */
+    public boolean sesto_senso = true;
+
     // ---- voice (Simple Voice Chat + ElevenLabs)
     public boolean parla_in_vocale = true;
     public boolean ascolta_in_vocale = true;

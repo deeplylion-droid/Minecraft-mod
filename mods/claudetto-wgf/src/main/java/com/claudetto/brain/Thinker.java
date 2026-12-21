@@ -245,7 +245,7 @@ final class Thinker implements Runnable {
                 });
                 if (Claudetto.DEBUG) Claudetto.LOG.info("[tool] {} {} -> {}", use.name(), input, a.text());
             }
-            if (a.error() || use.name().equals("guarda_intorno")) pendingUrgent = true;
+            if (a.error() || Tools.LOOK.contains(use.name())) pendingUrgent = true;
             pending.add(BetaContentBlockParam.ofToolResult(BetaToolResultBlockParam.builder().toolUseId(use.id()).content(a.text())
                     .isError(a.error()).build()));
         }

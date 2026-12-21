@@ -1314,9 +1314,9 @@ Per riprenderlo il direttore lo **stordisce** (manganello: 7 secondi; fucile: 8 
 
 ### ClaudettoWGF (`mods/claudetto-wgf/`)
 
-![ClaudettoWGF con la skin fatta da voi: vi segue, taglia un albero, costruisce, vi passa le torce, corre e parla in chat](docs/claudetto-wgf-1.0.2-preview.png)
+![ClaudettoWGF: la scala con le torce che scava fino a un dungeon, una torretta costruita da un disegno, il ferro nella fornace, l'arco su un maiale, il pane comprato dal contadino, la pecora tosata](docs/claudetto-wgf-1.0.4-preview.png)
 
-**Claude che gioca con voi**: entra nel mondo come un giocatore vero, **ClaudettoWGF**, e fa le cose da solo: vi segue, taglia la legna, scava, combatte, costruisce, crafta, vi passa gli oggetti, fa i gesti, e **parla in chat e a voce** (con Simple Voice Chat). **Vi sente** quando gli parlate vicino in vocale, legge la chat e si ricorda le partite di prima. Per **Fabric 26.3** (con Fabric API, Java 25). Jar: `claudetto-1.0.3.jar` nelle [Releases](../../releases). Va messa **sul server**: tutto succede lì. Ai giocatori serve solo per vedere la sua skin (vedi sotto); chi non ce l'ha entra lo stesso.
+**Claude che gioca con voi**: entra nel mondo come un giocatore vero, **ClaudettoWGF**, e fa le cose da solo: vi segue, taglia la legna, scava, combatte, costruisce, crafta, vi passa gli oggetti, fa i gesti, e **parla in chat e a voce** (con Simple Voice Chat). **Vi sente** quando gli parlate vicino in vocale, legge la chat e si ricorda le partite di prima. Per **Fabric 26.3** (con Fabric API, Java 25). Jar: `claudetto-1.0.4.jar` nelle [Releases](../../releases). Va messa **sul server**: tutto succede lì. Ai giocatori serve solo per vedere la sua skin (vedi sotto); chi non ce l'ha entra lo stesso.
 
 **Cosa serve, una volta sola** (sul server):
 1. Un account della **Claude Console** di Anthropic ([platform.claude.com](https://platform.claude.com)), a parte dall'abbonamento di Claude, con un po' di credito, e una **chiave API**.
@@ -1356,6 +1356,33 @@ Più la voce, sul conto di ElevenLabs (circa 4 centesimi ogni 1.000 caratteri de
 
 Più cose di fila si chiedono insieme, per esempio "fammi delle torce e passamele": prima le crafta, poi ve le lancia.
 
+**I sensi (dalla 1.0.4).** Conosce bene il gioco, quindi sa delle cose che vi aiutano come le saprebbe un amico esperto. Niente trucchi: non vi dà oggetti, e roccaforti e tesori sepolti non li cerca (quelli si trovano con gli occhi di ender e con le mappe).
+
+| Chiedetegli | Cosa vi dice o fa |
+|---|---|
+| "Ci sono mostri qui intorno?" | Quanti e quali fino a 48 blocchi da voi, quanto vicini e da che parte, se sono sotto terra o se vi stanno puntando; i creeper vicini e il Warden per primi |
+| "Quanto manca alla notte?", "che ore sono?" | L'ora del gioco, i minuti al tramonto, alla notte e all'alba, se si può dormire, la luna, se arriva la pioggia o un temporale, e i phantom se qualcuno non dorme da tre notti |
+| "C'è un villaggio vicino?" | La struttura più vicina, con la distanza e la direzione (le coordinate le scrive in chat): villaggio, portale in rovina, templi, avamposto, relitto, rovine, iglù, capanna della strega, miniera, camere della prova, monumento, villa, città antica, accampamento; nel Nether fortezza e bastione, nell'End la città |
+| "C'è un dungeon qui sotto?" | I generatori di mostri qui intorno, che mostro fanno e quanto sono in fondo (prima i dungeon veri, poi quelli dei ragni delle miniere) |
+| "Dove c'è un bioma di funghi?" | Il bioma più vicino: funghi, giungla, deserto, ciliegi, grotte rigogliose... |
+| "Dov'è il mio letto?", "dove sono morto?", "dove si nasce?", "dove sono gli slime?" | Il vostro letto, dove siete morti l'ultima volta, il punto di partenza, il chunk degli slime più vicino |
+| "Portaci là" | Vi accompagna: cammina davanti e vi aspetta se restate indietro. Se il posto è sotto terra **scava una scala**: un gradino a blocco, una torcia sui muri ogni 7 gradini, un blocco dove manca il pavimento o dove entra l'acqua; si ferma se trova lava, un lago sotterraneo o una grotta profonda (gli serve un piccone) |
+
+Da solo vi avvisa se un creeper vi arriva alle spalle ("Mario, creeper alle spalle!", al massimo una volta ogni 40 secondi a testa; si spegne con `sesto_senso: false`) e la sera vi dice che sta per fare notte.
+
+**Tutto il resto lo capisce da solo (dalla 1.0.4).** Le azioni della tabella sopra sono scorciatoie. Per tutto quello che non c'è scritto ha gli "attrezzi" di un giocatore vero, e decide lui come usarli: guarda, prova, controlla com'è andata, riprova.
+
+| Per capire | Per fare |
+|---|---|
+| Guarda una zona strato per strato (una mappa dei blocchi con le coordinate) | Rompe, mette e usa un blocco preciso (porte, leve, pulsanti, zappa, farina d'ossa, secchi, acciarino, semi...) |
+| Legge un blocco: cos'è, se è aperto o acceso, cosa c'è dentro, cosa c'è scritto | Apre bauli, barili e fornaci: guarda, prende, mette (nella fornace mette sopra da cuocere e sotto il combustibile) |
+| Trova i blocchi di un tipo qui intorno (bauli, banchi, minerali che si vedono, acqua...) | Usa la mano su una creatura (munge, tosa, dà da mangiare, addomestica, mette la sella) o la colpisce qualche volta |
+| Vede chi c'è: vita, cosa ha in mano, di chi è, e le offerte dei villager | Compra dai villager senza aprire la schermata |
+| Sa a cosa serve un oggetto e come si fa, con le ricette vere del vostro server (anche quelle delle mod) | Usa gli oggetti in aria: lancia perle e palle di neve, tira con l'arco, beve, suona il corno, usa i gadget delle mod |
+| Legge i messaggi del gioco e delle mod | Butta oggetti per terra (anche nel punto giusto, per i crafting a mucchio), aspetta, fa le cose da accovacciato, e costruisce quello che disegna lui, strato per strato |
+
+Quindi gli si possono chiedere anche cose nuove: "fammi una torre di vetro alta 6", "metti il ferro nella fornace e portami i lingotti", "mungi la mucca", "compra il pane dal contadino", "accendi il portale", "apri quel baule e dimmi cosa c'è", "zappa qui e pianta i semi". Le cose delle altre mod non le conosce a memoria: le guarda e le prova (gli oggetti, le ricette, i messaggi), come uno che ci gioca per la prima volta. Quello che fa lo vedono anche le altre mod, come per un giocatore vero (per esempio se una zona è protetta non la rompe).
+
 **Il carattere.** È un po' salty e sarcastico: se lo picchiate, lo uccidete, lo insultate o gli date ordini come a uno schiavo, vi risponde per le righe e se la lega al dito (se lo ricorda anche nelle partite dopo). Risponde a parole, mai a botte: non attacca nessuno di sua iniziativa. Niente parolacce pesanti né cattiverie vere: è pensato per le live. Il carattere è scritto nella scheda (`config/claudetto/scheda.md`): se lo volete diverso, cambiatela.
 
 Dorme? No: quando dormite voi la notte passa anche se lui è sveglio. Se muore rinasce da solo (le sue cose restano dove è morto, come per tutti).
@@ -1364,6 +1391,6 @@ Dorme? No: quando dormite voi la notte passa anche se lui è sveglio. Se muore r
 
 **La scheda e la memoria.** In `config/claudetto/scheda.md` c'è quello che sa di voi (chi siete, le battute, le mod che usate): cambiatela quando volete e fate `/claudetto ricarica`. In `memoria.md` scrive lui le cose da ricordare; `/claudetto memoria` la fa vedere, `/claudetto dimentica` la cancella.
 
-- **Comandi** `/claudetto` (tutti: `stato` e `spesa`). Da operatore: `entra`, `esci`, `qui` (te lo porta accanto), `ricarica` (rilegge impostazioni, chiavi, scheda e skin), `chiave` (quali chiavi ci sono), `chiave claude <chiave>` e `chiave elevenlabs <chiave>` (le dà e le prova), `pausa` e `riprendi` (smette di pensare e di spendere, ma resta nel mondo), `memoria`, `dimentica`, `di <testo>` (gli fai dire una frase), e `fai ...` per comandarlo senza Claude: `fermo`, `segui [chi]`, `vai <x y z>`, `raccogli <cosa> [quanti]`, `combatti <chi> [quanti]`, `costruisci <forma> [misura] [blocco]`, `crafta <oggetto> [quanti]`, `mangia`, `dai <chi> <oggetto> [quanti]`, `gesto <tipo>`, `raccatta`, `tieni <oggetto>`.
-- **Impostazioni** in `config/claudetto/config.json`: chiavi, `modello`, `sforzo` (quanto ci pensa: `low` va benissimo e costa meno), `riserva_automatica` (se Claude rifiuta una risposta ci riprova un modello vicino), i due limiti di spesa, `pensa_ogni_secondi` (20), `scrive_in_chat`, `parla_in_vocale`, `ascolta_in_vocale`, `distanza_voce` (24 blocchi), `voce_id`, `entra_da_solo` (entra appena entra il primo giocatore), `comandi_entrata` (comandi da fare per lui quando entra), la skin.
+- **Comandi** `/claudetto` (tutti: `stato` e `spesa`). Da operatore: `entra`, `esci`, `qui` (te lo porta accanto), `ricarica` (rilegge impostazioni, chiavi, scheda e skin), `chiave` (quali chiavi ci sono), `chiave claude <chiave>` e `chiave elevenlabs <chiave>` (le dà e le prova), `pausa` e `riprendi` (smette di pensare e di spendere, ma resta nel mondo), `memoria`, `dimentica`, `di <testo>` (gli fai dire una frase), e `fai ...` per comandarlo senza Claude: `fermo`, `segui [chi]`, `vai <x y z>`, `raccogli <cosa> [quanti]`, `combatti <chi> [quanti]`, `costruisci <forma> [misura] [blocco]`, `crafta <oggetto> [quanti]`, `mangia`, `dai <chi> <oggetto> [quanti]`, `gesto <tipo>`, `raccatta`, `tieni <oggetto>`, `mostri`, `tempo`, `cerca <cosa>`, `portaci` (dove ha trovato l'ultima cosa), `portaci <x y z> [scava]`, e gli attrezzi: `osserva [raggio]`, `blocco <x y z>`, `trova <cosa>`, `creature`, `oggetto <cosa>`, `rompi <x y z>`, `piazza <x y z> <oggetto>`, `usa <x y z> [oggetto]`, `contenitore <x y z> <guarda|prendi|metti> [oggetto] [quanti]`, `colpisci <chi> [volte]`, `usa_oggetto <oggetto> [verso chi]`, `getta <oggetto> [quanti] [x y z]`, `aspetta <secondi>`.
+- **Impostazioni** in `config/claudetto/config.json`: chiavi, `modello`, `sforzo` (quanto ci pensa: `low` va benissimo e costa meno), `riserva_automatica` (se Claude rifiuta una risposta ci riprova un modello vicino), i due limiti di spesa, `pensa_ogni_secondi` (20), `scrive_in_chat`, `parla_in_vocale`, `ascolta_in_vocale`, `distanza_voce` (24 blocchi), `voce_id`, `entra_da_solo` (entra appena entra il primo giocatore), `comandi_entrata` (comandi da fare per lui quando entra), `sesto_senso` (l'avviso dei creeper alle spalle), la skin.
 - **Con le altre mod.** Le nostre mod che mandano via chi non le ha lo fanno entrare lo stesso. Se una mod all'inizio chiede di scegliere qualcosa (Disabilità, Quattro Limiti, Babbo Natale...), mettete in `comandi_entrata` il comando che gli dà la sua parte, per esempio `disabilita assegna ClaudettoWGF cieco sordo`. Attenti con **Minecraft Letale**: se muore lui, si ricomincia tutti.

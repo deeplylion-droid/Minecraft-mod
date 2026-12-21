@@ -254,6 +254,7 @@ public final class Bots {
             deadTicks = 0;
         }
         Brain.serverTick(server, player);
+        com.claudetto.sense.Lookout.tick(server, player);
     }
 
     public static boolean hasRealPlayers(MinecraftServer server) {

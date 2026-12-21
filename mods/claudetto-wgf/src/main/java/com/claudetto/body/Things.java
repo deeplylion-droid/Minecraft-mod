@@ -73,7 +73,15 @@ public final class Things {
             Map.entry("ghiaia", "minecraft:gravel"), Map.entry("foglie", "#minecraft:leaves"),
             Map.entry("argilla", "minecraft:clay"), Map.entry("neve", "minecraft:snow_block"),
             Map.entry("lana", "#minecraft:wool"), Map.entry("fiori", "#minecraft:flowers"),
-            Map.entry("quarzo", "minecraft:nether_quartz_ore"), Map.entry("ossidiana", "minecraft:obsidian"));
+            Map.entry("quarzo", "minecraft:nether_quartz_ore"), Map.entry("ossidiana", "minecraft:obsidian"),
+            Map.entry("baule", "minecraft:chest"), Map.entry("bauli", "minecraft:chest"), Map.entry("cassa", "minecraft:chest"),
+            Map.entry("barile", "minecraft:barrel"), Map.entry("letto", "#minecraft:beds"), Map.entry("letti", "#minecraft:beds"),
+            Map.entry("fornace", "minecraft:furnace"), Map.entry("forno", "minecraft:furnace"), Map.entry("banco", "minecraft:crafting_table"),
+            Map.entry("banco_da_lavoro", "minecraft:crafting_table"), Map.entry("acqua", "minecraft:water"), Map.entry("lava", "minecraft:lava"),
+            Map.entry("porta", "#minecraft:doors"), Map.entry("porte", "#minecraft:doors"), Map.entry("generatore", "minecraft:spawner"),
+            Map.entry("spawner", "minecraft:spawner"), Map.entry("portale", "minecraft:nether_portal"), Map.entry("grano", "minecraft:wheat"),
+            Map.entry("canna_da_zucchero", "minecraft:sugar_cane"), Map.entry("zucca", "minecraft:pumpkin"), Map.entry("anguria", "minecraft:melon"),
+            Map.entry("incudine", "#minecraft:anvil"), Map.entry("tavolo_da_incantesimi", "minecraft:enchanting_table"));
 
     /** Blocks matching a word, an id or a #tag; null if the words mean nothing. */
     public static @Nullable Predicate<BlockState> blocks(String what) {

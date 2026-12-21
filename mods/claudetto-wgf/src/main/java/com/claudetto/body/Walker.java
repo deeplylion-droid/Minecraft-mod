@@ -25,6 +25,9 @@ final class Walker {
     private Vec3 checkPos = Vec3.ZERO;
     private int jumpCooldown;
     private int lastSearch;
+    /** Ticks of sidestep left after he got stuck (a mob standing in the way, a corner): the path finder ignores mobs. */
+    private int unstick;
+    private float unstickSide = 1f;
 
     void clear() {
         path = null;
@@ -53,15 +56,18 @@ final class Walker {
             if (newGoal) repaths = 0;
             goal = target;
             accuracy = Math.max(0, near);
-            if (!repath(p)) return Task.Status.FAILED;
+            // A search failed a moment ago: wait for the next one instead of failing again at once (a task that counts
+            // failures would give up in a few ticks after a single miss)
+            if (path == null && lastSearch > 0 && p.tickCount - lastSearch < 10) return Task.Status.RUNNING;
+            if (!repath(p)) return fail(p, target, "no path");
         }
         Path pth = path;
-        if (pth == null) return Task.Status.FAILED;
+        if (pth == null) return fail(p, target, "no path");
         if (index >= pth.getNodeCount()) {
             // End of the path: close enough or try once more from here
-            if (!repath(p)) return Task.Status.FAILED;
+            if (!repath(p)) return fail(p, target, "end of the path, no new one");
             pth = path;
-            if (pth == null || index >= pth.getNodeCount()) return Task.Status.FAILED;
+            if (pth == null || index >= pth.getNodeCount()) return fail(p, target, "end of the path");
         }
         Node node = pth.getNode(index);
         BlockPos nodePos = new BlockPos(node.x, node.y, node.z);
@@ -81,6 +87,13 @@ final class Walker {
         b.look(p, aim, 35f);
         float off = Body.angleTo(p, aim);
         b.forward = off > 70 ? 0.15f : off > 35 ? 0.6f : 1f;
+        if (unstick > 0) {
+            // A step to the side (and a hop) to get round what holds him
+            unstick--;
+            b.strafe = unstickSide;
+            b.forward = 0.3f;
+            if (p.onGround() && unstick % 6 == 0) b.jump = true;
+        }
         b.sprint = pth.getNodeCount() - index > 6 && p.onGround() && !p.isInWater() && off < 20;
         if (jumpCooldown > 0) jumpCooldown--;
         boolean needJump = dy > 0.55 && flat < 1.6;
@@ -94,11 +107,20 @@ final class Walker {
         if (++checkTicks >= 30) {
             checkTicks = 0;
             if (p.position().distanceTo(checkPos) < 0.35) {
-                if (!repath(p)) return Task.Status.FAILED;
+                unstick = 12;
+                unstickSide = -unstickSide;
+                if (!repath(p)) return fail(p, target, "stuck, no new path");
             }
             checkPos = p.position();
         }
         return Task.Status.RUNNING;
+    }
+
+    private static Task.Status fail(ServerPlayer p, BlockPos target, String why) {
+        if (com.claudetto.Claudetto.DEBUG) {
+            com.claudetto.Claudetto.LOG.info("[walk] {} from {} to {}", why, p.blockPosition().toShortString(), target.toShortString());
+        }
+        return Task.Status.FAILED;
     }
 
     private boolean repath(ServerPlayer p) {
