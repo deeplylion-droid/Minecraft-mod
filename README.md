@@ -1316,7 +1316,7 @@ Per riprenderlo il direttore lo **stordisce** (manganello: 7 secondi; fucile: 8 
 
 ![ClaudettoWGF nel mondo: la skin provvisoria, mentre segue, taglia un albero, costruisce e balla](docs/claudetto-wgf-preview.png)
 
-**Claude che gioca con voi**: entra nel mondo come un giocatore vero, **ClaudettoWGF**, e fa le cose da solo: vi segue, taglia la legna, scava, combatte, costruisce, crafta, vi passa gli oggetti, fa i gesti, e **parla in chat e a voce** (con Simple Voice Chat). **Vi sente** quando gli parlate vicino in vocale, legge la chat e si ricorda le partite di prima. Per **Fabric 26.3** (con Fabric API, Java 25). Jar: `claudetto-1.0.0.jar` nelle [Releases](../../releases). Va messa **sul server**: tutto succede lì. Ai giocatori serve solo per vedere la sua skin (vedi sotto); chi non ce l'ha entra lo stesso.
+**Claude che gioca con voi**: entra nel mondo come un giocatore vero, **ClaudettoWGF**, e fa le cose da solo: vi segue, taglia la legna, scava, combatte, costruisce, crafta, vi passa gli oggetti, fa i gesti, e **parla in chat e a voce** (con Simple Voice Chat). **Vi sente** quando gli parlate vicino in vocale, legge la chat e si ricorda le partite di prima. Per **Fabric 26.3** (con Fabric API, Java 25). Jar: `claudetto-1.0.1.jar` nelle [Releases](../../releases). Va messa **sul server**: tutto succede lì. Ai giocatori serve solo per vedere la sua skin (vedi sotto); chi non ce l'ha entra lo stesso.
 
 **Cosa serve, una volta sola** (sul server):
 1. Un account della **Claude Console** di Anthropic ([platform.claude.com](https://platform.claude.com)), a parte dall'abbonamento di Claude, con un po' di credito, e una **chiave API**.
@@ -1331,7 +1331,7 @@ Per riprenderlo il direttore lo **stordisce** (manganello: 7 secondi; fucile: 8 
 | `claude-sonnet-5-5` | 1-3 $ |
 | `claude-haiku-5-5` | qualche centesimo |
 
-Più la voce, sul conto di ElevenLabs (circa 4 centesimi ogni 1.000 caratteri detti e 20 centesimi ogni ora ascoltata, dipende dal vostro piano). Ci sono due limiti: `spesa_massima_ora_usd` (5 $) e `spesa_massima_partita_usd` (25 $); quando ne arriva uno smette di pensare e lo dice in chat. `/claudetto spesa` dice quanto ha speso.
+Più la voce, sul conto di ElevenLabs (circa 4 centesimi ogni 1.000 caratteri detti e 20 centesimi ogni ora ascoltata, dipende dal vostro piano). Ci sono due limiti: `spesa_massima_ora_usd` (20 $ nell'ultima ora) e `spesa_massima_partita_usd` (25 $ da quando è partito il server); quando ne arriva uno smette di pensare e lo dice in chat (0 = nessun limite). `/claudetto spesa` dice quanto ha speso.
 
 **Come si usa.** Un operatore scrive `/claudetto entra`: arriva accanto a voi e saluta (non serve metterlo nella whitelist). Poi gli si parla come a un amico, in chat o a voce ("Claudetto seguimi", "prendi un po' di legna", "fammi una casetta", "dammi il pane", "ricordati che Red non capisce le battute"...): decide da solo cosa fare e cosa dire. Quando entra, a tutti compare un messaggio grigio: **quello che scrivete in chat e dite a voce vicino a lui viene mandato ad Anthropic (e la voce a ElevenLabs)** per farlo rispondere. Le chiamate di gruppo di Simple Voice Chat non le ascolta.
 

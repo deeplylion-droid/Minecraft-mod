@@ -43,7 +43,9 @@ public final class Config {
     /** If the model declines a request, the API retries it on another model (server-side fallbacks). */
     public boolean riserva_automatica = true;
     public int max_token_risposta = 3000;
-    public double spesa_massima_ora_usd = 5.0;
+    /** In the last 60 minutes (20 $ asked by the user; until 1.0.0 it was 5). 0 = no cap. */
+    public double spesa_massima_ora_usd = 20.0;
+    /** Since the server started. 0 = no cap. */
     public double spesa_massima_partita_usd = 25.0;
     /** With players near him and nothing happening, he thinks again after this many seconds. */
     public int pensa_ogni_secondi = 20;
@@ -58,7 +60,7 @@ public final class Config {
     // ---- voice (Simple Voice Chat + ElevenLabs)
     public boolean parla_in_vocale = true;
     public boolean ascolta_in_vocale = true;
-    /** ElevenLabs voice id; empty = the first Italian voice of the account. */
+    /** ElevenLabs voice id; empty = a ready-made voice that speaks Italian (ElevenLabs.DEFAULT_VOICE). */
     public String voce_id = "";
     public String voce_modello = "eleven_flash_v2_5";
     public String trascrizione_modello = "scribe_v2";
@@ -73,6 +75,10 @@ public final class Config {
 
     // ---- prices in USD per million tokens: input, output, cache read, cache write (5 minutes)
     public Map<String, double[]> prezzi = defaultPrices();
+
+    // ---- version of this file (not to be changed by hand): an older file is updated when it is read
+    public int versione_config = 0;
+    private static final int CONFIG_VERSION = 2;
 
     private static Map<String, double[]> defaultPrices() {
         Map<String, double[]> m = new LinkedHashMap<>();
@@ -110,6 +116,7 @@ public final class Config {
                 }
             }
             current = read != null ? read.fill() : new Config();
+            current.upgrade();
             // Write it back: new settings of a newer version appear with their default value
             try (Writer w = Files.newBufferedWriter(json, StandardCharsets.UTF_8)) {
                 GSON.toJson(current, w);
@@ -143,6 +150,18 @@ public final class Config {
         if (pensa_ogni_secondi < 5) pensa_ogni_secondi = 5;
         if (pausa_minima_secondi < 1) pausa_minima_secondi = 1;
         return this;
+    }
+
+    /**
+     * Files written by 1.0.0 have no version. Their hourly cap is the old default (5 $): it becomes the new one
+     * (20 $), so replacing the jar is enough. A cap the players changed by hand stays as it is.
+     */
+    private void upgrade() {
+        if (versione_config < 2 && spesa_massima_ora_usd == 5.0) {
+            spesa_massima_ora_usd = new Config().spesa_massima_ora_usd;
+            Claudetto.LOG.info("config/claudetto/config.json: hourly spending cap 5 $ -> {} $", spesa_massima_ora_usd);
+        }
+        versione_config = CONFIG_VERSION;
     }
 
     private static void copyDefault(String name) throws IOException {
