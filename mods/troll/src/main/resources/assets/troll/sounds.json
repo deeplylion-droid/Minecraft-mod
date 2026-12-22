@@ -1,0 +1,118 @@
+{
+  "glitch": {
+    "subtitle": "subtitles.troll.glitch",
+    "sounds": [
+      "troll:glitch1",
+      "troll:glitch2",
+      "troll:glitch3"
+    ]
+  },
+  "scambio": {
+    "subtitle": "subtitles.troll.scambio",
+    "sounds": [
+      "troll:scambio"
+    ]
+  },
+  "lag": {
+    "subtitle": "subtitles.troll.lag",
+    "sounds": [
+      "troll:lag"
+    ]
+  },
+  "invertiti": {
+    "subtitle": "subtitles.troll.invertiti",
+    "sounds": [
+      "troll:invertiti"
+    ]
+  },
+  "fantasma": {
+    "subtitle": "subtitles.troll.fantasma",
+    "sounds": [
+      "troll:fantasma"
+    ]
+  },
+  "rimescola": {
+    "subtitle": "subtitles.troll.rimescola",
+    "sounds": [
+      "troll:rimescola"
+    ]
+  },
+  "copia": {
+    "subtitle": "subtitles.troll.copia",
+    "sounds": [
+      "troll:copia"
+    ]
+  },
+  "copia_sparisce": {
+    "subtitle": "subtitles.troll.copia_sparisce",
+    "sounds": [
+      "troll:copia_sparisce"
+    ]
+  },
+  "invisibile_on": {
+    "subtitle": "subtitles.troll.invisibile_on",
+    "sounds": [
+      "troll:invisibile_on"
+    ]
+  },
+  "invisibile_off": {
+    "subtitle": "subtitles.troll.invisibile_off",
+    "sounds": [
+      "troll:invisibile_off"
+    ]
+  },
+  "fluttua": {
+    "subtitle": "subtitles.troll.fluttua",
+    "sounds": [
+      "troll:fluttua"
+    ]
+  },
+  "antivirus_installa": {
+    "subtitle": "subtitles.troll.antivirus_installa",
+    "sounds": [
+      "troll:antivirus_installa"
+    ]
+  },
+  "antivirus_blocca": {
+    "subtitle": "subtitles.troll.antivirus_blocca",
+    "sounds": [
+      "troll:antivirus_blocca"
+    ]
+  },
+  "ruota_apri": {
+    "subtitle": "subtitles.troll.ruota_apri",
+    "sounds": [
+      "troll:ruota_apri"
+    ]
+  },
+  "ruota_scegli": {
+    "subtitle": "subtitles.troll.ruota_scegli",
+    "sounds": [
+      "troll:ruota_scegli"
+    ]
+  },
+  "forma_off": {
+    "subtitle": "subtitles.troll.forma_off",
+    "sounds": [
+      "troll:forma_off"
+    ]
+  },
+  "ripulito": {
+    "subtitle": "subtitles.troll.ripulito",
+    "sounds": [
+      {
+        "name": "troll:ripulito",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "forma_on": {
+    "subtitle": "subtitles.troll.forma_on",
+    "sounds": [
+      {
+        "name": "troll:forma_on",
+        "attenuation_distance": 48
+      }
+    ]
+  }
+}

@@ -83,7 +83,7 @@ Scrive righe `[ctest] ...` nel log del client (`$T/out-*/mario.log`, `luigi.log`
 | `orbitent <tipo> <angolo> <distanza> <altezza> [altezza mira]` | come `orbit`, intorno alla creatura più vicina il cui tipo contiene il testo, secondo il verso del suo corpo (180° = davanti); guarda il punto `altezza mira` sopra i suoi piedi (di default metà della sua altezza): per fotografare un boss di fronte, anche mentre cammina |
 | `cam fp\|back\|front` | prima o terza persona |
 | `shot <nome>`, `burst <nome> <quante> <ogni tick>` | screenshot, anche a tempo esatto |
-| `hud on\|off`, `screen`, `close` | F1, descrive o chiude la schermata |
+| `hud on\|off`, `screen`, `close`, `clearchat` | F1, descrive o chiude la schermata, svuota la chat (foto pulite) |
 | `status` | riga `st`: posizione, velocità, vita, XP, effetti, altri giocatori |
 | `ent <tipo>` | posizione, vita (se vivente) e dimensione di ogni entità di quel tipo (`entity.minecraft.pig`, anche proiettili) |
 | `track <tick>` | altezza e velocità verticale a ogni tick (salti, spinte) |

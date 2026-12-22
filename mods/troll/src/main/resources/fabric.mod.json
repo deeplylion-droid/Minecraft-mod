@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "troll",
+  "version": "${version}",
+  "name": "Troll",
+  "description": "One player becomes the Glitch King (the name is in a file): from a wheel he swaps places with friends, lags them five seconds back, inverts their controls, lets them sink through the ground, scrambles their hotbar, leaves a fake copy of himself, turns invisible with a trail and makes friends float. The others craft an antivirus: thirty seconds of immunity, and enough hits to clean the king for the finale.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/troll/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.troll.Troll"
+    ],
+    "client": [
+      "com.troll.client.TrollClient"
+    ]
+  },
+  "mixins": [
+    "troll.mixins.json",
+    {
+      "config": "troll.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

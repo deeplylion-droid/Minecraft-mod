@@ -255,6 +255,7 @@ public class CTest implements ClientModInitializer {
                     }
                 }
                 case "close" -> mc.gui.setScreen(null);
+                case "clearchat" -> mc.gui.hud.getChat().clearMessages(false);
                 case "status" -> this.status(mc);
                 case "ent" -> {
                     for (Entity e : mc.level.entitiesForRendering()) {

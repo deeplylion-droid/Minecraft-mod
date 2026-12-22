@@ -1,0 +1,49 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "troll:gui/power/invertiti.png",
+   "height": 10,
+   "ascent": 8,
+   "chars": [
+    "\ue001"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "troll:gui/power/fantasma.png",
+   "height": 10,
+   "ascent": 8,
+   "chars": [
+    "\ue002"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "troll:gui/power/fluttua.png",
+   "height": 10,
+   "ascent": 8,
+   "chars": [
+    "\ue003"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "troll:gui/power/antivirus.png",
+   "height": 10,
+   "ascent": 8,
+   "chars": [
+    "\ue004"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "troll:gui/power/lag.png",
+   "height": 10,
+   "ascent": 8,
+   "chars": [
+    "\ue005"
+   ]
+  }
+ ]
+}
