@@ -1,0 +1,16 @@
+{
+  "sirena": {"subtitle": "subtitles.ondate.sirena", "sounds": [{"name": "ondate:sirena", "attenuation_distance": 96}]},
+  "allerta_massima": {"subtitle": "subtitles.ondate.allerta_massima", "sounds": [{"name": "ondate:allerta_massima", "attenuation_distance": 96}]},
+  "ondata_inizio": {"subtitle": "subtitles.ondate.ondata_inizio", "sounds": [{"name": "ondate:ondata_inizio", "attenuation_distance": 64}]},
+  "conto": {"subtitle": "subtitles.ondate.conto", "sounds": [{"name": "ondate:conto", "volume": 0.6}]},
+  "conto_fine": {"subtitle": "subtitles.ondate.conto_fine", "sounds": [{"name": "ondate:conto_fine", "volume": 0.9}]},
+  "ondata_finita": {"subtitle": "subtitles.ondate.ondata_finita", "sounds": ["ondate:ondata_finita"]},
+  "boss_arriva": {"subtitle": "subtitles.ondate.boss_arriva", "sounds": [{"name": "ondate:boss_arriva", "attenuation_distance": 128}]},
+  "passo_gigante": {"subtitle": "subtitles.ondate.passo_gigante", "sounds": [
+    {"name": "ondate:passo_gigante1", "attenuation_distance": 48},
+    {"name": "ondate:passo_gigante2", "attenuation_distance": 48},
+    {"name": "ondate:passo_gigante3", "attenuation_distance": 48}
+  ]},
+  "vittoria": {"subtitle": "subtitles.ondate.vittoria", "sounds": ["ondate:vittoria"]},
+  "sconfitta": {"subtitle": "subtitles.ondate.sconfitta", "sounds": ["ondate:sconfitta"]}
+}

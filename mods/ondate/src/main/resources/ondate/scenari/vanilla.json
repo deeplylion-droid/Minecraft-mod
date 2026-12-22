@@ -1,0 +1,194 @@
+{
+  // Ondate: "Bunker segreto contro l'apocalisse", solo con i mostri di Minecraft (non serve nessun'altra mod).
+  // Si può cambiare tutto: il file si rilegge da solo (anche col tasto 8 del telecomando o con /ondate ricarica).
+  // Il formato è spiegato nel README della mod. Al posto di "minecraft:zombie" va bene l'id di un mob di qualsiasi mod.
+  // I danni: a difficoltà normale nessun colpo uccide da solo un giocatore senza armatura con la vita piena (20): il boss
+  // fa 18 ("danno": 18) e le esplosioni dei creeper delle ondate fanno al massimo 18 a un giocatore (rompono solo i blocchi
+  // deboli). Chi muore guarda gli altri fino alla fine: per renderli più cattivi alzate "danno".
+  // "scasso" = quanto in fretta sfondano i blocchi deboli (1 = i secondi della lista qui sotto, 4 = quattro volte più in fretta).
+  "nome": "Bunker segreto contro l'apocalisse",
+  "descrizione": "Otto ondate di mostri sempre più forti, poi un mummificato gigante alto 15 blocchi.",
+  "minuti_preparazione": 15,
+  "pausa_secondi": 60,
+  "allarme_secondi": 12,
+  "distanza": 44,
+  "raggio_bunker": 30,
+  "inseguono_entro": 18,
+  "giocatori_base": 2,
+  "rompono_blocchi": true,
+  "lascia_oggetti": false,
+  "blocchi_deboli": [
+    // Per far sfondare anche la pietra togliete le due barre davanti a queste righe (chi ha "scasso" 4 ci mette un quarto):
+    // {"blocco": "minecraft:cobblestone", "secondi": 20},
+    // {"blocco": "minecraft:stone", "secondi": 20},
+    // {"blocco": "minecraft:stone_bricks", "secondi": 25},
+    // {"blocco": "minecraft:bricks", "secondi": 25},
+    {"blocco": "#minecraft:wooden_doors", "secondi": 3},
+    {"blocco": "#minecraft:wooden_trapdoors", "secondi": 2.5},
+    {"blocco": "#minecraft:fence_gates", "secondi": 2.5},
+    {"blocco": "#minecraft:wooden_fences", "secondi": 3},
+    {"blocco": "#minecraft:planks", "secondi": 4},
+    {"blocco": "#minecraft:wooden_slabs", "secondi": 3},
+    {"blocco": "#minecraft:wooden_stairs", "secondi": 4},
+    {"blocco": "#minecraft:logs", "secondi": 6},
+    {"blocco": "#minecraft:wool", "secondi": 1.5},
+    {"blocco": "#minecraft:leaves", "secondi": 0.5},
+    {"blocco": "#minecraft:impermeable", "secondi": 1.5},
+    {"blocco": "minecraft:glass_pane", "secondi": 1},
+    {"blocco": "#minecraft:dirt", "secondi": 2},
+    {"blocco": "minecraft:grass_block", "secondi": 2},
+    {"blocco": "#minecraft:sand", "secondi": 2},
+    {"blocco": "minecraft:gravel", "secondi": 2},
+    {"blocco": "minecraft:hay_block", "secondi": 1.5},
+    {"blocco": "minecraft:crafting_table", "secondi": 3},
+    {"blocco": "minecraft:bookshelf", "secondi": 3}
+  ],
+  "ondate": [
+    {
+      "nome": "I mummificati",
+      "descrizione": "Zombi del deserto: di giorno non bruciano.",
+      "ora": "giorno",
+      "pausa_prima_secondi": 20,
+      "durata_max_secondi": 180,
+      "gruppi": [
+        {"mob": "minecraft:husk", "nome": "Mummificato", "quanti": 10, "in_piu_per_giocatore": 3, "lato": "casuale", "ogni_secondi": 1}
+      ]
+    },
+    {
+      "nome": "Piccoli e veloci",
+      "descrizione": "Mummificati bambini che corrono, e i grandi dietro.",
+      "pausa_prima_secondi": 45,
+      "durata_max_secondi": 210,
+      "gruppi": [
+        {"mob": "minecraft:husk", "bambino": true, "nome": "Mummificato bambino",
+         "quanti": 6, "in_piu_per_giocatore": 2, "lato": "tutti", "ogni_secondi": 1.5},
+        {"mob": "minecraft:husk", "nome": "Mummificato",
+         "quanti": 4, "in_piu_per_giocatore": 1, "lato": "casuale", "ogni_secondi": 2, "ritardo_secondi": 6}
+      ]
+    },
+    {
+      "nome": "Frecce e boom",
+      "descrizione": "Ossecchi con l'arco e creeper che aprono buchi nelle pareti di legno (la pietra regge).",
+      "pausa_prima_secondi": 45,
+      "durata_max_secondi": 240,
+      "gruppi": [
+        {"mob": "minecraft:parched", "nome": "Ossecco",
+         "quanti": 5, "in_piu_per_giocatore": 1, "lato": "tutti", "ogni_secondi": 2},
+        {"mob": "minecraft:husk", "bambino": true, "nome": "Mummificato bambino",
+         "quanti": 3, "in_piu_per_giocatore": 1, "lato": "casuale", "ogni_secondi": 3, "ritardo_secondi": 5},
+        {"mob": "minecraft:creeper", "nome": "Creeper",
+         "quanti": 2, "in_piu_per_giocatore": 1, "lato": "casuale", "ogni_secondi": 7, "ritardo_secondi": 10}
+      ]
+    },
+    {
+      "nome": "La notte dei morti",
+      "descrizione": "Zombi, scheletri e ragni da tutti i lati, al buio.",
+      "ora": "notte",
+      "pausa_prima_secondi": 60,
+      "durata_max_secondi": 240,
+      "gruppi": [
+        {"mob": "minecraft:zombie", "nome": "Zombi",
+         "quanti": 12, "in_piu_per_giocatore": 3, "lato": "tutti", "ogni_secondi": 1},
+        {"mob": "minecraft:skeleton", "nome": "Scheletro",
+         "quanti": 6, "in_piu_per_giocatore": 2, "lato": "tutti", "ogni_secondi": 2, "ritardo_secondi": 6},
+        {"mob": "minecraft:spider", "nome": "Ragno",
+         "quanti": 5, "in_piu_per_giocatore": 2, "lato": "tutti", "ogni_secondi": 2.5, "ritardo_secondi": 12}
+      ]
+    },
+    {
+      "nome": "Gli illager",
+      "descrizione": "Predoni con le balestre, vendicatori con le asce e una strega con le pozioni.",
+      "ora": "giorno",
+      "pausa_prima_secondi": 60,
+      "durata_max_secondi": 270,
+      "gruppi": [
+        {"mob": "minecraft:pillager", "nome": "Predone",
+         "quanti": 5, "in_piu_per_giocatore": 1, "lato": "nord", "ogni_secondi": 2},
+        {"mob": "minecraft:vindicator", "nome": "Vendicatore", "scasso": 1.5,
+         "quanti": 3, "in_piu_per_giocatore": 1, "lato": "nord", "ogni_secondi": 3, "ritardo_secondi": 5},
+        {"mob": "minecraft:witch", "nome": "Strega",
+         "quanti": 1, "in_piu_per_giocatore": 0.5, "lato": "casuale", "ogni_secondi": 8, "ritardo_secondi": 10}
+      ]
+    },
+    {
+      "nome": "Il devastatore",
+      "descrizione": "Un devastatore che carica le pareti, vendicatori, predoni e un evocatore con i vessanti.",
+      "allarme": "massimo",
+      "pausa_prima_secondi": 60,
+      "durata_max_secondi": 300,
+      "gruppi": [
+        {"mob": "minecraft:ravager", "nome": "Devastatore", "passi_pesanti": true, "scasso": 4,
+         "quanti": 1, "in_piu_per_giocatore": 0.34, "lato": "sud", "ogni_secondi": 10},
+        {"mob": "minecraft:vindicator", "nome": "Vendicatore", "scasso": 1.5,
+         "quanti": 4, "in_piu_per_giocatore": 1, "lato": "sud", "ogni_secondi": 3, "ritardo_secondi": 4},
+        {"mob": "minecraft:pillager", "nome": "Predone",
+         "quanti": 2, "in_piu_per_giocatore": 1, "lato": "sud", "ogni_secondi": 3, "ritardo_secondi": 8},
+        {"mob": "minecraft:evoker", "nome": "Evocatore",
+         "quanti": 1, "in_piu_per_giocatore": 0.25, "lato": "sud", "ogni_secondi": 15, "ritardo_secondi": 15}
+      ]
+    },
+    {
+      "nome": "Assedio dal cielo",
+      "descrizione": "Fantasmi in picchiata, erranti con l'arco, ragni delle caverne e creeper: il tetto conta quanto le pareti.",
+      "ora": "notte",
+      "pausa_prima_secondi": 75,
+      "durata_max_secondi": 300,
+      "gruppi": [
+        {"mob": "minecraft:phantom", "nome": "Fantasma",
+         "quanti": 4, "in_piu_per_giocatore": 1, "lato": "tutti", "ogni_secondi": 3},
+        {"mob": "minecraft:stray", "nome": "Errante",
+         "quanti": 6, "in_piu_per_giocatore": 2, "lato": "tutti", "ogni_secondi": 2, "ritardo_secondi": 5},
+        {"mob": "minecraft:cave_spider", "nome": "Ragno delle caverne",
+         "quanti": 4, "in_piu_per_giocatore": 1, "lato": "casuale", "ogni_secondi": 2, "ritardo_secondi": 10},
+        {"mob": "minecraft:creeper", "nome": "Creeper",
+         "quanti": 3, "in_piu_per_giocatore": 1, "lato": "casuale", "ogni_secondi": 6, "ritardo_secondi": 15}
+      ]
+    },
+    {
+      "nome": "Tutti contro il bunker",
+      "descrizione": "L'ultima ondata prima del gigante: un po' di tutto, da tutti i lati.",
+      "ora": "notte",
+      "allarme": "massimo",
+      "pausa_prima_secondi": 75,
+      "durata_max_secondi": 360,
+      "gruppi": [
+        {"mob": "minecraft:zombie", "nome": "Zombi",
+         "quanti": 10, "in_piu_per_giocatore": 2, "lato": "tutti", "ogni_secondi": 1},
+        {"mob": "minecraft:husk", "nome": "Mummificato",
+         "quanti": 6, "in_piu_per_giocatore": 1, "lato": "tutti", "ogni_secondi": 1.5, "ritardo_secondi": 5},
+        {"mob": "minecraft:skeleton", "nome": "Scheletro",
+         "quanti": 6, "in_piu_per_giocatore": 1, "lato": "tutti", "ogni_secondi": 2, "ritardo_secondi": 8},
+        {"mob": "minecraft:spider", "nome": "Ragno",
+         "quanti": 4, "in_piu_per_giocatore": 1, "lato": "tutti", "ogni_secondi": 2, "ritardo_secondi": 10},
+        {"mob": "minecraft:vindicator", "nome": "Vendicatore", "scasso": 1.5,
+         "quanti": 4, "in_piu_per_giocatore": 1, "lato": "casuale", "ogni_secondi": 3, "ritardo_secondi": 12},
+        {"mob": "minecraft:witch", "nome": "Strega",
+         "quanti": 2, "in_piu_per_giocatore": 0.5, "lato": "casuale", "ogni_secondi": 8, "ritardo_secondi": 15},
+        {"mob": "minecraft:ravager", "nome": "Devastatore", "passi_pesanti": true, "scasso": 4,
+         "quanti": 2, "in_piu_per_giocatore": 0.5, "lato": "casuale", "ogni_secondi": 12, "ritardo_secondi": 20}
+      ]
+    }
+  ],
+  "boss": {
+    "nome": "Il mummificato gigante",
+    "descrizione": "Un mummificato otto volte più grande: alto più di 15 blocchi, non brucia al sole.",
+    "mob": "minecraft:husk",
+    "ora": "notte",
+    "allarme": "massimo",
+    "pausa_prima_secondi": 90,
+    "lato": "sud",
+    "scala": 8,
+    "vita": 600,
+    "vita_in_piu_per_giocatore": 70,
+    "danno": 18,
+    "armatura": 10,
+    "resistenza_spinta": 1.0,
+    "barra": "rosso",
+    "scorta": [
+      {"mob": "minecraft:zombie", "nome": "Zombi",
+       "quanti": 8, "in_piu_per_giocatore": 2, "lato": "tutti", "ogni_secondi": 1.5, "ritardo_secondi": 10},
+      {"mob": "minecraft:husk", "bambino": true, "nome": "Mummificato bambino",
+       "quanti": 3, "in_piu_per_giocatore": 1, "lato": "sud", "ogni_secondi": 3, "ritardo_secondi": 20}
+    ]
+  }
+}

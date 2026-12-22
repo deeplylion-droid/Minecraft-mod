@@ -1420,3 +1420,105 @@ Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): tutti i giocatori dev
 - **Il finale** (aggiunta mia, si può spegnere nel file): chi ha l'antivirus attivo, a ogni colpo dato al re, gli toglie un po' di *integrità* (barra in alto, la vedono tutti). Dopo **8 colpi** (o se lo uccide) il re viene ripulito: perde corona e poteri con un gran glitch per tutti.
 - **Il file del personaggio**: `config/troll/troll.json` nella cartella del server (scritto la prima volta con tutte le spiegazioni). Si cambiano nome, i due colori (ne prendono la tinta corona, pixel, ruota, icone, particelle e barra), corona, distanza, e per ogni potere: acceso o spento, nome sulla ruota, descrizione, ricarica e durata; più i secondi del lag, la velocità con cui si sprofonda, quante copie, quanto dura l'antivirus, e i colpi del finale. Cambiato il file, il gioco lo rilegge da solo dopo qualche secondo (o con `/troll ricarica`): per un altro video, un altro personaggio.
 - **Comandi** `/troll` (da operatore, prima o dopo le riprese): `re <giocatore>`, `ferma [giocatore]`, `ricarica`, `forma` (mostra o nasconde la corona), `ricariche` (azzera le ricariche), `potere <potere> [giocatore]` (prova un potere senza ricarica), `antivirus <giocatori> [secondi]`, `ripulisci`; senza argomenti dice chi è il re.
+
+### Ondate (`mods/ondate/`)
+
+![Il telecomando del regista, il conto alla rovescia per costruire, l'allarme con le frecce; i raptor che sfondano la porta e il muro, gli pteranodonti sul tetto; il T-Rex boss alto 22 blocchi accanto al bunker, la sua caduta, la vittoria](docs/ondate-preview.png)
+
+**Il telecomando del regista per i video "bunker contro le ondate"** (come *BUNKER SEGRETO CONTRO DINOSAURI GIGANTI*): qualche minuto per costruire il bunker, poi arrivano le ondate di mostri, anche i dinosauri di un'altra mod, che puntano dritte al bunker e sfondano i blocchi deboli; alla fine il boss, un mostro ingigantito. Si vince se almeno uno resta in piedi. Il regista guida tutto con un telecomando: durante le riprese non serve scrivere comandi. Per **Fabric 26.3** (con Fabric API). Jar: `ondate-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
+
+**Come si gioca.**
+
+1. Il regista prende il **Telecomando del regista** (scheda creativa *Attrezzi e utilità*, oppure `/ondate telecomando`, oppure scrive direttamente `/ondate prepara`, che glielo dà) e va dove sarà il bunker. Il primo che lo usa diventa il regista; un operatore può prenderlo sempre.
+2. Tasto destro col telecomando (o il tasto **B**, anche senza averlo in mano): si sceglie lo scenario (◀ ▶), i minuti (− +), **Centro qui** e **Prepara**.
+3. **Costruzione**: in alto il tempo che manca, sopra il bunker una colonna di luce che si vede da lontano (gialla mentre si costruisce, rossa con la sirena, verde nelle pause). Negli ultimi 10 secondi i numeri grandi.
+4. **Allarme**: sirena, "ALLARME!", il bordo rosso dello schermo e le frecce che dicono da che lato arrivano ("ALLERTA MASSIMA" e una sirena più grave per le ondate più dure).
+5. **Ondata**: i mostri escono a una certa distanza dal bunker, dai lati scritti nel file, e vanno al centro. Sfondano porte, assi, tronchi, vetri, foglie, lana, terra (i **blocchi deboli**, ognuno con il suo tempo), mai pietra, mattoni, ferro o ossidiana (nei file ci sono già, spente, le righe per far sfondare anche la pietra: basta togliere le due barre davanti). Chi vola non resta fuori: gli pteranodonti girano sopra il bunker, si posano sul tetto o contro un muro e ci aprono un buco grande quanto loro; i phantom si tuffano e ogni picchiata strappa un pezzo; se i muri sono troppo forti cercano una porta o una finestra, la rompono e i phantom ci entrano. I dinosauri grossi sfondano più in fretta (il T-Rex quattro volte più di un raptor, il brachiosauro fa da ariete). Chi passa vicino ai giocatori li insegue. I giganti fanno tremare il terreno a ogni passo e buttano giù i blocchi deboli intorno. In alto: l'ondata, quanti mostri restano, quanti giocatori sono ancora vivi, da dove arrivano. Gli ultimi di un'ondata brillano anche attraverso i muri, così si trovano subito.
+6. **Pausa** per riparare. Se un'ondata ha un tempo massimo e scade, i mostri rimasti non se ne vanno: continuano ad attaccare e contano nell'ondata dopo ("Tempo scaduto! Ne restano 3").
+7. **Boss**: un mostro ingigantito con la sua barra della vita e la sua scorta. Quando muore cade a terra con un tonfo che fa tremare tutto.
+8. **Vittoria** se almeno uno è ancora in piedi (titolo e fuochi d'artificio), **sconfitta** se cadono tutti. Chi muore diventa spettatore e guarda gli altri fino alla fine; alla fine tutti tornano come prima. Se il server si spegne a metà, alla riaccensione la partita riparte da dov'era, con i mostri e il boss; se nessuno dei giocatori ancora in gioco è online, la partita aspetta ("Aspettiamo che rientri qualcuno").
+
+**Il telecomando** (tasti 1-9 o clic; chi lo usa è il regista):
+
+| Tasto | Cosa fa |
+|---|---|
+| 1 **Prepara** | Comincia la costruzione con lo scenario e i minuti scelti sopra (− +, da 1 a 120) |
+| 2 **Via alle ondate / Ondata successiva / Arrivano subito** | Salta al passo dopo: fine della costruzione, l'ondata senza aspettare la sirena, la prossima ondata |
+| 3 **Pausa / Riprendi** | Ferma tutto: tempo, mostri, spawn |
+| 4 **Salta al boss** | La sirena del boss (i mostri già in campo restano) |
+| 5 e 6 **−30 / +30 secondi** | Accorcia o allunga il tempo che manca |
+| 7 **Centro qui** | Il centro del bunker è dove sei (i mostri vanno lì) |
+| 8 **Rileggi i file** | Rilegge gli scenari dopo averli cambiati |
+| 9 **Ferma tutto** | Ferma la partita (va premuto due volte) |
+
+Il tasto **B** apre il telecomando anche senza averlo in mano e anche da spettatore (dopo che il regista è morto): funziona solo per il regista o per un operatore. Si cambia in *Opzioni → Comandi → Assegnazione dei tasti*, sezione *Ondate* (lì c'è anche un tasto, senza niente di default, per nascondere il pannello delle ondate). Non è J perché J (e R) li usa già Ancient Creature. Il regista che muore tiene il telecomando.
+
+**Gli scenari** sono file in `config/ondate/` sul server (si cambiano anche mentre il server è acceso: poi *Rileggi i file*). Ce ne sono due già pronti:
+
+- `dinosauri.json`, **Bunker segreto contro dinosauri giganti** (serve Ancient Creature, sotto): 15 minuti per costruire, 8 ondate e il boss.
+
+  | Ondata | Chi arriva |
+  |---|---|
+  | 1 Piccoletti (di giorno) | 12 compsognathus da lati a caso |
+  | 2 Dal cielo e i cuccioli | 4 pteranodonti da tutti i lati, 4 cuccioli di triceratopo da nord |
+  | 3 Corna e testate | 3 triceratopi, 3 pachicefalosauri, 2 parasaurolofi |
+  | 4 Raptor nella notte (di notte) | 10 velociraptor da tutti i lati, 3 deinonichi, 2 dilofosauri |
+  | 5 Arriva il T-Rex (al tramonto, allerta massima) | il T-Rex e 4 velociraptor da sud |
+  | 6 Carri armati (di giorno) | 2 anchilosauri, 2 stegosauri, un terizinosauro, 2 quetzalcoatli |
+  | 7 Il più terrificante (di notte, allerta massima) | il tirannoraptor 1,6 volte più grande, uno spinosauro, 2 carnotauri |
+  | 8 Tutti contro il bunker (di notte, allerta massima) | brachiosauro, 2 allosauri, 8 velociraptor, un altro T-Rex |
+  | **Boss**: Il Re più grande di una montagna | un T-Rex **8 volte più grande** (alto più di 22 blocchi, morde da 10 blocchi), 600 di vita + 70 per ogni giocatore oltre il secondo, 18 di danno, con pteranodonti e velociraptor di scorta |
+
+- `vanilla.json`, **Bunker segreto contro l'apocalisse** (solo mostri di Minecraft): 8 ondate (i mummificati, quelli piccoli e veloci, frecce e creeper, la notte dei morti, gli illager, il devastatore, l'assedio dal cielo con i phantom, tutti insieme) e un mummificato gigante come boss.
+
+I numeri delle ondate sono per 2 giocatori: con più giocatori arrivano più mostri ("in_piu_per_giocatore") e il boss ha più vita. Nessun colpo, a difficoltà normale, uccide da solo un giocatore con la vita piena (il più forte è il tirannoraptor, 19; il boss e i creeper al massimo 18): chi vuole più cattiveria alza "danno" nel file. Se la difficoltà è Pacifica, quando si prepara la partita diventa Normale (in Pacifica i mostri spariscono).
+
+**Il formato del file** (va bene anche il Blocco note di Windows; i commenti con `//` sono permessi; se c'è un errore, il telecomando e la chat lo dicono in giallo):
+
+```json
+{
+  "nome": "Il mio scenario",
+  "minuti_preparazione": 5,        // minuti per costruire
+  "pausa_secondi": 45,             // pausa tra le ondate
+  "allarme_secondi": 12,           // quanto suona la sirena prima di ogni ondata
+  "distanza": 40,                  // a quanti blocchi dal centro escono i mostri (8-120)
+  "raggio_bunker": 30,             // entro questo raggio sfondano i blocchi deboli
+  "inseguono_entro": 16,           // a questa distanza lasciano il bunker e inseguono un giocatore
+  "giocatori_base": 1,             // per quanti giocatori sono scritti i numeri
+  "mod_richieste": ["ancientcreature"],
+  "blocchi_deboli": [
+    {"blocco": "#minecraft:wooden_doors", "secondi": 3},
+    {"blocco": "minecraft:glass_pane", "secondi": 1}
+  ],
+  "ondate": [
+    {"nome": "Raptor nella notte", "ora": "notte", "allarme": "massimo", "durata_massima": 120,
+     "gruppi": [
+       {"mob": "ancientcreature:ancient_creature", "specie": "velociraptor", "quanti": 10,
+        "in_piu_per_giocatore": 3, "lato": "tutti", "ogni_secondi": 1.5},
+       {"mob": "minecraft:zombie", "riserva": "minecraft:husk", "quanti": 5, "lato": "nord", "vita": 2, "danno": 0.8}
+     ]}
+  ],
+  "boss": {"mob": "ancientcreature:ancient_creature", "specie": "tyrannosaurus_rex", "nome": "Il Re",
+           "scala": 8, "vita": 600, "vita_in_piu_per_giocatore": 70, "danno": 18, "armatura": 8, "lato": "sud",
+           "scorta": [{"mob": "ancientcreature:ancient_creature", "specie": "pteranodon", "quanti": 4, "lato": "tutti"}]}
+}
+```
+
+- **mob**: l'id di qualsiasi mob, anche di altre mod (si vede con `/summon`). Se la mod non c'è si usa la **riserva**, se no il gruppo viene saltato. **specie**: per Ancient Creature, la specie del dinosauro (`velociraptor`, `tyrannosaurus_rex`...: elenco sotto). **nbt**: dati in più per il mob, come in `/summon`.
+- **lato**: `nord`, `sud`, `est`, `ovest`, `tutti` (un po' da ogni lato), `casuale`. **quanti**, **in_piu_per_giocatore**, **ogni_secondi** (uno ogni tanti secondi), **insieme** (quanti per volta), **ritardo_secondi**.
+- **vita**, **danno**, **velocita** (moltiplicatori), **scala** (grandezza: 2 = il doppio; chi diventa più alto di 4,5 blocchi o più largo di 2,2 va dritto al bunker e schiaccia i blocchi deboli che tocca), **bambino**, **altezza** (per chi vola, quanto in alto esce), **scasso** (quanto in fretta sfonda: 2 = il doppio), **passi_pesanti** (fa tremare il terreno a ogni passo; se manca, sì per il boss e per chi, con la sua scala, è alto almeno 2,9 blocchi o largo 2), **nome**.
+- Per ogni ondata: **nome**, **lato**, **allarme** (`normale`, `massimo`, `nessuno`), **ora** (`giorno`, `tramonto`, `notte`: il tempo del mondo cambia quando arriva), **durata_massima** (secondi: poi si va avanti anche se ne restano), **pausa_dopo**.
+- Il boss: **scala** (fino a 16), **vita** (anche oltre i 1024 di Minecraft: i colpi vengono ridotti in proporzione), **vita_in_piu_per_giocatore**, **danno** (il danno di un colpo), **armatura**, **resistenza_spinta**, **barra** (colore), **scorta** (gruppi come quelli delle ondate), **pausa_prima_secondi**.
+
+**I dinosauri: Ancient Creature.** Lo scenario dei dinosauri usa [Ancient Creature](https://modrinth.com/mod/ancient-creature) (di CoolerProMC, anche su [CurseForge](https://www.curseforge.com/minecraft/mc-mods/ancient-creature)), 31 specie con i nomi veri. Va installata **sul server e su ogni giocatore**, nella cartella `mods` accanto a Ondate:
+
+| File | Dove si scarica |
+|---|---|
+| `ancientcreature-fabric-26.3-26.3.0.5.jar` (Ancient Creature 26.3.0.5) | [Modrinth](https://modrinth.com/mod/ancient-creature) (versione per Fabric 26.3), [link diretto](https://cdn.modrinth.com/data/ygrX3nKx/versions/d45yBDP2/ancientcreature-fabric-26.3-26.3.0.5.jar) |
+| `fabric-api-0.170.0+26.3.jar` (Fabric API) | [Modrinth](https://modrinth.com/mod/fabric-api), [link diretto](https://cdn.modrinth.com/data/P7dR8mSH/versions/uim1dISX/fabric-api-0.170.0%2B26.3.jar) |
+| `ondate-1.0.0.jar` | [Releases](../../releases) |
+
+Con Fabric Loader 0.19.5 o più nuovo. Ancient Creature è ancora una beta, solo in inglese. Al primo avvio scrive `config/ancientcreature-common.toml`: **prima della partita** sul server mettete `hunger = false` (se no i predatori affamati cacciano gli altri dinosauri invece del bunker) e `giveOnFirstJoin = false` (se no a tutti arriva il suo libro); `passiveSpecies` deve restare vuoto (le specie scritte lì non attaccano). Le specie (da scrivere in **specie**): `compsognathus`, `velociraptor`, `deinonychus`, `dilophosaurus`, `carnotaurus`, `allosaurus`, `tyrannosaurus_rex`, `tyrannoraptor`, `spinosaurus`, `therizinosaurus`, `triceratops`, `stegoceratops`, `stegosaurus`, `ankylosaurus`, `pachycephalosaurus`, `parasaurolophus`, `brachiosaurus`, `diplodocus`, `argentinosaurus`, `pteranodon` e `quetzalcoatlus` (volano), `smilodon`, `dire_wolf`, `woolly_mammoth`, `woolly_rhinoceros`; `gallimimus` e `arthropleura` non attaccano mai da soli (la mod li fa colpire lo stesso, ma senza la loro animazione), `megalodon`, `mosasaurus`, `plesiosaurus` e `dunkleosteus` vivono nell'acqua. Senza Ancient Creature lo scenario dei dinosauri non parte (il telecomando lo dice) e quello vanilla funziona lo stesso.
+
+- **Comando** `/ondate` (tutti: la partita in corso). Da operatore: `prepara [minuti] [scenario]` (dà anche il telecomando a chi lo scrive), `prossima`, `pausa`, `riprendi`, `boss`, `ondata <n>` (salta all'ondata n, i mostri in campo se ne vanno), `tempo <secondi>`, `ferma`, `centro [posizione]`, `scenari` (cosa c'è nei file e gli errori), `scenario <nome>`, `ricarica`, `ripristina <dinosauri|vanilla>` (rimette il file com'era, il vecchio diventa `.json.vecchio`), `regista <giocatore>`, `telecomando [giocatori]`, `fuori <giocatore>`, `mob` (i mostri in campo).
+- I suoni sono registrazioni vere da librerie gratuite e suoni di Minecraft: crediti in [`mods/ondate/SOUNDS.md`](mods/ondate/SOUNDS.md).

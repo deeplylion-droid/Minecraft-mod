@@ -1,0 +1,193 @@
+{
+  // Ondate: "Bunker segreto contro dinosauri giganti". Serve la mod Ancient Creature (Fabric 26.3) sul server e su ogni client.
+  // Si può cambiare tutto: il file si rilegge da solo (anche col tasto 8 del telecomando o con /ondate ricarica).
+  // Il formato è spiegato nel README della mod. Le specie dei dinosauri: tyrannosaurus_rex, velociraptor, triceratops,
+  // spinosaurus, allosaurus, carnotaurus, tyrannoraptor, deinonychus, dilophosaurus, compsognathus, pachycephalosaurus,
+  // parasaurolophus, ankylosaurus, stegosaurus, stegoceratops, therizinosaurus, brachiosaurus, diplodocus, argentinosaurus,
+  // pteranodon, quetzalcoatlus, smilodon, dire_wolf, woolly_mammoth, woolly_rhinoceros (gallimimus e arthropleura non attaccano).
+  // I danni: a difficoltà normale nessun colpo uccide da solo un giocatore senza armatura con la vita piena (20): il boss
+  // fa 18 ("danno": 18), il T-Rex delle ondate 17,6 ("danno": 0.8 = 80% dei suoi 22). Chi muore guarda gli altri fino alla
+  // fine: per renderli più cattivi alzate "danno" (nei gruppi è un moltiplicatore, nel boss il danno di un colpo).
+  // "scasso" = quanto in fretta sfondano i blocchi deboli (1 = i secondi della lista qui sotto, 4 = quattro volte più in fretta).
+  "nome": "Bunker segreto contro dinosauri giganti",
+  "descrizione": "Otto ondate di dinosauri sempre più grandi e cattivi, poi un T-Rex più grande di una montagna.",
+  "mod_richieste": ["ancientcreature"],
+  "minuti_preparazione": 15,
+  "pausa_secondi": 60,
+  "allarme_secondi": 12,
+  "distanza": 48,
+  "raggio_bunker": 30,
+  "inseguono_entro": 20,
+  "giocatori_base": 2,
+  "rompono_blocchi": true,
+  "lascia_oggetti": false,
+  "blocchi_deboli": [
+    // Per far sfondare anche la pietra togliete le due barre davanti a queste righe (chi ha "scasso" 4 ci mette un quarto):
+    // {"blocco": "minecraft:cobblestone", "secondi": 20},
+    // {"blocco": "minecraft:stone", "secondi": 20},
+    // {"blocco": "minecraft:stone_bricks", "secondi": 25},
+    // {"blocco": "minecraft:bricks", "secondi": 25},
+    {"blocco": "#minecraft:wooden_doors", "secondi": 3},
+    {"blocco": "#minecraft:wooden_trapdoors", "secondi": 2.5},
+    {"blocco": "#minecraft:fence_gates", "secondi": 2.5},
+    {"blocco": "#minecraft:wooden_fences", "secondi": 3},
+    {"blocco": "#minecraft:planks", "secondi": 4},
+    {"blocco": "#minecraft:wooden_slabs", "secondi": 3},
+    {"blocco": "#minecraft:wooden_stairs", "secondi": 4},
+    {"blocco": "#minecraft:logs", "secondi": 6},
+    {"blocco": "#minecraft:wool", "secondi": 1.5},
+    {"blocco": "#minecraft:leaves", "secondi": 0.5},
+    {"blocco": "#minecraft:impermeable", "secondi": 1.5},
+    {"blocco": "minecraft:glass_pane", "secondi": 1},
+    {"blocco": "#minecraft:dirt", "secondi": 2},
+    {"blocco": "minecraft:grass_block", "secondi": 2},
+    {"blocco": "#minecraft:sand", "secondi": 2},
+    {"blocco": "minecraft:gravel", "secondi": 2},
+    {"blocco": "minecraft:hay_block", "secondi": 1.5},
+    {"blocco": "minecraft:crafting_table", "secondi": 3},
+    {"blocco": "minecraft:bookshelf", "secondi": 3}
+  ],
+  "ondate": [
+    {
+      "nome": "Piccoletti",
+      "descrizione": "Uno sciame di compsognati: minuscoli e velocissimi, uno solo fa il solletico ma sono tanti.",
+      "ora": "giorno",
+      "pausa_prima_secondi": 20,
+      "durata_max_secondi": 180,
+      "gruppi": [
+        {"mob": "ancientcreature:ancient_creature", "specie": "compsognathus", "nome": "Compsognato",
+         "quanti": 12, "in_piu_per_giocatore": 3, "lato": "casuale", "ogni_secondi": 0.8}
+      ]
+    },
+    {
+      "nome": "Dal cielo e i cuccioli",
+      "descrizione": "Pteranodonti che girano sopra il bunker e cuccioli di triceratopo che caricano le pareti.",
+      "pausa_prima_secondi": 45,
+      "durata_max_secondi": 210,
+      "gruppi": [
+        {"mob": "ancientcreature:ancient_creature", "specie": "pteranodon", "nome": "Pteranodonte",
+         "quanti": 4, "in_piu_per_giocatore": 1, "lato": "tutti", "ogni_secondi": 3},
+        {"mob": "ancientcreature:ancient_creature", "specie": "triceratops", "nbt": {"Age": -24000, "AgeLocked": true},
+         "nome": "Cucciolo di triceratopo", "quanti": 4, "in_piu_per_giocatore": 1, "lato": "nord", "ogni_secondi": 3,
+         "ritardo_secondi": 6, "vita": 0.4, "danno": 0.45}
+      ]
+    },
+    {
+      "nome": "Corna e testate",
+      "descrizione": "Triceratopi, pachicefalosauri e parasaurolofi caricano a testa bassa da tre lati.",
+      "pausa_prima_secondi": 45,
+      "durata_max_secondi": 240,
+      "gruppi": [
+        {"mob": "ancientcreature:ancient_creature", "specie": "triceratops", "nome": "Triceratopo", "scasso": 2,
+         "quanti": 3, "in_piu_per_giocatore": 1, "lato": "nord", "ogni_secondi": 6},
+        {"mob": "ancientcreature:ancient_creature", "specie": "pachycephalosaurus", "nome": "Pachicefalosauro", "scasso": 2,
+         "quanti": 3, "in_piu_per_giocatore": 1, "lato": "sud", "ogni_secondi": 5, "ritardo_secondi": 4},
+        {"mob": "ancientcreature:ancient_creature", "specie": "parasaurolophus", "nome": "Parasaurolofo", "scasso": 1.5,
+         "quanti": 2, "in_piu_per_giocatore": 0.5, "lato": "est", "ogni_secondi": 8, "ritardo_secondi": 10}
+      ]
+    },
+    {
+      "nome": "Raptor nella notte",
+      "descrizione": "Di notte arrivano i branchi: velociraptor da tutti i lati, deinonichi e dilofosauri in mezzo.",
+      "ora": "notte",
+      "pausa_prima_secondi": 60,
+      "durata_max_secondi": 240,
+      "gruppi": [
+        {"mob": "ancientcreature:ancient_creature", "specie": "velociraptor", "nome": "Velociraptor",
+         "quanti": 10, "in_piu_per_giocatore": 3, "lato": "tutti", "ogni_secondi": 1.2},
+        {"mob": "ancientcreature:ancient_creature", "specie": "deinonychus", "nome": "Deinonico",
+         "quanti": 3, "in_piu_per_giocatore": 1, "lato": "casuale", "ogni_secondi": 4, "ritardo_secondi": 8},
+        {"mob": "ancientcreature:ancient_creature", "specie": "dilophosaurus", "nome": "Dilofosauro",
+         "quanti": 2, "in_piu_per_giocatore": 0.5, "lato": "casuale", "ogni_secondi": 6, "ritardo_secondi": 15}
+      ]
+    },
+    {
+      "nome": "Arriva il T-Rex",
+      "descrizione": "Prima il ruggito, poi lui. Qualche raptor gli corre davanti.",
+      "ora": "tramonto",
+      "allarme": "massimo",
+      "pausa_prima_secondi": 60,
+      "durata_max_secondi": 300,
+      "gruppi": [
+        {"mob": "ancientcreature:ancient_creature", "specie": "tyrannosaurus_rex", "nome": "T-Rex", "danno": 0.8, "scasso": 4,
+         "quanti": 1, "in_piu_per_giocatore": 0.34, "lato": "sud", "ogni_secondi": 15},
+        {"mob": "ancientcreature:ancient_creature", "specie": "velociraptor", "nome": "Velociraptor",
+         "quanti": 4, "in_piu_per_giocatore": 1, "lato": "sud", "ogni_secondi": 2, "ritardo_secondi": 5}
+      ]
+    },
+    {
+      "nome": "Carri armati",
+      "descrizione": "Anchilosauri e stegosauri corazzati, un terizinosauro con gli artigli e i quetzalcoatli dall'alto.",
+      "ora": "giorno",
+      "pausa_prima_secondi": 60,
+      "durata_max_secondi": 300,
+      "gruppi": [
+        {"mob": "ancientcreature:ancient_creature", "specie": "ankylosaurus", "nome": "Anchilosauro", "scasso": 3,
+         "quanti": 2, "in_piu_per_giocatore": 1, "lato": "est", "ogni_secondi": 6},
+        {"mob": "ancientcreature:ancient_creature", "specie": "stegosaurus", "nome": "Stegosauro", "scasso": 2,
+         "quanti": 2, "in_piu_per_giocatore": 1, "lato": "ovest", "ogni_secondi": 6, "ritardo_secondi": 3},
+        {"mob": "ancientcreature:ancient_creature", "specie": "therizinosaurus", "nome": "Terizinosauro", "scasso": 3,
+         "quanti": 1, "in_piu_per_giocatore": 0.5, "lato": "nord", "ogni_secondi": 10, "ritardo_secondi": 10},
+        {"mob": "ancientcreature:ancient_creature", "specie": "quetzalcoatlus", "nome": "Quetzalcoatlo",
+         "quanti": 2, "in_piu_per_giocatore": 0.5, "lato": "tutti", "ogni_secondi": 6, "ritardo_secondi": 15}
+      ]
+    },
+    {
+      "nome": "Il più terrificante",
+      "descrizione": "Il tirannoraptor: veloce, enorme, durissimo. Con lui uno spinosauro e due carnotauri.",
+      "ora": "notte",
+      "allarme": "massimo",
+      "pausa_prima_secondi": 75,
+      "durata_max_secondi": 300,
+      "gruppi": [
+        {"mob": "ancientcreature:ancient_creature", "specie": "tyrannoraptor", "nome": "Tirannoraptor", "scasso": 4,
+         "quanti": 1, "in_piu_per_giocatore": 0.5, "lato": "nord", "ogni_secondi": 12, "scala": 1.6, "vita": 1.5},
+        {"mob": "ancientcreature:ancient_creature", "specie": "spinosaurus", "nome": "Spinosauro", "scasso": 4,
+         "quanti": 1, "in_piu_per_giocatore": 0.34, "lato": "sud", "ogni_secondi": 15, "ritardo_secondi": 10},
+        {"mob": "ancientcreature:ancient_creature", "specie": "carnotaurus", "nome": "Carnotauro", "scasso": 2.5,
+         "quanti": 2, "in_piu_per_giocatore": 0.5, "lato": "casuale", "ogni_secondi": 8, "ritardo_secondi": 20}
+      ]
+    },
+    {
+      "nome": "Tutti contro il bunker",
+      "descrizione": "L'ultima ondata prima del boss: allosauri, raptor, un T-Rex e un brachiosauro che fa da ariete.",
+      "ora": "notte",
+      "allarme": "massimo",
+      "pausa_prima_secondi": 75,
+      "durata_max_secondi": 360,
+      "gruppi": [
+        {"mob": "ancientcreature:ancient_creature", "specie": "brachiosaurus", "nome": "Brachiosauro", "danno": 0.85, "scasso": 6,
+         "quanti": 1, "in_piu_per_giocatore": 0.25, "lato": "casuale", "ogni_secondi": 20},
+        {"mob": "ancientcreature:ancient_creature", "specie": "allosaurus", "nome": "Allosauro", "scasso": 3,
+         "quanti": 2, "in_piu_per_giocatore": 0.5, "lato": "tutti", "ogni_secondi": 8, "ritardo_secondi": 5},
+        {"mob": "ancientcreature:ancient_creature", "specie": "velociraptor", "nome": "Velociraptor",
+         "quanti": 8, "in_piu_per_giocatore": 2, "lato": "tutti", "ogni_secondi": 1.5, "ritardo_secondi": 10},
+        {"mob": "ancientcreature:ancient_creature", "specie": "tyrannosaurus_rex", "nome": "T-Rex", "danno": 0.8, "scasso": 4,
+         "quanti": 1, "in_piu_per_giocatore": 0.5, "lato": "casuale", "ogni_secondi": 20, "ritardo_secondi": 30}
+      ]
+    }
+  ],
+  "boss": {
+    "nome": "Il Re più grande di una montagna",
+    "descrizione": "Un T-Rex otto volte più grande: alto più di 22 blocchi, morde da 10 blocchi di distanza.",
+    "mob": "ancientcreature:ancient_creature",
+    "specie": "tyrannosaurus_rex",
+    "ora": "notte",
+    "allarme": "massimo",
+    "pausa_prima_secondi": 90,
+    "lato": "sud",
+    "scala": 8,
+    "vita": 600,
+    "vita_in_piu_per_giocatore": 70,
+    "danno": 18,
+    "armatura": 8,
+    "resistenza_spinta": 1.0,
+    "barra": "rosso",
+    "scorta": [
+      {"mob": "ancientcreature:ancient_creature", "specie": "pteranodon", "nome": "Pteranodonte",
+       "quanti": 4, "in_piu_per_giocatore": 1, "lato": "tutti", "ogni_secondi": 4, "ritardo_secondi": 10},
+      {"mob": "ancientcreature:ancient_creature", "specie": "velociraptor", "nome": "Velociraptor",
+       "quanti": 6, "in_piu_per_giocatore": 1, "lato": "sud", "ogni_secondi": 2, "ritardo_secondi": 20}
+    ]
+  }
+}

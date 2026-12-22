@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "ondate",
+  "version": "${version}",
+  "name": "Ondate",
+  "description": "The director's remote for 'build a bunker, then survive the waves' videos: a countdown to build, then waves of mobs described in a file (any mob by id, also the dinosaurs of other mods) that come from the chosen side, walk to the bunker and break its weak blocks, a pause to repair between the waves, and a giant boss at the end. You win if at least one player is still alive.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/ondate/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.ondate.Ondate"
+    ],
+    "client": [
+      "com.ondate.client.OndateClient"
+    ]
+  },
+  "mixins": [
+    "ondate.mixins.json",
+    {
+      "config": "ondate.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "ancientcreature": "*"
+  }
+}
