@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.soldi.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AvatarRendererMixin",
+    "BossHealthOverlayAccessor",
+    "ContainerScreenAccessor",
+    "DeathScreenMixin",
+    "GameRendererMixin",
+    "HudMixin",
+    "PlayerTabOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

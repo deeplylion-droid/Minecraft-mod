@@ -1,0 +1,207 @@
+// ===========================================================================
+//  SOLDI - il listino della sfida «se finisci i soldi sei eliminato»
+//
+//  Qui ci sono tutti i prezzi, gli importi e gli eventi del telecomando.
+//  Cambia un numero e salva: la mod rilegge il file da sola in pochi secondi,
+//  anche a partita iniziata (oppure /soldi ricarica).
+//
+//  - Quello che sta dopo due barre // è una nota: non conta niente.
+//  - I soldi sono euro interi. Solo i prezzi di «vendita» possono avere la
+//    virgola, scritta col punto: 0.25 vuol dire 4 pezzi per 1 euro.
+//  - Se sbagli qualcosa la mod lo dice in chat al regista e usa il valore di
+//    partenza: il gioco non si rompe.
+//  - Per tornare a questo file: /soldi ripristina (il tuo diventa .vecchio).
+// ===========================================================================
+{
+  // --------------------------------------------------------------- LA PARTITA
+  "partita": {
+    "importo_iniziale": 100,        // quanto dà /soldi avvia se non scrivi una cifra
+    "chi_entra_dopo": "gioca",      // chi arriva a partita iniziata: "gioca" (parte con l'importo iniziale) o "guarda"
+    "minuti_fuori_dal_server": 10,  // chi sta via più a lungo è eliminato (0 = mai)
+    "obiettivi_da_capo": true,      // all'avvio gli obiettivi del gioco ripartono da zero, così si possono guadagnare di nuovo
+    "banco_alla_partenza": true,    // se lì intorno non c'è un banco, /soldi avvia ne mette uno
+    "lascia_gli_oggetti": true,     // chi è eliminato lascia cadere tutto quello che ha
+    "quasi_al_verde": 10            // da questa cifra in giù lo schermo diventa rosso e batte il cuore
+  },
+
+  // --------------------------------------------------------------- LE SPESE
+  "spese": {
+    "mangiare": 2,                  // ogni cosa mangiata (anche una fetta di torta)
+    "dormire": 5,                   // una volta per notte
+    "fabbricare": 1,                // ogni volta che prendi qualcosa dal banco da lavoro o dalla griglia dell'inventario
+    "fabbricare_ogni_pezzo": false, // true = con maiuscolo+clic paghi ogni ricetta fatta, false = paghi una volta sola
+    "portale_nether": 10,           // ogni volta che lo attraversi, andata e ritorno
+    "portale_end": 20,
+    "rinascere": 15,                // dopo ogni morte
+
+    // cibi che costano diverso da «mangiare» (0 = gratis)
+    "cibi": {
+      "golden_apple": 10,
+      "enchanted_golden_apple": 30,
+      "golden_carrot": 4,
+      "cake": 1,
+      "rotten_flesh": 0,
+      "dried_kelp": 0
+    },
+
+    // oggetti che costano diverso da «fabbricare» (0 = gratis). Con # davanti è un gruppo: "#planks" sono tutte le assi
+    "oggetti_fabbricati": {
+      "#planks": 0,
+      "stick": 0,
+      "soldi:banco": 0,
+      "diamond_sword": 5,
+      "diamond_pickaxe": 5,
+      "diamond_axe": 5,
+      "diamond_helmet": 5,
+      "diamond_chestplate": 5,
+      "diamond_leggings": 5,
+      "diamond_boots": 5,
+      "enchanting_table": 10,
+      "ender_eye": 2
+    }
+  },
+
+  // --------------------------------------------------------------- LA TASSA
+  "tassa": {
+    "ogni_minuti": 5,               // ogni quanto passa l'esattore (0 = mai)
+    "importo": 5,                   // la prima tassa
+    "aumento": 1,                   // di quanto cresce ogni volta: 5, 6, 7...
+    "percento": 0                   // in più, questa percentuale di quello che hai (colpisce i ricchi)
+  },
+
+  // --------------------------------------------------------------- I GUADAGNI
+  "guadagni": {
+    // gli obiettivi del gioco (tasto L), in tre difficoltà
+    "obiettivo": 5,                 // quelli normali
+    "obiettivo_importante": 15,     // quelli con la cornice tonda
+    "obiettivo_sfida": 30,          // quelli viola
+
+    // i mostri uccisi
+    "mostri": {
+      "altri_mostri": 2,            // tutti quelli che non sono scritti qui sotto
+      "animali": 0,                 // mucche, maiali, polli...
+      "zombie": 3,
+      "skeleton": 3,
+      "spider": 3,
+      "creeper": 5,
+      "witch": 6,
+      "enderman": 8,
+      "blaze": 8,
+      "piglin_brute": 10,
+      "ghast": 10,
+      "wither_skeleton": 8,
+      "evoker": 15,
+      "ravager": 20,
+      "elder_guardian": 40,
+      "warden": 100,
+      "wither": 100,
+      "ender_dragon": 100
+    }
+  },
+
+  // --------------------------------------------------------------- IL BANCO
+  // Quanto paga il banco per un pezzo. Quello che non è scritto qui il banco non lo compra.
+  // Con # davanti è un gruppo: "#logs" sono tutti i tronchi.
+  "vendita": {
+    // legna e pietra
+    "#logs": 0.25,
+    "cobblestone": 0.02,
+    "cobbled_deepslate": 0.02,
+    "obsidian": 2,
+    // minerali
+    "coal": 0.5,
+    "raw_copper": 0.2,
+    "copper_ingot": 0.3,
+    "raw_iron": 1,
+    "iron_ingot": 1.5,
+    "raw_gold": 2,
+    "gold_ingot": 3,
+    "redstone": 0.25,
+    "lapis_lazuli": 0.5,
+    "quartz": 0.5,
+    "amethyst_shard": 0.5,
+    "emerald": 10,
+    "diamond": 20,
+    "netherite_scrap": 40,
+    "netherite_ingot": 150,
+    // campi e animali
+    "wheat": 0.2,
+    "hay_block": 1.8,
+    "carrot": 0.15,
+    "potato": 0.15,
+    "beetroot": 0.15,
+    "pumpkin": 0.5,
+    "melon_slice": 0.05,
+    "sugar_cane": 0.1,
+    "apple": 0.5,
+    "bread": 0.6,
+    "egg": 0.1,
+    "honey_bottle": 1,
+    "leather": 0.5,
+    "feather": 0.1,
+    "#wool": 0.3,
+    "beef": 0.3,
+    "porkchop": 0.3,
+    "chicken": 0.3,
+    "mutton": 0.3,
+    "rabbit": 0.3,
+    "cod": 0.4,
+    "salmon": 0.4,
+    "cooked_beef": 0.5,
+    "cooked_porkchop": 0.5,
+    "cooked_chicken": 0.5,
+    "cooked_mutton": 0.5,
+    "cooked_rabbit": 0.5,
+    "cooked_cod": 0.6,
+    "cooked_salmon": 0.6,
+    // roba dei mostri
+    "rotten_flesh": 0.1,
+    "bone": 0.2,
+    "string": 0.2,
+    "spider_eye": 0.3,
+    "gunpowder": 0.5,
+    "slime_ball": 0.5,
+    "ender_pearl": 5,
+    "blaze_rod": 6,
+    "ghast_tear": 10,
+    "wither_skeleton_skull": 40,
+    "nether_star": 200,
+    // tesori
+    "golden_apple": 10,
+    "enchanted_golden_apple": 100,
+    "saddle": 8,
+    "name_tag": 8,
+    "iron_horse_armor": 6,
+    "golden_horse_armor": 8,
+    "diamond_horse_armor": 30,
+    "nautilus_shell": 5,
+    "heart_of_the_sea": 40,
+    "trident": 40,
+    "totem_of_undying": 40,
+    "echo_shard": 10,
+    "elytra": 200,
+    "dragon_egg": 500
+  },
+
+  // --------------------------------------------------------------- GLI EVENTI
+  // I tasti del telecomando del regista, in quest'ordine (tasti 1, 2, 3...). Puoi cambiarli, toglierli e aggiungerne.
+  //   "tassa"    tutti pagano adesso: "importo" euro e/o "percento" di quello che hanno (arriva l'esattore)
+  //   "prezzi"   per "minuti" minuti cambiano i prezzi: "vendita" 0.5 = il banco paga metà, "spese" 2 = tutto costa doppio
+  //   "lotteria" chi può compra un "biglietto", uno a caso vince tutti i biglietti più il "premio"
+  //   "paga"     tutti ricevono "importo" euro
+  //   "pioggia"  piovono banconote vere intorno ai giocatori: "totale" euro in "secondi" secondi
+  //   "robin"    il più ricco dà "percento" dei suoi soldi al più povero
+  "eventi": [
+    { "tipo": "tassa",    "nome": "Tassa improvvisa",  "importo": 10, "percento": 0 },
+    { "tipo": "prezzi",   "nome": "Crollo dei prezzi", "vendita": 0.5, "spese": 1, "minuti": 3 },
+    { "tipo": "lotteria", "nome": "Lotteria",          "biglietto": 5, "premio": 20 },
+    { "tipo": "paga",     "nome": "Giorno di paga",    "importo": 20 },
+    { "tipo": "prezzi",   "nome": "Rincari",           "vendita": 1, "spese": 2, "minuti": 3 },
+    { "tipo": "prezzi",   "nome": "Saldi",             "vendita": 1, "spese": 0.5, "minuti": 3 },
+    { "tipo": "pioggia",  "nome": "Piovono soldi",     "totale": 40, "secondi": 15 },
+    { "tipo": "robin",    "nome": "Robin Hood",        "percento": 25 }
+  ],
+
+  // Senza regista: ogni quanti minuti parte da solo un evento a caso (0 = mai, solo col telecomando)
+  "eventi_da_soli_ogni_minuti": 0
+}

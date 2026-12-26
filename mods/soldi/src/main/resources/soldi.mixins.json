@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.soldi.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "CakeBlockMixin",
+    "ChunkGeneratorMixin",
+    "ConsumableMixin",
+    "EnderDragonFightMixin",
+    "EnderEyeItemMixin",
+    "EntityMixin",
+    "PlayerAdvancementsMixin",
+    "PlayerMixin",
+    "PortalRoomMixin",
+    "ResultSlotMixin",
+    "ServerPlayerAccessor",
+    "SmithingMenuMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

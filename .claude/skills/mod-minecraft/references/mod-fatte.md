@@ -26,6 +26,7 @@ In ordine di tempo. Per ognuna: cosa ha chiesto l'utente, cosa c'è, cosa è eme
 | ClaudettoWGF | `mods/claudetto-wgf/` | `claudetto` | Fabric 26.3 | 1.0.4 |
 | Troll | `mods/troll/` | `troll` | Fabric 26.3 | 1.0.0 |
 | Ondate | `mods/ondate/` | `ondate` | Fabric 26.3 | 1.0.0 |
+| Soldi | `mods/soldi/` | `soldi` | Fabric 26.3 | 1.0.0 |
 
 C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: modelli horror low-poly in Blockbench con tre bozze, texture, glow, animazioni e anteprime.
 
@@ -309,3 +310,14 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Due numeri del HUD nello stesso punto: il conto alla rovescia grande finiva sopra il titolo della sirena. Si vede solo nelle foto, quindi le foto si fanno nei momenti in cui succedono più cose insieme.
   - Le foto su un mondo normale: spianare una collina lascia pareti di terra in ogni foto. La mod di test misura quanto è piano il terreno (percentili, così un albero non conta) in una griglia intorno al bioma e sceglie il posto migliore.
 - **Stato**: provata con server e due client veri (dodici giri più due interrotti, tutti con Ancient Creature, tre su un mondo normale: telecomando con i clic e con B, tutti i pulsanti, conto alla rovescia, sirena, raptor e zombie che sfondano porta e muro, pteranodonti, T-Rex scala 8 accanto al bunker, la sua caduta, vittoria, sconfitta, tempo massimo di un'ondata, riavvio del server a metà del boss, un giocatore che esce e rientra, uno zombie a scala 3 che fa il gigante); poi rivista in produzione (server ufficiale di Fabric, due client Knot, uno con Sodium e Iris): i due scenari interi, ondata per ondata, contando i colpi, più un bunker di pietra; non ancora provata in gioco dall'utente; non verificati l'audio e una partita vera intera (l'equilibrio).
+
+## Soldi (Fabric 26.3)
+
+- **Richiesta**: la prima delle tre mod della sezione «Tre lavori nuovi dal Radar» di una pagina di Claude Docs (regole generali + una scheda per mod, con il titolo del video): «MINECRAFT MA SE FINISCI I SOLDI SEI ELIMINATO!». Portafoglio, spese e guadagni da un listino, tassa, banconote da passarsi, telecomando del regista, classifica. Consegna richiesta: jar, comandi in una pagina, file di configurazione commentato.
+- **Scelte mie** (nessuna domanda): l'esattore in 3D che compare davanti a ognuno a ogni tassa (la tassa si deve *vedere*), lo scontrino sotto il portafoglio, il saldo sopra la testa, il timbro ELIMINATO, il banco come mercatino, otto eventi invece dei quattro chiesti, mondo veloce e guida a icone perché è una sfida stile vanilla.
+- **Cosa ho imparato qui**:
+  - Quando il brief dice "chi guarda deve capire la regola senza spiegazioni", ogni numero che cambia deve avere un gesto nel mondo: soldi che volano, un personaggio che li prende, un rumore di cassa.
+  - Un file di configurazione per chi non programma: JSON con i commenti riga per riga, riletto da solo, errori in italiano con il numero di riga e il valore di partenza al posto di quello sbagliato. Il lettore (`HandJson`) si riusa.
+  - Provare con tre client: "l'ultimo rimasto vince" con due giocatori finisce alla prima eliminazione e taglia il resto della prova.
+  - Il primo clic in un client di prova serve solo a prendere il mouse: se "il clic non fa niente" riprovare una seconda volta prima di cercare il bug.
+- **Stato**: provata in produzione (server ufficiale + tre client) in sei giri, riavvio e drago compresi; non ancora provata in gioco dall'utente.

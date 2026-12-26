@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "condition": {
+            "type": "minecraft:match_block",
+            "blocks": "soldi:banco",
+            "state": {
+              "half": "lower"
+            }
+          },
+          "name": "soldi:banco"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "soldi:blocks/banco"
+}

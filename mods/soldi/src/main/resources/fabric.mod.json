@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "soldi",
+  "version": "${version}",
+  "name": "Soldi",
+  "description": "Everybody has a wallet and everything costs: eating, sleeping, crafting, portals, coming back after a death, plus a tax every few minutes. Money comes from selling at the counter, killing monsters and completing advancements. Who reaches zero is out and becomes a spectator; the last one left wins, or the richest when the dragon dies. Real banknotes to lend, hide and steal, a remote for the director (sudden tax, price crash, lottery, payday...), every price in one file.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/soldi/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.soldi.Soldi"
+    ],
+    "client": [
+      "com.soldi.client.SoldiClient"
+    ]
+  },
+  "mixins": [
+    "soldi.mixins.json",
+    {
+      "config": "soldi.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

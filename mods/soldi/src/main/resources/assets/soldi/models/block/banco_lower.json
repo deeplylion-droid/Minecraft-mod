@@ -1,0 +1,732 @@
+{
+ "textures": {
+  "assi": "soldi:block/banco_assi",
+  "legno": "soldi:block/banco_legno",
+  "palo": "soldi:block/banco_palo",
+  "piano": "soldi:block/banco_piano",
+  "stoffa": "soldi:block/banco_stoffa",
+  "moneta": "soldi:block/banco_moneta",
+  "ottone": "soldi:block/banco_ottone",
+  "particle": "soldi:block/banco_assi"
+ },
+ "elements": [
+  {
+   "name": "corpo",
+   "from": [
+    0,
+    0,
+    2
+   ],
+   "to": [
+    16,
+    14,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      2.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#assi"
+    },
+    "east": {
+     "uv": [
+      2.0,
+      2.0,
+      14.0,
+      16.0
+     ],
+     "texture": "#assi",
+     "cullface": "east"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      2.0,
+      16.0,
+      16.0
+     ],
+     "texture": "#assi"
+    },
+    "west": {
+     "uv": [
+      2.0,
+      2.0,
+      14.0,
+      16.0
+     ],
+     "texture": "#assi",
+     "cullface": "west"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      2.0,
+      16.0,
+      14.0
+     ],
+     "texture": "#assi",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "name": "zoccolo_f",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "to": [
+    16,
+    2,
+    2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      2.0
+     ],
+     "texture": "#legno"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      2.0
+     ],
+     "texture": "#legno",
+     "cullface": "east"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      1.0,
+      2.0
+     ],
+     "texture": "#legno",
+     "cullface": "west"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      1.0,
+      16.0,
+      2.0
+     ],
+     "texture": "#legno"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      1.0,
+      16.0,
+      2.0
+     ],
+     "texture": "#legno",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "name": "zoccolo_r",
+   "from": [
+    0,
+    0,
+    14
+   ],
+   "to": [
+    16,
+    2,
+    15
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      0.0,
+      4.0,
+      1.0,
+      6.0
+     ],
+     "texture": "#legno",
+     "cullface": "east"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      4.0,
+      16.0,
+      6.0
+     ],
+     "texture": "#legno"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      4.0,
+      1.0,
+      6.0
+     ],
+     "texture": "#legno",
+     "cullface": "west"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      5.0,
+      16.0,
+      6.0
+     ],
+     "texture": "#legno"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      5.0,
+      16.0,
+      6.0
+     ],
+     "texture": "#legno",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "name": "montante_a_f",
+   "from": [
+    0,
+    2,
+    1.25
+   ],
+   "to": [
+    2,
+    14,
+    2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      2.0,
+      2.0,
+      14.0
+     ],
+     "texture": "#palo"
+    },
+    "east": {
+     "uv": [
+      4.0,
+      2.0,
+      4.75,
+      14.0
+     ],
+     "texture": "#palo",
+     "cullface": "east"
+    },
+    "west": {
+     "uv": [
+      4.0,
+      2.0,
+      4.75,
+      14.0
+     ],
+     "texture": "#palo",
+     "cullface": "west"
+    }
+   }
+  },
+  {
+   "name": "montante_a_r",
+   "from": [
+    0,
+    2,
+    14
+   ],
+   "to": [
+    2,
+    14,
+    14.75
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      8.0,
+      2.0,
+      8.75,
+      14.0
+     ],
+     "texture": "#palo",
+     "cullface": "east"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      2.0,
+      2.0,
+      14.0
+     ],
+     "texture": "#palo"
+    },
+    "west": {
+     "uv": [
+      8.0,
+      2.0,
+      8.75,
+      14.0
+     ],
+     "texture": "#palo",
+     "cullface": "west"
+    }
+   }
+  },
+  {
+   "name": "montante_b_f",
+   "from": [
+    14,
+    2,
+    1.25
+   ],
+   "to": [
+    16,
+    14,
+    2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      14.0,
+      2.0,
+      16.0,
+      14.0
+     ],
+     "texture": "#palo"
+    },
+    "east": {
+     "uv": [
+      4.0,
+      2.0,
+      4.75,
+      14.0
+     ],
+     "texture": "#palo",
+     "cullface": "east"
+    },
+    "west": {
+     "uv": [
+      4.0,
+      2.0,
+      4.75,
+      14.0
+     ],
+     "texture": "#palo",
+     "cullface": "west"
+    }
+   }
+  },
+  {
+   "name": "montante_b_r",
+   "from": [
+    14,
+    2,
+    14
+   ],
+   "to": [
+    16,
+    14,
+    14.75
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      8.0,
+      2.0,
+      8.75,
+      14.0
+     ],
+     "texture": "#palo",
+     "cullface": "east"
+    },
+    "south": {
+     "uv": [
+      14.0,
+      2.0,
+      16.0,
+      14.0
+     ],
+     "texture": "#palo"
+    },
+    "west": {
+     "uv": [
+      8.0,
+      2.0,
+      8.75,
+      14.0
+     ],
+     "texture": "#palo",
+     "cullface": "west"
+    }
+   }
+  },
+  {
+   "name": "traversa_r",
+   "from": [
+    2,
+    7,
+    14
+   ],
+   "to": [
+    14,
+    8.5,
+    14.5
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      2.0,
+      8.0,
+      14.0,
+      9.5
+     ],
+     "texture": "#legno"
+    },
+    "up": {
+     "uv": [
+      2.0,
+      8.0,
+      14.0,
+      8.5
+     ],
+     "texture": "#legno"
+    },
+    "down": {
+     "uv": [
+      2.0,
+      9.0,
+      14.0,
+      9.5
+     ],
+     "texture": "#legno"
+    }
+   }
+  },
+  {
+   "name": "moneta_0",
+   "from": [
+    4.2075,
+    4.792,
+    1.05
+   ],
+   "to": [
+    11.7925,
+    7.908,
+    2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.6,
+      4.96,
+      15.4,
+      11.04
+     ],
+     "texture": "#moneta"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      1.0,
+      1.0,
+      7.0
+     ],
+     "texture": "#ottone"
+    },
+    "west": {
+     "uv": [
+      2.0,
+      1.0,
+      3.0,
+      7.0
+     ],
+     "texture": "#ottone"
+    },
+    "up": {
+     "uv": [
+      1.0,
+      0.0,
+      7.0,
+      1.0
+     ],
+     "texture": "#ottone"
+    },
+    "down": {
+     "uv": [
+      1.0,
+      6.0,
+      7.0,
+      7.0
+     ],
+     "texture": "#ottone"
+    }
+   }
+  },
+  {
+   "name": "moneta_1",
+   "from": [
+    5.13,
+    3.48,
+    1.0
+   ],
+   "to": [
+    10.87,
+    9.22,
+    2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.4,
+      2.4,
+      13.6,
+      13.6
+     ],
+     "texture": "#moneta"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      1.0,
+      1.0,
+      7.0
+     ],
+     "texture": "#ottone"
+    },
+    "west": {
+     "uv": [
+      2.0,
+      1.0,
+      3.0,
+      7.0
+     ],
+     "texture": "#ottone"
+    },
+    "up": {
+     "uv": [
+      1.0,
+      0.0,
+      7.0,
+      1.0
+     ],
+     "texture": "#ottone"
+    },
+    "down": {
+     "uv": [
+      1.0,
+      6.0,
+      7.0,
+      7.0
+     ],
+     "texture": "#ottone"
+    }
+   }
+  },
+  {
+   "name": "moneta_2",
+   "from": [
+    6.442,
+    2.5575,
+    1.1
+   ],
+   "to": [
+    9.558,
+    10.1425,
+    2
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.96,
+      0.6,
+      11.04,
+      15.4
+     ],
+     "texture": "#moneta"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      1.0,
+      1.0,
+      7.0
+     ],
+     "texture": "#ottone"
+    },
+    "west": {
+     "uv": [
+      2.0,
+      1.0,
+      3.0,
+      7.0
+     ],
+     "texture": "#ottone"
+    },
+    "up": {
+     "uv": [
+      1.0,
+      0.0,
+      7.0,
+      1.0
+     ],
+     "texture": "#ottone"
+    },
+    "down": {
+     "uv": [
+      1.0,
+      6.0,
+      7.0,
+      7.0
+     ],
+     "texture": "#ottone"
+    }
+   }
+  },
+  {
+   "name": "piano",
+   "from": [
+    0,
+    14,
+    1
+   ],
+   "to": [
+    16,
+    16,
+    15
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      12.0,
+      16.0,
+      14.0
+     ],
+     "texture": "#legno"
+    },
+    "east": {
+     "uv": [
+      1.0,
+      12.0,
+      15.0,
+      14.0
+     ],
+     "texture": "#legno",
+     "cullface": "east"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      12.0,
+      16.0,
+      14.0
+     ],
+     "texture": "#legno"
+    },
+    "west": {
+     "uv": [
+      1.0,
+      12.0,
+      15.0,
+      14.0
+     ],
+     "texture": "#legno",
+     "cullface": "west"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      1.0,
+      16.0,
+      15.0
+     ],
+     "texture": "#piano"
+    },
+    "down": {
+     "uv": [
+      0.0,
+      1.0,
+      16.0,
+      15.0
+     ],
+     "texture": "#legno"
+    }
+   }
+  },
+  {
+   "name": "stoffa",
+   "from": [
+    0,
+    10,
+    0.7
+   ],
+   "to": [
+    16,
+    16,
+    0.95
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      6.0
+     ],
+     "texture": "#stoffa"
+    },
+    "east": {
+     "uv": [
+      0.0,
+      0.0,
+      0.3,
+      6.0
+     ],
+     "texture": "#stoffa"
+    },
+    "south": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      6.0
+     ],
+     "texture": "#stoffa"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.0,
+      0.3,
+      6.0
+     ],
+     "texture": "#stoffa"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      0.3
+     ],
+     "texture": "#stoffa"
+    }
+   }
+  }
+ ]
+}

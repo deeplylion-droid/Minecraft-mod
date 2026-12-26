@@ -1522,3 +1522,29 @@ Con Fabric Loader 0.19.5 o più nuovo. Ancient Creature è ancora una beta, solo
 
 - **Comando** `/ondate` (tutti: la partita in corso). Da operatore: `prepara [minuti] [scenario]` (dà anche il telecomando a chi lo scrive), `prossima`, `pausa`, `riprendi`, `boss`, `ondata <n>` (salta all'ondata n, i mostri in campo se ne vanno), `tempo <secondi>`, `ferma`, `centro [posizione]`, `scenari` (cosa c'è nei file e gli errori), `scenario <nome>`, `ricarica`, `ripristina <dinosauri|vanilla>` (rimette il file com'era, il vecchio diventa `.json.vecchio`), `regista <giocatore>`, `telecomando [giocatori]`, `fuori <giocatore>`, `mob` (i mostri in campo).
 - I suoni sono registrazioni vere da librerie gratuite e suoni di Minecraft: crediti in [`mods/ondate/SOUNDS.md`](mods/ondate/SOUNDS.md).
+
+### Soldi (`mods/soldi/`)
+
+Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): la mod va sul server e su tutti i giocatori. È una sfida stile vanilla, *«Minecraft ma se finisci i soldi sei eliminato»*: ogni giocatore ha un **portafoglio**, quasi tutto costa, e chi arriva a **zero è fuori**. Vince l'ultimo rimasto, oppure chi ha più soldi quando muore il **drago**.
+
+![Soldi](docs/soldi-preview.png)
+
+- **Si parte** con un comando solo: `/soldi avvia` (100 € a testa, o la cifra che scrivi). Per *povero contro ricco*, prima di avviare: `/soldi dai Mario 400` e `/soldi dai Luigi 20`. Alla fine `/soldi ferma`. Durante la registrazione non serve nessun comando. Tutti i comandi in una pagina: [`mods/soldi/COMANDI.md`](mods/soldi/COMANDI.md).
+
+| Cosa costa | € | | Cosa rende | € |
+|---|---|---|---|---|
+| Mangiare qualcosa | 2 | | Zombie, scheletro, ragno | 3 |
+| Una notte a letto | 5 | | Creeper / strega / Enderman, Blaze | 5 / 6 / 8 |
+| Fabbricare qualcosa | 1 | | Un obiettivo del gioco (importante / sfida) | 5 (15 / 30) |
+| Portale del Nether / dell'End | 10 / 20 | | Un diamante al banco | 20 |
+| Rinascere dopo una morte | 15 | | Uno smeraldo / un lingotto di ferro | 10 / 1,5 |
+| **La tassa**, ogni 5 minuti | 5, poi 6, 7... | | Warden, Wither o drago | 100 |
+
+- **Si vede tutto.** In alto a destra il portafoglio con il saldo, quanto manca alla tassa e lo **scontrino** di ogni spesa e guadagno. Il saldo sta anche sopra la testa di ognuno e nella lista Tab, e gli altri vedono salire il "−€ 5" rosso o il "+€ 20" verde. Sotto il mirino c'è il prezzo di quello che stai guardando (letto, portale, torta) o quanto te lo paga il banco. Con meno di 10 € lo schermo pulsa di rosso con il battito. Con **Z** tenuto si apre la classifica di tutti con il listino.
+- **L'esattore**: a ogni tassa ne compare uno davanti a ciascun giocatore, tende la mano, chiude i soldi nella valigetta e saluta col cappello. Chi non può pagare vede il timbro **ELIMINATO**, lascia cadere tutto quello che ha e passa a spettatore, con l'annuncio per tutti.
+- **Il banco**: tasto destro e vendi legna, minerali, raccolti, roba dei mostri e tesori. Ne compare uno alla partenza; si fabbrica anche (3 lastre di legno, sotto asse, baule, asse).
+- **Banconote** da 1 a 500 €: con **B** le tiri fuori dal portafoglio e diventano oggetti veri. Si danno agli altri col tasto destro, si buttano, si nascondono in un baule, si perdono morendo: prestiti, ricatti e truffe li fate voi. Col tasto destro tornano nel portafoglio.
+- **Telecomando del regista** (ce l'ha chi scrive `avvia`; si apre anche con **J**): tassa improvvisa, crollo dei prezzi, lotteria (la ruota con le facce di tutti), giorno di paga, rincari, saldi, piovono soldi (banconote vere dal cielo), Robin Hood (il più ricco dà un quarto al più povero); più avvia, ferma, pausa e "rileggi il listino".
+- **Il file** `config/soldi/listino.json` sul server: prezzi, tassa, guadagni, banco ed eventi, tutto spiegato riga per riga. Si salva e la mod lo rilegge da sola, anche a partita iniziata; se c'è un errore lo dice al regista e usa il valore di partenza.
+- **Mondo veloce**: tipo di mondo **Soldi Veloce** (villaggio, portale in rovina con ossidiana e acciarino, fortezza e roccaforte vicini, Blaze ed Enderman che lasciano sempre il drop) e in alto a sinistra la guida a icone verso il drago, come nelle altre sfide. Funziona anche in un mondo normale.
+- Chi esce e rientra ritrova i suoi soldi (dopo 10 minuti fuori dal server è eliminato, si cambia nel file); la partita continua anche se il server si riavvia. Chi è in creativa o spettatore non gioca e non paga.

@@ -1,0 +1,214 @@
+{
+  "guadagno": {
+    "subtitle": "subtitles.soldi.guadagno",
+    "sounds": [
+      "soldi:guadagno1",
+      "soldi:guadagno2",
+      "soldi:guadagno3"
+    ]
+  },
+  "guadagno_grande": {
+    "subtitle": "subtitles.soldi.guadagno_grande",
+    "sounds": [
+      {
+        "name": "soldi:guadagno_grande",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "spesa": {
+    "subtitle": "subtitles.soldi.spesa",
+    "sounds": [
+      "soldi:spesa1",
+      "soldi:spesa2",
+      "soldi:spesa3"
+    ]
+  },
+  "vendita": {
+    "subtitle": "subtitles.soldi.vendita",
+    "sounds": [
+      {
+        "name": "soldi:vendita1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "soldi:vendita2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "banconota": {
+    "subtitle": "subtitles.soldi.banconota",
+    "sounds": [
+      "soldi:banconota1",
+      "soldi:banconota2",
+      "soldi:banconota3"
+    ]
+  },
+  "portafoglio": {
+    "subtitle": "subtitles.soldi.portafoglio",
+    "sounds": [
+      "soldi:portafoglio"
+    ]
+  },
+  "scontrino": {
+    "subtitle": "subtitles.soldi.scontrino",
+    "sounds": [
+      "soldi:scontrino1",
+      "soldi:scontrino2"
+    ]
+  },
+  "timbro": {
+    "subtitle": "subtitles.soldi.timbro",
+    "sounds": [
+      {
+        "name": "soldi:timbro1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "soldi:timbro2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "tassa_arriva": {
+    "subtitle": "subtitles.soldi.tassa_arriva",
+    "sounds": [
+      {
+        "name": "soldi:tassa_arriva",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "tassa": {
+    "subtitle": "subtitles.soldi.tassa",
+    "sounds": [
+      {
+        "name": "soldi:tassa",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "esattore_puff": {
+    "subtitle": "subtitles.soldi.esattore_puff",
+    "sounds": [
+      {
+        "name": "soldi:esattore_puff",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "verde": {
+    "subtitle": "subtitles.soldi.verde",
+    "sounds": [
+      "soldi:verde"
+    ]
+  },
+  "bancarotta": {
+    "subtitle": "subtitles.soldi.bancarotta",
+    "sounds": [
+      {
+        "name": "soldi:bancarotta",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "lotteria_tic": {
+    "subtitle": "subtitles.soldi.lotteria_tic",
+    "sounds": [
+      {
+        "name": "soldi:lotteria_tic1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "soldi:lotteria_tic2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "lotteria_rullo": {
+    "subtitle": "subtitles.soldi.lotteria_rullo",
+    "sounds": [
+      {
+        "name": "soldi:lotteria_rullo",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "lotteria_vinta": {
+    "subtitle": "subtitles.soldi.lotteria_vinta",
+    "sounds": [
+      {
+        "name": "soldi:lotteria_vinta",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "paga": {
+    "subtitle": "subtitles.soldi.paga",
+    "sounds": [
+      {
+        "name": "soldi:paga",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "crollo": {
+    "subtitle": "subtitles.soldi.crollo",
+    "sounds": [
+      {
+        "name": "soldi:crollo",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "prezzi": {
+    "subtitle": "subtitles.soldi.prezzi",
+    "sounds": [
+      {
+        "name": "soldi:prezzi",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "evento": {
+    "subtitle": "subtitles.soldi.evento",
+    "sounds": [
+      {
+        "name": "soldi:evento",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "partita": {
+    "subtitle": "subtitles.soldi.partita",
+    "sounds": [
+      {
+        "name": "soldi:partita",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "vittoria": {
+    "subtitle": "subtitles.soldi.vittoria",
+    "sounds": [
+      {
+        "name": "soldi:vittoria",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "click": {
+    "subtitle": "subtitles.soldi.click",
+    "sounds": [
+      "soldi:click1",
+      "soldi:click2"
+    ]
+  },
+  "errore": {
+    "subtitle": "subtitles.soldi.errore",
+    "sounds": [
+      "soldi:errore"
+    ]
+  }
+}
