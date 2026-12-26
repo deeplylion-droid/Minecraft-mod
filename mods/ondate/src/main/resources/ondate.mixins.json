@@ -6,11 +6,13 @@
   "mixins": [
     "EntityMixin",
     "EntityTypeMixin",
+    "FlowingFluidMixin",
     "LivingEntityMixin",
     "MobAccessor",
     "MobMixin",
     "PhantomAccessor",
-    "PlayerMixin"
+    "PlayerMixin",
+    "WorldDimensionsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

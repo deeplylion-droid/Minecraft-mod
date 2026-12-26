@@ -1443,7 +1443,7 @@ Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): tutti i giocatori dev
 
 ![Il telecomando del regista, il conto alla rovescia per costruire, l'allarme con le frecce; i raptor che sfondano la porta e il muro, gli pteranodonti sul tetto; il T-Rex boss alto 22 blocchi accanto al bunker, la sua caduta, la vittoria](docs/ondate-preview.png)
 
-**Il telecomando del regista per i video "bunker contro le ondate"** (come *BUNKER SEGRETO CONTRO DINOSAURI GIGANTI*): qualche minuto per costruire il bunker, poi arrivano le ondate di mostri, anche i dinosauri di un'altra mod, che puntano dritte al bunker e sfondano i blocchi deboli; alla fine il boss, un mostro ingigantito. Si vince se almeno uno resta in piedi. Il regista guida tutto con un telecomando: durante le riprese non serve scrivere comandi. Per **Fabric 26.3** (con Fabric API). Jar: `ondate-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
+**Il telecomando del regista per i video "bunker contro le ondate"** (come *BUNKER SEGRETO CONTRO DINOSAURI GIGANTI*): qualche minuto per costruire il bunker, poi arrivano le ondate di mostri, anche i dinosauri di un'altra mod, che puntano dritte al bunker e sfondano i blocchi deboli; alla fine il boss, un mostro ingigantito. Si vince se almeno uno resta in piedi. Il regista guida tutto con un telecomando: durante le riprese non serve scrivere comandi. Per **Fabric 26.3** (con Fabric API). Jar: `ondate-1.1.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
 
 **Come si gioca.**
 
@@ -1471,7 +1471,7 @@ Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): tutti i giocatori dev
 
 Il tasto **B** apre il telecomando anche senza averlo in mano e anche da spettatore (dopo che il regista è morto): funziona solo per il regista o per un operatore. Si cambia in *Opzioni → Comandi → Assegnazione dei tasti*, sezione *Ondate* (lì c'è anche un tasto, senza niente di default, per nascondere il pannello delle ondate). Non è J perché J (e R) li usa già Ancient Creature. Il regista che muore tiene il telecomando.
 
-**Gli scenari** sono file in `config/ondate/` sul server (si cambiano anche mentre il server è acceso: poi *Rileggi i file*). Ce ne sono due già pronti:
+**Gli scenari** sono file in `config/ondate/` sul server (si cambiano anche mentre il server è acceso: poi *Rileggi i file*). Ce ne sono tre già pronti (il terzo, `abisso.json`, è la casa di vetro qui sotto):
 
 - `dinosauri.json`, **Bunker segreto contro dinosauri giganti** (serve Ancient Creature, sotto): 15 minuti per costruire, 8 ondate e il boss.
 
@@ -1534,11 +1534,38 @@ I numeri delle ondate sono per 2 giocatori: con più giocatori arrivano più mos
 |---|---|
 | `ancientcreature-fabric-26.3-26.3.0.5.jar` (Ancient Creature 26.3.0.5) | [Modrinth](https://modrinth.com/mod/ancient-creature) (versione per Fabric 26.3), [link diretto](https://cdn.modrinth.com/data/ygrX3nKx/versions/d45yBDP2/ancientcreature-fabric-26.3-26.3.0.5.jar) |
 | `fabric-api-0.170.0+26.3.jar` (Fabric API) | [Modrinth](https://modrinth.com/mod/fabric-api), [link diretto](https://cdn.modrinth.com/data/P7dR8mSH/versions/uim1dISX/fabric-api-0.170.0%2B26.3.jar) |
-| `ondate-1.0.0.jar` | [Releases](../../releases) |
+| `ondate-1.1.0.jar` | [Releases](../../releases) |
 
 Con Fabric Loader 0.19.5 o più nuovo. Ancient Creature è ancora una beta, solo in inglese. Al primo avvio scrive `config/ancientcreature-common.toml`: **prima della partita** sul server mettete `hunger = false` (se no i predatori affamati cacciano gli altri dinosauri invece del bunker) e `giveOnFirstJoin = false` (se no a tutti arriva il suo libro); `passiveSpecies` deve restare vuoto (le specie scritte lì non attaccano). Le specie (da scrivere in **specie**): `compsognathus`, `velociraptor`, `deinonychus`, `dilophosaurus`, `carnotaurus`, `allosaurus`, `tyrannosaurus_rex`, `tyrannoraptor`, `spinosaurus`, `therizinosaurus`, `triceratops`, `stegoceratops`, `stegosaurus`, `ankylosaurus`, `pachycephalosaurus`, `parasaurolophus`, `brachiosaurus`, `diplodocus`, `argentinosaurus`, `pteranodon` e `quetzalcoatlus` (volano), `smilodon`, `dire_wolf`, `woolly_mammoth`, `woolly_rhinoceros`; `gallimimus` e `arthropleura` non attaccano mai da soli (la mod li fa colpire lo stesso, ma senza la loro animazione), `megalodon`, `mosasaurus`, `plesiosaurus` e `dunkleosteus` vivono nell'acqua. Senza Ancient Creature lo scenario dei dinosauri non parte (il telecomando lo dice) e quello vanilla funziona lo stesso.
 
-- **Comando** `/ondate` (tutti: la partita in corso). Da operatore: `prepara [minuti] [scenario]` (dà anche il telecomando a chi lo scrive), `prossima`, `pausa`, `riprendi`, `boss`, `ondata <n>` (salta all'ondata n, i mostri in campo se ne vanno), `tempo <secondi>`, `ferma`, `centro [posizione]`, `scenari` (cosa c'è nei file e gli errori), `scenario <nome>`, `ricarica`, `ripristina <dinosauri|vanilla>` (rimette il file com'era, il vecchio diventa `.json.vecchio`), `regista <giocatore>`, `telecomando [giocatori]`, `fuori <giocatore>`, `mob` (i mostri in campo).
+**La casa di vetro negli abissi (dalla 1.1.0).** Lo scenario `abisso.json`, *Fossa delle Marianne*, è per i video "casa di vetro contro la Fossa delle Marianne": si costruisce una casa di vetro in superficie, dentro un'area segnata, e poi **la casa scende negli abissi a tappe**, fino a 10.935 metri, con tutto quello che c'è dentro (mobili, bauli, animali). Più si scende, più è buio, più la pressione incrina i vetri e più i mostri sono grandi. Una pagina con tutti i comandi: [`mods/ondate/COMANDI.md`](mods/ondate/COMANDI.md).
+
+![La casa di vetro in mezzo all'oceano, la barriera corallina, la zona crepuscolare, il calamaro colossale abbracciato ai vetri, l'acqua che entra, la rana pescatrice, l'occhio del calamaro da fuori, un megalodonte, il fondo a 10.935 metri](docs/ondate-1.1-preview.png)
+
+- **Si avvia** con `/ondate abisso prepara <minuti>` (meglio in mare o in riva al mare), oppure scegliendo lo scenario dal telecomando e premendo *Prepara*. Compare la **piattaforma** con i bordi di luce: tutto quello che sta lì sopra (15 × 15, alto 9) scenderà. A ognuno arrivano vetri, una porta, luci e cibo; in alto si legge se la casa è chiusa ("Casa chiusa: 143 blocchi d'aria").
+- **La discesa**: la sirena, un sipario di bolle e si è sott'acqua. Le pareti della fossa scorrono verso l'alto, l'acqua passa dal turchese al blu al nero; a destra dello schermo il **profondimetro** con la casetta che scende, i metri e le atmosfere.
+- **La pressione**: a ogni tappa alcuni vetri si **incrinano** (segnati anche attraverso le pareti); se nessuno li ripara, cedono. Si riparano tenendo premuto il tasto destro sulla crepa (basta puntare il suo segno), anche a mani nude; con la **pistola sigillante** in un attimo e fino a 9 blocchi, quindi anche il tetto. Ossidiana, ferro e netherite non si incrinano mai; gli altri blocchi meno del vetro (tutto nel file).
+- **L'aria**: finché la casa è chiusa si respira. Se un vetro cede entra un getto d'acqua, la stanza si allaga davvero e parte il **conto alla rovescia dell'aria** (90 secondi). Si chiude il buco con un blocco o con la schiuma della sigillante: le pompe buttano fuori l'acqua e l'aria torna.
+- **I mostri** girano intorno alla casa, prendono la rincorsa e picchiano contro i vetri col muso. Il **cannone sonar** (tieni premuto il tasto destro e lascia) li colpisce **attraverso il vetro** senza romperlo; chi ha coraggio esce col tridente, ma la pressione schiaccia chi sta fuori.
+- **Il buio**: sotto i 1.000 metri si spengono anche le lampade della piattaforma, e restano solo le luci messe da voi.
+
+  | Tappa | Metri | Chi arriva |
+  |---|---|---|
+  | 1 Barriera corallina | 60 | pesci tropicali, 2 annegati |
+  | 2 Zona crepuscolare | 900 | calamari luminosi, guardiani, annegati da sotto |
+  | 3 Zona di mezzanotte | 2.500 | 3 **rane pescatrici** (la luce nel buio è la loro esca), guardiani grandi |
+  | 4 Piana abissale | 4.800 | 2 dunkleosteo, rane pescatrici più grandi |
+  | 5 Zona adale | 7.200 | un guardiano anziano, 2 plesiosauri, rane pescatrici |
+  | 6 Fossa delle Marianne | 9.300 | un mosasauro, 2 megalodonti, rane pescatrici enormi |
+  | **Boss**: Il Guardiano della Fossa | 10.400 | un **calamaro colossale** 2,4 volte più grande: picchia coi tentacoli, poi abbraccia la casa e la stringe col becco sul vetro; se resiste più di 2 minuti la casa scende lo stesso |
+  | Il fondo, Abisso Challenger | 10.935 | si vince se almeno uno è vivo |
+
+  Dunkleosteo, plesiosauro, mosasauro e megalodonte sono di **Ancient Creature** (sotto): senza quella mod al loro posto arrivano i mostri di questa e di Minecraft.
+- **Chi muore** guarda da spettatore e non perde niente: ritrova il suo inventario quando tutti tornano su, con quello che resta della casa. `/ondate abisso smonta` toglie la piattaforma e rimette il terreno com'era.
+- **Il regista** può restare in creativa o spettatore: scende con gli altri e può riprendere la casa da fuori. Il telecomando ha gli stessi tasti: *Tappa successiva*, *Pausa*, *Salta al boss*, più o meno 30 secondi, *Ferma tutto*.
+- **Nel file** `config/ondate/abisso.json`, pieno di spiegazioni: la misura dell'area, i materiali e gli attrezzi da dare, le tappe (nome, metri, durata, quanti vetri si incrinano e ogni quanto, quanto resistono, i mostri con id anche di altre mod, quanti, quanto grandi e da che lato), i blocchi fragili e quelli che non si incrinano, l'aria, il buio, il boss (un mob a scelta ingrandito), il fondo.
+
+- **Comando** `/ondate` (tutti: la partita in corso). Da operatore: `prepara [minuti] [scenario]` (dà anche il telecomando a chi lo scrive), `prossima`, `pausa`, `riprendi`, `boss`, `ondata <n>` (salta all'ondata n, i mostri in campo se ne vanno), `tempo <secondi>`, `ferma`, `centro [posizione]`, `scenari` (cosa c'è nei file e gli errori), `scenario <nome>`, `ricarica`, `ripristina <dinosauri|vanilla|abisso>` (rimette il file com'era, il vecchio diventa `.json.vecchio`), `regista <giocatore>`, `telecomando [giocatori]`, `fuori <giocatore>`, `mob` (i mostri in campo), `abisso ...` (la casa di vetro: elenco in [`COMANDI.md`](mods/ondate/COMANDI.md)).
 - I suoni sono registrazioni vere da librerie gratuite e suoni di Minecraft: crediti in [`mods/ondate/SOUNDS.md`](mods/ondate/SOUNDS.md).
 
 ### Soldi (`mods/soldi/`)

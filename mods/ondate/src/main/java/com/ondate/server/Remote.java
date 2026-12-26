@@ -88,10 +88,7 @@ public final class Remote {
         List<Integer> waves = new ArrayList<>();
         List<String> problems = new ArrayList<>();
         int chosen = 0;
-        Scenario selected = Scenarios.get(d.phase.running() ? d.scenario : d.selected);
-        if (selected == null) {
-            selected = Scenarios.preferred();
-        }
+        Scenario selected = Director.scenario(server);
         for (Scenario s : Scenarios.all()) {
             if (selected != null && s.id().equals(selected.id())) {
                 chosen = ids.size();
@@ -108,7 +105,7 @@ public final class Remote {
                 }
             }
         }
-        Net.send(p, new Net.Remote(open, ids, names, waves, chosen, d.minutes, d.directorName, problems, message, error));
+        Net.send(p, new Net.Remote(open, ids, names, waves, chosen, selected != null && selected.abyss() != null, d.minutes, d.directorName, problems, message, error));
     }
 
     private static void press(ServerPlayer p, int action, int number) {
@@ -141,12 +138,12 @@ public final class Remote {
                 int minutes = number > 0 ? number : d.minutes;
                 error = Game.prepare(server, p, (ServerLevel) p.level(), p.position(), minutes, d.selected.isEmpty() ? null : d.selected);
             }
-            case NEXT -> error = Game.next(server);
-            case PAUSE -> error = Game.pause(server, !d.paused);
-            case BOSS -> error = Game.boss(server);
-            case STOP -> error = Game.stop(server, null);
-            case TIME -> error = Game.addTime(server, number);
-            case CENTRE -> error = Game.centre(server, (ServerLevel) p.level(), p.blockPosition());
+            case NEXT -> error = Director.next(server);
+            case PAUSE -> error = Director.pause(server, !Director.paused(server));
+            case BOSS -> error = Director.boss(server);
+            case STOP -> error = Director.stop(server);
+            case TIME -> error = Director.addTime(server, number);
+            case CENTRE -> error = Director.centre(server, (ServerLevel) p.level(), p.blockPosition());
             case SCENARIO -> {
                 List<Scenario> all = Scenarios.all();
                 if (!all.isEmpty()) {
@@ -178,6 +175,7 @@ public final class Remote {
         }
         send(p, false, error != null ? error : done, error != null);
         Game.syncSoon();
+        com.ondate.abyss.Abyss.syncSoon();
     }
 
     /** Problems of the files found by themselves: told to the director (once). */

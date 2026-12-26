@@ -51,3 +51,66 @@ Preparazione comune: mono, 44,1 kHz, OGG Vorbis q5. Ogni file ha un passa-alto (
 ## Suoni di Minecraft che vanno bene al posto di qualcuno di questi
 
 Se si preferisce un suono di Minecraft stesso (nessun file, nessun credito): `minecraft:event.raid.horn` (il corno dei raid) al posto di `ondata_inizio`, `minecraft:ui.toast.challenge_complete` al posto di `vittoria`, `minecraft:entity.player.levelup` al posto di `ondata_finita`, `minecraft:block.note_block.hat` / `minecraft:block.note_block.pling` al posto di `conto` / `conto_fine`, `minecraft:entity.ravager.step` o `minecraft:entity.warden.step` (con un tono basso) al posto dei passi.
+
+# La casa di vetro negli abissi (1.1.0)
+
+I suoni nuovi della **1.1.0** (la casa di vetro che scende nella fossa) sono fatti solo di **registrazioni vere**: un paranco a catena, ferro e ghisa colpiti, l'oceano, cascate e rubinetti, ghiaccio e vetro che si rompono, cardini e legno che cigolano, animali, il respiro di una persona, strumenti veri; nessuno è sintetizzato. Per gli strumenti dell'orchestra ci sono i campioni gratuiti di Versilian Studios (CC0). Stessa preparazione degli altri. I **giri** (`abisso_discesa`, `abisso_ambiente`, `falla`, `allarme_abisso`) hanno la fine sciolta dentro l'inizio, riverbero e filtri che girano in tondo e l'inizio messo nel punto più pulito del cerchio: ripartono senza salti (picco a -2 dB). Anche questi non sono stati ascoltati: spettrogrammi e misure.
+
+`sigillante` e `colpo_sonar` sono suoni di Minecraft (il blocco di miele che si rompe e l'urlo sonico del Warden) con un'altra intonazione.
+
+## Crediti obbligatori (CC-BY) dei suoni della 1.1.0
+
+- **Tera Mangala** (Didier Poglio), i tamburi e le campane tibetane già citati sopra: usati anche per i colpi gravi di `abisso_fermo`, `abisso_fondo`, `vetro_cede`, `colpo_vetro`, `sonar` e per il suono che sprofonda di `luce_spegne` (`01_240Hz_Manipuri_Bowl_Hit`).
+- **Kat**, il didgeridoo già citato sopra: usato anche in `mostro_lontano2`.
+- **kurt**, "Stream Sounds" (CC-BY 3.0): https://opengameart.org/content/stream-sounds. L'acqua di `abisso_discesa`, `abisso_ambiente`, `abisso_fondo`, `falla`, `vetro_cede`.
+- **Alba MacKenna** (Alba_Mac), "Voice Pack│Universal Spurts" (CC-BY 4.0): https://opengameart.org/content/voice-pack%E2%94%82universal-spurts. Il respiro di `affanno1-2`.
+
+## Fonti dei suoni della 1.1.0
+
+| Sigla | Titolo originale | Autore | Licenza | Link |
+|---|---|---|---|---|
+| WIN | Chain winch sounds | bart | CC0 | https://opengameart.org/content/chain-winch-sounds |
+| IRN | 33 metal clang sounds from cast iron pans | bart | CC0 | https://opengameart.org/content/33-metal-clang-sounds-cast-iron-pans |
+| WRK | 68 Workshop Sounds | bart | CC0 | https://opengameart.org/content/68-workshop-sounds |
+| GMR | underwater or space engine rumble (l'oceano in un giorno di vento, solo la parte bassa) | gmason | CC0 | https://opengameart.org/content/underwater-or-space-engine-rumble |
+| BUB | Bubble Sound Effects | BMacZero (Brian MacIntosh) | CC0 | https://opengameart.org/content/bubble-sound-effects |
+| RWS | 40 CC0 water / splash / slime SFX | rubberduck | CC0 | https://opengameart.org/content/40-cc0-water-splash-slime-sfx |
+| RDW | 100 CC0 metal and wood SFX | rubberduck | CC0 | https://opengameart.org/content/100-cc0-metal-and-wood-sfx |
+| RDB | 25 CC0 bang / firework SFX | rubberduck | CC0 | https://opengameart.org/content/25-cc0-bang-firework-sfx |
+| OM1 | Sound Effects Pack | OwlishMedia (su Freesound: owlstorm) | CC0 | https://opengameart.org/content/sound-effects-pack |
+| LAL | Various Sound Effects | laleksic | CC0 | https://opengameart.org/content/various-sound-effects |
+| HIN | Creaky Door Hinge Spooky | w.forster.1 | CC0 | https://opengameart.org/content/creaky-door-hinge-spooky |
+| TRC | Tree Creaking | AntumDeluge (registrazione di Department64) | CC0 | https://opengameart.org/content/tree-creaking |
+| ICE | Ice breaking/shattering | IgnasD | CC0 | https://opengameart.org/content/ice-breakingshattering |
+| TWG | Glass Break | Till Behrend, caricato da TinyWorlds | CC0 | https://opengameart.org/content/glass-break |
+| SPL | Ocean splash | Thimras | CC0 | https://opengameart.org/content/ocean-splash |
+| CAM | Camel Groan | AntumDeluge (registrazione di craigsmith) | CC0 | https://opengameart.org/content/camel-groan |
+| BEA | Bear Growls | AntumDeluge | CC0 | https://opengameart.org/content/bear-growls |
+| REX | T-rex Calls (alligatore, leone e alce) | CaveboyTup | CC0 | https://opengameart.org/content/t-rex-calls |
+| VS2 | 256-Sample Pack of Orchestral Sounds (dalla VSCO 2 Community Edition) | Versilian Studios (Sam Gossner e altri) | CC0 (credito gradito, non obbligatorio) | https://versilian-studios.com/vsco-community/ |
+| KUR | Stream Sounds | kurt | CC-BY 3.0 | https://opengameart.org/content/stream-sounds |
+| ALB | Voice Pack│Universal Spurts | Alba MacKenna (Alba_Mac) | CC-BY 4.0 | https://opengameart.org/content/voice-pack%E2%94%82universal-spurts |
+
+(`TMD`, `TMB`, `KAT`, `NEN`, `OM2`, `RD2` e `RBF`, usati anche qui, sono già nella tabella.)
+
+## File per file (1.1.0)
+
+"A 0,46" vuol dire letto a 0,46 volte la velocità: più lento e più grave.
+
+| File | Da (file originale, sigla) | Cosa è cambiato |
+|---|---|---|
+| `abisso_discesa` (giro, 6,00 s) | `winch - Marker #8` (WIN), `cast iron clangs - Marker #9`, `#12`, `#18`, `#25` (IRN), `workshop - machine`, `dragging metal` (WRK), `loudstream`, `waterfall3` (KUR), `deep_rumble` (GMR), `bubbles-loop2-amp` (BUB) | Quattordici denti dell'argano (gli scatti veri di un paranco, a 0,46-0,50) uno ogni 0,43 s circa, mai alla stessa distanza; ogni due risponde la ruota (ghisa a 0,42, passa-basso 1,3 kHz). Sotto il motore (una macchina vera a metà velocità), le catene che strisciano, l'acqua che scorre dietro il vetro (passa-basso 0,7-1,5 kHz) e l'oceano; riverbero 1,6 s. |
+| `abisso_fermo` (3,36 s) | `metal_slam_01`, `metal_close_01` (RDW), `04_Shaman_Deep_Bass_Drum` (TMD), `manhole_open` (LAL), `cast iron clangs - Marker #33`, `#32`, `#18` (IRN), `gong_f` (VS2), `winch - Marker #7`, `#5` (WIN) | Il freno: cancello, lastra e tamburo (a 0,46-0,62); lo scafo che suona (ghisa a 0,30-0,34: note da 120 a 700 Hz) con un gong sotto; le ultime maglie della catena a 0,36, 0,66 e 0,92 s; la fossa che risponde a 0,70, 1,40 e 2,10 s, sempre più scura. |
+| `abisso_fondo` (3,74 s) | `Muffled Distant Explosion` (NEN), `bang_03` (RDB), `04_Shaman_Deep_Bass_Drum`, `01_Shaman_Low_Drum_Hit` (TMD), `metal_slam_01` (RDW), `bfh1_falling_02`, `_04`, `_06`, `bfh1_rock_falling_09`, `_03`, `bfh1_glass_hit_01`, `_02` (RBF), `waterfall3` (KUR), `bubbles-loop1-amp` (BUB) | Il tonfo (tutto sotto 520 Hz, a 0,45-0,80), l'altro lato della casa che si posa a 0,36 s, la sabbia che si alza e ricade (terra e sassi a 0,40-0,50, 260-2200 Hz) fino a 2 s, i vetri che tremano appena, le bolle; echi a 0,95 e 1,80 s. |
+| `abisso_ambiente` (giro, 8,00 s) | `deep_rumble`, `underwater_or_space_engine` (GMR), `stream4` (KUR), `bubbles-loop1-amp`, `loop2-amp`, `single3` (BUB) | L'oceano vero sotto 200 Hz e un torrente tra 110 e 800 Hz che vanno e vengono piano, bolle lontane (a 0,38-0,50, passa-basso 0,7-0,9 kHz) in uno spazio enorme (riverbero 2,8 s). |
+| `scricchiolio1-4` (1,98 / 1,89 / 2,03 / 1,69 s) | `creaky_door_hinge` (HIN), `door_creak_close`, `grind_metal` (LAL), `tree_creak` (TRC), `susCymb1_bow_16`, `susCymb1_bow_5`, `susCymb2_bowed_5` (VS2), `cast iron clangs - Marker #18`, `#12`, `#25`, `#9` (IRN), `bfh1_wood_hit_02`, `bfh1_wood_breaking_03` (RBF) | Letti a velocità variabile, così il tono scivola come il metallo sotto carico. 1: un cardine (0,66 → 0,52) che va a scatti sempre più lenti, un lamento (piatto suonato con l'archetto, a 0,27-0,40) e un colpo a 1,45 s. 2: il cigolio di una porta portato alla voce di uno scafo (0,26 → 0,37 → 0,20). 3: legno che cede a colpetti sempre più fitti (0,62 → 1,45) e il colpo grosso a 1,43 s. 4: il cardine al contrario, uno strappo a 0,54 s e il lamento che risponde. Riverbero 1,3 s. |
+| `vetro_crepa1-4` (1,11 / 1,20 / 0,85 / 1,83 s) | `LedasLuzta`, `2`, `33`, `4`, `5` (ICE), `bfh1_glass_breaking_01`, `_04`, `bfh1_glass_hit_01`, `_02` (RBF), `clang_glass` (LAL) | I singoli scricchiolii del ghiaccio e del vetro, ritagliati e rimessi in fila (a 0,7-1,2). 1: tic, tic tic, crac (0,47 s). 2: una crepa che corre piano sul vetro e si ferma a 0,90 s. 3: due secchi (0 e 0,36 s). 4: sedici piccole crepe sempre più fitte, come una ragnatela, e l'ultima. |
+| `vetro_cede1-3` (2,28 / 2,31 / 2,24 s) | `glass_breaking` (TWG), `bfh1_glass_breaking_01`, `_06`, `_04`, `bfh1_glass_hit_02`, `bfh1_glass_falling_01-04`, `bfh1_hit_02` (RBF), `LedasLuzta33` (ICE), `cannon_miss_0` (SPL), `waterfall3`, `loudstream` (KUR), `04_Shaman_Deep_Bass_Drum`, `03_Shaman_Kettle_Drum` (TMD) | La lastra che esplode (a 0,66-0,93) con un tamburo sotto, 0,1 s dopo il mare che entra (un grande spruzzo a 0,60-0,72 e una cascata), gli ultimi pezzi che cadono a 0,6 e 1,0 s; riverbero 0,8 s. |
+| `falla` (giro, 5,00 s) | `tap-water-1`, `tap-water-2` (OM1), `sfx100v2_loop_water_02` (RD2), `waterfall3` (KUR), `splash_09`, `_10` (RWS) | Un getto a pressione (due rubinetti veri, uno a 0,72) che spinge in modo irregolare, le gocce che piovono sul pavimento, un po' di cascata sotto i 900 Hz. |
+| `sonar` (3,61 s) | `Vibes_soft_C5` (VS2), `02_Shaman_Soft_Strike` (TMD) | La barra di un vibrafono vero, che è un tono quasi puro, a 1,12 (1170 Hz), con una copia appena scordata che la fa tremolare; il fondo che risponde a 1,25 e 2,35 s; riverbero 3,6 s. |
+| `allarme_abisso` (giro, 3,80 s) | `Sum_SHTrumpet_sus_A#3`, `_D4` (VS2), `workshop - drill long` (WRK) | Il clacson di immersione, "a-OO-ga" due volte e una pausa: due trombe vere lette a velocità variabile (165 → 418 → 190 Hz), saturate e strette in una tromba di metallo (190-5200 Hz, risonanze a 1,15 e 2,6 kHz), con il motore di un trapano vero che fa vibrare il volume; stanza di 0,9 s. |
+| `aria_poca` (0,45 s) | `Phone2` (OM2) | Il bip vero di un tasto di telefono, due volte: a 0,80 (1580 Hz) e a 0,60 (1185 Hz, dopo 0,165 s). |
+| `affanno1-2` (1,96 / 2,13 s) | `(gasp)_02`, `(breathing)_panicked`, `(breathing)_injured`, `(gasp)_05` (ALB), `bubbles-loop2-amp` (BUB) | Un respiro vero sentito da dentro la maschera (170-2700 Hz, risonanze a 430 e 1150 Hz, eco cortissima) con qualche bolla. 1: un sussulto e poi respiri troppo veloci. 2: due respiri lunghi e rotti e un ultimo sussulto. |
+| `mostro_lontano1-3` (4,63 / 4,57 / 4,82 s) | `t-rex_calls` 4,6-7,6 e 15,6-18,5 s (REX), `camel_01` 2,94-3,25 s (CAM), `CelloEns_susvib_F2`, `Tuba3_sfz_A#1` (VS2), `bear_01`, `bear_02` (BEA), `Massive Horn` 6-12 s (KAT) | 1: una gola che batte sempre più lenta (alligatore, 0,75 → 0,36) e un lamento che sale e scende: il grido in fondo al lamento di un cammello, allungato 7 volte, a 0,34 → 0,50 → 0,24, con i violoncelli sotto. 2: due soffi enormi, il secondo più lungo (due orsi a 0,22-0,44, didgeridoo e tuba che scivolano giù). 3: lo stesso grido più acuto (0,62 → 0,95 → 0,30) che scende piano, e qualcosa di grave che risponde. Tutto passa-basso (1,1-1,9 kHz), con le pareti della fossa che rispondono a 1,2 e 2,3 s. |
+| `colpo_vetro1-3` (0,98 / 1,07 / 1,07 s) | `04_Shaman_Deep_Bass_Drum`, `01_Shaman_Low_Drum_Hit`, `09_Shaman_Resonant_Echo_Hit` (TMD), `bfh1_hit_02`, `_07`, `bfh1_glass_breaking_01`, `_06`, `bfh1_glass_falling_03`, `_01`, `_04` (RBF), `metal_slam_01` (RDW), `cast iron clangs - Marker #14`, `#16`, `#13` (IRN) | Un colpo pesante nell'acqua (tamburi e impatti a 0,38-0,86, sotto 560 Hz), la lastra che rimbomba (vetro a 0,34-0,40, sotto 2,2 kHz) e i vetri che vibrano nella cornice; nel 2 un secondo tocco a 0,19 s. |
+| `luce_spegne` (3,99 s) | `01_240Hz_Manipuri_Bowl_Hit` (TMB), `CelloEns_susvib_E1`, `_B1` (VS2), `underwater_or_space_engine` (GMR) | Una grande campana tibetana senza il colpo, che cresce fino a 0,85 s e poi sprofonda di più di un'ottava (1,0 → 0,42) con i violoncelli; si scurisce più in fretta di quanto cali (700 poi 240 Hz) e alla fine resta solo il rombo del fondo. |

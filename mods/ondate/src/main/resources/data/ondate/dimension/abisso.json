@@ -1,0 +1,18 @@
+{
+  "type": "ondate:abisso",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "ondate:abisso",
+      "layers": [
+        {
+          "block": "minecraft:water",
+          "height": 256
+        }
+      ],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

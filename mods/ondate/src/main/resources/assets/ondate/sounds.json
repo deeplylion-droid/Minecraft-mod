@@ -1,16 +1,299 @@
 {
-  "sirena": {"subtitle": "subtitles.ondate.sirena", "sounds": [{"name": "ondate:sirena", "attenuation_distance": 96}]},
-  "allerta_massima": {"subtitle": "subtitles.ondate.allerta_massima", "sounds": [{"name": "ondate:allerta_massima", "attenuation_distance": 96}]},
-  "ondata_inizio": {"subtitle": "subtitles.ondate.ondata_inizio", "sounds": [{"name": "ondate:ondata_inizio", "attenuation_distance": 64}]},
-  "conto": {"subtitle": "subtitles.ondate.conto", "sounds": [{"name": "ondate:conto", "volume": 0.6}]},
-  "conto_fine": {"subtitle": "subtitles.ondate.conto_fine", "sounds": [{"name": "ondate:conto_fine", "volume": 0.9}]},
-  "ondata_finita": {"subtitle": "subtitles.ondate.ondata_finita", "sounds": ["ondate:ondata_finita"]},
-  "boss_arriva": {"subtitle": "subtitles.ondate.boss_arriva", "sounds": [{"name": "ondate:boss_arriva", "attenuation_distance": 128}]},
-  "passo_gigante": {"subtitle": "subtitles.ondate.passo_gigante", "sounds": [
-    {"name": "ondate:passo_gigante1", "attenuation_distance": 48},
-    {"name": "ondate:passo_gigante2", "attenuation_distance": 48},
-    {"name": "ondate:passo_gigante3", "attenuation_distance": 48}
-  ]},
-  "vittoria": {"subtitle": "subtitles.ondate.vittoria", "sounds": ["ondate:vittoria"]},
-  "sconfitta": {"subtitle": "subtitles.ondate.sconfitta", "sounds": ["ondate:sconfitta"]}
+  "sirena": {
+    "subtitle": "subtitles.ondate.sirena",
+    "sounds": [
+      {
+        "name": "ondate:sirena",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "allerta_massima": {
+    "subtitle": "subtitles.ondate.allerta_massima",
+    "sounds": [
+      {
+        "name": "ondate:allerta_massima",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "ondata_inizio": {
+    "subtitle": "subtitles.ondate.ondata_inizio",
+    "sounds": [
+      {
+        "name": "ondate:ondata_inizio",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "conto": {
+    "subtitle": "subtitles.ondate.conto",
+    "sounds": [
+      {
+        "name": "ondate:conto",
+        "volume": 0.6
+      }
+    ]
+  },
+  "conto_fine": {
+    "subtitle": "subtitles.ondate.conto_fine",
+    "sounds": [
+      {
+        "name": "ondate:conto_fine",
+        "volume": 0.9
+      }
+    ]
+  },
+  "ondata_finita": {
+    "subtitle": "subtitles.ondate.ondata_finita",
+    "sounds": [
+      "ondate:ondata_finita"
+    ]
+  },
+  "boss_arriva": {
+    "subtitle": "subtitles.ondate.boss_arriva",
+    "sounds": [
+      {
+        "name": "ondate:boss_arriva",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "passo_gigante": {
+    "subtitle": "subtitles.ondate.passo_gigante",
+    "sounds": [
+      {
+        "name": "ondate:passo_gigante1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "ondate:passo_gigante2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "ondate:passo_gigante3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "vittoria": {
+    "subtitle": "subtitles.ondate.vittoria",
+    "sounds": [
+      "ondate:vittoria"
+    ]
+  },
+  "sconfitta": {
+    "subtitle": "subtitles.ondate.sconfitta",
+    "sounds": [
+      "ondate:sconfitta"
+    ]
+  },
+  "abisso_discesa": {
+    "subtitle": "subtitles.ondate.abisso_discesa",
+    "sounds": [
+      {
+        "name": "ondate:abisso_discesa",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "abisso_fermo": {
+    "subtitle": "subtitles.ondate.abisso_fermo",
+    "sounds": [
+      {
+        "name": "ondate:abisso_fermo",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "abisso_fondo": {
+    "subtitle": "subtitles.ondate.abisso_fondo",
+    "sounds": [
+      {
+        "name": "ondate:abisso_fondo",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "abisso_ambiente": {
+    "subtitle": "subtitles.ondate.abisso_ambiente",
+    "sounds": [
+      "ondate:abisso_ambiente"
+    ]
+  },
+  "scricchiolio": {
+    "subtitle": "subtitles.ondate.scricchiolio",
+    "sounds": [
+      {
+        "name": "ondate:scricchiolio1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "ondate:scricchiolio2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "ondate:scricchiolio3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "ondate:scricchiolio4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "vetro_crepa": {
+    "subtitle": "subtitles.ondate.vetro_crepa",
+    "sounds": [
+      {
+        "name": "ondate:vetro_crepa1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "ondate:vetro_crepa2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "ondate:vetro_crepa3",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "ondate:vetro_crepa4",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "vetro_cede": {
+    "subtitle": "subtitles.ondate.vetro_cede",
+    "sounds": [
+      {
+        "name": "ondate:vetro_cede1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "ondate:vetro_cede2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "ondate:vetro_cede3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "falla": {
+    "subtitle": "subtitles.ondate.falla",
+    "sounds": [
+      {
+        "name": "ondate:falla",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "sonar": {
+    "subtitle": "subtitles.ondate.sonar",
+    "sounds": [
+      {
+        "name": "ondate:sonar",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "allarme_abisso": {
+    "subtitle": "subtitles.ondate.allarme_abisso",
+    "sounds": [
+      {
+        "name": "ondate:allarme_abisso",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "aria_poca": {
+    "subtitle": "subtitles.ondate.aria_poca",
+    "sounds": [
+      "ondate:aria_poca"
+    ]
+  },
+  "affanno": {
+    "subtitle": "subtitles.ondate.affanno",
+    "sounds": [
+      "ondate:affanno1",
+      "ondate:affanno2"
+    ]
+  },
+  "mostro_lontano": {
+    "subtitle": "subtitles.ondate.mostro_lontano",
+    "sounds": [
+      {
+        "name": "ondate:mostro_lontano1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "ondate:mostro_lontano2",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "ondate:mostro_lontano3",
+        "volume": 0.7,
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "colpo_vetro": {
+    "subtitle": "subtitles.ondate.colpo_vetro",
+    "sounds": [
+      {
+        "name": "ondate:colpo_vetro1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "ondate:colpo_vetro2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "ondate:colpo_vetro3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "luce_spegne": {
+    "subtitle": "subtitles.ondate.luce_spegne",
+    "sounds": [
+      {
+        "name": "ondate:luce_spegne",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "sigillante": {
+    "subtitle": "subtitles.ondate.sigillante",
+    "sounds": [
+      {
+        "name": "minecraft:block/honeyblock/break1",
+        "pitch": 1.45,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:block/honeyblock/break2",
+        "pitch": 1.45,
+        "volume": 0.9
+      },
+      {
+        "name": "minecraft:block/honeyblock/break3",
+        "pitch": 1.45,
+        "volume": 0.9
+      }
+    ]
+  },
+  "colpo_sonar": {
+    "subtitle": "subtitles.ondate.colpo_sonar",
+    "sounds": [
+      {
+        "name": "minecraft:entity.warden.sonic_boom",
+        "type": "event",
+        "pitch": 1.55,
+        "volume": 0.55,
+        "attenuation_distance": 40
+      }
+    ]
+  }
 }

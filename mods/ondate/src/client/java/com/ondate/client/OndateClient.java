@@ -3,8 +3,12 @@ package com.ondate.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.ondate.Ondate;
+import com.ondate.client.abyss.AbyssClient;
+import com.ondate.client.abyss.Curtain;
 import com.ondate.client.hud.OndateHud;
+import com.ondate.client.render.DeepRenderer;
 import com.ondate.client.screen.RemoteScreen;
+import com.ondate.entity.ModEntities;
 import com.ondate.game.Phase;
 import com.ondate.net.Net;
 import net.fabricmc.api.ClientModInitializer;
@@ -12,10 +16,13 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.renderer.blockentity.BeaconRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -38,11 +45,15 @@ public class OndateClient implements ClientModInitializer {
     public void onInitializeClient() {
         ClientPlayNetworking.registerGlobalReceiver(Net.GameState.TYPE, (payload, context) -> ClientGame.receive(payload));
         ClientPlayNetworking.registerGlobalReceiver(Net.Event.TYPE, (payload, context) -> OndateHud.event(payload));
+        ClientPlayNetworking.registerGlobalReceiver(Net.AbyssState.TYPE, (payload, context) -> AbyssClient.receive(payload));
+        ClientPlayNetworking.registerGlobalReceiver(Net.Cracks.TYPE, (payload, context) -> AbyssClient.receive(payload));
+        ClientPlayNetworking.registerGlobalReceiver(Net.Sonar.TYPE, (payload, context) -> AbyssClient.sonar(payload));
         ClientPlayNetworking.registerGlobalReceiver(Net.Remote.TYPE, (payload, context) -> RemoteScreen.receive(payload));
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> ClientGame.clear());
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientGame.clear());
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             Sounds.tick();
+            AbyssClient.tick();
             while (HIDE.consumeClick()) {
                 OndateHud.hidden = !OndateHud.hidden;
                 if (mc.player != null) {
@@ -57,6 +68,15 @@ public class OndateClient implements ClientModInitializer {
             }
         });
         LevelRenderEvents.COLLECT_SUBMITS.register(OndateClient::beam);
+        LevelRenderEvents.COLLECT_SUBMITS.register(AbyssClient::submit);
+        EntityRendererRegistry.register(ModEntities.RANA_PESCATRICE, context -> new DeepRenderer<>(context, DeepRenderer.ANGLER));
+        EntityRendererRegistry.register(ModEntities.CALAMARO_COLOSSALE, context -> new DeepRenderer<>(context, DeepRenderer.SQUID));
+        // the curtain of bubbles covers the change of world, its loading screen included
+        ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
+            if (screen instanceof LevelLoadingScreen) {
+                ScreenEvents.afterExtract(screen).register((s, graphics, mouseX, mouseY, delta) -> Curtain.draw(graphics));
+            }
+        });
     }
 
     /** While the bunker is being built a column of light shows its centre (yellow; green in the pause, red with the siren). */

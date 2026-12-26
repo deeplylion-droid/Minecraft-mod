@@ -922,7 +922,7 @@ public final class Game {
      * mod's ids (a dinosaur mod may set its base values again, for example when its data is reloaded). Returns the
      * toughness of the creature: less than 1 for a boss with more life than Minecraft allows.
      */
-    private static float configure(Mob mob, Group g, Scenario sc, boolean boss, @Nullable Float bossHealth) {
+    public static float configure(Mob mob, Group g, Scenario sc, boolean boss, @Nullable Float bossHealth) {
         BossSpec b = boss ? sc.boss() : null;
         float toughness = 1.0F;
         // the size first: the rest (the legs) depends on it
@@ -1044,6 +1044,9 @@ public final class Game {
         if (d.phase.running() && d.phase != Phase.VICTORY && d.phase != Phase.DEFEAT) {
             return "C'è già una partita in corso: fermala prima.";
         }
+        if (com.ondate.abyss.Abyss.running(server)) {
+            return "La casa di vetro è negli abissi: prima ferma quella partita.";
+        }
         if (d.phase == Phase.VICTORY || d.phase == Phase.DEFEAT) {
             finish(server, d);
         }
@@ -1056,6 +1059,9 @@ public final class Game {
         }
         if (sc == null) {
             return "Non c'è nessuno scenario valido in config/ondate/.";
+        }
+        if (sc.abyss() != null) {
+            return com.ondate.abyss.Abyss.prepare(server, by, level, at, minutes, sc);
         }
         if (sc.waves().isEmpty()) {
             return "Lo scenario '" + sc.id() + "' non ha ondate valide" + (sc.problems().isEmpty() ? "." : ": " + sc.problems().get(0));
@@ -1261,6 +1267,10 @@ public final class Game {
             return "Non c'è uno scenario '" + id + "'.";
         }
         GameData d = GameData.get(server);
+        if (!sc.id().equals(d.selected)) {
+            // the minutes its file proposes (the director can still change them)
+            d.minutes = Mth.clamp(sc.prepMinutes(), 1, 120);
+        }
         d.selected = sc.id();
         d.changed();
         return null;
@@ -1313,7 +1323,7 @@ public final class Game {
         }
     }
 
-    private static BossEvent.BossBarColor colour(String name) {
+    public static BossEvent.BossBarColor colour(String name) {
         return switch (name.toLowerCase(java.util.Locale.ROOT)) {
             case "rosa", "pink" -> BossEvent.BossBarColor.PINK;
             case "blu", "azzurro", "blue" -> BossEvent.BossBarColor.BLUE;
@@ -1363,6 +1373,10 @@ public final class Game {
     // ------------------------------------------------------------------ what the screens show
 
     public static void sync(MinecraftServer server, GameData d, @Nullable Scenario sc) {
+        if (com.ondate.abyss.Abyss.running(server)) {
+            // the house that sinks speaks for itself
+            return;
+        }
         if (sc == null) {
             sc = Scenarios.get(d.scenario);
         }

@@ -22,7 +22,7 @@ public class RemoteItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (player instanceof ServerPlayer sp) {
+        if (player instanceof ServerPlayer sp && !com.ondate.abyss.Repairs.stillHeld(sp)) {
             Remote.open(sp);
         }
         return InteractionResult.SUCCESS;

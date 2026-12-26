@@ -25,7 +25,7 @@ In ordine di tempo. Per ognuna: cosa ha chiesto l'utente, cosa c'è, cosa è eme
 | Prigioni | `mods/prigioni/` | `prigioni` | Fabric 26.3 | 1.0.0 |
 | ClaudettoWGF | `mods/claudetto-wgf/` | `claudetto` | Fabric 26.3 | 1.0.4 |
 | Troll | `mods/troll/` | `troll` | Fabric 26.3 | 1.1.0 |
-| Ondate | `mods/ondate/` | `ondate` | Fabric 26.3 | 1.0.0 |
+| Ondate | `mods/ondate/` | `ondate` | Fabric 26.3 | 1.1.0 |
 | Soldi | `mods/soldi/` | `soldi` | Fabric 26.3 | 1.0.0 |
 
 C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: modelli horror low-poly in Blockbench con tre bozze, texture, glow, animazioni e anteprime.
@@ -316,6 +316,13 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Due numeri del HUD nello stesso punto: il conto alla rovescia grande finiva sopra il titolo della sirena. Si vede solo nelle foto, quindi le foto si fanno nei momenti in cui succedono più cose insieme.
   - Le foto su un mondo normale: spianare una collina lascia pareti di terra in ogni foto. La mod di test misura quanto è piano il terreno (percentili, così un albero non conta) in una griglia intorno al bioma e sceglie il posto migliore.
 - **Stato**: provata con server e due client veri (dodici giri più due interrotti, tutti con Ancient Creature, tre su un mondo normale: telecomando con i clic e con B, tutti i pulsanti, conto alla rovescia, sirena, raptor e zombie che sfondano porta e muro, pteranodonti, T-Rex scala 8 accanto al bunker, la sua caduta, vittoria, sconfitta, tempo massimo di un'ondata, riavvio del server a metà del boss, un giocatore che esce e rientra, uno zombie a scala 3 che fa il gigante); poi rivista in produzione (server ufficiale di Fabric, due client Knot, uno con Sodium e Iris): i due scenari interi, ondata per ondata, contando i colpi, più un bunker di pietra; non ancora provata in gioco dall'utente; non verificati l'audio e una partita vera intera (l'equilibrio).
+- **1.1.0 "Abisso"** (terzo dei tre lavori della pagina "Brief per le mod"): una casa di vetro che scende nella Fossa delle Marianne. La pagina diceva già che bastava simularla ("L'effetto voluto è la casa che scende"): la casa viene copiata una volta in una dimensione di acqua e resta ferma, a muoversi sono le pareti della fossa, le bolle, la luce e il profondimetro, disegnati dai client. Scelte mie: 6 tappe fino a 9.300 m, il boss a 10.400 (un calamaro colossale che abbraccia la casa) e il fondo a 10.935 m; due attrezzi (pistola sigillante e cannone sonar che colpisce attraverso il vetro); chi muore guarda e non perde niente; il regista può scendere e riprendere da fuori.
+- **Cosa ho imparato qui (1.1)**:
+  - **Una creatura grande vicino a un vetro va controllata di lato, a partita ferma**: con il comando di pausa nel momento in cui tocca, una telecamera lungo la parete fa vedere subito se il muso o un tentacolo passa dall'altra parte. Dalle foto di fronte non si capisce. Tre cose lo facevano passare: animazioni sommate, il riquadro dei mob più corto del muso, e la **morte** (l'animazione della morte ripartiva dalla posa di riposo con le braccia già dentro la stanza).
+  - Ciò che il giocatore vede come bersaglio deve funzionare come bersaglio: il segno della crepa sta al centro del blocco, e puntando il segno su un tetto il mirino cade sul vetro accanto. L'ha trovato lo script di prova, che mirava al segno come farebbe una persona.
+  - Un mostro che colpisce e scappa non si vede: serve un secondo fermo sul vetro (e lo stesso vale per la morte del boss: prima si guarda, poi arriva il titolo).
+  - Nel buio vero i mostri vanno illuminati apposta dalle lampade della casa, se no si sentono soltanto.
+  - Tutto quello che succede **dopo** la fine (morire dopo la vittoria, rinascere quando la partita non c'è più) è un caso a parte da provare.
 
 ## Soldi (Fabric 26.3)
 

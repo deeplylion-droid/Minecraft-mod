@@ -51,6 +51,9 @@ public final class ModData {
 
     public static final AttachmentType<Raid> RAID = AttachmentRegistry.create(Ondate.id("ondata"), b -> b.persistent(Raid.CODEC));
 
+    /** A creature of the deep (its {@code wave} is the stop; {@code breakSpeed} how much a blow hurts the glass). */
+    public static final AttachmentType<Raid> SEA = AttachmentRegistry.create(Ondate.id("abisso"), b -> b.persistent(Raid.CODEC));
+
     public static void init() {
     }
 }

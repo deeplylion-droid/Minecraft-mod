@@ -11,7 +11,7 @@ File di supporto (leggili quando servono, non tutti subito):
 - `references/mod-fatte.md` - le mod fatte: cosa ha chiesto l'utente, cosa è venuto fuori, cosa gli è piaciuto o no, stato delle prove.
 - `references/api-26.3.md` - Minecraft 26.3 + Fabric: nomi nuovi, schemi di codice veri presi dalle mod. Da leggere prima di scrivere codice 26.3.
 - `references/api-1.21.1-e-forge-1.20.1.md` - le due toolchain più vecchie, per aggiornare quelle mod.
-- `references/test-in-gioco.md` - come provo le mod: server dedicato + due client veri headless, input veri con `xdotool`, mod di test che scatta screenshot. I file pronti sono in `harness/` (Fabric 26.3) e `harness/forge/` (Forge 1.20.1).
+- `references/test-in-gioco.md` - come provo le mod: server dedicato + due client veri headless, input veri con `xdotool`, mod di test che scatta screenshot. I file pronti sono in `harness/prod/` (Fabric 26.3 con il server ufficiale e i jar che riceve l'utente: il banco da usare), `harness/` (26.3 dentro lo sviluppo) e `harness/forge/` (Forge 1.20.1).
 - `references/asset.md` - come genero texture, icone, modelli e immagini di anteprima, e dove prendo i suoni (librerie gratuite, licenze, crediti). Script di esempio in `scripts/`.
 - `references/sfide-vanilla.md` - la guida a icone e il mondo veloce da rimettere in ogni sfida stile vanilla: quali file copiare e cosa cambiare.
 
@@ -80,9 +80,10 @@ Per **aggiornare** una mod: leggi la sua sezione nel `CLAUDE.md`, correggi, ripr
 
 ## Provare: le regole che contano
 
-Il dettaglio è in `references/test-in-gioco.md`. In breve: `harness/setup.sh mods/<mod> <scratchpad>/test` prepara server, secondo client e mod di test; copi `harness/mp_template.sh` in quella cartella, scrivi le fasi (comandi, tasti, inquadrature, screenshot) e lo lanci in background. Le cose che hanno fatto la differenza:
+Il dettaglio è in `references/test-in-gioco.md`. In breve, per 26.3: `harness/prod/prepare.sh` una volta, poi `bench/setup.sh` e `bench/run.sh` con un file di fasi (comandi, tasti, inquadrature, screenshot) lanciato in background (sezione 9). Il banco dentro lo sviluppo (`harness/setup.sh` e `mp_template.sh`) resta per quando manca il server ufficiale. Le cose che hanno fatto la differenza:
 - Prova con **input veri** (tasti e clic con `xdotool` sulla finestra del gioco), non chiamando metodi via riflessione: in Disabilità 1.0.0 i test passavano ma le carte non si cliccavano.
 - Prova in **multiplayer vero** (server dedicato + due client): metà dei bug sono di sincronizzazione o di cosa vede l'altro giocatore.
+- Le creature grandi vicino a vetri e muri si guardano **di lato, a partita ferma**: è l'unico modo di vedere se una parte passa dall'altra parte (l'utente ci tiene: niente compenetrazioni). Prova anche quando muoiono lì.
 - Misura i numeri: per i danni usa mob con 1000 di vita (`/summon minecraft:pig ... {NoAI:1b,attributes:[{id:"minecraft:max_health",base:1000}],Health:1000f}`) e leggi la vita dal client; per il drago leggi la vita prima e dopo.
 - Dopo aver aggiunto un mixin, fai partire il gioco almeno una volta: con `defaultRequire: 1` un bersaglio sbagliato fa crashare all'avvio.
 

@@ -19,6 +19,9 @@ Le mod 26.3 del repository sono `mods/chiappe-colossali/` (la più piccola: è i
 12c. Simple Voice Chat, mondo con strutture pianificate, limiti del giocatore
 12d. Strutture da mettere con `/place structure`
 12e. Particelle grandi, laser, cannocchiale, luna (Minecraft Letale)
+12f. Boss, villaggi e cupole (Tsunami Elementali)
+12g. Persone che camminano in costruzioni grandi (Prigioni)
+12h. Una casa sott'acqua: liquidi, luce, creature dalle braccia lunghe (Ondate)
 13. Cose non ancora usate nel repository
 
 ## 1. Toolchain e file del progetto
@@ -556,6 +559,15 @@ Altri bersagli di mixin che funzionano:
 - **`ServerPlayer.hurtServer` controlla il PvP prima di `ServerLivingEntityEvents.ALLOW_DAMAGE`**: un'arma che deve fare qualcosa a un giocatore anche con il PvP spento (stordire, ammanettare) passa da `AttackEntityCallback` (sul server ogni risultato diverso da PASS annulla l'attacco di vanilla).
 - **Danni che non devono uccidere** (personaggi per un video): in `hurtServer`, se `damage >= getHealth()` e la fonte non ha il tag `DamageTypeTags.BYPASSES_INVULNERABILITY` (`/kill`, il vuoto), metti la vita a 1, stordisci e rispondi `false`.
 - Le skin vere dei giocatori: `https://api.mojang.com/users/profiles/minecraft/<nome>` (uuid) → `https://sessionserver.mojang.com/session/minecraft/profile/<uuid>` (proprietà `textures` in base64, con `SKIN.url` e `metadata.model` = `slim` per le braccia sottili).
+
+## 12h. Una casa sott'acqua: liquidi, luce, creature dalle braccia lunghe (Ondate 1.1.0)
+- **Non disegnare un liquido** (il mare intorno a una casa di vetro era un velo scuro su ogni finestra): in 26.3 vanilla passa da `FluidRenderer.tesselate(BlockAndTintGetter, BlockPos, Output, BlockState, FluidState)`; `FluidRendering.render(...)` di Fabric viene chiamato solo per i liquidi con un gestore registrato, mentre Sodium 0.9 ci passa sempre: servono tutti e due i mixin (`mods/ondate/src/client/java/com/ondate/client/mixin/FluidRendererMixin.java` e `FluidRenderingMixin.java`).
+- **Buio vero**, qualunque sia la luminosità scelta dal giocatore: mixin TAIL su `LightmapRenderStateExtractor.extract` (`ambientColor`, `skyFactor`, `brightness` di `LightmapRenderState`; solo con `needsUpdate`). Per illuminare di più un mob qualsiasi, anche di un'altra mod: mixin RETURN su `EntityRenderer.getPackedLightCoords(Entity, float)` e `LightCoordsUtil.withBlock(...)`. La luminosità cala in fretta: 15 = 1, 13 = 0,6, 10 = 0,33, 8 = 0,22.
+- **Spostare una costruzione in una dimensione di acqua** senza far cadere e scorrere niente: blocchi messi con `UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE | UPDATE_SUPPRESS_DROPS | UPDATE_SKIP_BLOCK_ENTITY_SIDEEFFECTS` (`Hull.QUIET`) e un mixin su `FlowingFluid.tick` che ferma l'acqua di vanilla in quella dimensione.
+- **Un comando `tp` scritto dalla console** porta il giocatore nell'Overworld, da qualsiasi dimensione: per restare dov'è, `execute in <dimensione> run tp ...`.
+- **Creature con braccia lunghe vicino a un vetro** (un calamaro): sommare un colpo alle animazioni di fermo e di nuoto porta le braccia oltre il vetro. Un'animazione `once` prende il posto dei loop (peso dei loop × (1 − dissolvenza)); la posa "abbracciato" segue la **distanza** dal vetro e non il tempo (il server sincronizza quale finestra e che lato, il client misura); l'ultimo tratto della rincorsa è una linea retta che arriva esattamente al tick del colpo; per andarsene indietreggia guardando il vetro. Il punto dove fermarsi viene dal modello (il piano davanti al muso), non dal riquadro: quello dei mob di altre mod spesso è più corto del muso.
+- **Chi muore a partita finita**: `ServerPlayerEvents.AFTER_RESPAWN` arriva anche minuti dopo, quando la partita non c'è più; se va riportato con gli altri, va ricordato chi era ancora sulla schermata di morte (`!p.isAlive()`) quando tutti gli altri sono stati spostati.
+- **Titoli sull'HUD e schermata di morte**: l'HUD si disegna anche sotto `DeathScreen`: un titolo grande ci finisce sopra. Se la schermata è aperta non si disegna.
 
 ## 13. Cose non ancora usate nel repository (verifica nei sorgenti)
 

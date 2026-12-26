@@ -48,7 +48,7 @@ public final class OndateCommand {
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> register(dispatcher));
     }
 
-    private static LiteralArgumentBuilder<CommandSourceStack> op(String name) {
+    static LiteralArgumentBuilder<CommandSourceStack> op(String name) {
         return Commands.literal(name).requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
     }
 
@@ -63,16 +63,16 @@ public final class OndateCommand {
                                 .then(Commands.argument("scenario", StringArgumentType.word()).suggests(SCENARIOS)
                                         .executes(c -> prepare(c.getSource(), IntegerArgumentType.getInteger(c, "minuti"),
                                                 StringArgumentType.getString(c, "scenario"))))))
-                .then(op("ferma").executes(c -> reply(c.getSource(), Game.stop(c.getSource().getServer(), null), "Partita fermata.")))
-                .then(op("prossima").executes(c -> reply(c.getSource(), Game.next(c.getSource().getServer()), "Avanti.")))
-                .then(op("pausa").executes(c -> reply(c.getSource(), Game.pause(c.getSource().getServer(), true), "In pausa.")))
-                .then(op("riprendi").executes(c -> reply(c.getSource(), Game.pause(c.getSource().getServer(), false), "Si riparte.")))
-                .then(op("boss").executes(c -> reply(c.getSource(), Game.boss(c.getSource().getServer()), "Arriva il boss.")))
+                .then(op("ferma").executes(c -> reply(c.getSource(), Director.stop(c.getSource().getServer()), "Partita fermata.")))
+                .then(op("prossima").executes(c -> reply(c.getSource(), Director.next(c.getSource().getServer()), "Avanti.")))
+                .then(op("pausa").executes(c -> reply(c.getSource(), Director.pause(c.getSource().getServer(), true), "In pausa.")))
+                .then(op("riprendi").executes(c -> reply(c.getSource(), Director.pause(c.getSource().getServer(), false), "Si riparte.")))
+                .then(op("boss").executes(c -> reply(c.getSource(), Director.boss(c.getSource().getServer()), "Arriva il boss.")))
                 .then(op("ondata").then(Commands.argument("numero", IntegerArgumentType.integer(1, 999))
-                        .executes(c -> reply(c.getSource(), Game.jump(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "numero")),
+                        .executes(c -> reply(c.getSource(), Director.jump(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "numero")),
                                 "Ondata " + IntegerArgumentType.getInteger(c, "numero") + "."))))
                 .then(op("tempo").then(Commands.argument("secondi", IntegerArgumentType.integer(-7200, 7200))
-                        .executes(c -> reply(c.getSource(), Game.addTime(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "secondi")),
+                        .executes(c -> reply(c.getSource(), Director.addTime(c.getSource().getServer(), IntegerArgumentType.getInteger(c, "secondi")),
                                 "Tempo cambiato."))))
                 .then(op("centro")
                         .executes(c -> centre(c.getSource(), BlockPos.containing(c.getSource().getPosition())))
@@ -94,10 +94,11 @@ public final class OndateCommand {
                                 .executes(c -> give(c.getSource(), EntityArgument.getPlayers(c, "giocatori")))))
                 .then(op("fuori").then(Commands.argument("giocatore", EntityArgument.player())
                         .executes(c -> out(c.getSource(), EntityArgument.getPlayer(c, "giocatore")))))
-                .then(op("mob").executes(c -> mobs(c.getSource()))));
+                .then(op("mob").executes(c -> mobs(c.getSource())))
+                .then(AbyssCommand.node()));
     }
 
-    private static int reply(CommandSourceStack source, String error, String done) {
+    static int reply(CommandSourceStack source, String error, String done) {
         if (error != null) {
             source.sendFailure(Component.literal(error));
             return 0;
@@ -123,8 +124,16 @@ public final class OndateCommand {
         }
         ServerPlayer by = source.getPlayer();
         String error = Game.prepare(server, by, source.getLevel(), source.getPosition(), m, scenario);
-        if (error == null && by != null) {
-            // one command is enough: who prepares gets the remote (and is the director, if there is none yet)
+        if (error == null) {
+            equip(server, by);
+        }
+        return reply(source, error, "Preparazione: " + m + " minuti.");
+    }
+
+    /** One command is enough: who prepares gets the remote (and is the director, if there is none yet). */
+    static void equip(MinecraftServer server, ServerPlayer by) {
+        GameData d = GameData.get(server);
+        if (by != null) {
             if (d.director == null) {
                 d.director = by.getUUID();
                 d.directorName = by.getGameProfile().name();
@@ -138,11 +147,10 @@ public final class OndateCommand {
                 }
             }
         }
-        return reply(source, error, "Preparazione: " + m + " minuti.");
     }
 
     private static int centre(CommandSourceStack source, BlockPos pos) {
-        return reply(source, Game.centre(source.getServer(), source.getLevel(), pos), "Centro del bunker: " + pos.toShortString() + ".");
+        return reply(source, Director.centre(source.getServer(), source.getLevel(), pos), "Centro del bunker: " + pos.toShortString() + ".");
     }
 
     private static int reload(CommandSourceStack source) {
@@ -208,6 +216,9 @@ public final class OndateCommand {
     private static int status(CommandSourceStack source) {
         MinecraftServer server = source.getServer();
         GameData d = GameData.get(server);
+        if (com.ondate.abyss.Abyss.running(server)) {
+            return AbyssCommand.status(source);
+        }
         Scenario sc = Scenarios.get(d.phase.running() ? d.scenario : d.selected);
         if (sc == null) {
             sc = Scenarios.preferred();

@@ -43,6 +43,8 @@ public final class ScenarioParser {
 
     private final String id;
     private final List<String> problems = new ArrayList<>();
+    /** An "abisso" scenario: everything happens under water. */
+    private boolean sea;
     /** The required mods that are not installed: their mobs are skipped without a message each. */
     private final Set<String> missingMods = new java.util.HashSet<>();
 
@@ -75,12 +77,12 @@ public final class ScenarioParser {
 
     private Scenario empty() {
         return new Scenario(this.id, this.id, "", 5, 45, 12, 40.0, 30.0, 16.0, true, false, 1, List.of(), List.of(), null,
-                List.copyOf(this.problems));
+                List.copyOf(this.problems), null);
     }
 
     private static final Set<String> SCENARIO_KEYS = Set.of("nome", "descrizione", "formato", "minuti_preparazione", "costruzione_secondi",
             "pausa_secondi", "allarme_secondi", "distanza", "raggio_bunker", "inseguono_entro", "rompono_blocchi", "lascia_oggetti",
-            "blocchi_deboli", "ondate", "boss", "giocatori_base", "mod_richieste");
+            "blocchi_deboli", "ondate", "boss", "giocatori_base", "mod_richieste", "tipo");
     private static final Set<String> WAVE_KEYS = Set.of("nome", "descrizione", "lato", "allarme", "pausa_dopo", "pausa_prima_secondi",
             "pausa_prima", "durata_massima", "durata_max_secondi", "ora", "notte", "gruppi");
     private static final Set<String> GROUP_KEYS = Set.of("mob", "riserva", "quanti", "in_piu_per_giocatore", "per_giocatore", "lato", "ogni",
@@ -111,6 +113,13 @@ public final class ScenarioParser {
     }
 
     private Scenario scenario(JsonObject o) {
+        String kind = str(o, "tipo", "ondate").trim().toLowerCase(Locale.ROOT);
+        if (kind.equals("abisso")) {
+            return this.abyss(o);
+        }
+        if (!kind.equals("ondate")) {
+            this.problems.add("'tipo' deve essere \"ondate\" o \"abisso\": uso ondate");
+        }
         this.unknownKeys(o, SCENARIO_KEYS, null, "scenario");
         String name = str(o, "nome", this.id);
         String description = str(o, "descrizione", "");
@@ -129,17 +138,7 @@ public final class ScenarioParser {
         boolean breakBlocks = bool(o, "rompono_blocchi", true);
         boolean drop = bool(o, "lascia_oggetti", false);
         int base = clampInt(intOf(o, "giocatori_base", 1, "giocatori_base"), 1, 100, "giocatori_base");
-        JsonElement mods = o.get("mod_richieste");
-        if (mods != null && mods.isJsonArray()) {
-            for (JsonElement m : mods.getAsJsonArray()) {
-                String mod = m.isJsonPrimitive() ? m.getAsString().trim() : "";
-                if (!mod.isEmpty() && !FabricLoader.getInstance().isModLoaded(mod)) {
-                    this.missingMods.add(mod);
-                    this.problems.add("questo scenario vuole la mod '" + mod + "', che non è installata: i suoi mob usano la riserva o vengono saltati"
-                            + (mod.equals("ancientcreature") ? " (Ancient Creature, vedi il README)" : ""));
-                }
-            }
-        }
+        this.requiredMods(o);
         List<WeakBlock> weak = new ArrayList<>();
         JsonElement wb = o.get("blocchi_deboli");
         if (wb == null) {
@@ -183,7 +182,230 @@ public final class ScenarioParser {
             this.problems.add("'boss' deve essere un oggetto { ... }");
         }
         return new Scenario(this.id, name, description, prep, pause, alarm, distance, radius, aggro, breakBlocks, drop, base, List.copyOf(weak),
-                List.copyOf(waves), boss, List.copyOf(this.problems));
+                List.copyOf(waves), boss, List.copyOf(this.problems), null);
+    }
+
+    private void requiredMods(JsonObject o) {
+        JsonElement mods = o.get("mod_richieste");
+        if (mods != null && mods.isJsonArray()) {
+            for (JsonElement m : mods.getAsJsonArray()) {
+                String mod = m.isJsonPrimitive() ? m.getAsString().trim() : "";
+                if (!mod.isEmpty() && !FabricLoader.getInstance().isModLoaded(mod)) {
+                    this.missingMods.add(mod);
+                    this.problems.add("questo scenario vuole la mod '" + mod + "', che non è installata: i suoi mob usano la riserva o vengono saltati"
+                            + (mod.equals("ancientcreature") ? " (Ancient Creature, vedi il README)" : ""));
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ the abyss
+
+    private static final Set<String> ABYSS_KEYS = Set.of("tipo", "nome", "descrizione", "minuti_preparazione", "allarme_secondi", "giocatori_base",
+            "mod_richieste", "area", "materiali", "attrezzi", "discesa_secondi", "aspetta_se_aperta_secondi", "pressione", "ossigeno",
+            "allagamento", "buio_sotto_i_metri", "danno_fuori", "distanza", "musi", "tappe", "boss", "fondo");
+    private static final Set<String> STAGE_KEYS = Set.of("nome", "descrizione", "profondita", "durata_secondi", "si_incrinano", "ogni_secondi",
+            "per_riparare_secondi", "lato", "allarme", "mostri");
+    private static final Set<String> ABYSS_BOSS_KEYS = Set.of("profondita", "durata_massima");
+
+    private JsonObject part(JsonObject o, String key, Set<String> known) {
+        JsonElement e = o.get(key);
+        if (e == null || e.isJsonNull()) {
+            return new JsonObject();
+        }
+        if (!e.isJsonObject()) {
+            this.problems.add("'" + key + "' deve essere un oggetto { ... }");
+            return new JsonObject();
+        }
+        this.unknownKeys(e.getAsJsonObject(), known, null, key);
+        return e.getAsJsonObject();
+    }
+
+    /** The house of glass that goes down to the bottom of the sea. */
+    private Scenario abyss(JsonObject o) {
+        this.sea = true;
+        this.unknownKeys(o, ABYSS_KEYS, null, "scenario");
+        String name = str(o, "nome", this.id);
+        String description = str(o, "descrizione", "");
+        int prep = clampInt(intOf(o, "minuti_preparazione", 10, "minuti_preparazione"), 1, 120, "minuti_preparazione");
+        int alarm = clampInt(intOf(o, "allarme_secondi", 10, "allarme_secondi"), 3, 60, "allarme_secondi");
+        int base = clampInt(intOf(o, "giocatori_base", 1, "giocatori_base"), 1, 100, "giocatori_base");
+        this.requiredMods(o);
+        JsonObject area = this.part(o, "area", Set.of("larghezza", "altezza"));
+        int width = clampInt(intOf(area, "larghezza", 15, "area, larghezza"), 7, 31, "area, larghezza");
+        if (width % 2 == 0) {
+            width--;
+            this.problems.add("area, larghezza: deve essere dispari (c'è un blocco al centro): uso " + width);
+        }
+        int height = clampInt(intOf(area, "altezza", 9, "area, altezza"), 4, 24, "area, altezza");
+        JsonObject press = this.part(o, "pressione", Set.of("fragili", "resistenti", "gli_altri"));
+        List<WeakBlock> fragile = this.blocks(press, "fragili", List.of("#c:glass_blocks", "#c:glass_panes", "ondate:schiuma"));
+        List<WeakBlock> resistant = this.blocks(press, "resistenti", List.of("minecraft:obsidian", "minecraft:crying_obsidian", "minecraft:iron_block",
+                "minecraft:netherite_block"));
+        float others = (float) clampD(dbl(press, "gli_altri", 0.3, "pressione, gli_altri"), 0.0, 10.0, "pressione, gli_altri");
+        JsonObject air = this.part(o, "ossigeno", Set.of("secondi", "torna_al_secondo", "danno"));
+        int airSeconds = clampInt(intOf(air, "secondi", 90, "ossigeno, secondi"), 5, 3600, "ossigeno, secondi");
+        float airBack = (float) clampD(dbl(air, "torna_al_secondo", 2.0, "ossigeno, torna_al_secondo"), 0.0, 100.0, "ossigeno, torna_al_secondo");
+        float airDamage = (float) clampD(dbl(air, "danno", 2.0, "ossigeno, danno"), 0.0, 100.0, "ossigeno, danno");
+        JsonObject flood = this.part(o, "allagamento", Set.of("velocita", "pompe"));
+        float floodSpeed = (float) clampD(dbl(flood, "velocita", 1.0, "allagamento, velocita"), 0.05, 20.0, "allagamento, velocita");
+        float pumps = (float) clampD(dbl(flood, "pompe", 1.5, "allagamento, pompe"), 0.0, 50.0, "allagamento, pompe");
+        List<AbyssSpec.Stage> stages = new ArrayList<>();
+        List<Wave> waves = new ArrayList<>();
+        JsonElement ot = o.get("tappe");
+        if (ot == null || !ot.isJsonArray() || ot.getAsJsonArray().isEmpty()) {
+            this.problems.add("manca la lista 'tappe' (almeno una)");
+        } else {
+            int i = 0;
+            int last = 0;
+            for (JsonElement e : ot.getAsJsonArray()) {
+                i++;
+                String where = "tappa " + i;
+                if (!e.isJsonObject()) {
+                    this.problems.add(where + ": deve essere un oggetto { ... }");
+                    continue;
+                }
+                JsonObject t = e.getAsJsonObject();
+                this.unknownKeys(t, STAGE_KEYS, null, where);
+                String sn = str(t, "nome", "Tappa " + i);
+                int depth = clampInt(intOf(t, "profondita", last + 1000, where + ", profondita"), 1, 100000, where + ", profondita");
+                if (depth <= last) {
+                    this.problems.add(where + ": la profondità deve essere più grande di quella della tappa prima (" + last + "): uso " + (last + 10));
+                    depth = last + 10;
+                }
+                last = depth;
+                int seconds = clampInt(intOf(t, "durata_secondi", 75, where + ", durata_secondi"), 5, 3600, where + ", durata_secondi");
+                int cracks = clampInt(intOf(t, "si_incrinano", 2, where + ", si_incrinano"), 0, 100, where + ", si_incrinano");
+                int every = clampInt(intOf(t, "ogni_secondi", 25, where + ", ogni_secondi"), 1, 3600, where + ", ogni_secondi");
+                int repair = clampInt(intOf(t, "per_riparare_secondi", 30, where + ", per_riparare_secondi"), 3, 3600, where + ", per_riparare_secondi");
+                Side defSide = side(t, "lato", Side.CASUALE, where);
+                Wave.Alarm al = alarm(t, "allarme", Wave.Alarm.NORMALE, where);
+                List<Group> groups = new ArrayList<>();
+                JsonElement ms = t.get("mostri");
+                if (ms != null && ms.isJsonArray()) {
+                    int n = 0;
+                    for (JsonElement g : ms.getAsJsonArray()) {
+                        n++;
+                        if (!g.isJsonObject()) {
+                            this.problems.add(where + ", mostri " + n + ": deve essere un oggetto { ... }");
+                            continue;
+                        }
+                        Group group = this.group(g.getAsJsonObject(), where + ", mostri " + n, defSide, true);
+                        if (group != null) {
+                            groups.add(group);
+                        }
+                    }
+                } else if (ms != null && !ms.isJsonNull()) {
+                    this.problems.add(where + ": 'mostri' deve essere una lista [ ... ]");
+                }
+                stages.add(new AbyssSpec.Stage(sn, depth, seconds, cracks, every, repair));
+                waves.add(new Wave(sn, List.copyOf(groups), al, -1, -1, null, seconds, str(t, "descrizione", "")));
+            }
+        }
+        int deepest = stages.isEmpty() ? 0 : stages.getLast().depth();
+        BossSpec boss = null;
+        int bossDepth = deepest + 500;
+        int bossSeconds = 150;
+        JsonElement ob = o.get("boss");
+        if (ob != null && ob.isJsonObject()) {
+            JsonObject bo = ob.getAsJsonObject();
+            this.bossExtra = ABYSS_BOSS_KEYS;
+            boss = this.boss(bo);
+            bossDepth = clampInt(intOf(bo, "profondita", bossDepth, "boss, profondita"), 1, 100000, "boss, profondita");
+            if (bossDepth <= deepest) {
+                this.problems.add("boss: la profondità deve essere più grande dell'ultima tappa (" + deepest + "): uso " + (deepest + 100));
+                bossDepth = deepest + 100;
+            }
+            bossSeconds = clampInt(intOf(bo, "durata_massima", 150, "boss, durata_massima"), 0, 7200, "boss, durata_massima");
+        } else if (ob != null && !ob.isJsonNull()) {
+            this.problems.add("'boss' deve essere un oggetto { ... }");
+        }
+        JsonObject bottom = this.part(o, "fondo", Set.of("nome", "profondita"));
+        String bottomName = str(bottom, "nome", "Il fondo");
+        int above = boss == null ? deepest : bossDepth;
+        int bottomDepth = clampInt(intOf(bottom, "profondita", Math.max(10935, above + 200), "fondo, profondita"), 1, 100000, "fondo, profondita");
+        if (bottomDepth <= above) {
+            this.problems.add("fondo: la profondità deve essere più grande di " + above + ": uso " + (above + 100));
+            bottomDepth = above + 100;
+        }
+        AbyssSpec spec = new AbyssSpec(width, height, this.items(o, "materiali"), this.items(o, "attrezzi"),
+                clampInt(intOf(o, "discesa_secondi", 25, "discesa_secondi"), 4, 600, "discesa_secondi"),
+                clampInt(intOf(o, "aspetta_se_aperta_secondi", 60, "aspetta_se_aperta_secondi"), 0, 3600, "aspetta_se_aperta_secondi"),
+                fragile, resistant, others, airSeconds, airBack, airDamage, floodSpeed, pumps,
+                clampInt(intOf(o, "buio_sotto_i_metri", 1000, "buio_sotto_i_metri"), 1, 1000000, "buio_sotto_i_metri"),
+                (float) clampD(dbl(o, "danno_fuori", 0.4, "danno_fuori"), 0.0, 100.0, "danno_fuori"),
+                clampD(dbl(o, "distanza", 20.0, "distanza"), 10.0, 40.0, "distanza"),
+                List.copyOf(stages), bossDepth, bossSeconds, this.snouts(o), bottomName, bottomDepth);
+        return new Scenario(this.id, name, description, prep, 0, alarm, 20.0, 30.0, 16.0, true, false, base, List.of(), List.copyOf(waves), boss,
+                List.copyOf(this.problems), spec);
+    }
+
+    /** {@code "musi": { "id": blocks }}: how far the snout of a creature is from its middle, where its box does not tell. */
+    private java.util.Map<String, Float> snouts(JsonObject o) {
+        JsonElement e = o.get("musi");
+        if (e == null || e.isJsonNull()) {
+            return java.util.Map.of();
+        }
+        if (!e.isJsonObject()) {
+            this.problems.add("'musi' deve essere un oggetto { \"id del mob\": blocchi }");
+            return java.util.Map.of();
+        }
+        java.util.Map<String, Float> out = new java.util.HashMap<>();
+        for (String key : e.getAsJsonObject().keySet()) {
+            if (!key.startsWith("_")) {
+                out.put(key.trim().toLowerCase(Locale.ROOT), (float) clampD(dbl(e.getAsJsonObject(), key, 1.0, "musi, " + key), 0.0, 20.0, "musi, " + key));
+            }
+        }
+        return java.util.Map.copyOf(out);
+    }
+
+    /** A list of blocks and tags of blocks. */
+    private List<WeakBlock> blocks(JsonObject o, String key, List<String> def) {
+        List<String> ids = def;
+        JsonElement e = o.get(key);
+        if (e != null && e.isJsonArray()) {
+            ids = new ArrayList<>();
+            for (JsonElement b : e.getAsJsonArray()) {
+                ids.add(b.isJsonPrimitive() ? b.getAsString().trim() : b.toString());
+            }
+        } else if (e != null && !e.isJsonNull()) {
+            this.problems.add("'" + key + "' deve essere una lista [ ... ]: uso quella di base");
+        }
+        List<WeakBlock> out = new ArrayList<>();
+        for (String id : ids) {
+            WeakBlock b = resolveBlock(id, 0.0F, msg -> this.problems.add(key + ": " + msg));
+            if (b != null) {
+                out.add(b);
+            }
+        }
+        return List.copyOf(out);
+    }
+
+    /** A list of items as in /give, with how many at the end: {@code "minecraft:glass 128"}. */
+    private List<String> items(JsonObject o, String key) {
+        List<String> out = new ArrayList<>();
+        JsonElement e = o.get(key);
+        if (e == null || e.isJsonNull()) {
+            return out;
+        }
+        if (!e.isJsonArray()) {
+            this.problems.add("'" + key + "' deve essere una lista [ ... ]");
+            return out;
+        }
+        for (JsonElement i : e.getAsJsonArray()) {
+            String s = i.isJsonPrimitive() ? i.getAsString().trim() : "";
+            int cut = 0;
+            while (cut < s.length() && s.charAt(cut) != '[' && s.charAt(cut) != ' ') {
+                cut++;
+            }
+            Identifier key2 = Identifier.tryParse(s.substring(0, cut));
+            if (key2 == null || !BuiltInRegistries.ITEM.containsKey(key2)) {
+                this.problems.add(key + ": l'oggetto '" + s + "' non esiste");
+                continue;
+            }
+            out.add(s);
+        }
+        return List.copyOf(out);
     }
 
     // ------------------------------------------------------------------ the weak blocks
@@ -352,9 +574,12 @@ public final class ScenarioParser {
                 breakSpeed, heavy, perPlayer);
     }
 
+    /** Keys the boss of this kind of scenario has besides the usual ones. */
+    private @Nullable Set<String> bossExtra;
+
     private @Nullable BossSpec boss(JsonObject o) {
         String where = "boss";
-        this.unknownKeys(o, BOSS_KEYS, null, where);
+        this.unknownKeys(o, BOSS_KEYS, this.bossExtra, where);
         String mob = str(o, "mob", "").trim();
         String fallback = o.has("riserva") ? str(o, "riserva", "").trim() : null;
         if (mob.isEmpty()) {
@@ -435,7 +660,10 @@ public final class ScenarioParser {
             this.problems.add(where + ": la specie '" + bare + "' non attacca mai da sola: la mod la fa colpire lo stesso, ma senza la sua animazione");
         } else if (baby && HARMLESS_CUBS.contains(bare)) {
             this.problems.add(where + ": i cuccioli di '" + bare + "' non attaccano mai da soli: la mod li fa colpire lo stesso, ma senza la loro animazione");
-        } else if (AQUATIC.contains(bare)) {
+        } else if (this.sea && !AQUATIC.contains(bare)) {
+            this.problems.add(where + ": la specie '" + bare + "' vive sulla terra: nell'abisso la mod la fa nuotare, ma non è la sua acqua"
+                    + " (quelle di mare: megalodon, mosasaurus, plesiosaurus, dunkleosteus)");
+        } else if (!this.sea && AQUATIC.contains(bare)) {
             this.problems.add(where + ": la specie '" + bare + "' vive nell'acqua: sulla terra non si muove");
         }
     }
@@ -550,6 +778,10 @@ public final class ScenarioParser {
         Side side = Side.byName(s);
         if (side == null) {
             this.problems.add(where + ": lato sconosciuto '" + s + "' (nord, sud, est, ovest, nordest..., casuale, tutti): uso " + def.id);
+            return def;
+        }
+        if (side.vertical() && !this.sea) {
+            this.problems.add(where + ": '" + side.id + "' va bene solo nell'abisso: uso " + def.id);
             return def;
         }
         return side;

@@ -51,7 +51,7 @@ public final class OndateHud {
     private static long titleAt = -1000;
     private static int titleTicks = 60;
 
-    private static void show(Component t, Component sub, int colour, int ticks) {
+    public static void show(Component t, Component sub, int colour, int ticks) {
         Minecraft mc = Minecraft.getInstance();
         title = t;
         subtitle = sub;
@@ -127,8 +127,7 @@ public final class OndateHud {
                 }
             }
             case Fx.TIME -> Sounds.ui(SoundEvents.NOTE_BLOCK_HAT.value(), e.number() > 0 ? 1.4F : 0.8F, 0.8F);
-            default -> {
-            }
+            default -> com.ondate.client.abyss.AbyssEvents.event(e);
         }
     }
 
@@ -138,22 +137,25 @@ public final class OndateHud {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         Net.GameState s = ClientGame.state();
-        if (player == null || mc.level == null || hidden) {
+        if (player == null || mc.level == null) {
+            return;
+        }
+        com.ondate.client.abyss.Curtain.lens(g, partial);
+        if (hidden) {
+            com.ondate.client.abyss.Curtain.draw(g);
             return;
         }
         Font font = mc.font;
         float now = mc.level.getGameTime() + partial;
-        if (s != null) {
+        if (com.ondate.client.abyss.AbyssClient.running()) {
+            com.ondate.client.abyss.AbyssHud.draw(g, font, partial, now);
+        } else if (s != null && !ClientGame.is(Net.ABYSS)) {
             Phase phase = ClientGame.phase();
             if (phase == Phase.ALARM && !ClientGame.paused()) {
                 border(g, now, s.alarm() >= 2);
             }
             if (phase.running()) {
-                // under the boss bars (drawn here too when the HUD is hidden with F1, for the recordings)
-                int bars = ((com.ondate.client.mixin.BossHealthOverlayAccessor) mc.gui.hud.getBossOverlay()).ondate$events().size();
-                if (bars > 0 && mc.gui.hud.isHidden()) {
-                    mc.gui.hud.getBossOverlay().extractRenderState(g);
-                }
+                int bars = bossBars(g);
                 int top = bars > 0 ? 22 + 19 * (Math.min(bars, 4) - 1) : 3;
                 panel(g, font, s, phase, player, partial, now, top);
                 countdown(g, font, phase, partial, now);
@@ -162,7 +164,36 @@ public final class OndateHud {
                 }
             }
         }
+        com.ondate.client.abyss.Curtain.draw(g);
         titles(g, font, now);
+    }
+
+    /** How many boss bars there are, to stay under them (drawn here too when the HUD is hidden with F1, for the recordings). */
+    public static int bossBars(GuiGraphicsExtractor g) {
+        Minecraft mc = Minecraft.getInstance();
+        int bars = ((com.ondate.client.mixin.BossHealthOverlayAccessor) mc.gui.hud.getBossOverlay()).ondate$events().size();
+        if (bars > 0 && mc.gui.hud.isHidden()) {
+            mc.gui.hud.getBossOverlay().extractRenderState(g);
+        }
+        return bars;
+    }
+
+    /** A colour that closes in from the edges of the screen, {@code depth} pixels deep. */
+    public static void edges(GuiGraphicsExtractor g, int colour, int depth) {
+        int W = g.guiWidth();
+        int H = g.guiHeight();
+        int a = colour >>> 24;
+        if (a < 4) {
+            return;
+        }
+        int clear = colour & 0x00FFFFFF;
+        g.fillGradient(0, 0, W, depth, colour, clear);
+        g.fillGradient(0, H - depth, W, H, clear, colour);
+        for (int i = 0; i < depth; i += 2) {
+            int c = clear | a * (depth - i) / depth << 24;
+            g.fill(i, 0, i + 2, H, c);
+            g.fill(W - i - 2, 0, W - i, H, c);
+        }
     }
 
     /** The panel at the top. */
@@ -318,11 +349,16 @@ public final class OndateHud {
         if (left <= 0.0F || left > 200.0F) {
             return;
         }
+        hugeNumber(g, font, left, phase == Phase.ALARM, now);
+    }
+
+    /** The seconds left, huge, in the middle (red with the siren). */
+    public static void hugeNumber(GuiGraphicsExtractor g, Font font, float left, boolean alarm, float now) {
         int secs = Mth.ceil(left / 20.0F);
         float frac = secs - left / 20.0F;
         float scale = 5.0F + 2.0F * (1.0F - frac) * (1.0F - frac);
         int alpha = (int) (255 * Mth.clamp(1.2F - frac, 0.25F, 1.0F));
-        int colour = phase == Phase.ALARM ? ARGB.color(alpha, 255, 80, 60) : secs <= 3 ? ARGB.color(alpha, 255, 90, 70) : ARGB.color(alpha, 255, 230, 120);
+        int colour = alarm ? ARGB.color(alpha, 255, 80, 60) : secs <= 3 ? ARGB.color(alpha, 255, 90, 70) : ARGB.color(alpha, 255, 230, 120);
         String text = String.valueOf(secs);
         g.pose().pushMatrix();
         // under the title while one is showing (the siren's "ALLARME!"), so they do not overlap; it glides
@@ -336,7 +372,7 @@ public final class OndateHud {
         g.pose().popMatrix();
     }
 
-    private static void paused(GuiGraphicsExtractor g, Font font, float now) {
+    public static void paused(GuiGraphicsExtractor g, Font font, float now) {
         int mid = g.guiWidth() / 2;
         int y = (int) (g.guiHeight() * 0.42F);
         // the director's pause, or the game waiting for the players still in it, who are all offline
@@ -373,6 +409,10 @@ public final class OndateHud {
     }
 
     private static void titles(GuiGraphicsExtractor g, Font font, float now) {
+        if (Minecraft.getInstance().gui.screen() instanceof net.minecraft.client.gui.screens.DeathScreen) {
+            // it has its own big words in the same place
+            return;
+        }
         float age = now - titleAt;
         if (age < 0.0F || age > titleTicks) {
             return;

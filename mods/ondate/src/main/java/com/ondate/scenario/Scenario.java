@@ -17,10 +17,11 @@ import org.jspecify.annotations.Nullable;
  * @param dropBlocks    the broken blocks leave their item
  * @param basePlayers   the groups are written for this many players; every player more adds their {@code in_piu_per_giocatore}
  * @param problems      what was wrong in the file (shown to the director)
+ * @param abyss         the house that sinks into the sea (null = the usual waves around a bunker); its stages are the waves
  */
 public record Scenario(String id, String name, String description, int prepMinutes, int pauseSeconds, int alarmSeconds, double distance,
                        double bunkerRadius, double aggro, boolean breakBlocks, boolean dropBlocks, int basePlayers, List<WeakBlock> weak,
-                       List<Wave> waves, @Nullable BossSpec boss, List<String> problems) {
+                       List<Wave> waves, @Nullable BossSpec boss, List<String> problems, @Nullable AbyssSpec abyss) {
 
     /** Players beyond the base number. */
     public int extra(int players) {

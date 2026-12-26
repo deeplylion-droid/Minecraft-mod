@@ -29,7 +29,8 @@ public final class Sounds {
     public static void tick() {
         Minecraft mc = Minecraft.getInstance();
         Net.GameState s = ClientGame.state();
-        if (mc.level == null || s == null) {
+        if (mc.level == null || s == null || ClientGame.is(Net.ABYSS)) {
+            // (the dive has its own sounds)
             stop();
             return;
         }
@@ -65,7 +66,7 @@ public final class Sounds {
     }
 
     public static void phaseChanged(Phase old, Phase now, Net.GameState s) {
-        if (old == Phase.PREPARING && now != Phase.PREPARING && now.running()) {
+        if (!ClientGame.is(Net.ABYSS) && old == Phase.PREPARING && now != Phase.PREPARING && now.running()) {
             ui(ModSounds.COUNT_END, 1.0F, 1.0F);
         }
     }

@@ -2,7 +2,10 @@ package com.ondate.client.screen;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.ondate.Ondate;
+import com.ondate.abyss.AbyssPhase;
 import com.ondate.client.ClientGame;
+import com.ondate.client.abyss.AbyssClient;
+import com.ondate.client.abyss.AbyssHud;
 import com.ondate.client.hud.OndateHud;
 import com.ondate.game.Phase;
 import com.ondate.net.Net;
@@ -100,7 +103,7 @@ public final class RemoteScreen extends Screen {
         // row 1
         this.key(1, x0, y0, () -> Component.translatable("ondate.remote.prepare", this.minutes), () -> !running(),
                 () -> press(Remote.PREPARE, this.minutes));
-        this.key(2, x0 + BUTTON_W + GAP + 2, y0, () -> Component.translatable(nextLabel()), () -> running() && ClientGame.phase() != Phase.BOSS
+        this.key(2, x0 + BUTTON_W + GAP + 2, y0, () -> Component.translatable(nextLabel()), () -> running() && (ClientGame.phase() != Phase.BOSS || abyss())
                 && ClientGame.phase() != Phase.VICTORY && ClientGame.phase() != Phase.DEFEAT, () -> press(Remote.NEXT, 0));
         this.key(3, x0 + 2 * (BUTTON_W + GAP + 2), y0, () -> Component.translatable(ClientGame.paused() && !ClientGame.is(Net.WAITING) ? "ondate.remote.resume" : "ondate.remote.pause"),
                 () -> fighting() || ClientGame.phase() == Phase.PREPARING, () -> press(Remote.PAUSE, 0));
@@ -114,7 +117,7 @@ public final class RemoteScreen extends Screen {
                 () -> press(Remote.TIME, 30));
         // row 3
         int y2 = y1 + BUTTON_H + GAP;
-        this.key(7, x0, y2, () -> Component.translatable("ondate.remote.centre"), () -> !fighting(), () -> press(Remote.CENTRE, 0));
+        this.key(7, x0, y2, () -> Component.translatable("ondate.remote.centre"), () -> !fighting() && !abyss(), () -> press(Remote.CENTRE, 0));
         this.key(8, x0 + BUTTON_W + GAP + 2, y2, () -> Component.translatable("ondate.remote.reload"), () -> true, () -> press(Remote.RELOAD, 0));
         this.key(9, x0 + 2 * (BUTTON_W + GAP + 2), y2, () -> this.stopArmed() ? Component.translatable("ondate.remote.stop_sure")
                 : Component.translatable("ondate.remote.stop"), RemoteScreen::running, this::stop);
@@ -139,8 +142,17 @@ public final class RemoteScreen extends Screen {
         return ClientGame.phase().fighting();
     }
 
+    /** The house that sinks, not the waves around a bunker: the game that is on, or the scenario chosen for the next. */
+    private static boolean abyss() {
+        return ClientGame.is(Net.ABYSS) || !ClientGame.phase().running() && data != null && data.abyss();
+    }
+
     private static boolean countdown() {
         Phase p = ClientGame.phase();
+        if (abyss() && AbyssClient.running()) {
+            AbyssPhase a = AbyssClient.phase();
+            return a == AbyssPhase.BUILD || a == AbyssPhase.SIREN || a == AbyssPhase.STAGE || a == AbyssPhase.BOSS;
+        }
         return p == Phase.PREPARING || p == Phase.ALARM || p == Phase.PAUSE;
     }
 
@@ -150,6 +162,13 @@ public final class RemoteScreen extends Screen {
     }
 
     private static String nextLabel() {
+        if (abyss()) {
+            return switch (ClientGame.phase()) {
+                case PREPARING -> "ondate.remote.abyss.start";
+                case ALARM -> "ondate.remote.abyss.now";
+                default -> "ondate.remote.abyss.next";
+            };
+        }
         return switch (ClientGame.phase()) {
             case PREPARING -> "ondate.remote.next.start";
             case ALARM -> "ondate.remote.next.now";
@@ -324,7 +343,11 @@ public final class RemoteScreen extends Screen {
         Net.GameState s = ClientGame.state();
         Phase p = ClientGame.phase();
         String clock = OndateHud.clock(ClientGame.remaining(partial));
-        Component c = switch (p) {
+        boolean dive = abyss() && AbyssClient.phase() == AbyssPhase.DIVE;
+        Component c = abyss() && p == Phase.ALARM ? Component.translatable("ondate.remote.status.abyss.alarm", clock)
+                : dive ? Component.translatable("ondate.remote.status.abyss.dive", s == null ? "" : s.waveName(), AbyssHud.metres(AbyssClient.depth(partial)))
+                : abyss() && p == Phase.WAVE ? Component.translatable("ondate.remote.status.abyss.stage", s == null ? 0 : s.wave(), s == null ? 0 : s.waves(), clock)
+                : switch (p) {
             case IDLE -> Component.translatable("ondate.remote.status.idle");
             case PREPARING -> Component.translatable("ondate.remote.status.prepare", clock);
             case ALARM -> s != null && s.wave() > s.waves() ? Component.translatable("ondate.remote.status.boss_alarm", clock)

@@ -1,5 +1,6 @@
 package com.ondate.server;
 
+import com.ondate.abyss.Abyss;
 import com.ondate.item.ModItems;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,6 +23,15 @@ public final class Keeper {
 
     public static void init() {
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> giveBack(newPlayer));
+        // who dies in the abyss drops nothing (see PlayerMixin): the new player has it all
+        ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
+            if (!alive && oldPlayer.level().dimension() == Abyss.DIMENSION) {
+                newPlayer.getInventory().replaceWith(oldPlayer.getInventory());
+                newPlayer.experienceLevel = oldPlayer.experienceLevel;
+                newPlayer.totalExperience = oldPlayer.totalExperience;
+                newPlayer.experienceProgress = oldPlayer.experienceProgress;
+            }
+        });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> KEPT.clear());
     }
 

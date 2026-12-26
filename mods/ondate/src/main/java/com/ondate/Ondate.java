@@ -1,6 +1,9 @@
 package com.ondate;
 
+import com.ondate.abyss.Abyss;
+import com.ondate.block.ModBlocks;
 import com.ondate.data.ModData;
+import com.ondate.entity.ModEntities;
 import com.ondate.game.Game;
 import com.ondate.item.ModItems;
 import com.ondate.net.Net;
@@ -34,11 +37,14 @@ public class Ondate implements ModInitializer {
     @Override
     public void onInitialize() {
         ModSounds.init();
+        ModEntities.init();
+        ModBlocks.init();
         ModItems.init();
         ModData.init();
         Net.init();
         Scenarios.init();
         Game.init();
+        Abyss.init();
         Remote.init();
         com.ondate.server.Keeper.init();
         Joining.init();

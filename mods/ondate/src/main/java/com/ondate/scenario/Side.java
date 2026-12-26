@@ -18,7 +18,10 @@ public enum Side {
     OVEST("ovest", -1, 0),
     NORDOVEST("nordovest", -1, -1),
     CASUALE("casuale", 0, 0),
-    TUTTI("tutti", 0, 0);
+    TUTTI("tutti", 0, 0),
+    /** Only in the water of the abyss: from above and from below. */
+    SOPRA("sopra", 0, 0),
+    SOTTO("sotto", 0, 0);
 
     public final String id;
     /** The direction from the bunker towards this side (not normalised for the diagonals). */
@@ -33,7 +36,7 @@ public enum Side {
 
     /** True for the eight real sides. */
     public boolean fixed() {
-        return this != CASUALE && this != TUTTI;
+        return this.dx != 0 || this.dz != 0;
     }
 
     /** Angle of the direction (radians, atan2(z, x)). */
@@ -41,9 +44,13 @@ public enum Side {
         return Math.atan2(this.dz, this.dx);
     }
 
-    /** Bit of this side in the mask sent to the clients (bit 8 = random / all round). */
+    /** Bit of this side in the mask sent to the clients (bit 8 = random / all round, 9 = above, 10 = below). */
     public int bit() {
-        return this.fixed() ? 1 << this.ordinal() : 1 << 8;
+        return this.fixed() ? 1 << this.ordinal() : this == SOPRA ? 1 << 9 : this == SOTTO ? 1 << 10 : 1 << 8;
+    }
+
+    public boolean vertical() {
+        return this == SOPRA || this == SOTTO;
     }
 
     public static final Side[] FOUR = {NORD, EST, SUD, OVEST};
@@ -66,6 +73,8 @@ public enum Side {
             case "no", "nw", "northwest" -> NORDOVEST;
             case "random", "caso", "acaso", "ovunque", "intorno" -> CASUALE;
             case "all", "tutto", "ognilato" -> TUTTI;
+            case "alto", "dallalto", "up", "above" -> SOPRA;
+            case "basso", "dalbasso", "down", "below" -> SOTTO;
             default -> null;
         };
     }

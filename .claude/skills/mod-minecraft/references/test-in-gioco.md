@@ -2,7 +2,7 @@
 
 Compilare non basta: le cose che si rompono davvero sono i clic, la sincronizzazione tra giocatori, cosa vede l'altro, i numeri. Per questo provo ogni mod con un **server dedicato e due client veri** che girano su schermi finti (Xvfb), li comando con **tasti e clic veri** (`xdotool`) e li faccio guardare da una **mod di test** che scrive cosa vede e scatta screenshot. Poi guardo le immagini.
 
-Tutto quello che serve è in `harness/` (per Fabric 26.3), in `harness/forge/` (per Forge 1.20.1, sezione 8); per 1.21.1 vedi in fondo.
+Tutto quello che serve è in `harness/prod/` (per Fabric 26.3, come lo avvia l'utente: sezione 9, il banco che uso adesso), in `harness/` (per Fabric 26.3 dentro lo sviluppo), in `harness/forge/` (per Forge 1.20.1, sezione 8); per 1.21.1 vedi in fondo.
 
 ## Indice
 1. Cosa serve nel container
@@ -12,6 +12,8 @@ Tutto quello che serve è in `harness/` (per Fabric 26.3), in `harness/forge/` (
 5. Ricette di prova che hanno funzionato
 6. Guardare i risultati
 7. Altre versioni e altri casi
+8. Forge 1.20.1 (`harness/forge/`)
+9. Banco di produzione per 26.3 (`harness/prod/`)
 
 ## 1. Cosa serve nel container
 
@@ -117,10 +119,11 @@ Per la mod che provi aggiungi comandi suoi in `run()` (es. per le chiappe `aim <
 - **Un giocatore solo**: `runClient --args="--quickPlaySingleplayer <mondo>"`; per i comandi in singleplayer conviene eseguirli lato server con permessi da proprietario (la vecchia mod di test di Filo Rosso lo faceva con `server.getCommands().performPrefixedCommand(...withPermission(LevelBasedPermissionSet.OWNER))`).
 - **Fabric 1.21.1** (Sotto la Bedrock, Jumpscare!): stesso schema, ma la mod di test va riscritta con i nomi vecchi (`Minecraft.screen`, `setScreen`, `GuiGraphics`, `ResourceLocation`) e non serve `GlBackendMixin`. Le mod di test compilate con Loom e mappature chiamano i metodi di Minecraft ereditati dalle classi della mod facendo prima il cast alla classe di Minecraft, altrimenti il remapping in dev fallisce.
 - **Forge 1.20.1**: c'è un banco di prova suo, vedi la sezione 8 (usato per la Frusta Imperiale; Würstel e Yo-Yo erano stati verificati solo compilando e con anteprime offline).
-- **Client di produzione** (come lo avvia l'utente): Knot con il jar compilato e il classpath preso dal JSON della versione; utile per scoprire problemi che in dev non ci sono (fatto per Disabilità e Filo Rosso).
+- **Client di produzione** (come lo avvia l'utente): Knot con il jar compilato e il classpath preso dal JSON della versione; utile per scoprire problemi che in dev non ci sono (fatto per Disabilità e Filo Rosso); banco pronto per 26.3: sezione 9).
 - **Con le mod dell'utente** (Sodium, Iris, Simple Voice Chat, WorldEdit): mettile in `run/mods` del client e fai partire, per vedere conflitti di mixin o di tasti.
 
 ## 8. Forge 1.20.1 (`harness/forge/`)
+9. Banco di produzione per 26.3 (`harness/prod/`)
 
 Stesso schema (server dedicato, Mario e Luigi su Xvfb `:77`/`:78`, `xdotool`, mod di test che scrive `[ctest] ...` e legge `ftest_cmd.txt`), con queste differenze:
 - `harness/forge/setup.sh /home/user/Minecraft-mod/mods/<mod> $SCRATCH/test-forge` prepara **tre copie** del progetto (`srv/`, `cli1/` per Mario, `cli2/` per Luigi): anche Mario gira da una copia, così nella cartella della mod non nasce niente. Usa il wrapper Gradle della radice e il JDK 17, compila la mod, la mod di test e scarica gli asset (`downloadAssets`).
@@ -137,3 +140,11 @@ Trappole trovate qui:
 - In uno script di prova non usare `wait` da solo: aspetta anche server e client lanciati in background (lo script resta fermo per un'ora). Usa `wait $PID` del solo comando che ti serve.
 - Dopo un colpo che spinge (Schiocco Imperiale) il bersaglio non è più dov'era: rimettilo a posto prima della prova successiva.
 
+## 9. Banco di produzione per 26.3 (`harness/prod/`)
+
+È quello che uso adesso per le mod 26.3 (Soldi, Troll 1.1, Ondate): il server ufficiale di Fabric e fino a tre client avviati con Knot come fa un launcher, con **i jar che riceve l'utente** (Fabric API da Modrinth, le altre mod che usa) più la mod di test. Parte in un minuto e mezzo, non lascia niente nella cartella della mod, e i mondi vecchi vengono messi da parte a ogni giro.
+- **Una volta sola** per ogni scratchpad, dopo aver compilato almeno una mod 26.3 (serve la cache di Loom: client, librerie, asset): `SCRATCH=<scratchpad> JDK=/home/user/jdk/<jdk 25> harness/prod/prepare.sh`; poi metti in `$SCRATCH/bench/jars/` il jar di Fabric API.
+- **Per ogni prova**: `cd $SCRATCH/bench && ./setup.sh <cartella della mod> <mod_id> minecraft:normal 8675309 [altri jar]` (copia il jar compilato, compila la mod di test, prepara server e client), poi `./run.sh <mod_id> <file delle fasi> [2|3 client]` in sottofondo. Il diario è `bench/<mod_id>/driver_<fasi>.log`; le foto stanno in `cliA|cliB/screenshots` mentre gira e in `out-<ora>/` alla fine; `bench/<mod_id>/stop.sh` ferma tutto.
+- **Il file delle fasi** è bash normale (esempio: `harness/prod/example_phases.sh`; le funzioni sono in `lib/head.sh`). Quello che serve a più fasi va in `bench/<mod_id>/common.sh`, che viene messo prima da solo. I comandi della mod di test che riguardano una mod sola vanno in `bench/extra/<mod_id>.java` (una classe `Extra` come quella di `harness/ctest`).
+- `srv/config/` **resta** tra un giro e l'altro: per provare i file di configurazione di partenza nuovi va spostata via.
+- Un giro corto (due o tre cose da guardare) è meglio di uno lungo: si guarda subito, si corregge, si rilancia. Per contare un evento conta le righe del log **prima** di provocarlo (`waitlog` conta per testo cercato, e una riga uscita prima vale come nuova).

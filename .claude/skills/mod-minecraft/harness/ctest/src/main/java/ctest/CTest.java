@@ -46,6 +46,7 @@ import java.util.Map;
  *   ent <text>                       position, health (living ones) and size of every entity whose type contains the text
  *   track <ticks>                    log height and vertical speed every tick for a while
  *   particles                        how many particles there are
+ *   join <address>                   (out of a world, after a disconnection) connect to a server again
  *
  * Add the commands your mod needs in run() (the mod's classes are on the classpath when the driver
  * is built with -PmodJar=...).
@@ -255,20 +256,69 @@ public class CTest implements ClientModInitializer {
                     }
                 }
                 case "close" -> mc.gui.setScreen(null);
-                case "clearchat" -> mc.gui.hud.getChat().clearMessages(false);
                 case "status" -> this.status(mc);
                 case "ent" -> {
                     for (Entity e : mc.level.entitiesForRendering()) {
                         if (e.getType().toString().contains(w[1])) {
                             String hp = e instanceof LivingEntity le ? String.format(Locale.ROOT, "%.2f", le.getHealth()) : "-";
-                            log(String.format(Locale.ROOT, "ent %s id %d at %.2f %.2f %.2f dist %.2f hp %s alive %s size %.2f", e.getType(), e.getId(),
-                                    e.getX(), e.getY(), e.getZ(), e.distanceTo(mc.player), hp, e.isAlive(), e.getBbWidth()));
+                            log(String.format(Locale.ROOT, "ent %s id %d at %.2f %.2f %.2f dist %.2f hp %s alive %s size %.2f height %.2f name %s", e.getType(), e.getId(),
+                                    e.getX(), e.getY(), e.getZ(), e.distanceTo(mc.player), hp, e.isAlive(), e.getBbWidth(), e.getBbHeight(),
+                                    e.hasCustomName() ? e.getCustomName().getString().replace(' ', '_') : "-"));
                         }
                     }
                 }
                 case "track" -> this.track = Integer.parseInt(w[1]);
                 case "particles" -> log("particles " + mc.particleEngine.countParticles());
-                default -> log("unknown: " + line);
+                case "heights" -> {
+                    // heights <radius> <step>: how flat the ground is around the player (loaded chunks only);
+                    // percentiles, so a tree or two does not count
+                    int r = Integer.parseInt(w[1]);
+                    int step = Integer.parseInt(w[2]);
+                    int px = net.minecraft.util.Mth.floor(mc.player.getX());
+                    int pz = net.minecraft.util.Mth.floor(mc.player.getZ());
+                    java.util.List<Integer> hs = new java.util.ArrayList<>();
+                    int wet = 0;
+                    for (int dx = -r; dx <= r; dx += step) {
+                        for (int dz = -r; dz <= r; dz += step) {
+                            int x = px + dx;
+                            int z = pz + dz;
+                            if (!mc.level.hasChunk(x >> 4, z >> 4)) {
+                                continue;
+                            }
+                            int h = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z);
+                            if (!mc.level.getFluidState(new net.minecraft.core.BlockPos(x, h - 1, z)).isEmpty()) {
+                                wet++;
+                            }
+                            hs.add(h);
+                        }
+                    }
+                    java.util.Collections.sort(hs);
+                    int n = hs.size();
+                    if (n == 0) {
+                        log("heights at " + px + " " + pz + " none");
+                        break;
+                    }
+                    log(String.format(Locale.ROOT, "heights at %d %d p10 %d p50 %d p90 %d n %d wet %d", px, pz, hs.get(n / 10), hs.get(n / 2),
+                            hs.get(Math.min(n - 1, n * 9 / 10)), n, wet));
+                }
+                case "clearchat" -> mc.gui.hud.getChat().clearMessages(false);
+                case "items" -> {
+                    // items [text]: what is in the inventory (slot, id, count)
+                    StringBuilder sb = new StringBuilder("items");
+                    for (int i = 0; i < mc.player.getInventory().getContainerSize(); i++) {
+                        net.minecraft.world.item.ItemStack st = mc.player.getInventory().getItem(i);
+                        String id = st.isEmpty() ? "" : net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
+                        if (!st.isEmpty() && (w.length < 2 || id.contains(w[1]))) {
+                            sb.append(" | ").append(i).append(' ').append(id).append(" x").append(st.getCount());
+                        }
+                    }
+                    log(sb.toString());
+                }
+                default -> {
+                    if (!Extra.run(mc, w, line)) {
+                        log("unknown: " + line);
+                    }
+                }
             }
         } catch (Exception e) {
             log("failed: " + line + " " + e);
@@ -280,6 +330,14 @@ public class CTest implements ClientModInitializer {
                 mc.player.getX(), mc.player.getY(), mc.player.getZ(), mc.player.getDeltaMovement().x, mc.player.getDeltaMovement().y,
                 mc.player.getDeltaMovement().z, mc.player.onGround(), mc.player.getHealth(), mc.player.experienceLevel));
         mc.player.getActiveEffects().forEach(e -> sb.append(" effect ").append(e.getEffect().getRegisteredName()));
+        int remotes = 0;
+        for (int i = 0; i < mc.player.getInventory().getContainerSize(); i++) {
+            net.minecraft.world.item.ItemStack st = mc.player.getInventory().getItem(i);
+            if (!st.isEmpty() && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).getPath().equals("telecomando")) {
+                remotes += st.getCount();
+            }
+        }
+        sb.append(" remote ").append(remotes).append(" mode ").append(mc.gameMode == null ? "?" : mc.gameMode.getPlayerMode().getName());
         for (Player p : mc.level.players()) {
             sb.append(String.format(Locale.ROOT, " | %s hp %.1f at %.1f %.1f %.1f", p.getGameProfile().name(), p.getHealth(), p.getX(), p.getY(), p.getZ()));
         }
@@ -303,6 +361,23 @@ public class CTest implements ClientModInitializer {
                 }
             }
             if (mc.player == null || mc.level == null) {
+                // out of a world (the server restarted): "join <address>" connects again
+                if (Files.exists(CMD) && mc.gui.screen() != null && !(mc.gui.screen() instanceof net.minecraft.client.gui.screens.ConnectScreen)) {
+                    try {
+                        List<String> lines = Files.readAllLines(CMD);
+                        if (!lines.isEmpty() && lines.get(0).startsWith("join ")) {
+                            Files.delete(CMD);
+                            String address = lines.get(0).substring(5).trim();
+                            log("do: " + lines.get(0));
+                            net.minecraft.client.gui.screens.ConnectScreen.startConnecting(mc.gui.screen(), mc,
+                                    net.minecraft.client.multiplayer.resolver.ServerAddress.parseString(address),
+                                    new net.minecraft.client.multiplayer.ServerData("test", address, net.minecraft.client.multiplayer.ServerData.Type.OTHER),
+                                    false, null);
+                        }
+                    } catch (Exception e) {
+                        log("join: " + e);
+                    }
+                }
                 return;
             }
             // the window of a headless client never has the focus

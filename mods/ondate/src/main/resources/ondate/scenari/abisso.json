@@ -1,0 +1,151 @@
+// LA FOSSA DELLE MARIANNE: una casa di vetro costruita in superficie scende negli abissi a tappe. Più si va giù, più la
+// pressione incrina i vetri, più è buio e più i mostri marini sono forti. Vince chi arriva vivo sul fondo.
+//
+// Si avvia con   /ondate abisso prepara <minuti>   (o scegliendo questo scenario dal telecomando e premendo Prepara).
+// Questo file si può cambiare anche a mondo aperto: la mod lo rilegge da sola quando non c'è una partita, oppure con
+// /ondate ricarica. Per rimetterlo com'era: /ondate ripristina abisso
+{
+  "tipo": "abisso",
+  "nome": "Fossa delle Marianne",
+  "descrizione": "Una casa di vetro contro undicimila metri d'acqua",
+
+  "minuti_preparazione": 10,          // il conto alla rovescia per costruire, se il comando non dice quanti minuti
+  "allarme_secondi": 10,              // la sirena prima di scendere
+  "aspetta_se_aperta_secondi": 60,    // se la casa non è chiusa, la discesa aspetta ancora questi secondi
+  "giocatori_base": 2,                // i mostri qui sotto sono pensati per questi giocatori: "in_piu_per_giocatore" ne aggiunge per gli altri
+
+  // La piattaforma segnata dove si costruisce: compare dove sei tu quando avvii (meglio in mare o in riva al mare).
+  // Quello che sta sulla piattaforma, dentro l'altezza, scende. La piattaforma fa da pavimento e non si rompe.
+  "area": { "larghezza": 15, "altezza": 9 },
+
+  // A ognuno, quando comincia la costruzione. Si scrivono come in /give, con quanti alla fine. Lista vuota [] = niente.
+  "materiali": [
+    "minecraft:glass 192",
+    "minecraft:glass_pane 32",
+    "minecraft:oak_door 1",
+    "minecraft:sea_lantern 8",
+    "minecraft:torch 16",
+    "minecraft:cooked_beef 16"
+  ],
+  // A ognuno, quando la casa scende. Il sigillante ripara in fretta e tappa i buchi; il cannone sonar colpisce attraverso il vetro.
+  "attrezzi": [
+    "ondate:sigillante",
+    "ondate:cannone_sonar",
+    "minecraft:trident[enchantments={\"minecraft:loyalty\":3,\"minecraft:impaling\":4}]",
+    "minecraft:turtle_helmet",
+    "minecraft:glass 16"
+  ],
+
+  "discesa_secondi": 25,              // da una tappa all'altra
+
+  "pressione": {
+    "fragili": ["#c:glass_blocks", "#c:glass_panes", "ondate:schiuma"],     // si incrinano per primi
+    "resistenti": [                                                            // non si incrinano mai
+      "minecraft:obsidian", "minecraft:crying_obsidian", "minecraft:iron_block", "minecraft:netherite_block",
+      "minecraft:reinforced_deepslate"
+    ],
+    "gli_altri": 0.3                  // tutti gli altri blocchi: quanto spesso si incrinano rispetto al vetro (0 = mai)
+  },
+
+  "ossigeno": {
+    "secondi": 90,                    // il conto alla rovescia che parte quando entra acqua
+    "torna_al_secondo": 2,            // quanti secondi tornano ogni secondo, quando la casa è di nuovo chiusa
+    "danno": 2                        // danno al secondo quando l'aria è finita (2 = un cuore)
+  },
+  "allagamento": {
+    "velocita": 1.0,                  // quanto in fretta entra l'acqua da un buco (cresce con la profondità)
+    "pompe": 1.5                      // quanto in fretta le pompe svuotano una stanza richiusa
+  },
+
+  "buio_sotto_i_metri": 1000,         // da qui in giù restano solo le luci messe da voi
+  "danno_fuori": 0.4,                 // chi sta fuori dalla casa: danno al secondo per ogni 1000 metri di profondità
+  "distanza": 20,                     // i mostri compaiono a questi blocchi dalla casa
+
+  // Quanti blocchi ci sono dal centro del corpo alla punta del muso, a grandezza 1. Serve solo se un mostro di un'altra mod infila
+  // la testa nel vetro (alza il numero) o si ferma troppo lontano (abbassalo). Esempio: { "altramod:orca": 2.5 }
+  "musi": { },
+
+  // Le tappe, dalla prima all'ultima:
+  //   profondita            metri
+  //   durata_secondi        quanto ci si ferma
+  //   si_incrinano          quanti blocchi si incrinano insieme, ogni "ogni_secondi"
+  //   per_riparare_secondi  quanto resiste un blocco incrinato se nessuno lo ripara (tasto destro tenuto)
+  //   mostri                come i gruppi delle ondate: mob (id, anche di altre mod), quanti, lato (nord, sud, est, ovest, nordest...,
+  //                         sopra, sotto, casuale, tutti), ogni_secondi, insieme, ritardo, vita, danno, velocita, scala, nome,
+  //                         specie (per Ancient Creature), riserva (il mob da usare se quello non è installato),
+  //                         scasso (quanto male fa ai vetri: 1 = una crepa a colpo, 0 = non li attacca), in_piu_per_giocatore
+  "tappe": [
+    {
+      "nome": "Barriera corallina", "profondita": 60, "durata_secondi": 50,
+      "si_incrinano": 1, "ogni_secondi": 20, "per_riparare_secondi": 40,
+      "mostri": [
+        { "mob": "minecraft:tropical_fish", "quanti": 8, "insieme": 4, "scasso": 0 },
+        { "mob": "minecraft:drowned", "quanti": 2, "ritardo": 8, "ogni_secondi": 6, "scasso": 0.5, "in_piu_per_giocatore": 0.5 }
+      ]
+    },
+    {
+      "nome": "Zona crepuscolare", "profondita": 900, "durata_secondi": 65,
+      "si_incrinano": 2, "ogni_secondi": 22, "per_riparare_secondi": 35,
+      "mostri": [
+        { "mob": "minecraft:glow_squid", "quanti": 3, "scasso": 0 },
+        { "mob": "minecraft:guardian", "quanti": 2, "ritardo": 5, "ogni_secondi": 8, "scasso": 0.6, "in_piu_per_giocatore": 0.5 },
+        { "mob": "minecraft:drowned", "quanti": 3, "lato": "sotto", "ritardo": 15, "ogni_secondi": 5, "scasso": 0.5 }
+      ]
+    },
+    {
+      "nome": "Zona di mezzanotte", "profondita": 2500, "durata_secondi": 75,
+      "si_incrinano": 2, "ogni_secondi": 20, "per_riparare_secondi": 32,
+      "mostri": [
+        { "mob": "ondate:rana_pescatrice", "quanti": 3, "scala": 1.4, "ritardo": 4, "ogni_secondi": 10, "lato": "tutti", "scasso": 0.8,
+          "in_piu_per_giocatore": 0.5 },
+        { "mob": "minecraft:guardian", "quanti": 2, "ritardo": 20, "ogni_secondi": 6, "scala": 1.4, "scasso": 0.7 }
+      ]
+    },
+    {
+      "nome": "Piana abissale", "profondita": 4800, "durata_secondi": 80,
+      "si_incrinano": 3, "ogni_secondi": 20, "per_riparare_secondi": 30,
+      "mostri": [
+        { "mob": "ancientcreature:ancient_creature", "specie": "dunkleosteus", "riserva": "ondate:rana_pescatrice", "quanti": 2, "ritardo": 5,
+          "ogni_secondi": 12, "lato": "tutti", "scasso": 1.2, "in_piu_per_giocatore": 0.34 },
+        { "mob": "ondate:rana_pescatrice", "quanti": 3, "scala": 1.7, "ritardo": 15, "ogni_secondi": 8, "scasso": 0.8 }
+      ]
+    },
+    {
+      "nome": "Zona adale", "profondita": 7200, "durata_secondi": 85,
+      "si_incrinano": 3, "ogni_secondi": 17, "per_riparare_secondi": 28,
+      "mostri": [
+        { "mob": "minecraft:elder_guardian", "quanti": 1, "ritardo": 4, "scasso": 1.5 },
+        { "mob": "ancientcreature:ancient_creature", "specie": "plesiosaurus", "riserva": "minecraft:elder_guardian", "quanti": 2, "ritardo": 12,
+          "ogni_secondi": 15, "lato": "tutti", "scasso": 1.2 },
+        { "mob": "ondate:rana_pescatrice", "quanti": 3, "scala": 2, "ritardo": 20, "ogni_secondi": 8, "scasso": 1, "in_piu_per_giocatore": 0.5 }
+      ]
+    },
+    {
+      "nome": "Fossa delle Marianne", "profondita": 9300, "durata_secondi": 90, "allarme": "massimo",
+      "si_incrinano": 4, "ogni_secondi": 16, "per_riparare_secondi": 25,
+      "mostri": [
+        { "mob": "ancientcreature:ancient_creature", "specie": "mosasaurus", "riserva": "ondate:calamaro_colossale", "quanti": 1, "ritardo": 4,
+          "scasso": 2 },
+        { "mob": "ancientcreature:ancient_creature", "specie": "megalodon", "riserva": "ondate:rana_pescatrice", "quanti": 2, "ritardo": 15,
+          "ogni_secondi": 18, "lato": "tutti", "scasso": 1.6 },
+        { "mob": "ondate:rana_pescatrice", "quanti": 3, "scala": 2.4, "ritardo": 25, "ogni_secondi": 8, "scasso": 1.2, "in_piu_per_giocatore": 0.5 }
+      ]
+    }
+  ],
+
+  // Il boss: un mob a scelta ingrandito. Aspetta appena sopra il fondo; se resiste più di "durata_massima" secondi, la casa scende lo stesso.
+  "boss": {
+    "mob": "ondate:calamaro_colossale",
+    "nome": "Il Guardiano della Fossa",
+    "scala": 2.4,
+    "vita": 260, "vita_in_piu_per_giocatore": 50,
+    "danno": 10,
+    "lato": "nord",
+    "barra": "viola",
+    "profondita": 10400,
+    "durata_massima": 120
+  },
+
+  // Dove si vince.
+  "fondo": { "nome": "Abisso Challenger", "profondita": 10935 }
+}

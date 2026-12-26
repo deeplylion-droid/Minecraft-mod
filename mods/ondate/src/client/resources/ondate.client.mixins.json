@@ -5,8 +5,13 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "BossHealthOverlayAccessor",
+    "EntityRendererMixin",
+    "FluidRendererMixin",
+    "FluidRenderingMixin",
+    "FogRendererMixin",
     "GameRendererMixin",
-    "HudMixin"
+    "HudMixin",
+    "LightmapMixin"
   ],
   "injectors": {
     "defaultRequire": 1

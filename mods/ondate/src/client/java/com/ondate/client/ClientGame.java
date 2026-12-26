@@ -26,6 +26,7 @@ public final class ClientGame {
     public static void clear() {
         state = null;
         Sounds.stop();
+        com.ondate.client.abyss.AbyssClient.clear();
     }
 
     public static Net.@Nullable GameState state() {

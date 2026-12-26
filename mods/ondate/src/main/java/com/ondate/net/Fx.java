@@ -34,6 +34,38 @@ public final class Fx {
     /** The countdown was changed by the director (number = seconds added, may be negative). */
     public static final int TIME = 13;
 
+    // ---- the house that sinks
+
+    /** The platform is there: build (number = minutes, text = the scenario). */
+    public static final int ABYSS_PREPARE = 20;
+    /** The siren: it is about to go down (number = seconds). */
+    public static final int ABYSS_SIREN = 21;
+    /** The house is not closed: it waits (number = seconds left). */
+    public static final int ABYSS_OPEN = 22;
+    /** It leaves the surface: the curtain of bubbles. */
+    public static final int ABYSS_SINK = 23;
+    /** Down to the next stop (number = its place, strength = metres, text = its name). */
+    public static final int ABYSS_DIVE = 24;
+    /** A stage begins (as above). */
+    public static final int ABYSS_STAGE = 25;
+    /** The boss's depth (text = its name). */
+    public static final int ABYSS_BOSS = 26;
+    /** The boss comes out of the dark (text = its name). */
+    public static final int ABYSS_BOSS_OUT = 27;
+    public static final int ABYSS_BOSS_DEAD = 28;
+    /** On the bottom, alive (number = how many, strength = metres, text = the bottom's name). */
+    public static final int ABYSS_BOTTOM = 29;
+    /** Nobody left (number = the stops reached, strength = metres). */
+    public static final int ABYSS_DEFEAT = 30;
+    /** Back on the surface: the curtain again. */
+    public static final int ABYSS_SURFACE = 31;
+    /** The pressure cracks something (number = how many blocks). */
+    public static final int ABYSS_CRACK = 32;
+    /** A block gave way. */
+    public static final int ABYSS_BREAK = 33;
+    /** From here down only the players' lamps. */
+    public static final int ABYSS_DARK = 34;
+
     public static void all(MinecraftServer server, int kind, int number, float strength, String text) {
         Net.sendAll(server, new Net.Event(kind, number, strength, text));
     }

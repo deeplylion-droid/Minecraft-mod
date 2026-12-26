@@ -23,7 +23,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The scenario files in {@code config/ondate/}: one {@code <id>.json} per scenario. The first time the folder
- * is empty the defaults of the jar are written there ({@code vanilla}, {@code dinosauri}); after that the
+ * is empty the defaults of the jar are written there ({@code vanilla}, {@code dinosauri}, {@code abisso}); after that the
  * files are the truth: they are read again with {@code /ondate ricarica}, and by themselves when one of them
  * changes (checked every few seconds while no wave is running, and before a game starts).
  */
@@ -32,7 +32,7 @@ public final class Scenarios {
     }
 
     /** The scenarios written into the folder the first time (from {@code ondate/scenari/} of the jar). */
-    public static final String[] DEFAULTS = {"vanilla", "dinosauri"};
+    public static final String[] DEFAULTS = {"vanilla", "dinosauri", "abisso"};
     private static final String JAR_DIR = "/ondate/scenari/";
 
     private static final Map<String, Scenario> LOADED = new LinkedHashMap<>();
@@ -86,15 +86,15 @@ public final class Scenarios {
     /** The scenario to use when none was chosen: the dinosaurs if they are installed, else the first. */
     public static @Nullable Scenario preferred() {
         Scenario dino = LOADED.get("dinosauri");
-        if (dino != null && !dino.waves().isEmpty() && ScenarioParser.installed(DINO_MOB)) {
+        if (dino != null && dino.abyss() == null && !dino.waves().isEmpty() && ScenarioParser.installed(DINO_MOB)) {
             return dino;
         }
         Scenario vanilla = LOADED.get("vanilla");
-        if (vanilla != null && !vanilla.waves().isEmpty()) {
+        if (vanilla != null && vanilla.abyss() == null && !vanilla.waves().isEmpty()) {
             return vanilla;
         }
         for (Scenario s : LOADED.values()) {
-            if (!s.waves().isEmpty()) {
+            if (!s.waves().isEmpty() && s.abyss() == null) {
                 return s;
             }
         }
