@@ -1,5 +1,8 @@
 package com.troll.server;
 
+import com.troll.guide.Guide;
+import com.troll.creature.CreatureFile;
+import com.troll.arena.Arena;
 import com.troll.config.TrollConfig;
 import com.troll.net.Net;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
@@ -43,6 +46,10 @@ public final class Joining {
             if (ServerPlayNetworking.canSend(p, Net.Config.TYPE)) {
                 it.remove();
                 ServerPlayNetworking.send(p, new Net.Config(TrollConfig.get()));
+                ServerPlayNetworking.send(p, new Net.CreatureConfig(CreatureFile.server().text()));
+                Arena.keepIn(p);
+                Arena.tell(p);
+                Guide.sendTo(p);
             } else if (e.getValue() > 100) {
                 it.remove();
                 p.connection.disconnect(Component.literal(
@@ -60,6 +67,23 @@ public final class Joining {
             if (ServerPlayNetworking.canSend(p, Net.Config.TYPE)) {
                 ServerPlayNetworking.send(p, packet);
             }
+        }
+    }
+
+    /** The creature's file changed. */
+    public static void sendCreatureToAll(MinecraftServer server) {
+        Net.CreatureConfig packet = new Net.CreatureConfig(CreatureFile.server().text());
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (ServerPlayNetworking.canSend(p, Net.CreatureConfig.TYPE)) {
+                ServerPlayNetworking.send(p, packet);
+            }
+        }
+    }
+
+    /** The arena opened, closed, or was flooded: everybody is told about the dimension he is in. */
+    public static void sendArenaToAll(MinecraftServer server) {
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            Arena.tell(p);
         }
     }
 }

@@ -1,0 +1,136 @@
+// ============================================================================================
+//  LA CREATURA  (ruolo "Evoluzione" della mod Troll)
+//
+//  /troll creatura <giocatore>  trasforma il giocatore in questa creatura: comincia piccola e
+//  cresce a stadi mangiando. /troll ferma lo fa tornare come prima.
+//  Le righe dopo // sono note. Salva il file: la mod lo rilegge da sola in pochi secondi.
+//  Se qualcosa non va, chi è operatore lo legge in chat. Per tornare a questo file: cancellalo
+//  (o rinominalo) e scrivi /troll ricarica.
+// ============================================================================================
+{
+  // ------------------------------------------------------------------------- chi è
+  "nome": "Squalo",                    // nei titoli e sopra la testa diventa "Cucciolo di Squalo", "Squalo Gigante"...
+
+  // che aspetto ha: "squalo" è il modello della mod (cambia a ogni stadio).
+  // Per riusare la mod con un altro animale scrivi il suo id, anche di altre mod:
+  //   "minecraft:dolphin"   "minecraft:axolotl"   "minecraft:wolf"   "minecraft:spider"
+  //   "ancientcreature:ancient_creature{Species:\"ancientcreature:megalodon\"}"
+  "aspetto": "squalo",
+
+  "vive_in_acqua": true,               // true = nuota, respira sott'acqua e fuori resiste poco; false = animale di terra
+
+  // che cosa perde quando muore: "niente", "crescita" (riparte dall'inizio dello stadio),
+  // "stadio" (torna allo stadio prima), "tutto" (torna cucciolo), "ruolo" (torna un giocatore normale)
+  "alla_morte": "crescita",
+
+  // ------------------------------------------------------------------------- gli stadi, dal più piccolo
+  // Se ne possono togliere o aggiungere (al massimo 8). L'ultimo non cresce più.
+  "stadi": [
+    {
+      "nome": "Cucciolo di {nome}",    // {nome} è il nome qui sopra
+      "lunghezza": 0.9,                // blocchi, dal muso alla coda
+      "vita": 10,                      // 20 = i dieci cuori di un giocatore
+      "danno": 3,                      // il morso (tasto sinistro)
+      "velocita": 1.0,                 // 1 = nuota veloce come un giocatore che scatta sott'acqua
+      "secondi_fuori_acqua": 12,       // poi comincia a soffocare. 0 = può stare fuori quanto vuole
+      "per_crescere": 30,              // punti di cibo per passare allo stadio dopo
+      "potere": "scatto"               // il potere nuovo che si sblocca in questo stadio
+    },
+    {
+      "nome": "Giovane {nome}",
+      "lunghezza": 2.0,
+      "vita": 20,
+      "danno": 5,
+      "velocita": 1.1,
+      "secondi_fuori_acqua": 25,
+      "per_crescere": 70,
+      "potere": "morso"
+    },
+    {
+      "nome": "{nome} Adulto",
+      "lunghezza": 4.5,
+      "vita": 40,
+      "danno": 9,
+      "velocita": 1.2,
+      "secondi_fuori_acqua": 60,
+      "per_crescere": 140,
+      "potere": "onda"
+    },
+    {
+      "nome": "{nome} Gigante",
+      "lunghezza": 9.0,
+      "vita": 80,
+      "danno": 16,
+      "velocita": 1.3,
+      "secondi_fuori_acqua": 0,
+      "per_crescere": 0,
+      "potere": "richiamo"
+    }
+  ],
+
+  // ------------------------------------------------------------------------- che cosa mangia (punti di crescita)
+  "cibo": {
+    // creature: conta chi viene ucciso a morsi. Le più piccole spariscono in un boccone.
+    "prede": {
+      "minecraft:tropical_fish": 3,
+      "minecraft:pufferfish": 3,
+      "minecraft:cod": 4,
+      "minecraft:salmon": 5,
+      "minecraft:squid": 8,
+      "minecraft:glow_squid": 9,
+      "minecraft:turtle": 10,
+      "minecraft:dolphin": 14,
+      "minecraft:drowned": 12,
+      "minecraft:guardian": 18,
+      "minecraft:elder_guardian": 60,
+      "minecraft:player": 25,          // gli amici sono un ottimo pasto
+      "troll:squalo": 20,              // gli squali ostili dell'arena (sono grossi: 40 per quelli adulti)
+      "mostri": 10,                    // tutti gli altri mostri
+      "animali": 8,                    // tutti gli altri animali
+      "altri": 5                       // tutto il resto (villici, golem...)
+    },
+    // oggetti lasciati in giro (li mangia toccandoli): punti per ogni pezzo
+    "oggetti": {
+      "#minecraft:fishes": 2,
+      "#minecraft:meat": 3,
+      "minecraft:cake": 10,
+      "minecraft:golden_carrot": 6,
+      "minecraft:golden_apple": 15,
+      "minecraft:enchanted_golden_apple": 60,
+      "minecraft:diamond": 8,
+      "minecraft:netherite_ingot": 30,
+      "cibo": 1,                       // tutti gli altri cibi
+      "altro": 0.1                     // qualsiasi altra cosa (mangia proprio tutto): 10 pezzi = 1 punto
+    },
+    "punti_massimi_per_boccone": 60,   // un mucchio intero non vale più di così
+    "vita_per_punto": 0.5              // mangiando si cura: mezzo punto vita ogni punto di cibo
+  },
+
+  // ------------------------------------------------------------------------- i poteri (tasti 1, 2, 3 e 4)
+  "poteri": {
+    "scatto": {
+      "nome": "Scatto",
+      "ricarica": 4,                   // secondi
+      "forza": 1.0                     // 1 = una decina di blocchi in acqua; fuori dall'acqua è un salto
+    },
+    "morso": {
+      "nome": "Morso spezzatutto",
+      "ricarica": 5,
+      "raggio": [1.2, 1.6, 2.2, 3.0],  // blocchi, uno per stadio
+      "durezza_massima": 50,           // pietra 1,5; ossidiana 50; la bedrock non si rompe mai
+      "lascia_oggetti": true           // i blocchi rotti lasciano i loro oggetti (che poi si può mangiare)
+    },
+    "onda": {
+      "nome": "Onda",
+      "ricarica": 12,
+      "raggio": 14,
+      "forza": 1.0                     // 1 = i giocatori volano via di circa sei blocchi
+    },
+    "richiamo": {
+      "nome": "Richiamo",
+      "ricarica": 45,
+      "quanti": 3,                     // squali amici che arrivano ad aiutarlo
+      "secondi": 40                    // per quanto restano
+    }
+  }
+}

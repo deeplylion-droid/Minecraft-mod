@@ -1421,6 +1421,24 @@ Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): tutti i giocatori dev
 - **Il file del personaggio**: `config/troll/troll.json` nella cartella del server (scritto la prima volta con tutte le spiegazioni). Si cambiano nome, i due colori (ne prendono la tinta corona, pixel, ruota, icone, particelle e barra), corona, distanza, e per ogni potere: acceso o spento, nome sulla ruota, descrizione, ricarica e durata; più i secondi del lag, la velocità con cui si sprofonda, quante copie, quanto dura l'antivirus, e i colpi del finale. Cambiato il file, il gioco lo rilegge da solo dopo qualche secondo (o con `/troll ricarica`): per un altro video, un altro personaggio.
 - **Comandi** `/troll` (da operatore, prima o dopo le riprese): `re <giocatore>`, `ferma [giocatore]`, `ricarica`, `forma` (mostra o nasconde la corona), `ricariche` (azzera le ricariche), `potere <potere> [giocatore]` (prova un potere senza ricarica), `antivirus <giocatori> [secondi]`, `ripulisci`; senza argomenti dice chi è il re.
 
+**Dalla 1.1.0: la creatura che cresce e l'arena di un chunk** (per il video *Sono diventato un cucciolo di megalodonte in un solo chunk!*). Sono due cose separate dal Re Glitch, che si possono usare insieme o da sole. Tutti i comandi in una pagina: [`COMANDI.md`](mods/troll/COMANDI.md).
+
+![Troll 1.1: i quattro stadi dello squalo, il gigante fuori dall'acqua, il morso visto da dentro, il chunk chiuso nell'End e nel mondo normale](docs/troll-1.1-preview.png)
+
+- **La creatura**: `/troll creatura <giocatore>` lo trasforma in un **cucciolo di squalo**, piccolo e debole (gli oggetti che aveva tornano alla fine). Mangiando pesci, mostri, amici e qualsiasi oggetto lasciato in acqua riempie la barra di crescita e cambia stadio, con un annuncio a tutti:
+
+  | Stadio | Lungo | Vita | Morso | Fuori dall'acqua | Potere nuovo |
+  |---|---|---|---|---|---|
+  | Cucciolo | 0,9 blocchi | 10 | 3 | 12 s | **1** Scatto |
+  | Giovane | 2 | 20 | 5 | 25 s | **2** Morso spezzatutto (rompe i blocchi davanti) |
+  | Adulto | 4,5 | 40 | 9 | 1 minuto | **3** Onda (spazza via i giocatori) |
+  | Gigante | 9 | 80 | 16 | quanto vuole | **4** Richiamo (3 squali amici per 40 s) |
+
+  Tasto sinistro = morso, 1-4 = poteri, destro = il potere scelto con la rotellina. In basso a schermo: vita, barra di crescita con lo stadio dopo, poteri con la ricarica; fuori dall'acqua la barra dell'aria e "TORNA A NUOTARE!". Quando muore riparte dall'inizio dello stadio.
+- **L'arena**: `/chunk avvia` chiude il mondo nel chunk dove sei, con quattro muri di luce azzurra che salgono da terra; vale anche nel Nether e nell'End (chi passa da un portale arriva dentro il quadrato). `/chunk acqua` lo riempie d'acqua un pezzo alla volta e ci mette pesci e squali ostili; `/chunk ferma` rimette tutto com'era, anche l'acqua.
+- **"Minecraft in un solo chunk"**: l'arena funziona da sola, senza creatura. Compaiono la guida a icone verso il drago, un baule con alberelli, semi, secchio, ossidiana e acciarino, i mostri di notte (in un chunk solo Minecraft non ne farebbe nascere) e qualche animale; nel chunk del Nether c'è il generatore di Blaze e in fondo a quello del mondo normale il portale dell'End con 6 occhi già messi; nell'End i cristalli non hanno gabbie e le frecce escono dal bordo.
+- **I file** `config/troll/creatura.json` e `config/troll/arena.json`, pieni di spiegazioni: nome e aspetto (lo squalo della mod o qualsiasi altro animale, anche di altre mod), stadi, vita, danno, cibo, poteri, quanta acqua, quali pesci e mostri, gli aiuti. Si salvano e la mod li rilegge da sola.
+
 ### Ondate (`mods/ondate/`)
 
 ![Il telecomando del regista, il conto alla rovescia per costruire, l'allarme con le frecce; i raptor che sfondano la porta e il muro, gli pteranodonti sul tetto; il T-Rex boss alto 22 blocchi accanto al bunker, la sua caduta, la vittoria](docs/ondate-preview.png)

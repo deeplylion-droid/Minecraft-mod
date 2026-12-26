@@ -2,6 +2,7 @@ package com.troll.client.fx;
 
 import com.troll.ModParticles;
 import com.troll.client.ClientState;
+import com.troll.client.creature.CreatureClient;
 import com.troll.client.hud.ScreenFx;
 import com.troll.config.TrollConfig;
 import com.troll.data.King;
@@ -70,6 +71,9 @@ public final class GlitchFx {
     public static void handle(Minecraft mc, Net.Fx fx) {
         ClientLevel level = mc.level;
         if (level == null || mc.player == null) {
+            return;
+        }
+        if (CreatureClient.handle(mc, fx)) {
             return;
         }
         TrollConfig cfg = ClientState.config;

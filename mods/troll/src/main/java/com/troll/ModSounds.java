@@ -29,6 +29,25 @@ public final class ModSounds {
     public static final SoundEvent FORM_ON = register("forma_on");
     public static final SoundEvent FORM_OFF = register("forma_off");
 
+    // the creature
+    public static final SoundEvent CREATURE_BITE = register("creatura_morso");
+    public static final SoundEvent CREATURE_EAT = register("creatura_mangia");
+    public static final SoundEvent CREATURE_CRUNCH = register("creatura_rompe");
+    public static final SoundEvent CREATURE_DASH = register("creatura_scatto");
+    public static final SoundEvent CREATURE_WAVE = register("creatura_onda");
+    public static final SoundEvent CREATURE_CALL = register("creatura_richiamo");
+    public static final SoundEvent CREATURE_CUB = register("creatura_cucciolo");
+    public static final SoundEvent CREATURE_ROAR = register("creatura_ruggito");
+    public static final SoundEvent CREATURE_GROW = register("creatura_cresce");
+    public static final SoundEvent CREATURE_DRY = register("creatura_fuori");
+    public static final SoundEvent CREATURE_POWER = register("creatura_potere");
+    // the one-chunk arena
+    public static final SoundEvent ARENA_CLOSE = register("arena_chiude");
+    public static final SoundEvent ARENA_OPEN = register("arena_apre");
+    public static final SoundEvent ARENA_WATER = register("arena_acqua");
+    public static final SoundEvent ARENA_HUM = register("arena_ronzio");
+    public static final SoundEvent STEP_DONE = register("tappa");
+
     private static SoundEvent register(String name) {
         Identifier id = Troll.id(name);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));

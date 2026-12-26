@@ -114,5 +114,149 @@
         "attenuation_distance": 48
       }
     ]
+  },
+  "creatura_morso": {
+    "subtitle": "subtitles.troll.creatura_morso",
+    "sounds": [
+      "troll:creatura_morso1",
+      "troll:creatura_morso2",
+      "troll:creatura_morso3"
+    ]
+  },
+  "creatura_mangia": {
+    "subtitle": "subtitles.troll.creatura_mangia",
+    "sounds": [
+      "troll:creatura_mangia1",
+      "troll:creatura_mangia2",
+      "troll:creatura_mangia3"
+    ]
+  },
+  "creatura_rompe": {
+    "subtitle": "subtitles.troll.creatura_rompe",
+    "sounds": [
+      {
+        "name": "troll:creatura_rompe1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "troll:creatura_rompe2",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "creatura_scatto": {
+    "subtitle": "subtitles.troll.creatura_scatto",
+    "sounds": [
+      "troll:creatura_scatto1",
+      "troll:creatura_scatto2"
+    ]
+  },
+  "creatura_onda": {
+    "subtitle": "subtitles.troll.creatura_onda",
+    "sounds": [
+      {
+        "name": "troll:creatura_onda",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creatura_richiamo": {
+    "subtitle": "subtitles.troll.creatura_richiamo",
+    "sounds": [
+      {
+        "name": "troll:creatura_richiamo",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "creatura_cucciolo": {
+    "subtitle": "subtitles.troll.creatura_cucciolo",
+    "sounds": [
+      "troll:creatura_cucciolo1",
+      "troll:creatura_cucciolo2",
+      {
+        "name": "troll:creatura_cucciolo3",
+        "volume": 0.8
+      }
+    ]
+  },
+  "creatura_ruggito": {
+    "subtitle": "subtitles.troll.creatura_ruggito",
+    "sounds": [
+      {
+        "name": "troll:creatura_ruggito1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "troll:creatura_ruggito2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creatura_cresce": {
+    "subtitle": "subtitles.troll.creatura_cresce",
+    "sounds": [
+      {
+        "name": "troll:creatura_cresce",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "creatura_fuori": {
+    "subtitle": "subtitles.troll.creatura_fuori",
+    "sounds": [
+      "troll:creatura_fuori1",
+      "troll:creatura_fuori2",
+      "troll:creatura_fuori3"
+    ]
+  },
+  "creatura_potere": {
+    "subtitle": "subtitles.troll.creatura_potere",
+    "sounds": [
+      "troll:creatura_potere"
+    ]
+  },
+  "arena_chiude": {
+    "subtitle": "subtitles.troll.arena_chiude",
+    "sounds": [
+      {
+        "name": "troll:arena_chiude",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "arena_apre": {
+    "subtitle": "subtitles.troll.arena_apre",
+    "sounds": [
+      {
+        "name": "troll:arena_apre",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "arena_acqua": {
+    "subtitle": "subtitles.troll.arena_acqua",
+    "sounds": [
+      {
+        "name": "troll:arena_acqua",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "arena_ronzio": {
+    "subtitle": "subtitles.troll.arena_ronzio",
+    "sounds": [
+      "troll:arena_ronzio"
+    ]
+  },
+  "tappa": {
+    "subtitle": "subtitles.troll.tappa",
+    "sounds": [
+      {
+        "name": "minecraft:random/levelup",
+        "volume": 0.7,
+        "pitch": 1.25
+      }
+    ]
   }
 }

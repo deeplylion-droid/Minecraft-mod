@@ -1,5 +1,8 @@
 package com.troll.server;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.server.MinecraftServer;
 import com.troll.net.Net;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -39,6 +42,24 @@ public final class Fx {
     public static void to(ServerPlayer p, int kind, int data) {
         if (ServerPlayNetworking.canSend(p, Net.Fx.TYPE)) {
             ServerPlayNetworking.send(p, new Net.Fx(kind, p.getId(), p.getX(), p.getY(), p.getZ(), data));
+        }
+    }
+
+    /** To everybody in the server, wherever they are (an evolution, a birth). */
+    public static void all(MinecraftServer server, int kind, Entity about, int data) {
+        Net.Fx fx = new Net.Fx(kind, about.getId(), about.getX(), about.getY(), about.getZ(), data);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (ServerPlayNetworking.canSend(p, Net.Fx.TYPE)) {
+                ServerPlayNetworking.send(p, fx);
+            }
+        }
+    }
+
+    /** One sound for each player, in his ears: never as many as the players near him. */
+    public static void soundToAll(MinecraftServer server, SoundEvent sound, float volume, float pitch) {
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            p.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound), SoundSource.PLAYERS, p.getX(), p.getY(), p.getZ(),
+                    volume, pitch, p.getRandom().nextLong()));
         }
     }
 

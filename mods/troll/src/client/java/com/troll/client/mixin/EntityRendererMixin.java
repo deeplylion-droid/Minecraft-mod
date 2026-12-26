@@ -2,6 +2,7 @@ package com.troll.client.mixin;
 
 import com.troll.client.ClientState;
 import com.troll.client.Targeting;
+import com.troll.creature.CreatureBody;
 import com.troll.data.ModData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.culling.Frustum;
@@ -9,6 +10,7 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -27,6 +29,14 @@ public abstract class EntityRendererMixin {
         if (entity instanceof Player p && entity != Minecraft.getInstance().player && ModData.king(p).invisible(p.level().getGameTime())
                 && !ClientState.amImmune()) {
             cir.setReturnValue(false);
+        }
+    }
+
+    /** The creature is longer than its hitbox: its tail must not vanish at the edge of the picture. */
+    @Inject(method = "getBoundingBoxForCulling", at = @At("RETURN"), cancellable = true)
+    private void troll$longer(Entity entity, float partial, CallbackInfoReturnable<AABB> cir) {
+        if (CreatureBody.is(entity)) {
+            cir.setReturnValue(cir.getReturnValue().inflate(CreatureBody.stage(entity).length() * 0.6));
         }
     }
 

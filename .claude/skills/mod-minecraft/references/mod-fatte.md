@@ -24,7 +24,7 @@ In ordine di tempo. Per ognuna: cosa ha chiesto l'utente, cosa c'è, cosa è eme
 | Disabilità Mescolate | `mods/disabilita-mescolate/` | `mescolate` | Fabric 26.3 | 1.0.0 |
 | Prigioni | `mods/prigioni/` | `prigioni` | Fabric 26.3 | 1.0.0 |
 | ClaudettoWGF | `mods/claudetto-wgf/` | `claudetto` | Fabric 26.3 | 1.0.4 |
-| Troll | `mods/troll/` | `troll` | Fabric 26.3 | 1.0.0 |
+| Troll | `mods/troll/` | `troll` | Fabric 26.3 | 1.1.0 |
 | Ondate | `mods/ondate/` | `ondate` | Fabric 26.3 | 1.0.0 |
 | Soldi | `mods/soldi/` | `soldi` | Fabric 26.3 | 1.0.0 |
 
@@ -291,6 +291,12 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Le particelle colorate dal codice vanno disegnate in **scala di grigi**: un quadratino già viola, moltiplicato per azzurro, diventa blu scuro.
   - Per riusare un personaggio con altri colori non servono altre texture: si ridipingono sul client (tinta per tinta) quando arriva il file.
   - In multiplayer le particelle nate addosso a chi guarda diventano quadrati enormi: ora saltate in `extract` se sono entro 1,3 blocchi dalla telecamera.
+- **1.1.0** (secondo dei tre lavori della pagina "Brief per le mod"): una creatura che cresce a stadi (cucciolo di squalo → gigante) e l'arena di un chunk (`/chunk`), usabili insieme o da sole. Scelte mie: 4 modelli diversi invece di uno ingrandito (il cucciolo buffo, il gigante con cicatrici e alghe); la creatura perde solo la crescita dello stadio quando muore; gli squali ostili non la attaccano; l'arena da sola ha la guida a icone e gli aiuti per arrivare davvero al drago (portale, Blaze, mostri).
+- **Cosa ho imparato qui (1.1)**:
+  - Per chiudere il mondo conviene il **bordo di vanilla** (uno per dimensione in 26.3) e disegnarci sopra i propri muri: mob, blocchi, perle e portali lo rispettano già. Restano da sistemare a mano le frecce (`clipIncludingBorder`), i liquidi e chi arriva da fuori.
+  - In un chunk solo vanilla non fa nascere mostri (24 blocchi dai giocatori): vanno messi dalla mod.
+  - Un giocatore con un altro corpo: hitbox con `Avatar.getDefaultDimensions` sui due lati, e **rinfrescarla sul client dopo la rinascita**; il disegno al posto del modello con un mixin alla HEAD di `LivingEntityRenderer.submit`.
+  - Un muro che "sale" deve cominciare all'altezza degli occhi: la prima versione partiva 34 blocchi più in basso e l'animazione finiva prima di vedersi.
 
 ## Ondate (Fabric 26.3)
 

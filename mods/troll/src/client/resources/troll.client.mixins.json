@@ -5,12 +5,17 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "AvatarRendererMixin",
+    "BossHealthOverlayAccessor",
+    "EntityRendererInvoker",
     "EntityRendererMixin",
     "GameRendererMixin",
     "HudMixin",
     "KeyboardInputMixin",
+    "LivingEntityRendererMixin",
+    "MinecraftMixin",
     "MouseHandlerMixin",
-    "PlayerModelMixin"
+    "PlayerModelMixin",
+    "WorldBorderRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

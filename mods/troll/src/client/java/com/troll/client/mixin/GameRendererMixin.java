@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.troll.Troll;
 import com.troll.client.ClientState;
+import com.troll.client.creature.CreatureClient;
 import com.troll.client.hud.ScreenFx;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -42,6 +43,14 @@ public abstract class GameRendererMixin {
         }
         if (ScreenFx.glitchOn()) {
             self.getRequestedPostEffects().add(TROLL_GLITCH);
+        }
+    }
+
+    /** A creature has no hands to show in first person. */
+    @Inject(method = "renderItemInHand", at = @At("HEAD"), cancellable = true)
+    private void troll$noHands(CallbackInfo ci) {
+        if (CreatureClient.is()) {
+            ci.cancel();
         }
     }
 

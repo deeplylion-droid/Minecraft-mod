@@ -1,5 +1,7 @@
 package com.troll.server;
 
+import com.troll.creature.CreatureBody;
+import com.troll.creature.Creatures;
 import com.troll.ModSounds;
 import com.troll.Troll;
 import com.troll.config.TrollConfig;
@@ -151,6 +153,10 @@ public final class Kings {
             if (other != p) {
                 uncrown(other, false);
             }
+        }
+        if (CreatureBody.is(p)) {
+            // one role at a time
+            Creatures.leave(p);
         }
         TrollConfig cfg = TrollConfig.get();
         p.setAttached(ModData.KING, new King(true, cfg.formAtStart(), 0L, 0));

@@ -4,9 +4,16 @@
   "package": "com.troll.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "AbstractArrowMixin",
+    "AvatarMixin",
+    "FlowingFluidMixin",
+    "ItemEntityMixin",
+    "LivingEntityAccessor",
+    "LivingEntityMixin",
     "MannequinAccess",
     "PlayerMixin",
-    "ServerGamePacketListenerImplMixin"
+    "ServerGamePacketListenerImplMixin",
+    "ServerPlayerAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

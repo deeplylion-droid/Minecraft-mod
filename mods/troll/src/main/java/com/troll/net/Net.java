@@ -1,5 +1,9 @@
 package com.troll.net;
 
+import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import java.util.List;
 import com.troll.Troll;
 import com.troll.config.TrollConfig;
 import io.netty.buffer.ByteBuf;
@@ -70,6 +74,98 @@ public final class Net {
         }
     }
 
+    /** The creature uses one of its powers (0-3). */
+    public record CreatureCast(int power) implements CustomPacketPayload {
+        public static final Type<CreatureCast> TYPE = new Type<>(Troll.id("creature_cast"));
+        public static final StreamCodec<ByteBuf, CreatureCast> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, CreatureCast::power, CreatureCast::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** The creature's file, as text (stages, look, powers: the client needs it to draw and to swim). */
+    public record CreatureConfig(String text) implements CustomPacketPayload {
+        public static final Type<CreatureConfig> TYPE = new Type<>(Troll.id("creature_config"));
+        public static final StreamCodec<ByteBuf, CreatureConfig> CODEC = StreamCodec.composite(ByteBufCodecs.stringUtf8(200000), CreatureConfig::text, CreatureConfig::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** To the creature: what it just ate and how much it is worth. */
+    public record Ate(float points, Component what) implements CustomPacketPayload {
+        public static final Type<Ate> TYPE = new Type<>(Troll.id("ate"));
+        public static final StreamCodec<RegistryFriendlyByteBuf, Ate> CODEC = StreamCodec.composite(
+                ByteBufCodecs.FLOAT, Ate::points, ComponentSerialization.STREAM_CODEC, Ate::what, Ate::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** A wave starts from here and runs out to {@code radius}. */
+    public record Wave(int by, double x, double y, double z, float radius) implements CustomPacketPayload {
+        public static final Type<Wave> TYPE = new Type<>(Troll.id("wave"));
+        public static final StreamCodec<ByteBuf, Wave> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Wave::by, ByteBufCodecs.DOUBLE, Wave::x, ByteBufCodecs.DOUBLE, Wave::y, ByteBufCodecs.DOUBLE, Wave::z,
+                ByteBufCodecs.FLOAT, Wave::radius, Wave::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** The one-chunk arena in the dimension where the player is: its corner, its colour, may arrows leave it, is it flooded and up to where. */
+    public record Arena(boolean on, int minX, int minZ, int colour, boolean arrows, boolean water, int top) implements CustomPacketPayload {
+        public static final Type<Arena> TYPE = new Type<>(Troll.id("arena"));
+        public static final StreamCodec<ByteBuf, Arena> CODEC = StreamCodec.composite(
+                ByteBufCodecs.BOOL, Arena::on, ByteBufCodecs.VAR_INT, Arena::minX, ByteBufCodecs.VAR_INT, Arena::minZ, ByteBufCodecs.INT, Arena::colour,
+                ByteBufCodecs.BOOL, Arena::arrows, ByteBufCodecs.BOOL, Arena::water, ByteBufCodecs.VAR_INT, Arena::top, Arena::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** Somewhere the guide points at: dimension (0 overworld, 1 Nether, 2 End) and block. */
+    public record Target(int dim, int x, int y, int z) {
+        public static final StreamCodec<ByteBuf, Target> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Target::dim, ByteBufCodecs.VAR_INT, Target::x, ByteBufCodecs.VAR_INT, Target::y, ByteBufCodecs.VAR_INT, Target::z, Target::new);
+    }
+
+    /** The guide to the dragon: finished steps, the current one, how much of it is done, where to go. */
+    public record GuideState(int route, int done, int current, int progress, int max, List<Target> targets, boolean on) implements CustomPacketPayload {
+        public static final Type<GuideState> TYPE = new Type<>(Troll.id("guide"));
+        public static final StreamCodec<ByteBuf, GuideState> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, GuideState::route, ByteBufCodecs.VAR_INT, GuideState::done, ByteBufCodecs.VAR_INT, GuideState::current,
+                ByteBufCodecs.VAR_INT, GuideState::progress, ByteBufCodecs.VAR_INT, GuideState::max,
+                Target.CODEC.apply(ByteBufCodecs.list()), GuideState::targets, ByteBufCodecs.BOOL, GuideState::on, GuideState::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    /** A step of the guide is done: the big icon and the confetti. */
+    public record Celebrate(int route, int step) implements CustomPacketPayload {
+        public static final Type<Celebrate> TYPE = new Type<>(Troll.id("celebrate"));
+        public static final StreamCodec<ByteBuf, Celebrate> CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Celebrate::route, ByteBufCodecs.VAR_INT, Celebrate::step, Celebrate::new);
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
     /** Kinds of {@link Fx}. */
     public static final int HIT = 0;
     public static final int SWAP = 1;
@@ -87,11 +183,27 @@ public final class Net {
     public static final int CROWNED = 13;
     public static final int SHUFFLED = 14;
     public static final int CLEAN_HIT = 15;
+    // the creature
+    public static final int CREATURE_BORN = 20;
+    public static final int EVOLVED = 21;
+    public static final int GULP = 22;
+    public static final int DASHED = 23;
+    public static final int CRUNCHED = 24;
+    public static final int SWEPT = 25;
+    public static final int CALLED = 26;
+    public static final int BITTEN = 27;
 
     public static void init() {
         PayloadTypeRegistry.serverboundPlay().register(Cast.TYPE, Cast.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(Form.TYPE, Form.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(CreatureCast.TYPE, CreatureCast.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Config.TYPE, Config.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(CreatureConfig.TYPE, CreatureConfig.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(Ate.TYPE, Ate.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(Wave.TYPE, Wave.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(Arena.TYPE, Arena.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(GuideState.TYPE, GuideState.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(Celebrate.TYPE, Celebrate.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Fx.TYPE, Fx.CODEC);
     }
 }

@@ -1,0 +1,70 @@
+// ============================================================================================
+//  L'ARENA DI UN CHUNK  (mod Troll)
+//
+//  /chunk avvia   chiude il mondo nel chunk dove sei (16 x 16 blocchi, dal fondo al cielo),
+//                 anche nel Nether e nell'End
+//  /chunk acqua   lo riempie d'acqua, con pesci e squali ostili
+//  /chunk ferma   toglie il limite (e l'acqua messa dalla mod)
+//  Funziona anche da sola, senza la creatura: "Minecraft in un solo chunk".
+//  Le righe dopo // sono note. Salva il file: la mod lo rilegge da sola in pochi secondi.
+// ============================================================================================
+{
+  "colore": "#36D6FF",                 // il colore del bordo
+  "frecce_oltre_il_bordo": true,       // le frecce escono dal chunk (nell'End servono per i cristalli)
+
+  // ------------------------------------------------------------------------- /chunk acqua
+  "acqua": {
+    "altezza": 18,                     // blocchi d'acqua sopra il terreno (mai più in basso del livello del mare)
+    "strati_al_secondo": 5             // quanto in fretta sale: 5 = si riempie in qualche secondo
+  },
+  "pesci": {
+    "al_massimo": 14,
+    "ogni_secondi": 6,                 // ne arriva uno nuovo finché non sono il massimo
+    "quali": {                         // id: quanto è comune (anche di altre mod)
+      "minecraft:cod": 5,
+      "minecraft:salmon": 4,
+      "minecraft:tropical_fish": 4,
+      "minecraft:squid": 2,
+      "minecraft:glow_squid": 1
+    }
+  },
+  "squali": {
+    "all_inizio": 1,
+    "al_massimo": 4,
+    "ogni_secondi": 75,
+    "grandezza": [2, 2, 2, 3],         // 2 = giovane (2 blocchi), 3 = adulto (4 blocchi e mezzo): ne esce una a caso
+    "ostili": true,                    // attaccano i giocatori in acqua
+    "attaccano_la_creatura": false     // true = mordono anche il giocatore-squalo, finché è più piccolo di loro (da cucciolo dura poco!)
+  },
+
+  // ------------------------------------------------------------------------- chi compare (senza acqua)
+  // Minecraft fa nascere i mostri solo ad almeno 24 blocchi dai giocatori: in un chunk solo non se ne
+  // vedrebbe mai uno. Li fa comparire la mod, qui dentro.
+  "mostri": {
+    "al_massimo": 5,                   // 0 = nessuno
+    "ogni_secondi": 25,                // di notte (o al buio, sotto terra)
+    "distanza": 6,                     // blocchi dal giocatore più vicino
+    "quali": {
+      "minecraft:zombie": 5,
+      "minecraft:skeleton": 4,
+      "minecraft:spider": 3,
+      "minecraft:creeper": 2,
+      "minecraft:enderman": 5          // servono le perle per gli occhi di ender
+    }
+  },
+  "animali": {
+    "al_massimo": 4,
+    "ogni_secondi": 120,
+    "quali": { "minecraft:cow": 3, "minecraft:pig": 3, "minecraft:sheep": 3, "minecraft:chicken": 3 }
+  },
+
+  // ------------------------------------------------------------------------- per poter finire il gioco in un chunk
+  "aiuti": {
+    "guida": "auto",                   // la guida a icone verso il drago: "auto" = senza creatura e senza acqua, true = sempre, false = mai
+    "baule": true,                     // un baule dove si comincia: alberelli, semi, farina d'ossa, secchio, ossidiana, acciarino
+    "portale_dell_end": true,          // una stanza in fondo al chunk col portale dell'End (6 occhi su 12 già messi)
+    "generatore_di_blaze": true,       // nel Nether, una stanzetta di mattoni col generatore di Blaze
+    "blaze_ed_enderman_lasciano_sempre": true,
+    "cristalli_senza_gabbia": true     // nell'End toglie le sbarre dai cristalli: da un chunk solo si colpiscono con l'arco
+  }
+}

@@ -1,5 +1,6 @@
 package com.troll.client.mixin;
 
+import com.troll.client.creature.CreatureVisual;
 import com.troll.client.render.TrollVisual;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -15,5 +16,6 @@ public abstract class AvatarRendererMixin {
             at = @At("TAIL"))
     private void troll$extract(Avatar entity, AvatarRenderState state, float partial, CallbackInfo ci) {
         TrollVisual.extract(entity, state, partial);
+        CreatureVisual.extract(entity, state, partial);
     }
 }
