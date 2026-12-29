@@ -118,6 +118,8 @@ public final class Ailments {
         long lastCalm;
         // the 1.2.0 conditions that change the body (casts, fainting, headache...)
         int body = -1;
+        /** When the last big episode started: with every condition together they keep some distance. */
+        long lastEpisode;
     }
 
     /** Gigantism: blocks walked between two heavy steps. */
@@ -140,7 +142,7 @@ public final class Ailments {
 
         // nobody can hurt you while you are choosing
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) ->
-                !(entity instanceof ServerPlayer player) || !Chooser.isChoosing(player));
+                !(entity instanceof ServerPlayer player) || !Chooser.isChoosing(player) && !AllAtOnce.choosing(player));
         ServerLivingEntityEvents.AFTER_DAMAGE.register((entity, source, baseDamage, damage, blocked) -> {
             if (entity instanceof ServerPlayer player && damage > 0.0F) {
                 afterDamage(player, source, damage);
@@ -153,6 +155,11 @@ public final class Ailments {
             newPlayer.setAttached(ModData.STATUS, Status.NONE);
             newPlayer.setAttached(ModData.SYMPTOMS, com.disabilities.condition.Symptoms.NONE);
             MinecraftServer server = newPlayer.level().getServer();
+            if (AllAtOnce.in(oldPlayer)) {
+                // every disability at once: at the end of the tick, when the new player surely has the old one's data
+                AllAtOnce.respawned(newPlayer, !alive);
+                return;
+            }
             if (!alive && server.getGameRules().get(ModRules.REROLL_ON_DEATH) && !ModData.picks(newPlayer).isEmpty()) {
                 Chooser.clear(newPlayer, true);
                 return;
@@ -339,11 +346,14 @@ public final class Ailments {
         if (!episodes) {
             return;
         }
-        if (picks.has(Condition.NARCOLEPSY) && !asleep) {
-            tickNarcolepsy(player, t, now);
-        }
         if (picks.has(Condition.TOURETTE) && !asleep) {
             tickTourette(player, t, now);
+        }
+        if (tooSoon(player, t, now)) {
+            return;
+        }
+        if (picks.has(Condition.NARCOLEPSY) && !asleep) {
+            tickNarcolepsy(player, t, now);
         }
         if (picks.has(Condition.PARKINSON) && !asleep) {
             tickParkinson(player, t, now, status);
@@ -401,6 +411,88 @@ public final class Ailments {
         }
     }
 
+    /** "Every disability at once" (1.3.0): one episode at a time, with a few seconds to breathe in between. */
+    private static boolean tooSoon(ServerPlayer player, Tracker t, long now) {
+        return AllAtOnce.in(player) && now - t.lastEpisode < com.disabilities.config.AllFile.get().gapTicks();
+    }
+
+    /** True if another episode (sleepwalking...) may start now; it counts as the last one. */
+    static boolean mayStart(ServerPlayer player, long now) {
+        Tracker t = tracker(player);
+        if (tooSoon(player, t, now)) {
+            return false;
+        }
+        t.lastEpisode = now;
+        return true;
+    }
+
+    private static void episode(ServerPlayer player) {
+        tracker(player).lastEpisode = player.level().getGameTime();
+    }
+
+    /** Conditions that go away while the others stay (1.3.0): whatever they were doing stops. */
+    static void dropped(ServerPlayer player, long lost) {
+        if (lost == 0L) {
+            return;
+        }
+        long now = player.level().getGameTime();
+        if ((lost & Condition.NARCOLEPSY.bit()) != 0 && ModData.asleep(player)) {
+            wake(player, null);
+        }
+        Status s = ModData.status(player);
+        Status n = s;
+        if ((lost & Condition.PARKINSON.bit()) != 0) {
+            n = n.withFreeze(0);
+        }
+        if ((lost & Condition.KYPHOSIS.bit()) != 0) {
+            n = n.withSpasm(0);
+        }
+        if ((lost & Condition.HYPERACUSIS.bit()) != 0) {
+            n = n.withPain(0);
+        }
+        if ((lost & Condition.HEMOPHILIA.bit()) != 0) {
+            n = n.withBleed(0);
+        }
+        if ((lost & Condition.ALIEN_HAND.bit()) != 0) {
+            n = n.withHand(0, -1);
+            tracker(player).pendingHand = -1;
+        }
+        if ((lost & Condition.GIGANTISM.bit()) != 0) {
+            n = n.withBonk(0);
+        }
+        if ((lost & Condition.OBESITY.bit()) != 0) {
+            n = n.withWinded(0);
+        }
+        if ((lost & Condition.AMNESIA.bit()) != 0) {
+            n = n.withConfused(0);
+        }
+        if (!n.equals(s)) {
+            player.setAttached(ModData.STATUS, n);
+        }
+        MoreAilments.dropped(player, lost, now);
+    }
+
+    /** Conditions that arrive while the others stay (1.3.0): their first episode comes within their turn. */
+    static void gained(ServerPlayer player, long gained) {
+        if (gained == 0L || !AllAtOnce.in(player)) {
+            return;
+        }
+        long now = player.level().getGameTime();
+        int turn = com.disabilities.config.AllFile.get().turnTicks();
+        RandomSource random = player.getRandom();
+        Tracker t = tracker(player);
+        if ((gained & Condition.NARCOLEPSY.bit()) != 0) {
+            t.nextSleep = now + between(random, turn / 6, turn * 2 / 3);
+        }
+        if ((gained & Condition.KYPHOSIS.bit()) != 0) {
+            t.nextSpasm = now + between(random, turn / 6, turn * 2 / 3);
+        }
+        if ((gained & Condition.ALIEN_HAND.bit()) != 0) {
+            t.nextHand = now + between(random, turn / 10, turn / 4);
+        }
+        MoreAilments.gained(player, gained, now, turn);
+    }
+
     // ---------------------------------------------------------------- senses
 
     private static void tickBlind(ServerPlayer player, Tracker t) {
@@ -424,6 +516,9 @@ public final class Ailments {
         return level.isBrightOutside() && !level.isRainingAt(head) && level.canSeeSky(head) && !player.isInWater();
     }
 
+    /** Every disability at once (1.3.0): the sun alone does not kill, or everybody would be dead within a minute. */
+    private static final float SUN_LEAVES = 4.0F;
+
     private static void tickAlbinism(ServerPlayer player, Tracker t, long now) {
         if (!inSun(player) || !player.getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
             t.sunTicks = 0;
@@ -437,7 +532,9 @@ public final class Ailments {
         }
         if (t.sunTicks >= 60 && t.sunTicks % 40 == 0) {
             level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.4F, 1.6F);
-            player.hurtServer(level, level.damageSources().source(ModDamage.SUNBURN), 1.0F);
+            if (!AllAtOnce.in(player) || com.disabilities.config.AllFile.get().sunKills || player.getHealth() > SUN_LEAVES) {
+                player.hurtServer(level, level.damageSources().source(ModDamage.SUNBURN), 1.0F);
+            }
             send(player, new Net.Episode(EpisodeKind.SUNBURN, 0));
             if (now - t.lastMessage > 600) {
                 t.lastMessage = now;
@@ -666,6 +763,7 @@ public final class Ailments {
     }
 
     public static boolean fallAsleep(ServerPlayer player, int ticks, boolean cataplexy) {
+        episode(player);
         long now = player.level().getGameTime();
         Status status = ModData.status(player);
         if (status.asleep(now)) {
@@ -766,6 +864,7 @@ public final class Ailments {
     }
 
     public static void freeze(ServerPlayer player, int ticks) {
+        episode(player);
         long now = player.level().getGameTime();
         setStatus(player, ModData.status(player).withFreeze(now + ticks));
         player.setSprinting(false);
@@ -783,6 +882,7 @@ public final class Ailments {
 
     /** Amnesia: the main inventory is shuffled. */
     public static void forgetInventory(ServerPlayer player) {
+        episode(player);
         Inventory inventory = player.getInventory();
         List<ItemStack> items = new ArrayList<>();
         int filled = 0;
@@ -808,6 +908,7 @@ public final class Ailments {
 
     /** Vertigo: you trip sideways. */
     public static void stumble(ServerPlayer player) {
+        episode(player);
         RandomSource random = player.getRandom();
         Vec3 look = player.getLookAngle().multiply(1, 0, 1);
         if (look.lengthSqr() < 1.0E-4) {
@@ -1013,6 +1114,7 @@ public final class Ailments {
 
     /** The back gets stuck: no moving for a few seconds. */
     public static void spasm(ServerPlayer player, int ticks) {
+        episode(player);
         ServerLevel level = player.level();
         long now = level.getGameTime();
         setStatus(player, ModData.status(player).withSpasm(now + ticks));
@@ -1089,6 +1191,7 @@ public final class Ailments {
 
     /** The alien hand starts doing something ({@code action} null = whatever it feels like). */
     public static void alienHand(ServerPlayer player, HandAction action) {
+        episode(player);
         if (action == null) {
             action = chooseHandAction(player);
         }

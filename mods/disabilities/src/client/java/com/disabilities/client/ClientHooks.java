@@ -103,6 +103,7 @@ public final class ClientHooks {
             bubble = Component.literal("?").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD);
         }
         v.bubble = bubble;
+        v.rows = iconRows(player, picks.mask());
         state.setData(Visuals.KEY, v);
         if (v.asleep || v.fainted) {
             // lying on the ground: what is in the hands would stick straight up out of the body
@@ -130,13 +131,36 @@ public final class ClientHooks {
                 state.scoreText = null;
                 v.bubble = null;
             } else if (Me.has(Condition.AMNESIA) && state.nameTag != null) {
-                state.nameTag = forgotten(picks.mask());
+                state.nameTag = forgotten(com.disabilities.condition.ModData.hand(player).in() ? com.disabilities.condition.ModData.hand(player).pool()
+                        : picks.mask());
             }
         }
     }
 
+    /** Every disability at once (1.3.0): so many icons to a row, over the name. */
+    private static final int ICONS_PER_ROW = 9;
+
+    private static java.util.List<Component> iconRows(Player player, long active) {
+        if (active == 0L || !com.disabilities.condition.ModData.hand(player).in()) {
+            return null;
+        }
+        java.util.List<Condition> list = Picks.list(active);
+        java.util.List<Component> rows = new java.util.ArrayList<>();
+        for (int from = 0; from < list.size(); from += ICONS_PER_ROW) {
+            StringBuilder glyphs = new StringBuilder();
+            for (Condition c : list.subList(from, Math.min(list.size(), from + ICONS_PER_ROW))) {
+                glyphs.append(c.glyph());
+            }
+            rows.add(Chooser.badge(glyphs.toString()));
+        }
+        return rows;
+    }
+
     /** What an amnesic player sees instead of a name. */
     public static Component forgotten(long mask) {
+        if (AllClient.on()) {
+            return Component.empty().append(Component.literal("???")).append(Component.literal(" \u00d7" + Long.bitCount(mask)).withStyle(ChatFormatting.GOLD));
+        }
         StringBuilder glyphs = new StringBuilder();
         for (Condition c : Picks.list(mask)) {
             glyphs.append(c.glyph());
@@ -154,6 +178,10 @@ public final class ClientHooks {
         }
         if (mask == 0) {
             return name;
+        }
+        if (AllClient.on()) {
+            // in the challenge the server sends everything the player still has: how many is enough here
+            return Component.empty().append(name).append(Component.literal(" \u00d7" + Long.bitCount(mask)).withStyle(ChatFormatting.GOLD));
         }
         StringBuilder glyphs = new StringBuilder();
         for (Condition c : Picks.list(mask)) {

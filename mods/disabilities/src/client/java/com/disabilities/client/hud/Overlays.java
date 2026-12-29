@@ -211,6 +211,10 @@ public final class Overlays {
 
     /** The player's own conditions, small, top left. */
     private static void badges(GuiGraphicsExtractor g, Picks picks) {
+        if (AllHud.list(g)) {
+            // every one of them (1.3.0): the list is on the other side
+            return;
+        }
         // while the new cards are on screen, the icons wait for them to land here
         if (picks.isEmpty() || com.disabilities.client.RerollClient.revealing()) {
             return;

@@ -51,6 +51,10 @@ public final class ModRules {
             .range(0, 1440).category(GameRuleCategory.PLAYER)
             .buildAndRegister(Disabilities.id("reroll_minutes"));
 
+    /** The icon guide to the dragon, while everybody has every disability (1.3.0). */
+    public static final GameRule<Boolean> GUIDE = GameRuleBuilder.forBoolean(true).category(GameRuleCategory.PLAYER)
+            .buildAndRegister(Disabilities.id("guide"));
+
     public static void init() {
     }
 

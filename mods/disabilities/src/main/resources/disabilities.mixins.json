@@ -5,12 +5,17 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "AvatarMixin",
+    "ChunkGeneratorMixin",
     "CommandsMixin",
     "ConsumableMixin",
+    "EnderDragonFightMixin",
+    "EnderEyeItemMixin",
     "InventoryMixin",
     "LivingEntityMixin",
     "PlayerMixin",
+    "PortalRoomMixin",
     "ServerGamePacketListenerImplMixin",
+    "ServerPlayerAccessor",
     "ServerPlayerMixin"
   ],
   "injectors": {

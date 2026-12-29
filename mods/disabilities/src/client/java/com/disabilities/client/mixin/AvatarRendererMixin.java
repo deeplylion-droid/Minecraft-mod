@@ -62,14 +62,23 @@ public abstract class AvatarRendererMixin {
     private void disabilities$bubble(AvatarRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera,
                                      CallbackInfo ci) {
         Visuals v = state.getData(Visuals.KEY);
-        if (v == null || v.bubble == null || state.isInvisible) {
+        if (v == null || v.bubble == null && v.rows == null || state.isInvisible) {
             return;
         }
         Vec3 attachment = state.nameTagAttachment != null ? state.nameTagAttachment : new Vec3(0.0, state.boundingBoxHeight, 0.0);
         int lines = (state.nameTag != null ? 1 : 0) + (state.scoreText != null ? 1 : 0);
         poseStack.pushPose();
         poseStack.translate(0.0F, lines * 9.0F * 1.15F * 0.025F + 0.03F, 0.0F);
-        collector.submitNameTag(poseStack, attachment, 0, v.bubble, !state.isDiscrete, state.lightCoords, camera);
+        if (v.rows != null) {
+            // every disability at once (1.3.0): all the icons, a few to a row, over the name
+            for (net.minecraft.network.chat.Component row : v.rows) {
+                collector.submitNameTag(poseStack, attachment, 0, row, !state.isDiscrete, state.lightCoords, camera);
+                poseStack.translate(0.0F, 9.0F * 1.15F * 0.025F, 0.0F);
+            }
+        }
+        if (v.bubble != null) {
+            collector.submitNameTag(poseStack, attachment, 0, v.bubble, !state.isDiscrete, state.lightCoords, camera);
+        }
         poseStack.popPose();
     }
 }

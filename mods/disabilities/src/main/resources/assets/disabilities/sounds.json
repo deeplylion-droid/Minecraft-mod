@@ -381,5 +381,11 @@
       "disabilities:card2"
     ],
     "subtitle": "subtitles.disabilities.card"
+  },
+  "victory": {
+    "sounds": [
+      "disabilities:victory"
+    ],
+    "subtitle": "subtitles.disabilities.victory"
   }
 }

@@ -117,7 +117,8 @@ public final class Reroll {
     }
 
     public static int mode(MinecraftServer server) {
-        if (period(server) <= 0) {
+        if (period(server) <= 0 || AllAtOnce.on(server)) {
+            // never, or everybody already has everything (1.3.0)
             return MODE_OFF;
         }
         if (clock(server).paused()) {
@@ -205,6 +206,9 @@ public final class Reroll {
 
     /** New conditions for everybody now (also from the command); the countdown starts again. False if nobody is playing. */
     public static boolean rerollNow(MinecraftServer server) {
+        if (AllAtOnce.on(server)) {
+            return false;
+        }
         RerollClock clock = clock(server);
         int round = clock.round() + 1;
         if (!reroll(server, round)) {

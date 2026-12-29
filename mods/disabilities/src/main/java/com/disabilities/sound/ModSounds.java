@@ -50,6 +50,9 @@ public final class ModSounds {
     public static final SoundEvent SHUFFLE = register("shuffle");
     public static final SoundEvent SHUFFLE_SHORT = register("shuffle_short");
 
+    /** The dragon is dead, with every disability (1.3.0). */
+    public static final SoundEvent VICTORY = register("victory");
+
     public static final SoundEvent[] VOCAL_TICS = {TIC_HM, TIC_WHISTLE, TIC_HEY, TIC_CLICK, TIC_SNIFF, TIC_GRUNT};
 
     private static SoundEvent register(String name) {

@@ -26,6 +26,9 @@ Se non è chiaro che la mod sia una sfida di questo tipo, chiedi con una domanda
 
 ## Quali file copiare
 
+**La via veloce** (mod 26.3): lo script `scripts/porta_guida_e_mondo.py` copia guida e mondo da `mods/soldi` in un'altra mod, con pacchetto, id, testi e tipo di mondo già cambiati, e scrive cosa resta da collegare a mano:
+`python3 .claude/skills/mod-minecraft/scripts/porta_guida_e_mondo.py mods/<mod> <pacchetto> <mod_id> <ClassePrincipale> <LOGGER> <id_mondo> "<Nome Mondo>"`. Usato per Disabilità 1.3.0. Non tocca i file che ci sono già. Quello che segue serve per capire cosa sono i pezzi, o per una mod diversa.
+
 **Guida**: da `mods/quattro-limiti/`, pacchetto `com.limiti`. È l'unica copia.
 - Server:
   - `guide/Step.java`: le tappe, con l'icona e il colore.

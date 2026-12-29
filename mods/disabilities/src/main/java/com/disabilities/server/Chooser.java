@@ -77,6 +77,10 @@ public final class Chooser {
     }
 
     private static void ready(ServerPlayer player) {
+        if (AllAtOnce.ready(player)) {
+            Reroll.sendTo(player);
+            return;
+        }
         Picks picks = ModData.picks(player);
         Body.refresh(player);
         Reroll.sendTo(player);
@@ -157,7 +161,9 @@ public final class Chooser {
     public static void broadcastRoster(MinecraftServer server) {
         Map<UUID, Long> masks = new HashMap<>();
         for (Map.Entry<UUID, Taken.Entry> e : taken(server).entries().entrySet()) {
-            masks.put(e.getKey(), e.getValue().mask());
+            ServerPlayer p = server.getPlayerList().getPlayer(e.getKey());
+            // every disability at once (1.3.0): the list shows how many they still have, resting ones too
+            masks.put(e.getKey(), p != null && AllAtOnce.in(p) ? ModData.hand(p).pool() : e.getValue().mask());
         }
         Net.Roster roster = new Net.Roster(masks);
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -210,6 +216,22 @@ public final class Chooser {
         // the old aids go first, so a new one can take the slot that was freed
         takeAids(player, before & ~mask);
         assign(player, mask, false);
+    }
+
+    /**
+     * "Every disability at once" (1.3.0): these are at work now. Whatever stays goes on as it was (a cast, the sugar,
+     * the timers), what goes away stops at once, what comes starts soon.
+     */
+    public static void swap(ServerPlayer player, long mask) {
+        long before = ModData.picks(player).mask();
+        long lost = before & ~mask;
+        takeAids(player, lost);
+        Ailments.dropped(player, lost);
+        player.setAttached(ModData.PICKS, new Picks(mask, true));
+        setTaken(player.level().getServer(), player.getUUID(), player.getGameProfile().name(), mask);
+        Ailments.gained(player, mask & ~before);
+        Body.refresh(player);
+        giveAids(player, false);
     }
 
     /** Takes away the cane, the inhaler, the bandages and the insulin pen of conditions the player no longer has. */

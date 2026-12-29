@@ -55,6 +55,7 @@ public class DisabilitiesClient implements ClientModInitializer {
     public void onInitializeClient() {
         Sided.sonar = player -> Fx.sonar();
         RerollClient.init();
+        AllClient.init();
         MoreFx.init();
 
         ClientPlayNetworking.registerGlobalReceiver(Net.OpenChooser.TYPE, (payload, context) -> {
@@ -82,6 +83,7 @@ public class DisabilitiesClient implements ClientModInitializer {
             Fx.reset();
             MoreFx.reset();
             RerollClient.reset();
+            AllClient.reset();
             ClientHooks.setRoster(Map.of());
         });
 
@@ -118,6 +120,8 @@ public class DisabilitiesClient implements ClientModInitializer {
         });
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(Accessories.ID, Accessories.INSTANCE);
         FirstPersonAids.init();
+        // the guide of the "every disability at once" challenge: beams over the places of the current step
+        net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents.COLLECT_SUBMITS.register(com.disabilities.client.guide.GuideClient::submit);
 
         // analgesia: you cannot tell how hurt you are
         HudElementRegistry.replaceElement(VanillaHudElements.HEALTH_BAR, vanilla -> (graphics, delta) -> {
@@ -138,6 +142,7 @@ public class DisabilitiesClient implements ClientModInitializer {
         MoreFx.tick(mc);
         Overlays.tick(mc);
         RerollClient.tick(mc);
+        AllClient.tick(mc);
         LocalPlayer player = mc.player;
         if (player == null || mc.level == null) {
             return;

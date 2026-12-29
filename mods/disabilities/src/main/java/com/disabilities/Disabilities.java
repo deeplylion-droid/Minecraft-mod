@@ -33,9 +33,15 @@ public class Disabilities implements ModInitializer {
         ModItems.init();
         ModRules.init();
         Net.init();
+        com.disabilities.net.AllNet.init();
+        com.disabilities.guide.GuideNet.init();
+        com.disabilities.config.AllFile.init();
         Chooser.init();
         Ailments.init();
         com.disabilities.server.Reroll.init();
+        com.disabilities.server.AllAtOnce.init();
+        com.disabilities.guide.Guide.init();
+        com.disabilities.world.FastWorld.init();
         Speech.init();
         DisabilityCommand.init();
     }

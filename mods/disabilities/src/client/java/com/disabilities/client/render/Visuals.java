@@ -25,6 +25,8 @@ public final class Visuals {
     /** Ticks since the gesture started. */
     public float gestureTime;
     public Component bubble;
+    /** Every disability at once (1.3.0): rows of icons over the name, the lowest first; null = not in the challenge. */
+    public java.util.List<Component> rows;
     /** 0 = left, 1 = right: the arm a one-armed player is missing (the off-hand side), also the alien hand. */
     public boolean missingLeftArm = true;
     /** Hyperacusis: hands on the ears. */

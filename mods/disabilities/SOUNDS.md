@@ -26,6 +26,15 @@ Usano i suoni di Minecraft, con un'altra intonazione o un altro volume (in `soun
 | `mumble` (sonnambulo che parla nel sonno) | `mob/villager/haggle1-3`, `mob/villager/idle1-3` |
 | `insulin` (penna d'insulina) | `random/click` |
 
+## La fanfara della 1.3.0
+
+`victory` (il drago è morto nella modalità «Tutte») è la stessa di Catena: `assets/disabilities/sounds/victory.ogg`, 5,99 s, fatta con registrazioni vere. **Crediti obbligatori (CC-BY)**:
+
+- **Gregor Quendel**, "Free Crowd Cheering Sounds" (CC-BY 4.0): https://opengameart.org/content/free-crowd-cheering-sounds (www.gregorquendel.com). Un pezzo di "03 - Strong cheering - I", tagliato e mescolato: il pubblico.
+- **LeeZH**, "Applause" (CC-BY 3.0): https://opengameart.org/content/applause. Tagliato dal suono finale del gioco *Yo Frankie!* della Blender Foundation (https://opengameart.org/content/endgame). Gli applausi.
+
+Ottoni, timpani, rullante e piatti vengono dalle librerie Versilian (CC0), come scritto in [`mods/catena/SOUNDS.md`](../catena/SOUNDS.md). La scena iniziale, le carte buttate e i cambi di turno usano le carte qui sopra e suoni di Minecraft (incudine, livello, esperienza).
+
 ## Gli altri suoni
 
 Tutti gli altri file di `assets/disabilities/sounds/` sono della 1.0 e della 1.1: sono sintetizzati con script Python, perché quelle versioni sono state fatte prima della regola dei suoni presi da librerie gratuite.

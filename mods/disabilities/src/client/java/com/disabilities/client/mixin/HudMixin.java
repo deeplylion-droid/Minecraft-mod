@@ -26,6 +26,9 @@ public abstract class HudMixin {
         if (!(Minecraft.getInstance().gui.screen() instanceof LevelLoadingScreen)) {
             Overlays.blackout(graphics, delta);
             com.disabilities.client.hud.RerollHud.draw(graphics, delta);
+            com.disabilities.client.guide.GuideClient.hud(graphics, delta);
+            com.disabilities.client.guide.GuideClient.celebration(graphics, delta);
+            com.disabilities.client.hud.AllHud.draw(graphics, delta);
         }
     }
 }

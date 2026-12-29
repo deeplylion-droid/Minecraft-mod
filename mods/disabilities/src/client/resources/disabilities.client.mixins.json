@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "AvatarRendererMixin",
+    "BossHealthOverlayAccessor",
     "CameraMixin",
     "DebugScreenOverlayMixin",
     "FogRendererMixin",

@@ -788,7 +788,7 @@ public final class MoreAilments {
             st.nextWalk = now + (level.isDarkOutside() ? wait * 2 / 3 : wait);
         }
         if (now >= st.nextWalk) {
-            if (safe(player)) {
+            if (safe(player) && Ailments.mayStart(player, now)) {
                 sleepwalk(player, between(player.getRandom(), WALK_SHORTEST, WALK_LONGEST));
                 st.nextWalk = 0;
             } else {
@@ -820,6 +820,46 @@ public final class MoreAilments {
             player.sendOverlayMessage(Component.translatable("disabilities.msg.woke_where").withStyle(ChatFormatting.BLUE));
         }
         Body.refresh(player);
+    }
+
+    // ---------------------------------------------------------------- every one of them at once (1.3.0)
+
+    /** Conditions that go away while the others stay: their symptoms go with them. */
+    static void dropped(ServerPlayer player, long lost, long now) {
+        Symptoms s = ModData.symptoms(player);
+        if ((lost & Condition.FRAGILE_BONES.bit()) != 0) {
+            s = s.withCast(0, 0).withCast(1, 0).withCast(2, 0).withCast(3, 0);
+        }
+        if ((lost & Condition.DIABETES.bit()) != 0) {
+            s = s.withFaint(0).withSugar(Symptoms.NORMAL_SUGAR);
+        }
+        if ((lost & Condition.SLEEPWALKING.bit()) != 0) {
+            s = s.withWalk(0);
+        }
+        if ((lost & Condition.MIGRAINE.bit()) != 0) {
+            s = s.withAura(0).withHeadache(0);
+        }
+        if ((lost & Condition.CLAUSTROPHOBIA.bit()) != 0) {
+            s = s.withPanic(0, 0);
+            state(player).panic = 0.0F;
+        }
+        if ((lost & Condition.MOTION_SICKNESS.bit()) != 0) {
+            s = s.withQueasy(0).withVomit(0);
+        }
+        set(player, s);
+    }
+
+    /** Conditions that arrive for their turn: the first episode comes within it. */
+    static void gained(ServerPlayer player, long gained, long now, int turn) {
+        State st = state(player);
+        RandomSource random = player.getRandom();
+        if ((gained & Condition.SLEEPWALKING.bit()) != 0) {
+            st.nextWalk = now + between(random, turn / 6, turn * 2 / 3);
+        }
+        if ((gained & Condition.MIGRAINE.bit()) != 0) {
+            st.migraineClock = 0;
+            st.migraineDue = Math.max(5, between(random, turn / 8, turn / 2) / 20);
+        }
     }
 
     // ---------------------------------------------------------------- helpers

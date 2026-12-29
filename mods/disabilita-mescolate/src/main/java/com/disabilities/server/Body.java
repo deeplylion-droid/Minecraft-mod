@@ -89,6 +89,11 @@ public final class Body {
                 }
             }
         }
+        // two conditions that weaken the jump must still leave one block (crutches and obesity did not)
+        Sum jump = sums.get(Attributes.JUMP_STRENGTH);
+        if (jump.mul > 0.0 && jump.mul < LOWEST_JUMP) {
+            jump.mul = LOWEST_JUMP;
+        }
         // episodes
         if (status.asleep(now) || status.frozen(now) || status.spasm(now)) {
             mul(sums, Attributes.MOVEMENT_SPEED, 0.0);
@@ -129,6 +134,9 @@ public final class Body {
             instance.addOrUpdateTransientModifier(new AttributeModifier(id, amount, operation));
         }
     }
+
+    /** The weakest jump that still climbs a block (0.42 x this = 1.05 blocks). */
+    private static final double LOWEST_JUMP = 0.9;
 
     private static void mul(Map<Holder<Attribute>, Sum> sums, Holder<Attribute> attribute, double factor) {
         sums.get(attribute).mul *= factor;

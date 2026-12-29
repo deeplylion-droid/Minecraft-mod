@@ -67,6 +67,12 @@ public final class RerollClient {
         pending = null;
     }
 
+    /** Every disability at once starts (1.3.0): the cards on screen make room for it. */
+    public static void stopReveal() {
+        pending = null;
+        revealStart = -1;
+    }
+
     private static boolean canStart(Minecraft mc) {
         return mc.player != null && mc.level != null && mc.player.tickCount > 30 && !(mc.gui.screen() instanceof LevelLoadingScreen)
                 && !LetaleClient.cinematic();

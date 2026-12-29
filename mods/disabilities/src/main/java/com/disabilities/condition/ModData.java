@@ -31,7 +31,19 @@ public final class ModData {
     public static final AttachmentType<RerollClock> CLOCK = AttachmentRegistry.create(Disabilities.id("reroll_clock"),
             b -> b.persistent(RerollClock.CODEC));
 
+    /** "Every disability at once" (1.3.0): what each player has got rid of. Saved, kept on death, known by every client. */
+    public static final AttachmentType<AllHand> ALL_HAND = AttachmentRegistry.create(Disabilities.id("all_hand"),
+            b -> b.persistent(AllHand.CODEC).copyOnDeath().syncWith(AllHand.STREAM_CODEC, AttachmentSyncPredicate.all()));
+
+    /** On the overworld: is that challenge on, and the turns of those that cannot stay together. */
+    public static final AttachmentType<AllClock> ALL_CLOCK = AttachmentRegistry.create(Disabilities.id("all_clock"),
+            b -> b.persistent(AllClock.CODEC));
+
     public static void init() {
+    }
+
+    public static AllHand hand(Entity entity) {
+        return entity.getAttachedOrElse(ALL_HAND, AllHand.NONE);
     }
 
     public static Picks picks(Entity entity) {

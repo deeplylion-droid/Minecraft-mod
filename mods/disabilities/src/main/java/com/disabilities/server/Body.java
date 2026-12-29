@@ -90,6 +90,14 @@ public final class Body {
                 }
             }
         }
+        // two conditions that weaken the jump must still leave one block (crutches and obesity did not)
+        atLeast(sums, Attributes.JUMP_STRENGTH, LOWEST_JUMP);
+        if (AllAtOnce.in(player)) {
+            // with every one of them together (1.3.0) nobody would walk any more
+            double slowest = com.disabilities.config.AllFile.get().slowest;
+            atLeast(sums, Attributes.MOVEMENT_SPEED, slowest);
+            atLeast(sums, Attributes.BLOCK_BREAK_SPEED, slowest);
+        }
         // episodes
         if (status.asleep(now) || status.frozen(now) || status.spasm(now)) {
             mul(sums, Attributes.MOVEMENT_SPEED, 0.0);
@@ -174,6 +182,17 @@ public final class Body {
         AttributeModifier current = instance.getModifier(id);
         if (current == null || current.amount() != amount || current.operation() != operation) {
             instance.addOrUpdateTransientModifier(new AttributeModifier(id, amount, operation));
+        }
+    }
+
+    /** The weakest jump that still climbs a block (0.42 x this = 1.05 blocks). */
+    private static final double LOWEST_JUMP = 0.9;
+
+    /** The conditions together never take an attribute below {@code least} (unless one of them forbids it). */
+    private static void atLeast(Map<Holder<Attribute>, Sum> sums, Holder<Attribute> attribute, double least) {
+        Sum sum = sums.get(attribute);
+        if (sum.mul > 0.0 && sum.mul < least) {
+            sum.mul = least;
         }
     }
 

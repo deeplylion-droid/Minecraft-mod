@@ -54,7 +54,8 @@ public final class DisabilityCommand {
     }
 
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        dispatcher.register(Commands.literal("disabilita")
+        com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("disabilita");
+        root
                 .executes(c -> mine(c.getSource()))
                 .then(Commands.literal("lista").executes(c -> list(c.getSource())))
                 .then(Commands.literal("info")
@@ -91,7 +92,11 @@ public final class DisabilityCommand {
                                         List.of(c.getSource().getPlayerOrException())))
                                 .then(Commands.argument("giocatori", EntityArgument.players())
                                         .executes(c -> event(c.getSource(), StringArgumentType.getString(c, "tipo"),
-                                                EntityArgument.getPlayers(c, "giocatori")))))));
+                                                EntityArgument.getPlayers(c, "giocatori"))))));
+        root.then(AllCommand.tutte());
+        com.disabilities.world.WorldCommand.add(root);
+        dispatcher.register(root);
+        AllCommand.alias(dispatcher);
     }
 
     /** prima [seconda [terza ...]]: any number of conditions from 1 to {@link Condition#MOST}. */
@@ -189,6 +194,10 @@ public final class DisabilityCommand {
     }
 
     private static int reopen(CommandSourceStack source, Collection<ServerPlayer> players) {
+        if (AllAtOnce.on(source.getServer())) {
+            source.sendFailure(Component.translatable("disabilities.command.all_on"));
+            return 0;
+        }
         for (ServerPlayer player : players) {
             Chooser.clear(player, true);
         }
@@ -197,6 +206,10 @@ public final class DisabilityCommand {
     }
 
     private static int assign(CommandSourceStack source, Collection<ServerPlayer> players, List<Condition> list) throws CommandSyntaxException {
+        if (AllAtOnce.on(source.getServer())) {
+            source.sendFailure(Component.translatable("disabilities.command.all_on"));
+            return 0;
+        }
         long mask = 0;
         for (int i = 0; i < list.size(); i++) {
             Condition a = list.get(i);
@@ -221,6 +234,10 @@ public final class DisabilityCommand {
 
     /** {@code count} 0 = the smallest number the rules allow. */
     private static int random(CommandSourceStack source, Collection<ServerPlayer> players, int count) {
+        if (AllAtOnce.on(source.getServer())) {
+            source.sendFailure(Component.translatable("disabilities.command.all_on"));
+            return 0;
+        }
         int done = 0;
         net.minecraft.server.MinecraftServer server = source.getServer();
         int n = count > 0 ? count : Reroll.randomMode(server) ? Reroll.perPlayer(server) : ModRules.minPicks(server);
@@ -239,6 +256,10 @@ public final class DisabilityCommand {
     }
 
     private static int remove(CommandSourceStack source, Collection<ServerPlayer> players) {
+        if (AllAtOnce.on(source.getServer())) {
+            source.sendFailure(Component.translatable("disabilities.command.all_on"));
+            return 0;
+        }
         for (ServerPlayer player : players) {
             Chooser.clear(player, false);
         }
@@ -260,6 +281,10 @@ public final class DisabilityCommand {
     }
 
     private static int rerollNow(CommandSourceStack source) {
+        if (AllAtOnce.on(source.getServer())) {
+            source.sendFailure(Component.translatable("disabilities.command.all_on"));
+            return 0;
+        }
         if (!Reroll.rerollNow(source.getServer())) {
             source.sendFailure(Component.translatable("disabilities.command.reroll_nobody"));
             return 0;

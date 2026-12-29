@@ -16,13 +16,20 @@ public final class Dyslexia {
     private Dyslexia() {
     }
 
+    /** Marks a text that stays readable for everybody (the rules of the challenge, for those who watch the video). */
+    private static final String PLAIN = "disabilities:plain";
+
+    public static net.minecraft.network.chat.MutableComponent plain(net.minecraft.network.chat.Component text) {
+        return net.minecraft.network.chat.Component.empty().withStyle(s -> s.withInsertion(PLAIN)).append(text);
+    }
+
     public static FormattedCharSequence apply(FormattedCharSequence text) {
         if (!Me.has(Condition.DYSLEXIA)) {
             return text;
         }
         Collector c = new Collector();
         text.accept(c);
-        if (c.size < 3) {
+        if (c.size < 3 || PLAIN.equals(c.styles[0].getInsertion())) {
             return text;
         }
         int n = c.size;

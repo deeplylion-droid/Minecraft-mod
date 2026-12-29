@@ -1,0 +1,30 @@
+// ===========================================================================
+//  DISABILITÀ - la modalità «Tutte» (/disabilita tutte, o /vincoli tutte)
+//
+//  Ognuno ha tutte le disabilità insieme; quelle che non possono stare insieme
+//  (nano e gigante, cieco e miope...) si danno il cambio a tempo. A ogni morte
+//  il giocatore se ne toglie una a scelta.
+//
+//  Cambia un numero e salva: la mod rilegge il file da sola in pochi secondi,
+//  anche a partita iniziata (oppure /disabilita tutte ricarica).
+//  Quello che sta dopo due barre // è una nota: non conta niente. Se sbagli
+//  qualcosa la mod lo dice in chat e usa il valore di partenza.
+//  Per tornare a questo file: /disabilita tutte ripristina.
+// ===========================================================================
+{
+  "secondi_turno": 120,            // ogni quanto si danno il cambio quelle che non vanno insieme (da 10 a 3600)
+  "tolte_a_ogni_morte": 1,         // quante se ne tolgono a ogni morte (0 = nessuna: buona fortuna)
+  "secondi_tra_episodi": 8,        // almeno questi secondi tra un attacco e l'altro (sonno, blocchi, inciampi, mano aliena...)
+  "velocita_minima": 0.6,          // tutte insieme rallentano: sotto questa parte della velocità normale non si scende (1 = normale)
+  "il_sole_uccide": false,         // albini: al sole si scende fino a 2 cuori e basta (true = si muore, in 43 secondi)
+  "guida": true,                   // la guida a icone verso il drago
+
+  // Quelle da non dare proprio, per esempio: ["muto", "dislessico"]
+  //   cieco, acromatopsia, miope, monocolo, albino, strabico, emicrania   (gli occhi)
+  //   sordo, iperacusia, muto, dislessico, tourette, amnesia
+  //   sedia, stampelle, monco, gobbo, ossa, mano                          (il corpo)
+  //   nano, gigante, obeso
+  //   parkinson, narcolessia, sonnambulo, vertigini, cinetosi, claustrofobia
+  //   asma, emofilia, allergia, insensibile, diabete
+  "escluse": []
+}

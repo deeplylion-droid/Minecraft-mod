@@ -45,10 +45,24 @@ public abstract class PlayerMixin {
     }
 
     /** Badges after the name: in chat, above the head, in death messages. */
+    /** Every disability at once (1.3.0): so many deaths, and nobody leaves canes and inhalers all over the place. */
+    @Inject(method = "dropEquipment", at = @At("HEAD"))
+    private void disabilities$keepAids(net.minecraft.server.level.ServerLevel level, CallbackInfo ci) {
+        if ((Object) this instanceof net.minecraft.server.level.ServerPlayer player && com.disabilities.server.AllAtOnce.in(player)) {
+            com.disabilities.server.Chooser.takeAids(player, ModData.picks(player).mask());
+        }
+    }
+
     @Inject(method = "getDisplayName", at = @At("RETURN"), cancellable = true)
     private void disabilities$badges(CallbackInfoReturnable<Component> cir) {
         Picks picks = ModData.picks((Player) (Object) this);
         if (picks.isEmpty()) {
+            return;
+        }
+        com.disabilities.condition.AllHand hand = ModData.hand((Player) (Object) this);
+        if (hand.in()) {
+            // every one of them (1.3.0): in a line of text only how many, the icons are over the head
+            cir.setReturnValue(cir.getReturnValue().copy().append(Component.literal(" \u00d7" + hand.left()).withStyle(net.minecraft.ChatFormatting.GOLD)));
             return;
         }
         StringBuilder glyphs = new StringBuilder();
