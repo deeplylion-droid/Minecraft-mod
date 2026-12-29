@@ -1,0 +1,86 @@
+// ===========================================================================
+//  ELEMENTI - le regole (config/elementi/elementi.json)
+//
+//  Ognuno è un elemento: ha due poteri (Z e Maiusc+Z), un prezzo da pagare e
+//  una cosa che può fare solo lui. Qui si accende, si spegne e si regola tutto.
+//
+//  Cambia un numero e salva: la mod rilegge il file da sola in pochi secondi,
+//  anche a partita iniziata (oppure /elementi ricarica). Quello che sta dopo
+//  due barre // è una nota: non conta niente. Se sbagli qualcosa la mod lo dice
+//  in chat e usa il valore di partenza. Per tornare a questo file:
+//  /elementi ripristina (il tuo diventa elementi.json.vecchio).
+// ===========================================================================
+{
+  "partita": {
+    "scambio_minuti": 0,            // ogni quanti minuti gli elementi passano da uno all'altro (0 = mai). A partita iniziata: /elementi ruota 5
+    "chi_entra_dopo": "gioca",      // "gioca" = chi arriva dopo riceve un elemento; "guarda" = spettatore
+    "solo_poteri": false,           // true = niente prezzi: la versione «solo poteri»
+    "guida": true                   // la guida a icone verso il drago
+  },
+
+  // Quanti secondi di ricarica ha ogni potere (0 = nessuna ricarica, -1 = potere spento).
+  "ricariche": {
+    "palla_di_fuoco": 2.5,          // FUOCO, Z
+    "cuoce": 3,                     // FUOCO, Maiusc+Z: cuoce o fonde quello che ha in mano
+    "onda": 5,                      // ACQUA, Z
+    "sorgente": 3,                  // ACQUA, Maiusc+Z (nel Nether: la doccia)
+    "muro": 7,                      // TERRA, Z
+    "pilastro": 5,                  // TERRA, Maiusc+Z
+    "raffica": 3.5,                 // ARIA, Z
+    "scoppio": 6,                   // ARIA, Maiusc+Z
+    "saetta": 3.5,                  // FULMINE, Z (dal 5° giocatore)
+    "scatto": 4,                    // FULMINE, Maiusc+Z
+    "razzo": 5,                     // GAS, Z (il 6° giocatore)
+    "loffa": 8                      // GAS, Maiusc+Z
+  },
+
+  // I vantaggi che ha sempre: fuoco immune a fuoco e lava, acqua respira sotto, terra scava a mani nude, aria non cade...
+  "vantaggi": { "fuoco": true, "acqua": true, "terra": true, "aria": true, "fulmine": true, "puzza": true },
+
+  // Il prezzo: fuoco nella pioggia, acqua nel Nether, terra che affonda, aria con metà cuori, fulmine che dà la scossa, gas che scappa.
+  "prezzi": { "fuoco": true, "acqua": true, "terra": true, "aria": true, "fulmine": true, "puzza": true },
+
+  // Le cose che può fare uno solo. Con false le possono fare tutti.
+  "azioni_esclusive": {
+    "portale_del_nether": true,              // FUOCO: accendere il portale
+    "secchi_d_acqua": true,                  // ACQUA: versare l'acqua
+    "ossidiana_e_minerali_profondi": true,   // TERRA: rompere ossidiana, minerali dell'ardesia profonda e detriti antichi
+    "cristalli_dell_end": true,              // ARIA: colpire i cristalli sulle torri
+    "occhi_nel_portale": true,               // FULMINE: mettere gli occhi nel portale dell'End (solo se in partita c'è)
+    "atterraggio_del_drago": true            // GAS: far atterrare il drago (solo se in partita c'è)
+  },
+
+  // Danni, misure e tempi. Danno e vita sono in mezzi cuori (2 = un cuore).
+  "numeri": {
+    "palla_danno": 7,               // la palla di fuoco
+    "palla_incendio": 4,            // secondi di fuoco addosso a chi colpisce
+    "cuoce_pezzi": 16,              // quanti pezzi cuoce o fonde in una volta
+    "onda_danno": 3,                // l'onda sui mostri (il doppio a quelli di fuoco)
+    "onda_cura": 4,                 // quanto cura i compagni che prende
+    "onda_blocchi": 14,             // quanto va lontano
+    "muro_secondi": 12,             // quanto resta su il muro
+    "pilastro_altezza": 6,          // blocchi
+    "pilastro_secondi": 15,
+    "raffica_spinta": 1.25,         // quanto lancia in alto (1.25 = circa 9 blocchi)
+    "scoppio_raggio": 6,
+    "saetta_danno": 7,
+    "saetta_portata": 28,
+    "saetta_salti": 3,              // su quanti altri salta la scarica
+    "scatto_blocchi": 10,
+    "razzo_spinta": 1.3,            // quanto decolla il gas
+    "nube_raggio": 3,
+    "nube_secondi": 8,
+    "nube_danno": 1,                // al secondo, ai mostri dentro la nube
+    "nube_esplosione": 14,          // quando qualcuno ci mette il fuoco
+    "loffa_secondi": 12,
+    "terra_cuori": 2,               // cuori in più della terra
+    "aria_vita": 0.5,               // quanta parte dei cuori ha l'aria (0.5 = metà)
+    "pioggia_danno": 1,             // al fuoco: ogni secondo nell'acqua, ogni due sotto la pioggia
+    "pioggia_minuti": 2,            // quanto può piovere al massimo durante la partita (0 = quanto vuole il gioco)
+    "nether_secondi": 90,           // dopo quanto l'acqua è asciutta nel Nether
+    "nether_danno": 1,              // ogni due secondi, quando è asciutta
+    "scossa_secondi": 20,           // dopo quanto il fulmine è di nuovo carico
+    "scossa_danno": 2,
+    "gas_secondi": 60               // dopo quanto al gas ne scappa una (usare i poteri lo svuota)
+  }
+}

@@ -51,6 +51,23 @@ def world_command(t):
                        ('world', 'Mondo ' + wname + ':')):
         t = t.replace('Component.translatable("x.command.%s")' % key, 'Component.literal("%s")' % words)
     assert 'x.command.' not in t
+    # nobody should land on the rim of the End portal, with the lava one step away
+    old = 'if (!floor.getCollisionShape(level, below).isEmpty() && floor.getFluidState().isEmpty() && free(level, feet)'
+    assert old in t
+    t = t.replace(old, 'if (floor.isFaceSturdy(level, below, Direction.UP) && floor.getFluidState().isEmpty() && !burning(level, feet) && free(level, feet)')
+    t = t.replace('    private static boolean free(ServerLevel level', '''    /** Lava one step away: nobody should land there. */
+    private static boolean burning(ServerLevel level, BlockPos feet) {
+        for (BlockPos p : BlockPos.betweenClosed(feet.offset(-1, -1, -1), feet.offset(1, 1, 1))) {
+            if (level.getFluidState(p).is(FluidTags.LAVA)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean free(ServerLevel level''')
+    t = t.replace('import net.minecraft.core.BlockPos;\n', 'import net.minecraft.core.BlockPos;\nimport net.minecraft.core.Direction;\n')
+    t = t.replace('import net.minecraft.tags.BlockTags;\n', 'import net.minecraft.tags.BlockTags;\nimport net.minecraft.tags.FluidTags;\n')
     return re.sub(r'/\*\* /soldi mondo .*?\*/', '/** mondo (where the fast world put things) and vai <place> (for the videos and the tests). */', t)
 
 

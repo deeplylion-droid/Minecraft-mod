@@ -1637,3 +1637,30 @@ Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): la mod va sul server 
 - **Il file** `config/catena/catena.json` sul server: lunghezza, strattone, morte e frasi, gara e imprevisti con le durate (0 = non capita mai), tutto spiegato riga per riga. Si salva e la mod lo rilegge da sola, anche a gara iniziata; se c'è un errore lo dice in chat e usa il valore di partenza.
 - **Mondo veloce**: tipo di mondo **Catena Veloce** (villaggio, portale in rovina con ossidiana e acciarino, fortezza e roccaforte vicini, Blaze ed Enderman che lasciano sempre il drop). Funziona anche in un mondo normale.
 - Chi esce e rientra ritrova la sua catena; la gara continua anche se il server si riavvia. Alla fine la classifica con i premi: chi ha fatto più danni al drago, la palla al piede (più morti per colpa sua), il mulo, il sacco di patate.
+
+### Elementi (`mods/elementi/`)
+
+Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): la mod va sul server e su tutti i giocatori. È una sfida stile vanilla, *«Minecraft ma ognuno di noi ha un elemento»*: ognuno ha **due poteri**, **un prezzo da pagare** e **una cosa che può fare solo lui**. Senza uno di voi il drago non si batte.
+
+![Elementi](docs/elementi-preview.png)
+
+- **Si parte** con un comando solo: `/elementi avvia`. Si danno le carte, ognuno scopre chi è, e da lì in poi niente più comandi. Alla fine `/elementi ferma`. Tutti i comandi in una pagina: [`mods/elementi/COMANDI.md`](mods/elementi/COMANDI.md).
+- **Si vede chi è cosa**: capelli di fuoco, pinne d'acqua, braccia di roccia con il funghetto, frangia di nuvola; il nome con il simbolo e il colore, l'elenco in alto a destra con la vita di tutti, il tuo elemento con le ricariche in basso a destra.
+- **Z** e **Maiusc + Z** sono i due poteri:
+
+| | Ha sempre | Z | Maiusc + Z | Prezzo | Lo può fare solo lui |
+|---|---|---|---|---|---|
+| **Fuoco** | Immune a fuoco e lava | Palla di fuoco (7 di danno, e brucia) | Cuoce o fonde quello che ha in mano | L'acqua e la pioggia lo spengono e gli tolgono vita | Accendere il portale del Nether |
+| **Acqua** | Respira sott'acqua, nuota veloce | Onda: spazza i mostri, spegne la lava, cura gli amici | Sorgente, o doccia su di sé e sugli amici | Nel Nether si secca: ci vuole una doccia | Versare l'acqua |
+| **Terra** | Scava a mani nude, due cuori in più | Muro di terra | Pilastro di 6 blocchi, anche per chi gli sta vicino | In acqua va a fondo come un sasso | Rompere ossidiana e minerali profondi |
+| **Aria** | Salto doppio, plana, niente danni da caduta | Raffica: lancia in aria un amico o sé stesso | Scoppio d'aria tutto intorno | Metà dei cuori | Rompere i cristalli dell'End |
+| **Fulmine** (il 5°) | Corre più veloce | Saetta che salta su altri tre mostri | Scatto di dieci blocchi | Quando è carico dà la scossa a chi gli sta attaccato | Mettere gli occhi nel portale dell'End |
+| **Gas** (il 6°) | Gli zombie lo credono uno di loro | Scoreggia a razzo | Loffa: silenziosa ma mortale | Ogni tanto gliene scappa una | Far atterrare il drago... con la puzza |
+
+- **NON PUOI!** Chi prova una cosa non sua viene fermato e legge chi deve chiamare. Sotto ogni tappa della guida c'è scritto chi serve.
+- **Il gas prende fuoco**: una nube e una fiamma fanno il botto. Gli amici volano, ma vivono.
+- **In tre** manca un elemento: la sua **reliquia** esce dai bauli del mondo (al più tardi nel quarto che aprite) e chi la porta addosso può fare quello che poteva fare solo lui. Lo stesso se uno di voi se ne va.
+- **Scambio**: `/elementi ruota 5` e ogni 5 minuti gli elementi passano di mano, con il conto alla rovescia e la scena delle carte.
+- **Il file** `config/elementi/elementi.json` sul server: ogni potere, vantaggio, prezzo e azione esclusiva ha il suo interruttore, più danni, ricariche e tempi, tutto spiegato riga per riga. Con `"solo_poteri": true` spariscono i prezzi. Si salva e la mod lo rilegge da sola; se c'è un errore lo dice in chat e usa il valore di partenza.
+- **Mondo veloce**: tipo di mondo **Elementi Veloce** (villaggio, portale in rovina a cui mancano quattro blocchi di ossidiana, una pozza di lava lì accanto, fortezza e roccaforte vicine). Funziona anche in un mondo normale.
+- Gli elementi restano dopo la morte, nel Nether, nell'End e se il server si riavvia; chi esce e rientra ritrova il suo. Alla fine il pannello con i premi: ammazzadraghi, grilletto facile, testa di marmo, il più sfigato, di casa al cimitero.

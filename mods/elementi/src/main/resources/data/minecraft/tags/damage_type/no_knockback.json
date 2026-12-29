@@ -1,0 +1,11 @@
+{
+ "values": [
+  "elementi:vapore",
+  "elementi:asciutto",
+  "elementi:gas",
+  "elementi:fulmine",
+  "elementi:onda",
+  "elementi:raffica",
+  "elementi:scossa"
+ ]
+}

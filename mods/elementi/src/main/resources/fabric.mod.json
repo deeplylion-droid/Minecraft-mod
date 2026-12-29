@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "elementi",
+  "version": "${version}",
+  "name": "Elementi",
+  "description": "Everybody is an element: fire, water, earth, air (and lightning for a fifth player, gas for a sixth). Each one has two powers, a price to pay (rain hurts fire, the Nether dries water, earth sinks, air has half the hearts) and one thing only he can do: light the Nether portal, pour water, dig obsidian, break the crystals of the End. Nobody beats the dragon alone. An icon guide, a fast world, the elements swapped every few minutes if you like.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/elementi/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.elementi.Elementi"
+    ],
+    "client": [
+      "com.elementi.client.ElementiClient"
+    ]
+  },
+  "mixins": [
+    "elementi.mixins.json",
+    {
+      "config": "elementi.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

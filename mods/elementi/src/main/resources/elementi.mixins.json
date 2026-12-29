@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.elementi.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BaseFireBlockMixin",
+    "BucketItemMixin",
+    "ChunkGeneratorMixin",
+    "EndCrystalMixin",
+    "EnderDragonFightMixin",
+    "EnderDragonPhaseManagerMixin",
+    "EnderEyeItemMixin",
+    "EntityMixin",
+    "FireChargeItemMixin",
+    "FlintAndSteelItemMixin",
+    "LivingEntityMixin",
+    "PlayerMixin",
+    "PortalRoomMixin",
+    "ServerPlayerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

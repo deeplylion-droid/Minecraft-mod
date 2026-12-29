@@ -347,3 +347,15 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Due giocatori riportati insieme non vanno messi nello stesso punto: uno accanto all'altro, e controllando che non ci sia già qualcuno.
   - Con il **banco vivo** (`harness/prod/live.sh`) server e client restano accesi e si provano le cose una alla volta: da 4 minuti a giro a 30-60 secondi. Da usare sempre.
 - **Stato**: provata in produzione con tre client e un quarto giocatore finto (elenco nel `CLAUDE.md`); non ancora provata in gioco dall'utente.
+
+## Elementi (Fabric 26.3)
+
+- **Richiesta**: la «Mod 8» del documento «Brief per le mod», idea dell'utente: quattro elementi, ognuno con un potere, un prezzo e una cosa che può fare solo lui, per battere il drago in quattro. Seconda puntata con lo scambio a tempo.
+- **Scelte mie** (nessuna domanda): il quinto e il sesto elemento per quando sono in sei (Fulmine e Gas: scoregge a razzo, e il drago atterra solo se sente la puzza), due poteri a testa sullo stesso tasto (Z e Maiusc+Z), ogni elemento si riconosce da lontano (capelli di fuoco, pinne, rocce col funghetto, nuvole), sotto ogni tappa della guida c'è scritto chi serve, premi finali da sfottò.
+- **Cosa ho imparato qui**:
+  - Se una cosa la può fare uno solo, il messaggio deve dire **chi chiamare**, non "non puoi": è quello che fa parlare i giocatori tra loro.
+  - Un'azione fermata sul client (niente sfarfallio) deve avvisare il server lo stesso, se no i conteggi e le statistiche restano a zero.
+  - Le azioni obbligate vanno provate come le farebbe un giocatore, tutte di fila: la palla che accendeva il portale solo colpendo proprio la cornice funzionava "nella prova" e non nella partita, dove il portale sta su una collina.
+  - I comandi per le riprese (`vai ...`) sono parte della mod: portavano i giocatori a un passo dalla lava.
+  - Un oggetto raro che serve per andare avanti deve avere una certezza (al quarto baule esce): il caso puro ferma il video.
+- **Stato**: provata in produzione con tre client e un quarto giocatore finto (elenco nel `CLAUDE.md`); non ancora provata in gioco dall'utente.

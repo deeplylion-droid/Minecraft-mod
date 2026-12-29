@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.elementi.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AvatarRendererMixin",
+    "BossHealthOverlayAccessor",
+    "FirstPersonHandsMixin",
+    "GameRendererMixin",
+    "HudMixin",
+    "PlayerTabOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

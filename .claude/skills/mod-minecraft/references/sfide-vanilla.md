@@ -27,7 +27,7 @@ Se non è chiaro che la mod sia una sfida di questo tipo, chiedi con una domanda
 ## Quali file copiare
 
 **La via veloce** (mod 26.3): lo script `scripts/porta_guida_e_mondo.py` copia guida e mondo da `mods/soldi` in un'altra mod, con pacchetto, id, testi e tipo di mondo già cambiati, e scrive cosa resta da collegare a mano:
-`python3 .claude/skills/mod-minecraft/scripts/porta_guida_e_mondo.py mods/<mod> <pacchetto> <mod_id> <ClassePrincipale> <LOGGER> <id_mondo> "<Nome Mondo>"`. Usato per Disabilità 1.3.0. Non tocca i file che ci sono già. Quello che segue serve per capire cosa sono i pezzi, o per una mod diversa.
+`python3 .claude/skills/mod-minecraft/scripts/porta_guida_e_mondo.py mods/<mod> <pacchetto> <mod_id> <ClassePrincipale> <LOGGER> <id_mondo> "<Nome Mondo>"`. Usato per Disabilità 1.3.0 ed Elementi 1.0.0. Non tocca i file che ci sono già. Quello che segue serve per capire cosa sono i pezzi, o per una mod diversa.
 
 **Guida**: da `mods/quattro-limiti/`, pacchetto `com.limiti`. È l'unica copia.
 - Server:
@@ -80,6 +80,8 @@ Se la sfida finisce con un altro boss, cambia la tappa `DRAGON`: icona, `reached
 - Ogni mod ha il **suo** tipo di mondo, con noise settings che hanno il suo `mod_id`. Il mondo si riconosce dall'id delle noise settings (`isFastGenerator`), così due mod con il mondo veloce nella stessa istanza non si pestano i piedi.
 - Il piano si fa una volta sola, alla prima partenza del server in un mondo di quel tipo, e resta salvato sull'overworld (`Plan.ready`).
 - In Minecraft Letale (dove a ogni morte si ricomincia in una zona nuova a 6000 blocchi) il piano si rifà **per ogni zona**: `FastWorld.prepare(server, centro, zona, prima)` cerca il villaggio più vicino al centro della zona e mette lì roccaforte, portale e fortezza; il `Plan` ha anche il numero della zona. Ci vogliono un paio di secondi (le strutture vanno in chunk non ancora generati).
+- `vai roccaforte` (`standNear`): nelle mod fatte prima di Elementi può mettere il giocatore sul bordo del portale dell'End, a un passo dalla lava. Lo script copia la versione corretta (pavimento pieno, niente lava accanto); se riprendi in mano una di quelle mod, correggila anche lì.
+- Per una sfida a ruoli la guida può dire **chi serve** a ogni tappa: guarda `client/guide/GuideClient` di Elementi (simboli e nomi sotto la barra della tappa).
 - `getHeight` su un chunk non generato dà il fondo del mondo (y -64): genera il chunk prima.
 - `/locate` non trova le strutture forzate; la guida e gli occhi di ender sì.
 - Nei mondi normali la guida funziona lo stesso: cerca da sola fortezza e roccaforte quando servono e ricorda i portali usati.

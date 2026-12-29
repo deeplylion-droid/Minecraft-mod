@@ -1,0 +1,402 @@
+{
+  "carte": {
+    "subtitle": "subtitles.elementi.carte",
+    "sounds": [
+      "elementi:carte"
+    ]
+  },
+  "carta_gira": {
+    "subtitle": "subtitles.elementi.carta_gira",
+    "sounds": [
+      "elementi:carta_gira1",
+      "elementi:carta_gira2"
+    ]
+  },
+  "scelto_fuoco": {
+    "subtitle": "subtitles.elementi.scelto_fuoco",
+    "sounds": [
+      "elementi:scelto_fuoco"
+    ]
+  },
+  "scelto_acqua": {
+    "subtitle": "subtitles.elementi.scelto_acqua",
+    "sounds": [
+      "elementi:scelto_acqua"
+    ]
+  },
+  "scelto_terra": {
+    "subtitle": "subtitles.elementi.scelto_terra",
+    "sounds": [
+      "elementi:scelto_terra"
+    ]
+  },
+  "scelto_aria": {
+    "subtitle": "subtitles.elementi.scelto_aria",
+    "sounds": [
+      {
+        "name": "elementi:scelto_aria",
+        "volume": 0.65
+      }
+    ]
+  },
+  "scelto_fulmine": {
+    "subtitle": "subtitles.elementi.scelto_fulmine",
+    "sounds": [
+      "elementi:scelto_fulmine"
+    ]
+  },
+  "scelto_puzza": {
+    "subtitle": "subtitles.elementi.scelto_puzza",
+    "sounds": [
+      "elementi:scelto_puzza"
+    ]
+  },
+  "fuoco_palla": {
+    "subtitle": "subtitles.elementi.fuoco_palla",
+    "sounds": [
+      {
+        "name": "elementi:fuoco_palla1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "elementi:fuoco_palla2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "elementi:fuoco_palla3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "fuoco_scoppio": {
+    "subtitle": "subtitles.elementi.fuoco_scoppio",
+    "sounds": [
+      {
+        "name": "elementi:fuoco_scoppio1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "elementi:fuoco_scoppio2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "fuoco_cuoce": {
+    "subtitle": "subtitles.elementi.fuoco_cuoce",
+    "sounds": [
+      {
+        "name": "elementi:fuoco_cuoce1",
+        "volume": 0.7
+      },
+      {
+        "name": "elementi:fuoco_cuoce2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "vapore": {
+    "subtitle": "subtitles.elementi.vapore",
+    "sounds": [
+      {
+        "name": "elementi:vapore1",
+        "volume": 0.65
+      },
+      {
+        "name": "elementi:vapore2",
+        "volume": 0.65
+      },
+      {
+        "name": "elementi:vapore3",
+        "volume": 0.65
+      }
+    ]
+  },
+  "acqua_onda": {
+    "subtitle": "subtitles.elementi.acqua_onda",
+    "sounds": [
+      {
+        "name": "elementi:acqua_onda1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "elementi:acqua_onda2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "acqua_sorgente": {
+    "subtitle": "subtitles.elementi.acqua_sorgente",
+    "sounds": [
+      "elementi:acqua_sorgente1",
+      "elementi:acqua_sorgente2"
+    ]
+  },
+  "acqua_cura": {
+    "subtitle": "subtitles.elementi.acqua_cura",
+    "sounds": [
+      {
+        "name": "elementi:acqua_cura",
+        "volume": 0.75
+      }
+    ]
+  },
+  "asciutto": {
+    "subtitle": "subtitles.elementi.asciutto",
+    "sounds": [
+      {
+        "name": "elementi:asciutto1",
+        "volume": 0.75
+      },
+      {
+        "name": "elementi:asciutto2",
+        "volume": 0.75
+      }
+    ]
+  },
+  "terra_muro": {
+    "subtitle": "subtitles.elementi.terra_muro",
+    "sounds": [
+      {
+        "name": "elementi:terra_muro1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "elementi:terra_muro2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "terra_pilastro": {
+    "subtitle": "subtitles.elementi.terra_pilastro",
+    "sounds": [
+      "elementi:terra_pilastro1",
+      "elementi:terra_pilastro2"
+    ]
+  },
+  "terra_crolla": {
+    "subtitle": "subtitles.elementi.terra_crolla",
+    "sounds": [
+      "elementi:terra_crolla1",
+      "elementi:terra_crolla2"
+    ]
+  },
+  "terra_affonda": {
+    "subtitle": "subtitles.elementi.terra_affonda",
+    "sounds": [
+      "elementi:terra_affonda1",
+      "elementi:terra_affonda2"
+    ]
+  },
+  "aria_raffica": {
+    "subtitle": "subtitles.elementi.aria_raffica",
+    "sounds": [
+      {
+        "name": "elementi:aria_raffica1",
+        "volume": 0.9,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "elementi:aria_raffica2",
+        "volume": 0.9,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "elementi:aria_raffica3",
+        "volume": 0.9,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "aria_scoppio": {
+    "subtitle": "subtitles.elementi.aria_scoppio",
+    "sounds": [
+      "elementi:aria_scoppio1",
+      "elementi:aria_scoppio2"
+    ]
+  },
+  "aria_salto": {
+    "subtitle": "subtitles.elementi.aria_salto",
+    "sounds": [
+      "elementi:aria_salto1",
+      "elementi:aria_salto2",
+      "elementi:aria_salto3"
+    ]
+  },
+  "fulmine_colpo": {
+    "subtitle": "subtitles.elementi.fulmine_colpo",
+    "sounds": [
+      {
+        "name": "elementi:fulmine_colpo1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "elementi:fulmine_colpo2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "elementi:fulmine_colpo3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "fulmine_scatto": {
+    "subtitle": "subtitles.elementi.fulmine_scatto",
+    "sounds": [
+      "elementi:fulmine_scatto1",
+      "elementi:fulmine_scatto2"
+    ]
+  },
+  "fulmine_scossa": {
+    "subtitle": "subtitles.elementi.fulmine_scossa",
+    "sounds": [
+      "elementi:fulmine_scossa1",
+      "elementi:fulmine_scossa2",
+      "elementi:fulmine_scossa3"
+    ]
+  },
+  "puzza_razzo": {
+    "subtitle": "subtitles.elementi.puzza_razzo",
+    "sounds": [
+      {
+        "name": "elementi:puzza_razzo1",
+        "volume": 0.85,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "elementi:puzza_razzo2",
+        "volume": 0.85,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "elementi:puzza_razzo3",
+        "volume": 0.85,
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "puzza_loffa": {
+    "subtitle": "subtitles.elementi.puzza_loffa",
+    "sounds": [
+      {
+        "name": "elementi:puzza_loffa1",
+        "volume": 0.5
+      },
+      {
+        "name": "elementi:puzza_loffa2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "puzza_scappa": {
+    "subtitle": "subtitles.elementi.puzza_scappa",
+    "sounds": [
+      {
+        "name": "elementi:puzza_scappa1",
+        "volume": 0.75
+      },
+      {
+        "name": "elementi:puzza_scappa2",
+        "volume": 0.75
+      },
+      {
+        "name": "elementi:puzza_scappa3",
+        "volume": 0.75
+      },
+      {
+        "name": "elementi:puzza_scappa4",
+        "volume": 0.75
+      },
+      {
+        "name": "elementi:puzza_scappa5",
+        "volume": 0.75
+      }
+    ]
+  },
+  "puzza_boom": {
+    "subtitle": "subtitles.elementi.puzza_boom",
+    "sounds": [
+      {
+        "name": "elementi:puzza_boom",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "puzza_conati": {
+    "subtitle": "subtitles.elementi.puzza_conati",
+    "sounds": [
+      {
+        "name": "elementi:puzza_conati1",
+        "volume": 0.75
+      },
+      {
+        "name": "elementi:puzza_conati2",
+        "volume": 0.75
+      }
+    ]
+  },
+  "non_puoi": {
+    "subtitle": "subtitles.elementi.non_puoi",
+    "sounds": [
+      {
+        "name": "elementi:non_puoi1",
+        "volume": 0.7
+      },
+      {
+        "name": "elementi:non_puoi2",
+        "volume": 0.7
+      }
+    ]
+  },
+  "esclusiva": {
+    "subtitle": "subtitles.elementi.esclusiva",
+    "sounds": [
+      {
+        "name": "elementi:esclusiva",
+        "volume": 0.85
+      }
+    ]
+  },
+  "reliquia": {
+    "subtitle": "subtitles.elementi.reliquia",
+    "sounds": [
+      {
+        "name": "elementi:reliquia",
+        "volume": 0.65
+      }
+    ]
+  },
+  "ricarica": {
+    "subtitle": "subtitles.elementi.ricarica",
+    "sounds": [
+      {
+        "name": "elementi:ricarica",
+        "volume": 0.45
+      }
+    ]
+  },
+  "scambio": {
+    "subtitle": "subtitles.elementi.scambio",
+    "sounds": [
+      "elementi:scambio"
+    ]
+  },
+  "conto": {
+    "subtitle": "subtitles.elementi.conto",
+    "sounds": [
+      "elementi:conto1",
+      "elementi:conto2"
+    ]
+  },
+  "tappa": {
+    "subtitle": "subtitles.elementi.tappa",
+    "sounds": [
+      "elementi:tappa"
+    ]
+  },
+  "vittoria": {
+    "subtitle": "subtitles.elementi.vittoria",
+    "sounds": [
+      "elementi:vittoria"
+    ]
+  }
+}
