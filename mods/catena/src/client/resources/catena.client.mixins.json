@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "package": "com.catena.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AvatarRendererMixin",
+    "BossHealthOverlayAccessor",
+    "CameraMixin",
+    "DeathScreenMixin",
+    "FirstPersonHandsInvoker",
+    "FirstPersonHandsMixin",
+    "GameRendererMixin",
+    "HudMixin",
+    "InventoryScreenMixin",
+    "LivingEntityRendererMixin",
+    "PlayerModelMixin",
+    "PlayerTabOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

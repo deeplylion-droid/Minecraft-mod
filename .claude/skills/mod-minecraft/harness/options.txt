@@ -2,6 +2,7 @@ version:5023
 preferredGraphicsBackend:"opengl"
 fullscreen:false
 guiScale:2
+graphicsPreset:"custom"
 maxFps:120
 narrator:0
 renderDistance:6

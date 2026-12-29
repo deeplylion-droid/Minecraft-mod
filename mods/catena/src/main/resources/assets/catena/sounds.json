@@ -1,0 +1,269 @@
+{
+  "manetta": {
+    "subtitle": "subtitles.catena.manetta",
+    "sounds": [
+      "catena:manetta1",
+      "catena:manetta2"
+    ]
+  },
+  "catena_passo": {
+    "subtitle": "subtitles.catena.catena_passo",
+    "sounds": [
+      "catena:catena_passo1",
+      "catena:catena_passo2",
+      "catena:catena_passo3",
+      "catena:catena_passo4",
+      "catena:catena_passo5"
+    ]
+  },
+  "catena_tesa": {
+    "subtitle": "subtitles.catena.catena_tesa",
+    "sounds": [
+      {
+        "name": "catena:catena_tesa1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "catena:catena_tesa2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "catena:catena_tesa3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "catena:catena_tesa4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "catena_trascina": {
+    "subtitle": "subtitles.catena.catena_trascina",
+    "sounds": [
+      "catena:catena_trascina"
+    ]
+  },
+  "catena_appeso": {
+    "subtitle": "subtitles.catena.catena_appeso",
+    "sounds": [
+      "catena:catena_appeso"
+    ]
+  },
+  "catena_cade": {
+    "subtitle": "subtitles.catena.catena_cade",
+    "sounds": [
+      "catena:catena_cade1",
+      "catena:catena_cade2"
+    ]
+  },
+  "strattone": {
+    "subtitle": "subtitles.catena.strattone",
+    "sounds": [
+      {
+        "name": "catena:strattone1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "catena:strattone2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "catena:strattone3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "estrazione": {
+    "subtitle": "subtitles.catena.estrazione",
+    "sounds": [
+      "catena:estrazione"
+    ]
+  },
+  "estratto": {
+    "subtitle": "subtitles.catena.estratto",
+    "sounds": [
+      "catena:estratto1",
+      "catena:estratto2"
+    ]
+  },
+  "partenza": {
+    "subtitle": "subtitles.catena.partenza",
+    "sounds": [
+      "catena:partenza"
+    ]
+  },
+  "imprevisto": {
+    "subtitle": "subtitles.catena.imprevisto",
+    "sounds": [
+      "catena:imprevisto"
+    ]
+  },
+  "imprevisto_fine": {
+    "subtitle": "subtitles.catena.imprevisto_fine",
+    "sounds": [
+      "catena:imprevisto_fine"
+    ]
+  },
+  "corta": {
+    "subtitle": "subtitles.catena.corta",
+    "sounds": [
+      "catena:corta"
+    ]
+  },
+  "elastico": {
+    "subtitle": "subtitles.catena.elastico",
+    "sounds": [
+      "catena:elastico1",
+      "catena:elastico2",
+      "catena:elastico3"
+    ]
+  },
+  "scossa": {
+    "subtitle": "subtitles.catena.scossa",
+    "sounds": [
+      {
+        "name": "catena:scossa1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "catena:scossa2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "catena:scossa3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "scossa_ronzio": {
+    "subtitle": "subtitles.catena.scossa_ronzio",
+    "sounds": [
+      "catena:scossa_ronzio"
+    ]
+  },
+  "palla": {
+    "subtitle": "subtitles.catena.palla",
+    "sounds": [
+      {
+        "name": "catena:palla1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "catena:palla2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "catena:palla3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "divorzio": {
+    "subtitle": "subtitles.catena.divorzio",
+    "sounds": [
+      "catena:divorzio"
+    ]
+  },
+  "riconciliazione": {
+    "subtitle": "subtitles.catena.riconciliazione",
+    "sounds": [
+      {
+        "name": "catena:riconciliazione",
+        "volume": 0.85
+      }
+    ]
+  },
+  "scambio": {
+    "subtitle": "subtitles.catena.scambio",
+    "sounds": [
+      {
+        "name": "catena:scambio",
+        "volume": 0.85
+      }
+    ]
+  },
+  "ammucchiata": {
+    "subtitle": "subtitles.catena.ammucchiata",
+    "sounds": [
+      "catena:ammucchiata"
+    ]
+  },
+  "pancia": {
+    "subtitle": "subtitles.catena.pancia",
+    "sounds": [
+      "catena:pancia1",
+      "catena:pancia2",
+      "catena:pancia3"
+    ]
+  },
+  "scoreggia": {
+    "subtitle": "subtitles.catena.scoreggia",
+    "sounds": [
+      {
+        "name": "catena:scoreggia1",
+        "volume": 0.75,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "catena:scoreggia2",
+        "volume": 0.8,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "catena:scoreggia3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "catena:scoreggia4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "cacca": {
+    "subtitle": "subtitles.catena.cacca",
+    "sounds": [
+      "catena:cacca1",
+      "catena:cacca2"
+    ]
+  },
+  "colpa": {
+    "subtitle": "subtitles.catena.colpa",
+    "sounds": [
+      "catena:colpa1",
+      "catena:colpa2"
+    ]
+  },
+  "morte_insieme": {
+    "subtitle": "subtitles.catena.morte_insieme",
+    "sounds": [
+      "catena:morte_insieme"
+    ]
+  },
+  "rinascita": {
+    "subtitle": "subtitles.catena.rinascita",
+    "sounds": [
+      "catena:rinascita"
+    ]
+  },
+  "rivali": {
+    "subtitle": "subtitles.catena.rivali",
+    "sounds": [
+      {
+        "name": "catena:rivali",
+        "volume": 0.6
+      }
+    ]
+  },
+  "tappa": {
+    "subtitle": "subtitles.catena.tappa",
+    "sounds": [
+      "catena:tappa"
+    ]
+  },
+  "vittoria": {
+    "subtitle": "subtitles.catena.vittoria",
+    "sounds": [
+      "catena:vittoria"
+    ]
+  }
+}

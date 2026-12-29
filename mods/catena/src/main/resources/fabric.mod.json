@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "catena",
+  "version": "${version}",
+  "name": "Catena",
+  "description": "The players are chained in couples, wrist to wrist: six blocks, no more. Who goes through a portal takes the other with him, who dies takes the other with him, and they come back together. The first couple to kill the dragon is free. Yank the other out of a hole (or into one), trip up the rivals with a tight chain, and every few minutes a mishap for everybody: a two-block chain, couples swapped, everybody on one chain, divorce, ball and chain, a very urgent need, high voltage, rubber.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/catena/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.catena.Catena"
+    ],
+    "client": [
+      "com.catena.client.CatenaClient"
+    ]
+  },
+  "mixins": [
+    "catena.mixins.json",
+    {
+      "config": "catena.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

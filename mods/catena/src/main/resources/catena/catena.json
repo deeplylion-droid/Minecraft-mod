@@ -1,0 +1,71 @@
+// ===========================================================================
+//  CATENA - le regole della sfida «siamo incatenati»
+//
+//  Cambia un numero e salva: la mod rilegge il file da sola in pochi secondi,
+//  anche a gara iniziata (oppure /catena ricarica).
+//
+//  - Quello che sta dopo due barre // è una nota: non conta niente.
+//  - Se sbagli qualcosa la mod lo dice in chat a chi ha avviato la gara e usa
+//    il valore di partenza: il gioco non si rompe.
+//  - Per tornare a questo file: /catena ripristina (il tuo diventa .vecchio).
+// ===========================================================================
+{
+  // --------------------------------------------------------------- LA CATENA
+  "catena": {
+    "lunghezza": 6,                  // blocchi, da 2 a 32 (anche con /catena lunghezza <n>)
+    "strattone": true,               // il tasto Z: tiri a te il compagno
+    "strattone_ricarica": 6,         // secondi tra uno strattone e l'altro
+    "strattone_forza": 1.0,          // 1 = normale, 2 = il doppio
+    "sgambetto": true,               // la catena tesa butta a terra mostri e avversari che ci passano in mezzo
+    "sgambetto_danno": 3             // mezzi cuori
+  },
+
+  // --------------------------------------------------------------- LA MORTE
+  "morte": {
+    "condivisa": true,               // se muore uno muore anche l'altro
+    "secondi": 4,                    // dopo quanti secondi rinascono insieme
+    // quello che si legge quando si muore: una frase a caso, %s è il colpevole
+    "frasi": [
+      "Tutta colpa di %s.",
+      "Ringrazia %s.",
+      "%s ha fatto una cazzata.",
+      "%s: un genio, ma al contrario.",
+      "Con un compagno come %s non servono i nemici.",
+      "%s non ne azzecca una neanche per sbaglio.",
+      "Un applauso a %s, il minchione del giorno.",
+      "%s dice che stava laggando.",
+      "%s ti ha portato con sé. Che romantico.",
+      "%s ha il pollice opponibile, ma non si vede.",
+      "Se %s fosse una palla al piede, almeno starebbe fermo.",
+      "%s ha messo il culo di entrambi nei guai."
+    ],
+    // e quando è il compagno ad averlo ammazzato: %s è l'assassino
+    "frasi_assassino": [
+      "%s ha ammazzato il suo compagno. E quindi anche sé stesso. Genio.",
+      "%s ha scoperto come funziona la catena.",
+      "Divorzio alla %s."
+    ]
+  },
+
+  // --------------------------------------------------------------- LA GARA
+  "gara": {
+    "guida": true,                   // la guida a icone verso il drago, una per coppia
+    "nomi_fusi": true,               // la coppia Mario + Luigi si chiama «Marigi» (false = si chiama col colore)
+    "chi_entra_dopo": "guarda"       // chi arriva a gara iniziata: "guarda", oppure "gioca" (si aggancia alla coppia più indietro)
+  },
+
+  // --------------------------------------------------------------- GLI IMPREVISTI
+  // Ogni tot minuti ne capita uno a caso, per tutte le coppie. Il numero è quanti secondi dura: 0 = non capita mai.
+  "imprevisti": {
+    "attivi": true,
+    "ogni_minuti": 6,
+    "corta": 60,                     // CATENA CORTA: due blocchi soltanto
+    "scambio": 120,                  // SCAMBIO DI COPPIA: ti ritrovi incatenato al compagno di un altro (da 2 coppie in su)
+    "ammucchiata": 90,               // AMMUCCHIATA: tutti in una catena sola (da 2 coppie in su)
+    "divorzio": 60,                  // DIVORZIO: un minuto senza catena, poi si torna insieme
+    "palla": 75,                     // PALLA AL PIEDE: uno dei due pesa come un'incudine
+    "bisogno": 40,                   // MI SCAPPA: uno dei due deve andare in bagno, e solo se nessuno lo guarda
+    "scossa": 45,                    // ALTA TENSIONE: se la catena si tende, prendete la scossa
+    "elastico": 60                   // ELASTICO: la catena è di gomma
+  }
+}

@@ -334,3 +334,15 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Provare con tre client: "l'ultimo rimasto vince" con due giocatori finisce alla prima eliminazione e taglia il resto della prova.
   - Il primo clic in un client di prova serve solo a prendere il mouse: se "il clic non fa niente" riprovare una seconda volta prima di cercare il bug.
 - **Stato**: provata in produzione (server ufficiale + tre client) in sei giri, riavvio e drago compresi; non ancora provata in gioco dall'utente.
+
+## Catena (Fabric 26.3)
+
+- **Richiesta**: la prima voce ancora da fare del documento «Brief per le mod» (Google Drive): giocatori legati a coppie con 6 blocchi di catena, morte e portali in comune, vince la coppia che uccide prima il drago. L'utente ha poi detto che la lista è "una guida a maglie larghe" e che sono "sempre in 4, a volte in 6", con un umorismo un po' più scurrile.
+- **Scelte mie** (nessuna domanda): estrazione delle coppie con le facce, nomi fusi (Marigi), chi non cammina finisce per terra come un sacco di patate, arrampicata e strattone, timbro COLPA SUA con frasi cattive, otto imprevisti ogni 6 minuti (scambio di coppia, ammucchiata, divorzio, «mi scappa»...), premi finali.
+- **Cosa ho imparato qui**:
+  - Una fisica tra due giocatori vive sul client di ognuno: tutto quello che si misura "a tick di fila" sul server sbaglia, perché i movimenti arrivano a raffiche. Si conta a tempo (da quando, ultima volta), con un margine.
+  - Uno strattone non può essere una spinta sola: il primo muro la mangia. Va tirato per un secondo e mezzo.
+  - Il messaggio vero di una morte si legge in `ALLOW_DEATH`; in `AFTER_DEATH` è già generico.
+  - Due giocatori riportati insieme non vanno messi nello stesso punto: uno accanto all'altro, e controllando che non ci sia già qualcuno.
+  - Con il **banco vivo** (`harness/prod/live.sh`) server e client restano accesi e si provano le cose una alla volta: da 4 minuti a giro a 30-60 secondi. Da usare sempre.
+- **Stato**: provata in produzione con tre client e un quarto giocatore finto (elenco nel `CLAUDE.md`); non ancora provata in gioco dall'utente.

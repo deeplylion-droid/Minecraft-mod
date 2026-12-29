@@ -28,7 +28,7 @@ for c in cliA cliB cliC; do
   rm -f $D/$c/mods/*.jar
   cp $API $JAR "$@" $B/ctest/build/libs/ctest-1.0.0.jar $D/$c/mods/
   [ -f $D/$c/options.txt ] || cp $H/options.txt $D/$c/options.txt
-  sed -i -e 's/^renderDistance:.*/renderDistance:7/' -e 's/^simulationDistance:.*/simulationDistance:6/' -e 's/^preferredGraphicsBackend:.*/preferredGraphicsBackend:"opengl"/' $D/$c/options.txt
+  sed -i -e 's/^graphicsPreset:.*/graphicsPreset:"custom"/' -e 's/^renderDistance:.*/renderDistance:5/' -e 's/^simulationDistance:.*/simulationDistance:5/' -e 's/^preferredGraphicsBackend:.*/preferredGraphicsBackend:"opengl"/' $D/$c/options.txt
 done
 sed -i 's/^preferredGraphicsBackend:.*/preferredGraphicsBackend:"vulkan"/' $D/cliA/options.txt   # (needs mesa-vulkan-drivers)
 python3 - $D <<'PY'

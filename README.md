@@ -1593,3 +1593,34 @@ Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): la mod va sul server 
 - **Il file** `config/soldi/listino.json` sul server: prezzi, tassa, guadagni, banco ed eventi, tutto spiegato riga per riga. Si salva e la mod lo rilegge da sola, anche a partita iniziata; se c'è un errore lo dice al regista e usa il valore di partenza.
 - **Mondo veloce**: tipo di mondo **Soldi Veloce** (villaggio, portale in rovina con ossidiana e acciarino, fortezza e roccaforte vicini, Blaze ed Enderman che lasciano sempre il drop) e in alto a sinistra la guida a icone verso il drago, come nelle altre sfide. Funziona anche in un mondo normale.
 - Chi esce e rientra ritrova i suoi soldi (dopo 10 minuti fuori dal server è eliminato, si cambia nel file); la partita continua anche se il server si riavvia. Chi è in creativa o spettatore non gioca e non paga.
+
+### Catena (`mods/catena/`)
+
+Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): la mod va sul server e su tutti i giocatori. È una sfida stile vanilla, *«Minecraft ma siamo incatenati»*: i giocatori sono legati **a coppie** con una catena di **6 blocchi**, se muore uno muore anche l'altro, e **vince la coppia che ammazza il drago per prima**.
+
+![Catena](docs/catena-preview.png)
+
+- **Si parte** con un comando solo: `/catena avvia`. Un'estrazione con le facce di tutti fa le coppie a caso (in quattro: due coppie; in sei: tre; se siete dispari una catena è da tre). Coppie scelte da voi: `/catena coppia Mario Luigi` prima di avviare. Alla fine `/catena ferma`. Tutti i comandi in una pagina: [`mods/catena/COMANDI.md`](mods/catena/COMANDI.md).
+- **La catena si vede e si sente**: anelli veri in 3D dal polso di uno al polso dell'altro, anche in prima persona, con il lucchetto in mezzo. Oltre i 6 blocchi non si va: chi cammina **trascina** l'altro, che se non si muove finisce **per terra come un sacco di patate**. Chi si accovaccia si tiene forte e non lo sposta nessuno.
+- **Chi cade resta appeso** (niente danno da caduta): tenendo premuto *salta* si arrampica sulla catena fino sopra il bordo. Con **Z** si dà uno **strattone**: il compagno vola da te, anche fuori da un buco (ricarica 6 secondi).
+- **Morte in comune**: schermata con le facce di tutti e due, il timbro **COLPA SUA** su chi è morto davvero, come è morto e una frase scelta a caso. Si rinasce insieme dopo 4 secondi, nell'ultimo letto usato da uno dei due.
+- **Portali, perle e teletrasporti**: dove va uno arriva anche l'altro, Nether ed End compresi.
+- **Sgambetto**: mostri e avversari che finiscono in mezzo a una catena tesa che si muove vanno a gambe all'aria.
+- **A schermo**: in basso a destra il compagno (faccia, vita, distanza), in alto a destra la gara (tappa e morti di ogni coppia), in alto a sinistra la guida a icone verso il drago, una per coppia. Sopra la testa di tutti il nome della coppia, nel suo colore: Mario e Luigi sono i *Marigi*.
+
+**Ogni 6 minuti un imprevisto** per tutti, con la ruota che gira:
+
+| | |
+|---|---|
+| **Catena corta** | Due blocchi soltanto |
+| **Scambio di coppia** | Ti ritrovi incatenato al compagno di un altro |
+| **Ammucchiata** | Tutti in una catena sola: se muore uno, morite tutti |
+| **Divorzio** | Un minuto senza catena, poi si torna insieme |
+| **Palla al piede** | Uno dei due ha una tonnellata attaccata alla caviglia |
+| **Mi scappa** | Uno dei due deve andare in bagno: si accovaccia, ma solo se nessuno lo guarda. Se no se la fa addosso. Quello che resta si può tirare in faccia agli altri |
+| **Alta tensione** | Se la catena si tende, prendete la scossa |
+| **Elastico** | La catena è di gomma |
+
+- **Il file** `config/catena/catena.json` sul server: lunghezza, strattone, morte e frasi, gara e imprevisti con le durate (0 = non capita mai), tutto spiegato riga per riga. Si salva e la mod lo rilegge da sola, anche a gara iniziata; se c'è un errore lo dice in chat e usa il valore di partenza.
+- **Mondo veloce**: tipo di mondo **Catena Veloce** (villaggio, portale in rovina con ossidiana e acciarino, fortezza e roccaforte vicini, Blaze ed Enderman che lasciano sempre il drop). Funziona anche in un mondo normale.
+- Chi esce e rientra ritrova la sua catena; la gara continua anche se il server si riavvia. Alla fine la classifica con i premi: chi ha fatto più danni al drago, la palla al piede (più morti per colpa sua), il mulo, il sacco di patate.
