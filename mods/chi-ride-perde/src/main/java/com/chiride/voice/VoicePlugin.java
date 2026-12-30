@@ -56,6 +56,7 @@ public final class VoicePlugin implements VoicechatPlugin, Voices.Chat {
         });
         registration.registerEvent(VoicechatServerStoppedEvent.class, e -> {
             this.api = null;
+            this.speakers.values().forEach(VoicePlugin::close);
             this.speakers.clear();
             this.connected.clear();
             Voices.chat(null);
@@ -63,9 +64,20 @@ public final class VoicePlugin implements VoicechatPlugin, Voices.Chat {
         registration.registerEvent(PlayerConnectedEvent.class, e -> this.connected.put(e.getConnection().getPlayer().getUuid(), e.getConnection()));
         registration.registerEvent(PlayerDisconnectedEvent.class, e -> {
             this.connected.remove(e.getPlayerUuid());
-            this.speakers.remove(e.getPlayerUuid());
+            close(this.speakers.remove(e.getPlayerUuid()));
         });
         registration.registerEvent(MicrophonePacketEvent.class, this::heard);
+    }
+
+    private static void close(@Nullable Speaker s) {
+        if (s != null) {
+            synchronized (s) {
+                s.decoder.close();
+                if (s.encoder != null) {
+                    s.encoder.close();
+                }
+            }
+        }
     }
 
     private void heard(MicrophonePacketEvent event) {
@@ -82,6 +94,11 @@ public final class VoicePlugin implements VoicechatPlugin, Voices.Chat {
         }
         Speaker s = this.speakers.computeIfAbsent(id, x -> new Speaker(a.createDecoder()));
         synchronized (s) {
+            if (s.decoder.isClosed()) {
+                // his last packet, after he had gone
+                this.speakers.remove(id, s);
+                return;
+            }
             byte[] packet = event.getPacket().getOpusEncodedData();
             if (packet == null || packet.length == 0) {
                 // he let go of the button (or the voice chat closed the microphone): the next words are a new sentence

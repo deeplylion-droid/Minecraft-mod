@@ -1,9 +1,12 @@
 package com.chiride.game;
 
 import com.chiride.ChiRide;
+import com.chiride.voice.Severity;
 import com.mojang.serialization.Codec;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -48,6 +51,8 @@ public final class MatchData extends SavedData {
     public @Nullable UUID winner;
     public boolean dragon;
     public final List<Member> members = new ArrayList<>();
+    /** Who is judged more or less strictly than the others: it stays from the rehearsal to the match, and to the next one. */
+    public final Map<UUID, Severity> severities = new HashMap<>();
 
     public MatchData() {
     }
@@ -73,6 +78,14 @@ public final class MatchData extends SavedData {
                 this.members.add(new Member(id, c));
             }
         }
+        CompoundTag strict = t.getCompoundOrEmpty("severities");
+        for (String k : strict.keySet()) {
+            UUID id = uuid(k);
+            Severity v = Severity.byName(strict.getStringOr(k, ""));
+            if (id != null && v != null) {
+                this.severities.put(id, v);
+            }
+        }
     }
 
     private CompoundTag save() {
@@ -93,6 +106,9 @@ public final class MatchData extends SavedData {
             list.add(m.save());
         }
         t.put("members", list);
+        CompoundTag strict = new CompoundTag();
+        this.severities.forEach((id, v) -> strict.putString(id.toString(), v.id));
+        t.put("severities", strict);
         return t;
     }
 

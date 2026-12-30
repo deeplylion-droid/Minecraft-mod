@@ -121,6 +121,11 @@ public final class Temptations {
     }
 
     private static void during(MinecraftServer server, MatchData d, Temptation t) {
+        if (d.temptLeft % 20 == 0) {
+            // the server may have been closed and opened again in the middle
+            Voices.speed(speed(d));
+            Voices.sentences(t == Temptation.PARROT || t == Temptation.LAUGH_TRACK);
+        }
         if (chorus > 0) {
             chorus--;
         }

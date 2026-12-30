@@ -71,6 +71,11 @@ public final class Var {
         ACCUSED.clear();
     }
 
+    /** Is there a laugh of his to be judged still? */
+    static boolean about(UUID who) {
+        return now != null && now.verdict < 0 && now.who.equals(who) || WAITING.stream().anyMatch(c -> c.who.equals(who));
+    }
+
     /** Is the screen open, or about to be? */
     static boolean busy() {
         return now != null || !WAITING.isEmpty();
@@ -110,7 +115,7 @@ public final class Var {
             return;
         }
         ACCUSED.put(a.id, d.elapsed);
-        Trialled c = new Trialled(who, a.id, 1, Voices.percent(who, EVIDENCE + 1.0F));
+        Trialled c = new Trialled(who, a.id, 1, Voices.percent(who, EVIDENCE));
         c.clip = Settings.get().replay ? Voices.tape(who, EVIDENCE) : c.clip;
         ChiRide.LOG.info("{} accuses {} ({} %)", a.name, m.name, c.percent);
         WAITING.addLast(c);

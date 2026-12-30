@@ -46,6 +46,9 @@ public final class Match {
     private static boolean syncNow;
     private static int syncTimer;
     private static int second;
+    /** Who left the server with hearts still, and when (ticks of the match); after {@link #GONE} ticks he is not waited for. */
+    private static final Map<UUID, Long> AWAY = new HashMap<>();
+    private static final int GONE = 12000;
     private static byte[] lastMeters = new byte[0];
     private static int lastJoke = -1;
     /** What each player's voice chat is set to ({@link Net#MIC_OK}...). */
@@ -67,6 +70,7 @@ public final class Match {
             Var.reset();
             Trial.reset();
             Ghosts.reset();
+            AWAY.clear();
         });
     }
 
@@ -129,11 +133,11 @@ public final class Match {
                 }
             }
         }
-        Voices.listenTo(who, id -> severity(d.member(id)));
+        Voices.listenTo(who, id -> severity(d, id));
     }
 
-    public static Severity severity(@Nullable Member m) {
-        return m == null || m.severity == null ? Settings.get().severity : m.severity;
+    public static Severity severity(MatchData d, UUID id) {
+        return d.severities.getOrDefault(id, Settings.get().severity);
     }
 
     /** The meters of everybody, ten times a second. */
@@ -177,6 +181,36 @@ public final class Match {
             health(d, p);
         }
         Ghosts.check(server, d);
+        if (d.running()) {
+            for (Member m : List.copyOf(d.members)) {
+                // his last heart was being judged when the server was closed
+                if (d.phase == MatchData.Phase.RUNNING && !m.out && m.hearts <= 0 && !Var.about(m.id)) {
+                    eliminate(server, d, m);
+                }
+            }
+            alone(server, d);
+        }
+    }
+
+    /** Everybody else is out, or has gone home and does not come back: the last one has won. */
+    private static void alone(MinecraftServer server, MatchData d) {
+        Member here = null;
+        int all = 0;
+        boolean waiting = false;
+        for (Member m : d.alive()) {
+            all++;
+            if (server.getPlayerList().getPlayer(m.id) != null) {
+                AWAY.remove(m.id);
+                waiting |= here != null;
+                here = m;
+            } else {
+                waiting |= d.elapsed - AWAY.computeIfAbsent(m.id, x -> d.elapsed) < GONE;
+            }
+        }
+        if (d.phase == MatchData.Phase.RUNNING && here != null && all > 1 && !waiting && !Var.busy()) {
+            ChiRide.LOG.info("The others have been away for ten minutes: {} is the last one", here.name);
+            over(server, d, here, false);
+        }
     }
 
     public static boolean canPlay(ServerPlayer p) {
@@ -314,6 +348,7 @@ public final class Match {
         bestIn = 0;
         Var.reset();
         Ghosts.reset();
+        AWAY.clear();
         d.changed();
         for (ServerPlayer p : who) {
             health(d, p);
@@ -456,9 +491,16 @@ public final class Match {
         MatchData d = MatchData.get(server);
         Member m = d.member(p.getUUID());
         if (m != null && m.out && d.phase == MatchData.Phase.RUNNING) {
-            Ghosts.again(p, m);
+            if (m.before.isEmpty()) {
+                // he was not here when the VAR threw him out
+                Ghosts.make(p, m);
+            } else {
+                Ghosts.again(p, m);
+            }
         } else if (m != null && m.out) {
             Ghosts.restore(p, m);
+        } else {
+            Ghosts.leftover(p);
         }
         health(d, p);
         syncSoon();

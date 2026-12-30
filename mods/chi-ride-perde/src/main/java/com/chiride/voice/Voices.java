@@ -148,7 +148,6 @@ public final class Voices {
             o.ears.threshold = (float) s.loud;
             o.ears.sure = v.sure;
             o.ears.looks = v.looks;
-            o.ears.opinion = v.opinion;
             o.ears.pause = (float) s.pause;
         }
     }
@@ -323,14 +322,15 @@ public final class Voices {
             if (now < this.due) {
                 return false;
             }
-            // nothing came for a while: that is silence too, 20 ms of it (after three seconds there is no need to go on)
+            // nothing came for a while: that is silence too, 20 ms of it (after three seconds only the clock goes on)
             this.due = Math.max(this.due, now - 100_000_000L) + 20_000_000L;
             if (this.silence < 150) {
                 this.ears.frame(null, ear);
                 this.follow();
-                return true;
+            } else {
+                this.ears.away();
             }
-            return false;
+            return true;
         }
 
         /** Sentences: a second of voice at least, then half a second of silence. */

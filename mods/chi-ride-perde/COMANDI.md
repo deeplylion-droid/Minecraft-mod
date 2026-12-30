@@ -22,7 +22,7 @@ Alla fine: `/risate ferma`. Se vince qualcuno, o muore il drago, si chiude da so
 - **Le tentazioni**: ogni tre minuti succede qualcosa che fa ridere, per 40 secondi: **elio** (avete tutti la vocina), **orchi** (vocione), **pappagallo** (ripete quello che dite), **testoni**, **scoregge** (a ogni salto), **capovolti**, **pubblico in sala** (le risate finte dopo ogni frase), **si balla**.
 - **Chi finisce i cuori** diventa un **pagliaccio fantasma**: vola, non tocca niente, col clic suona il naso e con **Z** sceglie lui la prossima tentazione. Quello che aveva cade per terra.
 - **Vince l'ultima persona seria**, oppure chi ha più cuori quando muore il drago. Nel pannello finale c'è anche *la risata del giorno*, che si risente.
-- Morire, cambiare mondo, uscire e rientrare, riavviare il server: cuori e costume restano. Chi arriva a partita iniziata gioca.
+- Morire, cambiare mondo, uscire e rientrare, riavviare il server: cuori e costume restano. Chi arriva a partita iniziata gioca; chi se ne va e non torna per dieci minuti non blocca la vittoria.
 
 ## Comandi `/risate`
 
@@ -32,7 +32,7 @@ Alla fine: `/risate ferma`. Se vince qualcuno, o muore il drago, si chiude da so
 | `/risate prova` | Un minuto di prova dei microfoni: non costa niente |
 | `/risate avvia`, `/risate ferma` | Comincia e finisce |
 | `/risate pausa`, `/risate riprendi` | Si può ridere finché non riprendi |
-| `/risate severita <facile\|normale\|severo> [giocatore]` | Quanto è severo l'orecchio, per tutti o con uno solo |
+| `/risate severita <facile\|normale\|severo> [giocatore]` | Quanto è severo l'orecchio, per tutti o con uno solo (con uno solo resta così anche nelle partite dopo) |
 | `/risate perdona <giocatore>` | Non aveva riso: gli ridà il cuore |
 | `/risate condanna <giocatore>` | Ha riso e la mod non se n'è accorta |
 | `/risate cuori <giocatori> <0-20>` | Mette i cuori a mano (0 = fuori; più di 0 fa rientrare chi era fuori) |
@@ -51,6 +51,6 @@ Tranne i primi servono i permessi da operatore. Chi è in creativa o spettatore 
 
 ## Quanto ci prende
 
-Provata su registrazioni di persone che la mod non aveva mai sentito: riconosce circa **85 risate su 100**, in mezzo secondo. Mentre si parla normalmente sbaglia in media **una volta ogni dieci minuti di voce**, quasi sempre con le stesse poche persone (voci che «ridacchiano» parlando) e sempre meno, perché impara. Un colpo di tosse la inganna una volta su dieci. Per questo ci sono il VAR e l'accusa: **decidete voi**.
+Provata su registrazioni di persone che la mod non aveva mai sentito, passate dentro i filtri della chat vocale: riconosce circa **85 risate su 100**, in mezzo secondo. Mentre si parla normalmente sbaglia in media **una volta ogni quarto d'ora di voce**, quasi sempre con le stesse poche persone (voci che «ridacchiano» parlando). Un colpo di tosse la inganna una volta su sette. Con `facile` sbaglia la metà ma le scappa una risata su quattro; con `severo` ne sente 91 su 100 e sbaglia quasi il doppio. Per questo ci sono il VAR e l'accusa: **decidete voi**.
 
 L'orecchio lavora da solo sul vostro server: niente Internet, niente chiavi, niente viene registrato su disco.

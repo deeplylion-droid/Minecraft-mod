@@ -140,6 +140,13 @@ public final class Ghosts {
         p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 300, 0, false, false, true));
     }
 
+    /** He was a ghost of a match that ended while he was away. */
+    static void leftover(ServerPlayer p) {
+        if (p.gameMode() == GameType.ADVENTURE && p.getAbilities().mayfly && p.getAbilities().invulnerable) {
+            p.setGameMode(GameType.SURVIVAL);
+        }
+    }
+
     // ------------------------------------------------------------------ what he can do
 
     /** Ticks before he can call another temptation (0 = now, -1 = never). */

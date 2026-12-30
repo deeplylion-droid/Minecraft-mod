@@ -378,6 +378,8 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Per riconoscere suoni le classi già pronte di una rete non bastano: pochi pesi nuovi sui suoi ultimi numeri, calcolati su registrazioni libere, fanno passare dal «si confonde» al «quasi mai». Le voci di prova devono essere di persone **mai** usate per l'addestramento, se no i numeri sono finti.
   - Si può provare una chat vocale vera nel sandbox: un PulseAudio per client con un microfono finto e delle registrazioni.
   - Quello che succede a uno (i pomodori) va fatto vedere bene **agli altri**: il video lo registrano loro. La prima versione aveva i pomodori solo sullo schermo della cantante.
+  - Un orologio che si ferma quando non c'è niente da ascoltare rompe tutto quello che si conta in secondi: una risata sì e una no. La prova lunga non l'aveva mostrato perché aveva la pausa corta: provare anche con le impostazioni di partenza.
+  - **Provare con Sodium e Iris guardando dall'altro client**: il costume era tutto color pelle, e lo stesso difetto era in tutte le mod con `BbModel` (sezione «Sodium e i modelli 3D» del `CLAUDE.md`).
 - **Stato**: provata con tre client e voci vere registrate (elenco nel `CLAUDE.md`); non ancora provata in gioco dall'utente.
 
 ## Chi Ride Perde (Fabric 26.3)
@@ -390,6 +392,8 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Quando una mod può sbagliare su una persona, serve un modo per rimediare dentro il gioco, senza comandi: se è divertente, lo sbaglio diventa contenuto.
   - Con Simple Voice Chat gli **spettatori non si sentono** (`spectator_interaction=false` di partenza): chi è eliminato ma deve ancora parlare va tenuto in avventura, volando.
   - «Premi per parlare» rende inutile qualsiasi mod che ascolta: il client legge il file di Simple Voice Chat e lo dice a chi ce l'ha.
+  - Un orologio che si ferma quando non c'è niente da ascoltare rompe tutto quello che si conta in secondi: una risata sì e una no. La prova lunga non l'aveva mostrato perché aveva la pausa corta: provare anche con le impostazioni di partenza.
+  - **Provare con Sodium e Iris guardando dall'altro client**: il costume era tutto color pelle, e lo stesso difetto era in tutte le mod con `BbModel` (sezione «Sodium e i modelli 3D» del `CLAUDE.md`).
 - **Stato**: provata con tre client e voci vere registrate (elenco nel `CLAUDE.md`); non ancora provata in gioco dall'utente.
 
 ## Sound Mimic (mod pubblica, 26.4.1)

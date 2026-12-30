@@ -131,11 +131,7 @@ public final class RisateCommand {
 
     private static int severity(CommandSourceStack source, Severity s, ServerPlayer p) {
         MatchData d = MatchData.get(source.getServer());
-        Member m = d.member(p.getUUID());
-        if (m == null) {
-            return reply(source, "La severità di un giocatore si cambia a partita iniziata (/risate avvia).", "");
-        }
-        m.severity = s;
+        d.severities.put(p.getUUID(), s);
         d.changed();
         return reply(source, null, "Con " + p.getGameProfile().name() + " da adesso sono " + s.id + ".");
     }
@@ -196,7 +192,7 @@ public final class RisateCommand {
         for (Member m : Match.ranking(d)) {
             String how = m.out ? "fuori dopo " + Match.clock(m.outAt) : m.hearts + (m.hearts == 1 ? " cuore" : " cuori");
             source.sendSuccess(() -> Component.literal(" ♥ " + m.name + ": " + how + ", " + m.laughs + (m.laughs == 1 ? " risata" : " risate")
-                    + (m.forgiven > 0 ? " (" + m.forgiven + " perdonate)" : "") + (m.severity != null ? ", severità " + m.severity.id : "")).withStyle(ChatFormatting.GRAY), false);
+                    + (m.forgiven > 0 ? " (" + m.forgiven + " perdonate)" : "") + (d.severities.containsKey(m.id) ? ", con lui sono " + d.severities.get(m.id).id : "")).withStyle(ChatFormatting.GRAY), false);
         }
         return 1;
     }

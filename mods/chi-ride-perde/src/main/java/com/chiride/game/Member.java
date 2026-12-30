@@ -1,9 +1,7 @@
 package com.chiride.game;
 
-import com.chiride.voice.Severity;
 import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
-import org.jspecify.annotations.Nullable;
 
 /** One player who must not laugh, and how it is going. */
 public final class Member {
@@ -26,8 +24,6 @@ public final class Member {
     public long outAt;
     /** The game mode to give back. */
     public String before = "";
-    /** Judged more or less strictly than the others (null = like the others). */
-    public @Nullable Severity severity;
 
     public Member(UUID id, String name, int hearts, long now) {
         this.id = id;
@@ -50,7 +46,6 @@ public final class Member {
         this.out = t.getBooleanOr("out", false);
         this.outAt = t.getLongOr("out_at", 0L);
         this.before = t.getStringOr("before", "");
-        this.severity = Severity.byName(t.getStringOr("severity", ""));
     }
 
     CompoundTag save() {
@@ -68,7 +63,6 @@ public final class Member {
         t.putBoolean("out", this.out);
         t.putLong("out_at", this.outAt);
         t.putString("before", this.before);
-        t.putString("severity", this.severity == null ? "" : this.severity.id);
         return t;
     }
 

@@ -19,6 +19,14 @@ public class Laugher {
     private static final int RECENT = 8;
     /** Laughter, snicker and chuckle among the 521 sounds of the big network. */
     private static final int[] LAUGHS = {13, 16, 18};
+    /**
+     * The big network has its own idea of a laugh ("the second opinion", 0-1, the best of the last {@link #RECENT} tenths of a
+     * second). When it is under {@link #AGREES} the small ones have to be surer: {@link #WEIGHT} more for every ten times less.
+     */
+    private static final float AGREES = 0.316F;
+    private static final float WEIGHT = 2.0F;
+    /** Under this it is no laugh, whatever the small ones say. */
+    private static final float NONSENSE = 0.003F;
     /** The network wants at least this many columns (10 ms each) of a phrase. */
     private static final int LEAST = 30;
 
@@ -28,8 +36,6 @@ public class Laugher {
     /** How sure it has to be, and for how many looks in a row. */
     public volatile float sure = 1.0F;
     public volatile int looks = 2;
-    /** What the big network must think of it at least, in the last {@link #RECENT} tenths of a second. */
-    public volatile float opinion = 0.005F;
     /** Seconds after a laugh in which the same laugh goes on. */
     public volatile float pause = 8.0F;
 
@@ -53,6 +59,7 @@ public class Laugher {
     private int missed;
     /** The second opinions of the last tenths of a second. */
     private final float[] opinions = new float[RECENT];
+    /** How much it sounds like a laugh, both opinions together. */
     private volatile float score = -10.0F;
     /** What the score has to be now, for this player. */
     private volatile float needed;
@@ -152,6 +159,15 @@ public class Laugher {
         return false;
     }
 
+    /** 20 ms more of a long silence: there is nothing to listen to, but the clock goes on. */
+    public void away() {
+        this.frame++;
+        this.quiet = Math.min(1.0E4F, this.quiet + 0.02F);
+        this.silent = Math.min(1.0E4F, this.silent + 0.02F);
+        this.level = this.loudness = 0.0F;
+        this.meter = Math.max(0.0F, this.meter - 0.03F);
+    }
+
     private boolean judge(Ear ear) {
         if (this.memory == null) {
             return false;
@@ -181,13 +197,15 @@ public class Laugher {
             second = Math.max(second, sounds[k]);
         }
         this.opinions[Math.floorMod(now, RECENT)] = second;
-        this.score = this.memory.voice(ear.meaning(), this.since / (float) COLUMNS);
+        float small = this.memory.voice(ear.meaning(), this.since / (float) COLUMNS);
+        float opinion = this.secondOpinion();
+        this.score = small + WEIGHT * (float) Math.log10(Math.min(AGREES, opinion + 1.0E-4F) / AGREES);
         synchronized (this.scores) {
             this.scores[this.written % this.scores.length] = this.score;
             this.times[this.written % this.scores.length] = now;
             this.written++;
         }
-        this.habits.add(this.score, now);
+        this.habits.add(small, now);
         this.needed = this.habits.threshold(this.sure);
         if (this.score > this.needed) {
             this.inARow++;
@@ -198,7 +216,7 @@ public class Laugher {
         }
         float live = 1.0F / (1.0F + (float) Math.exp(-(this.score - this.needed + 0.8F) * 0.9F));
         this.meter = this.meter + (live - this.meter) * (live > this.meter ? 0.55F : 0.3F);
-        if (this.inARow >= this.looks && this.silent >= this.pause && this.secondOpinion() >= this.opinion) {
+        if (this.inARow >= this.looks && this.silent >= this.pause && opinion >= NONSENSE) {
             this.silent = 0.0F;
             this.habits.laughed(now);
             return true;
@@ -235,15 +253,18 @@ public class Laugher {
         return this.voice;
     }
 
-    /** How much like a laugh the most suspicious moment of the last seconds was: a score (-10 = nothing was said). */
+    /**
+     * How much like a laugh the most suspicious moment of the last seconds was: a score (-10 = nothing was said). Seconds of
+     * voice, whenever he said it: the same that the referee's tape plays.
+     */
     public float peak(float seconds) {
-        long from = this.frame / EVERY - (long) (seconds * 10.0F);
+        int looks = Math.min(this.scores.length - 1, Math.round(seconds * 9.0F));
         float most = -10.0F;
         synchronized (this.scores) {
-            for (int i = Math.max(1, this.written - this.scores.length + 1); i < this.written; i++) {
+            for (int i = Math.max(1, this.written - looks); i < this.written; i++) {
                 int a = (i - 1) % this.scores.length;
                 int b = i % this.scores.length;
-                if (this.times[a] >= from && this.times[b] - this.times[a] <= 2) {
+                if (this.times[b] - this.times[a] <= 2) {
                     most = Math.max(most, (this.scores[a] + this.scores[b]) / 2.0F);
                 }
             }
