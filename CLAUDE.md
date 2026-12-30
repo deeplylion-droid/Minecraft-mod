@@ -22,6 +22,7 @@ Repository di mod per **Minecraft Forge 1.20.1** fatte con Claude per deeplylion
 ## Compilazione e Release
 
 - `.github/workflows/build.yml` compila la radice e ogni `mods/*/` (con Java 17, o con quello di `java_version`), carica i jar come artifact e crea una Release `<mod_id>-v<versione>` per ogni jar non ancora pubblicato (controlla i nomi degli asset delle Release esistenti; non cancella mai nulla). Titolo e note della Release dicono Forge o Fabric in base a `mod_loader`.
+- Una mod che non compila viene ritentata due volte, dopo 1 e 4 minuti, con `--refresh-dependencies` (senza, Gradle ricorda per 24 ore i file "non trovati"): il maven di Forge ogni tanto risponde "not found" per qualche minuto (successo il 30 dicembre 2026, due build rosse di fila senza che c'entrassero le mod). Un vero errore di compilazione quindi diventa rosso circa 5 minuti dopo: nel log guarda il tentativo 1.
 - La prima Release del Würstel ha il tag `v1.0.0` (asset `wurstel-1.0.0.jar`), creata prima di questa convenzione.
 - Toolchain: ForgeGradle `[6.0,6.2)`, Gradle wrapper 8.8, Forge `1.20.1-47.2.0`.
 - Nel sandbox di Claude i server di Forge e Mojang possono essere bloccati: in quel caso fai il push e controlla l'esito della build di GitHub Actions tramite l'API di GitHub. I commit che toccano solo documentazione possono usare `[skip ci]`.

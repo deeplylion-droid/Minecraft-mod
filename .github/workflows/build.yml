@@ -29,21 +29,38 @@ jobs:
       # The repository root is the Würstel Gigante mod; every other mod lives in mods/<name>/
       # as its own Gradle project and is built with the root Gradle wrapper, unless it has its
       # own (mods for Minecraft 26.x need a newer Gradle than the Forge 1.20.1 ones can use).
+      # The servers with the libraries (Forge's above all) sometimes answer "not found" for a few
+      # minutes: a build that fails is tried twice more, asking them for everything again.
       - name: Build every mod
         run: |
           chmod +x gradlew
+          build_mod() { # build_mod <folder> <java home> [options for Gradle]
+            if [ "$1" != "." ] && [ -f "$1/gradlew" ]; then
+              chmod +x "$1/gradlew"
+              (cd "$1" && JAVA_HOME="$2" ./gradlew build --stacktrace --no-daemon "${@:3}")
+            else
+              JAVA_HOME="$2" ./gradlew -p "$1" build --stacktrace --no-daemon "${@:3}"
+            fi
+          }
           for dir in . mods/*/; do
             [ -f "$dir/gradle.properties" ] || continue
             java=$(grep '^java_version=' "$dir/gradle.properties" | cut -d= -f2- | tr -d '\r')
             java_home_var="JAVA_HOME_${java:-17}_X64"
-            echo "::group::Build $dir (Java ${java:-17})"
-            if [ "$dir" != "." ] && [ -f "$dir/gradlew" ]; then
-              chmod +x "$dir/gradlew"
-              (cd "$dir" && JAVA_HOME="${!java_home_var}" ./gradlew build --stacktrace --no-daemon)
-            else
-              JAVA_HOME="${!java_home_var}" ./gradlew -p "$dir" build --stacktrace --no-daemon
-            fi
-            echo "::endgroup::"
+            for try in 1 2 3; do
+              echo "::group::Build $dir (Java ${java:-17}), attempt $try"
+              again=(); [ $try = 1 ] || again=(--refresh-dependencies)
+              if build_mod "$dir" "${!java_home_var}" "${again[@]}"; then
+                echo "::endgroup::"
+                break
+              fi
+              echo "::endgroup::"
+              if [ $try = 3 ]; then
+                echo "::error::$dir does not build"
+                exit 1
+              fi
+              echo "::warning::$dir did not build (attempt $try): trying again in $((try * try)) minutes"
+              sleep $((try * try * 60))
+            done
           done
 
       - name: Upload jars
