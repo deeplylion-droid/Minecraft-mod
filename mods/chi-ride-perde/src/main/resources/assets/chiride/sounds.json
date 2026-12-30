@@ -1,0 +1,174 @@
+{
+  "riso": {
+    "subtitle": "subtitles.chiride.riso",
+    "sounds": [
+      {
+        "name": "chiride:riso1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "chiride:riso2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "chiride:riso3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "trombetta": {
+    "subtitle": "subtitles.chiride.trombetta",
+    "sounds": [
+      "chiride:trombetta1",
+      "chiride:trombetta2",
+      "chiride:trombetta3"
+    ]
+  },
+  "var": {
+    "subtitle": "subtitles.chiride.var",
+    "sounds": [
+      "chiride:var"
+    ]
+  },
+  "colpevole": {
+    "subtitle": "subtitles.chiride.colpevole",
+    "sounds": [
+      "chiride:colpevole"
+    ]
+  },
+  "innocente": {
+    "subtitle": "subtitles.chiride.innocente",
+    "sounds": [
+      "chiride:innocente"
+    ]
+  },
+  "accusa": {
+    "subtitle": "subtitles.chiride.accusa",
+    "sounds": [
+      "chiride:accusa"
+    ]
+  },
+  "eliminato": {
+    "subtitle": "subtitles.chiride.eliminato",
+    "sounds": [
+      {
+        "name": "chiride:eliminato",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "risate": {
+    "subtitle": "subtitles.chiride.risate",
+    "sounds": [
+      "chiride:risate1",
+      "chiride:risate2",
+      "chiride:risate3",
+      "chiride:risate4",
+      "chiride:risate5"
+    ]
+  },
+  "scoreggia": {
+    "subtitle": "subtitles.chiride.scoreggia",
+    "sounds": [
+      "chiride:scoreggia1",
+      "chiride:scoreggia2",
+      "chiride:scoreggia3",
+      "chiride:scoreggia4",
+      "chiride:scoreggia5",
+      "chiride:scoreggia6",
+      "chiride:scoreggia7",
+      "chiride:scoreggia8"
+    ]
+  },
+  "testone": {
+    "subtitle": "subtitles.chiride.testone",
+    "sounds": [
+      "chiride:testone"
+    ]
+  },
+  "capovolto": {
+    "subtitle": "subtitles.chiride.capovolto",
+    "sounds": [
+      "chiride:capovolto"
+    ]
+  },
+  "ballo": {
+    "subtitle": "subtitles.chiride.ballo",
+    "sounds": [
+      "chiride:ballo"
+    ]
+  },
+  "elio": {
+    "subtitle": "subtitles.chiride.elio",
+    "sounds": [
+      "chiride:elio"
+    ]
+  },
+  "orco": {
+    "subtitle": "subtitles.chiride.orco",
+    "sounds": [
+      "chiride:orco"
+    ]
+  },
+  "pappagallo": {
+    "subtitle": "subtitles.chiride.pappagallo",
+    "sounds": [
+      "chiride:pappagallo1",
+      "chiride:pappagallo2"
+    ]
+  },
+  "tentazione": {
+    "subtitle": "subtitles.chiride.tentazione",
+    "sounds": [
+      "chiride:tentazione"
+    ]
+  },
+  "tentazione_fine": {
+    "subtitle": "subtitles.chiride.tentazione_fine",
+    "sounds": [
+      "chiride:tentazione_fine"
+    ]
+  },
+  "partenza": {
+    "subtitle": "subtitles.chiride.partenza",
+    "sounds": [
+      "chiride:partenza"
+    ]
+  },
+  "fine": {
+    "subtitle": "subtitles.chiride.fine",
+    "sounds": [
+      "chiride:fine"
+    ]
+  },
+  "conto_tic": {
+    "subtitle": "subtitles.chiride.conto_tic",
+    "sounds": [
+      {
+        "name": "chiride:conto_tic",
+        "volume": 0.9
+      }
+    ]
+  },
+  "conto_toc": {
+    "subtitle": "subtitles.chiride.conto_toc",
+    "sounds": [
+      {
+        "name": "chiride:conto_toc",
+        "volume": 0.85
+      }
+    ]
+  },
+  "tappa": {
+    "subtitle": "subtitles.chiride.tappa",
+    "sounds": [
+      "chiride:tappa"
+    ]
+  },
+  "vittoria": {
+    "subtitle": "subtitles.chiride.vittoria",
+    "sounds": [
+      "chiride:vittoria"
+    ]
+  }
+}

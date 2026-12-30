@@ -380,6 +380,18 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Quello che succede a uno (i pomodori) va fatto vedere bene **agli altri**: il video lo registrano loro. La prima versione aveva i pomodori solo sullo schermo della cantante.
 - **Stato**: provata con tre client e voci vere registrate (elenco nel `CLAUDE.md`); non ancora provata in gioco dall'utente.
 
+## Chi Ride Perde (Fabric 26.3)
+
+- **Richiesta**: l'ultima idea del documento «Brief per le mod», segnata «da valutare»: ascoltare la chat vocale, riconoscere chi ride **davvero** e togliergli un cuore; "Decisione: spetta a chi sviluppa le mod".
+- **Scelte mie** (nessuna domanda): prima lo studio (si può fare? quanto sbaglia?), poi la mod. Il cuore perso è un pezzo di costume da pagliaccio addosso; siccome nessun orecchio è perfetto, lo sbaglio diventa gioco: **VAR** che fa risentire la risata, voti con Z, accuse con i cartellini. Tentazioni che fanno ridere (voci all'elio, pappagallo che ripete, scoregge a ogni salto), pagliaccio fantasma per chi è fuori, risata del giorno nel finale.
+- **Cosa ho imparato qui**:
+  - Un riconoscitore si misura sulle persone che lui non ha mai sentito, e sui suoni che gli arriveranno per davvero (dopo i filtri della chat vocale), non sulle registrazioni pulite.
+  - Quello che si adatta da solo va provato anche con chi fa di continuo la cosa da riconoscere: la soglia che impara le abitudini diventava sorda con chi rideva spesso.
+  - Quando una mod può sbagliare su una persona, serve un modo per rimediare dentro il gioco, senza comandi: se è divertente, lo sbaglio diventa contenuto.
+  - Con Simple Voice Chat gli **spettatori non si sentono** (`spectator_interaction=false` di partenza): chi è eliminato ma deve ancora parlare va tenuto in avventura, volando.
+  - «Premi per parlare» rende inutile qualsiasi mod che ascolta: il client legge il file di Simple Voice Chat e lo dice a chi ce l'ha.
+- **Stato**: provata con tre client e voci vere registrate (elenco nel `CLAUDE.md`); non ancora provata in gioco dall'utente.
+
 ## Sound Mimic (mod pubblica, 26.4.1)
 
 - **Richiesta**: rifare la mod vista in un TikTok (ogni suono di Minecraft lo doppia chi lo sente per primo). Trovata la mod vera, già pronta: "Ma guarda, se c'è già va bene pure, usiamo quella". Consegnato un pacchetto con server e istruzioni (file in `extra/sound-mimic/`).

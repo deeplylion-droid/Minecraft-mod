@@ -1706,3 +1706,19 @@ Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): la mod va sul server 
 - **Il file** `config/canta/canta.json` sul server: punire o bloccare le gambe, il nome sulla barra, quanto forte deve cantare, tempi, cuori, fischi e applausi, tutto spiegato riga per riga. Si salva e la mod lo rilegge da sola.
 - **Senza microfono** la cantante tiene premuto **Z**, che vale come cantare.
 - **Mondo veloce**: tipo di mondo **Canta Veloce** (villaggio, portale in rovina, fortezza e roccaforte vicini), con la guida a icone verso il drago. Funziona anche in un mondo normale.
+
+### Chi Ride Perde (`mods/chi-ride-perde/`)
+
+Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): la mod va sul server e su tutti i giocatori, insieme a **Simple Voice Chat**. È una sfida stile vanilla: *«Minecraft ma chi ride perde un cuore»*. Il server ascolta la chat vocale, riconosce chi ride davvero e gli toglie un cuore. A ogni cuore perso gli spunta addosso un pezzo di costume da pagliaccio.
+
+![Chi Ride Perde](docs/chiride-preview.png)
+
+- **Si parte** con un comando solo: `/risate avvia`. «SILENZIO IN SALA», e da lì in poi niente più comandi. Alla fine `/risate ferma`. Tutti i comandi in una pagina: [`mods/chi-ride-perde/COMANDI.md`](mods/chi-ride-perde/COMANDI.md).
+- **Prima di registrare**: attivazione a voce per tutti (non «premi per parlare»), cuffie per tutti, e `/risate prova`: un minuto per vedere se la mod vi sente, senza perdere niente.
+- **Conta la risata, non il volume**: parlare forte, urlare o cantare non costa niente. Riconosce circa 85 risate su 100 e, mentre si parla, sbaglia in media una volta ogni dieci minuti di voce. Lavora da sola sul server: niente Internet, niente chiavi, niente registrato su disco.
+- **Il VAR** rimedia al resto: dopo ogni risata tutti la risentono e possono premere **Z** per dire che era innocente (se la maggioranza è d'accordo il cuore torna). Se invece qualcuno ha riso di nascosto, **Z** e lo accusi: si riascoltano i suoi ultimi secondi e si vota. Chi accusa a vuoto prende il cartellino giallo, poi il rosso.
+- **Il costume** in dieci pezzi, uno a cuore: naso, papillon, scarpone, trucco, guantoni, parrucca, pantaloni a toppe, gorgiera, giacca con la faccia che ride sulla schiena, cappellino con la margherita a molla.
+- **Le tentazioni**, ogni tre minuti per quaranta secondi: voci all'elio, voci da orco, un pappagallo che ripete quello che dite, testoni, una scoreggia a ogni salto, tutti a testa in giù, il pubblico che ride dopo ogni frase, si balla.
+- **Chi finisce i cuori** diventa un pagliaccio fantasma: vola, non tocca niente, suona il naso e sceglie lui la prossima tentazione. Vince l'ultima persona seria, o chi ha più cuori quando muore il drago. Nel pannello finale si risente *la risata del giorno*.
+- **Il file** `config/chiride/chiride.json` sul server: cuori, severità, VAR, cartellini, tentazioni, fantasmi, spiegati riga per riga. Si salva e la mod lo rilegge da sola.
+- **Mondo veloce**: tipo di mondo **Risate Veloce** (villaggio, portale in rovina, fortezza e roccaforte vicini), con la guida a icone verso il drago. Funziona anche in un mondo normale. Senza Simple Voice Chat si può giocare lo stesso, ma solo con le accuse.

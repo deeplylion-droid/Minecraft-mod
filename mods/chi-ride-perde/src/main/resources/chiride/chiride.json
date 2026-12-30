@@ -1,0 +1,63 @@
+{
+  // ============================================================================================
+  //  CHI RIDE PERDE: le regole. Tutto quello che sta dopo // è una nota: non cambia niente.
+  //  Si modifica anche a partita iniziata: appena salvi, il gioco lo rilegge da solo.
+  //  Se sbagli qualcosa il gioco non si ferma: te lo dice in chat e usa il valore di partenza.
+  //  Per tornare al file originale: /risate ripristina (il tuo resta in chiride.json.vecchio).
+  // ============================================================================================
+
+  "partita": {
+    // Cuori di ognuno all'inizio (da 1 a 20). Quando finiscono si è fuori.
+    "cuori": 10,
+    // Chi arriva a partita iniziata: "gioca" (con tutti i cuori) o "guarda".
+    "chi_entra_dopo": "gioca",
+    // Ogni cuore perso è un pezzo di costume da pagliaccio addosso.
+    "costume": true,
+    // La guida a icone verso il drago, in alto a sinistra.
+    "guida": true
+  },
+
+  "ascolto": {
+    // "facile"  = contano solo le risate belle grosse.
+    // "normale" = contano le risate vere.
+    // "severo"  = basta un risolino (ma ogni tanto si sbaglia: c'è il VAR apposta).
+    "severita": "normale",
+    // Quanto forte deve essere la voce per ascoltarla, da 0 a 100.
+    "soglia": 25,
+    // Dopo una risata, per tanti secondi la stessa risata non costa altri cuori.
+    "pausa": 8
+  },
+
+  "var": {
+    // La risata si risente: true o false.
+    "replay": true,
+    // Secondi per votare (Z). 0 = non si vota: decide l'orecchio della mod.
+    "secondi": 9,
+    // Z a partita normale: accusare chi ha riso senza farsi sentire.
+    "accuse": true,
+    // Accuse sbagliate (cartellini gialli) che costano un cuore. 0 = accusare è gratis.
+    "gialli": 2
+  },
+
+  "tentazioni": {
+    // Ogni quanti secondi succede qualcosa che fa ridere (0 = mai).
+    "ogni_secondi": 180,
+    // Quanto dura, in secondi.
+    "durata": 40,
+    // Togli quelle che non vuoi mettendo false.
+    "elio": true,
+    "orco": true,
+    "pappagallo": true,
+    "testoni": true,
+    "scoregge": true,
+    "capovolti": true,
+    "risate": true,
+    "ballo": true
+  },
+
+  "fantasmi": {
+    // Chi è fuori diventa un pagliaccio fantasma: vola, non tocca niente e lancia lui le tentazioni,
+    // una ogni tanti secondi (0 = non può).
+    "tentazione_ogni": 90
+  }
+}

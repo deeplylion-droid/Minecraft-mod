@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.chiride.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AvatarRendererMixin",
+    "BossHealthOverlayAccessor",
+    "GameRendererMixin",
+    "HudMixin",
+    "HumanoidModelMixin",
+    "PlayerModelMixin",
+    "PlayerTabOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

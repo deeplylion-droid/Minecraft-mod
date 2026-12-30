@@ -1,0 +1,632 @@
+CHI RIDE PERDE - da dove viene l'orecchio che riconosce le risate
+==================================================================
+
+1. La rete grande (chiride/orecchio.bin)
+   YAMNet, di Google (Manoj Plakal, Dan Ellis e altri), addestrata su AudioSet:
+   https://github.com/tensorflow/models/tree/master/research/audioset/yamnet
+   Licenza Apache 2.0 (il testo intero e' in META-INF/LICENSE-YAMNet.txt).
+   MODIFICATA per questa mod: i pesi sono arrotondati a un byte l'uno, il codice che la fa
+   girare e' riscritto in Java, e delle sue 521 classi se ne usano solo tre (risata, risatina,
+   ridacchiare), per una seconda opinione: il resto lo fanno gli ultimi 1024 numeri che calcola.
+   The network is YAMNet by Google, licensed under the Apache License 2.0. It was changed for
+   this mod: weights rounded to one byte, new Java code.
+
+2. Le cinque reti piccole che dicono "sta ridendo" (chiride/riso.bin)
+   Calcolate per questa mod ascoltando registrazioni libere. Le registrazioni non sono nella mod.
+   Una parte ha la licenza CC BY-SA 4.0, quindi anche questo file si puo' usare, cambiare e
+   ridistribuire con la licenza CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+   The file riso.bin is licensed under CC BY-SA 4.0.
+
+   - VocalSound, di Yuan Gong, Jin Yu e James Glass (CC BY-SA 4.0): risate, colpi di tosse,
+     sospiri e starnuti di migliaia di persone a casa loro.
+     https://github.com/YuanGongND/vocalsound
+   - YODAS, di Xinjian Li, Shinnosuke Takamichi, Takaaki Saeki, William Chen, Sayaka Shiota e
+     Shinji Watanabe (CC BY 3.0): italiano parlato in video di YouTube con licenza Creative
+     Commons (CC BY). I video sono al punto 3. https://huggingface.co/datasets/espnet/yodas
+   - FSD50K, di Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font e Xavier Serra
+     (CC BY 4.0): https://zenodo.org/records/4060432
+     Le registrazioni sono di chi le ha messe su Freesound: i nomi sono ai punti 4 e 5.
+   - LibriSpeech, di Vassil Panayotov, Guoguo Chen, Daniel Povey e Sanjeev Khudanpur
+     (CC BY 4.0): https://www.openslr.org/12
+   - Multilingual LibriSpeech, la parte italiana, di Vineel Pratap, Qiantong Xu, Anuroop Sriram,
+     Gabriel Synnaeve e Ronan Collobert (CC BY 4.0): https://www.openslr.org/94
+   - VocalSet: A Singing Voice Dataset, di Julia Wilkins, Prem Seetharaman, Alison Wahl e
+     Bryan Pardo (CC BY 4.0): https://zenodo.org/records/1193957
+
+3. I video di YouTube (CC BY) dell'italiano parlato
+   Ogni codice e' un video: https://www.youtube.com/watch?v=<codice>
+
+   1m5d-npGg_o 23oOiBAZBBQ 24gER0Onxwo 25t_hK_0LTo 2vfigaTyb_g 2xsOXZh9w2c 2ybH48D2VNU 39yLZcstai4
+   3FZ8inn0mBQ 3H79H4Z7ic4 3lPNoFweEVu 3mmkFyyYHN8 61TW77Aa-zc 666Jfv_pdwy 67m3sw9NmUE 6ceFDJ5cPeu
+   6fgJo8VGw94 6tx5gNSG_lU 7mEXBBG3Jzo 7ugi6_oeq7g 85juI_T7Ouu 8_407yRq01g __dirVLGSv0 _F9L4gxqtQI
+   _HV1ObFpBRg _IsjlOiilHA _wqFiwpFggA _zSBC2HEQSy a4jbzsCS6sQ A_9e3QY7cPY aakj5VQZdqI abTHHwaw9oA
+   ADIc3dq0y2o AEHp7wuF2xU alKH1SSU9EM aQFb1zeKhmI ARQgJqW2n_u AwzO9Evwk-8 azziI2_iHV4 BF8rrVuNrTA
+   BGLg4TYgExo c4LD4kgbx7Q c4Vfy5qIMZM c6-aTvw_ieo c6M35uf7t3k c7olsLFoQ4o cbJ_UjT8-dc cbVx-8EWebu
+   cI2f-d3JgVI CWnwQh32y80 CXL1IfLVBDI d0jFNKw45b4 DasRBYGcsJo DgIP1R4pmey Dh21k2LDYpc DLQ5hm3H5Kc
+   e1sMLW2iAog e3PzgdHpzyg eoEfU3baCxu f0pQja_Aory fafcJCAld4E fb8VWPHSZTk FOAb7s0xtUQ fRFV7PkuZYc
+   fsLRnWoLnS0 g-7wXmdvhLk gIzNKi_u-xY gN0nax4WgfU gz9SQkRwEZY h1FScmFQjtk HBULWxunJSI hdaqtVSd8B8
+   HDFPHScYc-E HE5yJWTrexU hF0X9ubaCiu hK4SSeVq3fE hrNJASf0ZxQ HuLuphhQmEQ hx-emuWLOl4 hXsjRPvfy5g
+   HzTeOmxNzLI iaxvsk6q8OE IEDmGQGcX5o IHLOOU0PiMY IIDlVIlJr9I IPCzeV1PxAM IPxULUzWx-Y IpzHeR98OoE
+   iQ3RWbyMXoo iQi8f0YX__y j2x7FA166zY j3vWXn3fG1o j53g8GHFz1U j6mGb3UCepE jDj6X3IbDuy jEK7rocG12o
+   JGRs49lMS54 jhTKWyeNS0g JIeRBh4R4RY JIo2jxjQWAE JJ2zR2tYy8y JlRZdM5xV0E Jn3-Qv8_rKU Jpq4fTKaQ14
+   jpupiozikvo jPzwm0nuki4 JSVB2QqJr-M K2Q9b1nEyIo k3cJJYQYZdI K6VUbHji3MM k7RC_F6xrbQ KFn_AwBAdcY
+   kNT9dCzJmvu KtysxtmsUe4 KuM88fLgehc kv6NMwEyEGc KWJj7LxZRyo LF1mQRRNH0k lHQrCaUOWQI lkaiGOyUm3k
+   lW2nYDfc9Ck lwAuVOpChaM lYgAy7tNMsg m-GXp4BBnE8 M2GGsxgrIBg m2QXCZKG2DE m5fUgUbAi2u M5lOtoebdNE
+   M7mHTt_cWDQ mcQ3f5wEFYA mkMQD74BNaI mlJwspCCUPI MnxFAhSvOSc MOsopngLk_U MOtjyGweox4 MOyTJiiCdTQ
+   MPEnG-ODCt0 MqO4P9qLzBQ MxeMnlogdQ4 NM-Z09QhlSA nN126MXAl8E NUExaPa-ERk NVU4_gLlphc NWF9kclw2Jg
+   nxhxXiWvpDu o89koYSFU0Y o8wZtSApLrI o_0vhhQ6ucy oeXufQuMUmU ofQtav0SDZ4 Og6JB8HRV3E Ognyc953WZg
+   oGORns4-A4k oh5SJhS16qu oroEChIJFuk P32z2ZHDOaI P6nF2F-YZBI P7R5uyvIPpo pAYQy0VC0Qk PlbsG-68A8o
+   PM58Eq4L9wo PNSCfxeSLH4 q1I12Fc_d28 QAOf1qAwiyg qbSmbQUBLCY QC7IitOvGty QCp9jRIwYyM qeGbgC1eAE4
+   qLKGoXYUf_k qNBEPvwEmYQ qnvO1H2HtaI r8cAubvKK8y Rse-pB_bPUE RU7SiRbMh3c rvIGdSLvMVo S-80OEIzDBY
+   s0hxifWhhtM SC9QgI0AsGk SDBKWUJnkcQ SENDkqczf_M SENfPTSijd0 sKF0652AZnI SMi5mO73anY sNGYMHGYvQ0
+   srmW5s-FrIE SSolzHMFQOc sujBYqcX_o0 sumxTmNCmfc swKdOd3-274 szkmi570-lu tccsBzTr1xg TF5a01RlUQE
+   TNa4asyh0o8 tuLINCLf1w8 u2yd0IxBtUg U3skxU7oobc ufbBiq5W8Ey uiISaByVCMU uj8dvWJBSh4 ul6ulXMwALu
+   uwVdfn-eBu8 UYjKQTZHaiy VahjhcLNHC4 vcLjmAAfTEy vdww3JM-yoA vPhyaLyHjyg VqRAOjGe4v4 Vr0v7d4SrJE
+   VsOcFBeZ7yY W-td6qQyk7c W7ttCSgtwQI W_3eKQBM0o0 Wa-lL9--6Ik WA8210vIGpo wbQbqai0v6A wcJ7ztNGAOI
+   wvdG4FAc3k8 wzr3ztv3Eey X70BJaAtJlE XJ7RLrag7TE XjaP6Oxrwao xOQr9TZ2tku xtbTcVW_KYc Y0N3EgeUcNY
+   Y13hBCH1W-o Y1mHH_yEzz0 Y2gicZaYwf8 Y3oUrZOZtLy Y5EyE9V8KrE Y65MMTg2ybE Yoibu_tlvFA yQTPbBP-28M
+   YxMIOa4CtMA YxSN0wPc_AI z6xV5v4EbaM zBwzPCXPT74 zCHUC5fME0A zCJnmK_hJLY zCzq36Okrb0
+
+4. Registrazioni di Freesound con licenza CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+   Ogni numero e' una registrazione: https://freesound.org/s/<numero>/
+
+   11linda: 165596 167227 168688 168723 168725 168729 168813 207860 234034 234041 326539 326882 326883 326889 326891 334468 345045 362665 362666 382016 394608
+   14GPanskaVitek_Martin: 420212
+   17lijo: 334014
+   2887679652: 165926
+   2NiD: 33863 33868
+   _def: 346489 346490 346520
+   acekasbo: 120754 120755 120756 120757 120760 120761 120762
+   AcousticMemory: 371624
+   adamamazing: 325230
+   AderuMoro: 213290 213291 272093
+   adriancalzon: 219858
+   afrodrumming: 187698
+   Aiwha: 189186
+   ajkerekes: 177056
+   AlbertTrepat: 222535
+   alex@vsi.tv: 294425
+   alexbird: 241921
+   AlienXXX: 156910 168494 168561 174960 243820 274866 274871 274978 275008 275009 275012 350733 351109 351110 351111 351112 351241
+   AlSarcoli007: 220365 220368
+   amorralteixe: 233020 238400
+   anaphy: 337632
+   AndreOnate: 332211
+   anez: 403446
+   ani_music: 219613
+   Anton: 137
+   apolloaiello: 329052
+   arcanekids: 217172 264842
+   Argmator: 102544 398067
+   arnebuhmann: 140342 140344
+   arytopia: 78520
+   Augdog: 198434
+   Australopithecusman: 388912 388915
+   axelb152: 213945
+   Ballistiq85: 211566
+   balloonhead: 361089 362503 367142
+   barbara.raposo: 424777 424786
+   barcelonetasonora: 189696 189843 190696
+   barredowl: 18784
+   bcimmet: 218977 218989 236337 236345 236350 236369 236370 236371 236392 236394 236420 236421 236424 236428 236430 236443 236455 236460 236468 236476 236492 236496 236512 236519 236527 236528 236531 236536 236540 236544 236553 236559 236560 236563 236575 236576 236590 236605 236624 236634 236639 236645 236646 236649 236650 236654 236657 236663 236677 236680 236682
+   Benboncan: 56965 82361 82386
+   bennstir: 81211
+   bennychico11: 44423
+   bettsashl: 131264 131266
+   bewagne: 187618
+   bigfriendlyjiant: 183934
+   BIGTexan7213: 178997
+   bmoreno: 147948
+   boater: 3069
+   BoilingSand: 49520 49777 50665 50666
+   bondegi: 30199 30200
+   borQue: 336841
+   Bram: 19517 19519 19521 19522 19525 19526 19527 19528 19529 19530 19531 19532 19533 19534 19535 19536 19545 35876 35881
+   bramstoy: 195605
+   BritG: 220835
+   britishpirate93: 162269 162307
+   btherad2000: 328052
+   bugfish: 72112
+   bulbastre: 127004
+   bulj: 25794
+   burnsie289: 152418
+   busymaxvictor: 386055
+   Calcuttan: 186698 188058
+   carmsie: 167448 331379
+   cdrk: 21323 21702
+   CelesteOminous: 211524
+   celiaigartua: 377547
+   cemagar: 120333
+   CGEffex: 93135 99966
+   Ch0cchi: 15288 15291 15294
+   chinpen: 381958 381959
+   chrisbrowne626: 201268 201279
+   ciccarelli: 112337
+   comatosed: 22422
+   CommanderRobot: 130707 130709
+   Coral_Island_Studios: 277546 277547 277548 277549 277550 277552 277553 277554 277594 277595 277596 277597 277598
+   corolusavellana: 143131
+   Corsica_S: 18273 18274 18275 18276 18278 18281 18284 18287 18288 18290 18291 18292 23735 24372 30039 30040 30041 30043 30044 30045 33649 33651 33652 33653 33654 33655 33656 33686 33687 33689 33691 33694 39517 39518 39519 39520 39521 39523 46621 47929 67330 67332 67333 67334 67335 67336 67337 67339 67340 67341 67345 67739 72860 73523 74883 74885 74889 76850 80613 80621 80630 80638 80641 80646 80683 81922 81936 82988 83339 85032 87051 89318 89320 89324 93364 93391 93700 93703 93921 94393 94748 95277 95286 95775 95776 95786 96536 96543 99479 99875 104714 104728 106402 106449 106450 106454 106789 107099 107543 107553 107748 108313 108870 108875 108879 108894 109836 109865 109871 109872 109900 109907 150329 163728 163729 165236 165238 165239 165242 185227 336994 336996 337000 337001
+   CosmicEmbers: 387485 387829
+   crazymonke9: 418109
+   creativeheroes: 84353
+   Creeper_Ciller78: 317359
+   cullenmarie: 263935 263936
+   D W: 136695 144254
+   daenerys: 275157
+   dal_kas: 124722
+   dardue: 87704 87709
+   Darkspriteangels: 368601
+   datwilightz: 193510 194260
+   daveincamas: 31489 31490 31491 45907 45915
+   deathicated: 137894
+   Deathstardude: 360851
+   deleted_user_4401185: 346648
+   delphidebrain: 39713 45150 48449
+   dersuperanton: 426908 426909 433639 433640 433702 433706
+   DevenGarber: 236982
+   dianaportela: 178605
+   digifishmusic: 31748 39912 39914 40617 40618 40619 40620 41489 44927 44928 44929 44930 44931 44932 44933 44934 44935 44936 54923 54924 54925 54926 65370 66418 75129 80398 82603 84243
+   dj80hd: 27225
+   DjCHAOS: 62966
+   djfroyd: 388857
+   djlprojects: 428668
+   dkustic: 377026 377035
+   dobroide: 9676 18593 19885 29654 30091 33700 35034 35036 36052 40964 40966 45923 45925 56383 56384 63352 63752 63754 63805 68034 71707 71861 78493 87512 95531 95814 95816 101309 101310 101311 101312 101313 101314 101315 101318 102839 102847 108049 117891 121109 122204 132991 189358 189360 189369 189373 189379 189382 189386 189419 189431
+   dosa1: 80284 80285
+   Dpoggioli: 213608
+   dpsa: 343752 343753
+   dream4dreamtheater: 161358 161359 161360 161367 161369 161370 161371
+   drotzruhn: 405205 405206 405210
+   DWSD: 183119
+   E330: 105277
+   EagleClaw: 141196
+   edbles: 112257 112263 112270 112285
+   EdgardEdition: 114041
+   EdwardLin2015: 327756
+   Eelke: 162859 162860
+   EFlexTheSoundDesigner: 376638
+   eksaa: 219450
+   emilia: 76097 81024
+   Envywolf: 392795
+   epanody: 86401 86407 86421 86427 86450 86456 86461 86472 86682 97827 107730
+   Erdie: 22693 22694 29630 59453 59454 59455 59457 59459 59460 115611 165617
+   ERH: 29593 29594 29867 30623 30941 30942 31137 31651 34667 60859
+   erikschenkel: 257923 257924
+   ermfilm: 107351
+   exhadley: 73752
+   extrafonia: 198612
+   FaireDesVagues: 69735
+   FatimaSalas94: 324769
+   fawkes1118: 328712
+   felipe.j: 427615 427774
+   firefreak: 46372
+   fisu: 350619
+   fmaudio: 152904 152911 152912 152997
+   Fratz: 19111 19113 19114 19115 19117 19119 19120 19122 19151 19152 19153 19154 19155 19156 19157 19158 19159 19160 19161 19162 19163 19164 19165
+   FreqMan: 31356 31357 31358 31359 31362 32168 32169 42841 42842 42843 42845 42846 42849
+   gabirel: 369247
+   GabrielaUPF: 220289 220291 220293 220295
+   Gameloops: 394477
+   gelo_papas: 47339 98208
+   ghostcake: 71600
+   GlennM: 386521 386527 386528 386538 386541
+   gloriagypsy: 365771 365772 365777
+   Godowan: 231893
+   goingnowhereeatingthings: 246312
+   goranbrezac: 138407
+   GR3AVE5Y: 159455 159459 159460
+   Greencouch: 124787 124791 124796 124800 124810 124838 124855 124857 124878 124883
+   griffy100: 193674
+   Gvido: 30550 58663 58664 58665 58666
+   hadders: 109083
+   HakMan73: 379750
+   Hali_Pinson: 328003
+   Halleck: 21137
+   hatchetgirl: 386902
+   HerbertBoland: 28230 29680 30084 30164
+   hinsinger: 136480 136492
+   Hoerspielwerkstatt_HEF: 273151 273152 380043 380044 380045 380047 380048 380049 380050 380051
+   holadios: 204496 204497
+   holyshin: 126528
+   hukleesyr: 216126
+   Iceofdoom: 367187 411082 411083
+   IEDlabs: 82322
+   IESP: 339916 339989 339990 340038 340048
+   IESPAUCLARIS: 238204 238207 238211 238218 238223
+   IFartInUrGeneralDirection: 46333 58286 61419 63223 63226 63916 65738 66858 72158 72161 72169 74634 74649 74655 74666 74898 80392 88148 88671 89089 92852 92854 95021 96192 96199 100319
+   ignotus: 26097 26098 26099
+   iktinus: 22848
+   ilame: 195712
+   ImLaxolotl: 355063
+   InspectorJ: 361288 368803 368804 402628 404551 404554 412068
+   ipaghost: 336029
+   iplanella: 381943
+   irenearandapares: 221150 221151 221152 221153
+   irrlicht: 121230 121235
+   IsaacRoman: 420830
+   Item_Wars_Creation: 265968
+   J.Zazvurek: 60773 60774 60775 60776 60777 60778 60779 60780 60781 60782 60783 60784 60785 60792 60793 60795 60799 60800 60801 60802 60803 60804 60805 60806 60807 60808 166619 166621 353285 353287 353288 353294 353295
+   jacobmathiassen: 254868 254869
+   Jagadamba: 253827 253845 255880 256013 256337 256339 256344 256345 256348 256353 256354 256355 256359 256360 257044
+   james duckett: 55082
+   james11111: 34310 34317 34318
+   JarAxe: 123982 123984 123985 223525 223526 223527
+   Jazzinda: 352558
+   JBP: 428953
+   Jedo: 397016
+   JeffSheep: 406504
+   jesterdyne: 117973
+   jgeralyn: 143650
+   jjamespacap: 268015
+   joangilbardaji: 237531
+   jobro: 75374
+   joedeshon: 119024 119025 119032
+   johannes_peschke: 151150
+   JohnnyDiamond: 48052
+   johnnypanic: 377268 377275 377276
+   jorickhoofd: 160130 160143 160144 170623 178410 178849 179313 179315 179332 179989 179990 179991 179993 180295 180296 180297 180299 180300 180302 180305 180307 180313 180314 180315 180341 180344 180348 180350
+   josemaria: 38514 55438
+   JPolito: 144337 144338
+   jppi_Stu: 23725 43481 72240 108284 112632 161686
+   juju_beats: 34544 34545
+   juliabosque: 381802 381805
+   Julien Nicolas: 243506
+   JuliusMabe: 263668
+   juskiddink: 108750 108853 108854 108856
+   jwestbury: 144105
+   JúliaLN: 382991
+   kaiodeleis: 66583
+   kalinkamalinka: 241889 241895 241903 241905
+   kellieskitchen: 209990
+   keplar: 139048 139049
+   kgatto: 240268 240276
+   killbaybee: 321469
+   kilo one nine: 325028
+   kim.headlee: 394408
+   klankbeeld: 133674 149111 189635 189831 189835 189837 189839 189961 191285 192575 192691 193778 195219 195220 220437 231449 233934 248048 251475 253054 255319 260664 263681 324376 362123 368276 368824 379969 396232 402814 402835 405443 407606 425002
+   KLarpen: 85158
+   kleine_blume: 319537
+   kMoon: 90790
+   kokopetiyot: 220458
+   Krisboruff: 17747
+   KuoShu: 345155
+   kwahmah_02: 250164 250236 252005 252007 256889 261589 261595 324190 324193 324194 324323
+   Kyster: 77157 77317 77318 77459 124024 124025 124026 124028
+   l_forbes: 204076
+   laiaoreka: 233396
+   lalazzylee1: 322459
+   laurenmartin236: 215935
+   Leady: 26722 26728 26729
+   lemonjolly: 273929 275340
+   lensicle: 262017
+   levinj: 8157
+   levite_sound: 58650
+   LG: 17167 17168 19803 19804 22519 22588 57107 69869 72006 72009
+   lgarrett: 17146
+   LiamG_SFX: 323079 323080 323081 323082 323083 323084
+   lintphishx: 65781
+   Lithe-Fider: 9704
+   Littleboot: 198088 198091
+   LittleLuigi: 362739
+   LittleRainySeasons: 334050 334052 338049 344076 344077 345545 345546 376442 395407 395408 395409 395410 395413 395810
+   LittleRobotSoundFactory: 270465 270469 270470 270503 316409 316411
+   Loffy: 269584
+   Lomond: 155942
+   lonemonk: 72837 72842 72843 72844 156636 156641
+   lostphosphene: 250378 250380 250383 258261
+   LS: 102964 102965
+   Lubini: 338321
+   LukeSharples: 145619
+   luminadii: 336769 336783 336785 336788
+   M-RED: 52907
+   m3fuss: 179392 179393 179403 179411 179413
+   Mafon2: 253598
+   magedu: 277298 277299 319945
+   marionagm90: 220657 220658 220663 220665
+   marsebastia: 381893 381894 381895
+   mattbronka: 48044
+   MatteusNova: 350326
+   matthios_09: 264978
+   Mattix145: 376200 376698
+   MaxDemianAGL: 130037
+   MayaButi: 256190 256194
+   MBaer_Studios: 146942
+   mbrasio: 141184
+   MEAXX: 218065
+   meisterjaan: 323481
+   melack: 16086
+   miastodzwiekow: 98655 99169 99173 103382 103385 103390 104922 105160
+   michael_kur95: 332989 342669
+   mickmon: 176870 266004 270234
+   Miki_Loz: 87085
+   milton.: 136458 136991 184469 184470 365746
+   Miniscozzie: 231383
+   miradeshazer: 382756
+   missozzy: 169799 169800 169802 169803 169805 169806 169807 169808
+   mkoenig: 41296
+   mmiron: 163122
+   monkslut: 35208
+   montblanccandies: 269478 271593 271601 271602 271605 271621 271947 271957 273202 345861
+   Moonlight Dancer: 201914
+   morgantj: 59578 59579 59586 59599 60155 60162 60163 60164
+   Motion_S: 188000
+   mrgreaper: 223494 223495
+   mushino: 205826 360900 360901 361028 361029 380634 380636 399129 399131 399132 399133 399134 418782 418783 418784 418785 418786 432187 432209 432210 432211
+   n_audioman: 273599 331056 331057 331058 331059 331061 331064 331065 331068
+   Nanakisan: 132738 132746 132747 132749 132802 132803 132804 132805 132806 132807 132808 132809 132810 132811 132812 132813 132814 132815 132816 132817 132818 204703 204704 204706 204707 253524 253525 253526 253527 253528 253529 253530 253531 253532 253533 253534 254012 366169 366170 366171 366173 366176 366177
+   NeilSeggar: 391630
+   newagesoup: 339347 350360
+   nickrave: 147543
+   nicStage: 1791 1792 64557 67304 67305 67307 67308 127722 197341
+   NoiseCollector: 4040 4224 4226 4227 4228 4229 4230 4231 4234 4235 4236 4237 4238 12507 15712 15713 23748 56975 63486 65687 73329 73348 75435 77061 96343 100093 100096 100099 107422 107424 111161 113220 113225 113226 113239 113241 113243 113255 196296 196310 196330
+   nursedespise: 434132
+   Obokralipsis: 152695
+   OBXJohn: 242931 242932
+   oddmonolithsound: 334154
+   OGsoundFX: 423119
+   ohnobones: 412769
+   oliche_: 332516
+   Omar Alvarado: 182024 182033
+   omnisounddesign: 335988
+   ondrosik: 182095 183138 183139 183140 183145 183146 183147 183148
+   Ongitak: 120597
+   OnlyTheGhosts: 251898 251907 251915
+   orginaljun: 153444 372237
+   origin35: 125717
+   OSH37: 150985
+   Otakua: 217948 217953 217954 217955 219895 219896 219897 219898 219900 219903
+   Owl: 191740 391214
+   OwlStorm: 151223
+   oymaldonado: 74872
+   pablocandel: 219882 220617
+   pan14: 266186
+   panta_rei: 115523
+   Paper Jam: 78396
+   parabolix: 71104
+   Pashee: 193410
+   passAirmangrace: 340889 340893
+   paubg_pou: 102821
+   pauliperez1999: 428750 428753 428778 428779 428781 428784
+   pbrproductions: 418831
+   Peaveycroquette: 78382
+   pfranzen: 332178 332179 339799 364678 416510 417750 418368
+   plagasul: 99 13594
+   plingativator: 101144 101150 101179
+   pmedig: 166416
+   polmdx: 219868 219871
+   primisteka: 277449
+   prucanada: 431604 431610
+   PsychoticSynthesis: 189595
+   ptrflr: 395123 395124
+   pugaeme: 396886 396887 396891
+   Puniho: 114413 114425 114429 115130 115378 115536 116163 116166 173393 173401
+   puppyhead: 417301
+   Q102030: 334245
+   qubodup: 160743 169944 171442 174625 177468 193402 197718 210431 210731 211022 211608 216565 219590
+   radian: 20761
+   rafsystems: 396074
+   ramjac: 21181
+   Razzvio: 79647 79648
+   rdaly95: 387162
+   rebecca.valdez3@gmail.com: 393356 393358
+   rebuena: 69342
+   redafs: 348309
+   reinsamba: 33549 33670 33671 33672 33673 46961 46962 46963 46964 46966 47274 47370 47371 47372 47373 49724 63331 63332 63333 63334 63335 63336 63337 63338 63339 63340 63341
+   relwin: 250853
+   RensvdMeijs: 376671
+   rfhache: 45115 45637 47286 50497 63708
+   rhodesmas: 322275
+   RHumphries: 1042 1922 1925
+   RicardoFM: 334962 334963
+   robgrace: 109112 109113
+   RobinScemama: 167262
+   RoivasUGO: 233577
+   roscoetoon: 26456
+   RSilveira_88: 216225 216229 216232 216234 216368 216369
+   rubekolo: 393497 393498 393501 393503
+   RuonVNiekerk: 327914
+   ryanconway: 239572 239573 239574 239575 239576 239577 239578 239579 239580 239581 239582 239583 239584 239586
+   ryanjmeeker: 103595
+   rychc: 68272
+   Sailor55: 87315
+   SamKolber: 205734
+   Samusasi: 364444
+   samvanzoest: 249745
+   sandyrb: 44702 44704 86293 86661 92362 92363 92364 92365 92367 92368 92371 92372 92374 92375 92376 92377 92378 92380 92381 92382 92386 92387 92388 92389 92390 92391 92392 92394 92395 92396 92399 92400 92401 92402 92403 92404 92405 92407 102537 102539 110040 110045
+   scorpion67890: 341736
+   Sempoo: 380759
+   sergeeo: 175448 175449 175450 175451 175452 175453 175454 175455 175458 175459 175460 175461 175462 175463 175464 175465 175466 175468 175469 175470 175471 175472 175473 175474 175475 175476 175477 175478 175479 175480 175481 175482 175483 175485 175486 175487 175489 175491 175492 175493 175494 175495 175496 175497 175498 175499 175500 175501 175502 175503 175504 175505 175506 175507 175508 175509 175510 175511 175512
+   shadoWisp: 252043 260933
+   shall555: 140220 140228
+   shawshank73: 81853 102437 123747
+   sheblum: 152852
+   sig_ex: 384068
+   silversatyr: 113364 333267 333268 333271 333273 333274 333275 333276 333277
+   Sirderf: 332302 332314 332318 332319 332320
+   siriuss22: 170330 170331 170332 170333
+   sjnewton: 256567
+   SkinnySoundGuy: 172923 177141 177142 177143
+   SkyRaeVoicing: 363541 363544 363583 368841
+   Slave2theLight: 157018
+   smcameron: 50791
+   smokeyvw: 85292
+   Snapper4298: 177501
+   sofi.om: 428380
+   sonsbcnintercultural: 275353
+   sonsdebarcelona: 221957 221958
+   Soughtaftersounds: 145425 145450
+   Soulbuddy: 399463
+   SoundEffectsPodcast_com: 256091
+   soundhunterjulie: 395314
+   soundmary: 196645
+   SoundMunger: 62262 62263
+   soundscalpel.com: 110392
+   SoundsExciting: 428400
+   soundsforunianimation: 369905
+   speedygonzo: 257649
+   sportygurl37: 120213
+   squeakyballoon: 211197
+   SSS_Samples: 372356 372357 372358
+   Staile: 26336
+   starinatwalls: 331158
+   stephiechanel: 139333
+   SteveG2008: 93865 93868 93869 93876 93879 93895
+   stevelalonde: 80477 80478 80479 80480 80481 80482
+   Stevious42: 259606 259608 259609 259610 259611
+   stickbandit27: 55616
+   stomachache: 187954
+   strangely_gnarled: 110162
+   Striderjapan: 141366 141367 141368
+   Sumanguru Gyra Jones: 41325 41328
+   Suz_Soundcreations: 180532
+   tagirov: 107123
+   Taira Komori: 212522 216918 216919 216920
+   teleport8: 28742
+   telesik: 79598
+   thanvannispen: 9428 9429 9432 9434 9435 9542 9544 9547 9548 9552 9557 9559 9561 9562 29849 30276 30279 30280 30282 30283 36393 65802 125130 125131
+   thatjeffcarter: 85135 102308 110006 130083 223272 223273 223294 330844 330845 330846 330847 330849 330850 330852 330853 330856
+   The Baron: 98382 98383 98385 98394 98411
+   thegreatrazz: 332458
+   TheLozz: 364611
+   ThemaggotR: 389286 389299
+   themfish: 367307
+   TheMightyMoltar: 155603
+   TheScarlettWitch89: 415796 415798 415877 417410 417513 417556 417935 417936 417937 417938 417939 417940 417941 417942 417943 417944 419326 419327 419328 419329 419330 419331 419332 427195 427196 427197 427198 427199 427200 427201 427937 427938 427939 427940 427941 427942 427943
+   theshaggyfreak: 316948
+   theuncertainman: 397299 402021 402642 402643 402644 402645 419320 421872 421873 421874
+   thomasevd: 141684
+   thorvandahl: 383516
+   Tiger_v15: 231495
+   Tim Thaler: 125125
+   Tomlija: 96832 96937 99635 100904 106883
+   Trautwein: 326758 326759
+   Tristan_Lohengrin: 243398 264919
+   Tritus: 197094 197270 197279 197285
+   tuckerbiker: 63276 63342
+   tweedledee3: 216496 216497 216499 216500 216501 216502 216503 216505
+   TwistedLemon: 17643
+   TyLean: 385829
+   uair01: 64426 64427 65195 65197 65198 65283 69311 89286 89287 90416 90421 90422 242498
+   ultradust: 166434 166438 167750
+   unchaz: 150963 150964 150968 150972
+   unfa: 171396 179902 180037 180042 180043 180045 180046 180048 180049 181217 181225 181347 181351 187294 187359 188488 188489 188490 192133 194813 195089 198248 198249 198250 198251 198252 198253 198254 198255 198256 198257 198259 198260 198261 198262 198263 215682 216534 245604 258342 264351
+   univ_lyon3: 324435 364915 367636 410758
+   Upright: 35364
+   V4cuum: 203785
+   vee18551: 277382
+   vikuserro: 246304 246309
+   vinjatovix: 109616 109618 109619 109620 109622 109625
+   visions68: 351337 351339
+   VlatkoBlazek: 192002 261325
+   VocalPercussion: 245337
+   Vortichez: 335233
+   vtownpunks: 63641
+   vzykov: 31272
+   wikusv: 232274
+   WIM: 19188 19189 19195 19196 19197 19199 19200 19212 19217 26127 26147
+   wjoojoo: 194481 194483 194484 194485 194533 194535 194536 254455 254461 254466 254471 254472 254473 254474 254475 254476 254477 254478 258367 258371 262233 262237
+   womb_affliction: 330662 330706 330709 333318 400896 427987 427988 431804 431805
+   Woodylein: 213565
+   wordswar: 189192 189195 189202 189496 189743 189745
+   Xampi8: 153056
+   xDimebagx: 195771
+   xpoki: 432764
+   xserra: 77762 94010 162042 162043 162044 162045 182732 219953 220961
+   xtrgamr: 223745 235191 237355 237586 239592 239594 241245 243406 243571 243642 243647 243801 249847 252785 252808 253611 255317 255540 255547 257765 257784 257788 257792 257818 259170 259601 259681 261853 261854 265544 266431 278895 278896 321971 329331 432875 432884
+   Yap_Audio_Production: 218999
+   yeonil: 49020
+   YleArkisto: 322464 361537 389774
+   Yuroun: 233028 233034
+   Zabuhailo: 149043 166046 166047 166048 166049 166050 166051 166052 166053 174433
+   zimbot: 89369
+   ZyryTSounds: 219110
+
+5. Registrazioni di Freesound CC0 (credito non obbligatorio: grazie lo stesso)
+   .Andre_Onate, 11linda, 13anicholson, 13FPanska_Beringer_David, 13FPanska_Stranska_Michaela,
+   13GPanska_Kubinova_Karolina, 13GPanska_Svetly_Ondrej, 1475061, 14G_Panska_Niklova_Michaela,
+   14GPanskaZackovaM, 22044243, 2mbst1, 7by7, __O, achinverma, acrober, ActiveObjectX, Adam_N,
+   adharca, afleetingspeck, afmediaarmstrong, ainalcaide12, akisloukas, AlaskaRobotics, Albaaa3,
+   albertgrinyo, alberto1b07, Alcappuccino, AlexanderChe, alexmahfoudh, alienbomb, AlineAudio,
+   aloscos, Alshred, Alteration, Alternicity, AlucardsBride, Alvinwhatup2, alyceobvious, amccoy711,
+   amoyssiadis, an2netto, Anaguilar, ANARKYA, andr4s, andrebola, AndreOnate, Andrew5DMII,
+   Andy_de_Rue, aneolus, angienm, anguruso, anjds, annatabernero, AntumDeluge, antwash, anysounds,
+   AP3850, APallot, Apheo, Areti18, ariffbahari, arjanvanhoorn0181, arseniiv, artfwo, Artmasterrich,
+   ashjenx, Ashtalon, aslamshoev, ATG142, athenspublic, Aurinko2222, Avantdebris, Baboonaiih,
+   BalancedEnergy10, balloonhead, bankfraudd, batchku, bbakersvoice, bbrocer, bcjordan,
+   beansqueso31, BeeProductive, befreezz, BehanSean, behesht1, Ben Keaton, benjaminharveydesign,
+   BerlinGameScene, BianCakes92, Bigbear84, BigKahuna360, bitsmart, Black Boe, BlackNeon1234,
+   blue2107, BlueSiren, BOBtheROSS, bone666138, bowlingballout, Br4dzdestroyer, BrainClaim,
+   brainwaves8, BrandonNyte, breglad15, Brenda Tomlin, bronxio, bsumusictech, burkay, bushi3593,
+   buzzatsea, bvaudio, bwav, cacti225, Caitlin_100, canIhazSound2, CaptainVideo890, carameans,
+   carbilicon, carmsie, carolgee, carroll27, Cavernstones, Ceebee90, chancelombardo, chaosportal,
+   Charliefarley, ChickenMan669, Chobiboko, Chriddof, chrillz3r, christerljung, Christopherderp,
+   chucklez22, ckvoiceover, claracarpintero, clavellmorenet, Clurky, cogitoandcradle, cognito
+   perceptu, contramundum, craiggroshek, crecord, crizza2000, CussinSailor, cvila24, daalvinz,
+   dafiles, Damsel89, danielsilveira321, Daphne_in_Wonderland, darlingfordays, DaughterOfHades,
+   dauser, daustin13, David_Jacob, davidkyoku, davidou, dbbaker01, ddarkerthanblackk, debudding,
+   deniskolokol, DesignDean, dggrunzweig, dianadesim, dianser72, DigitalDominic, dinodilopho,
+   Dipsyluvspo13, disanfins, DissingCreeps, djgriffin, djnicke, dland, dlovere, donorcape, dpsa,
+   DRFX, Drkvixn91, druki, Duophonic, eaglechopper, Ears68, EathanMarkson, ecfike, edranil, edsward,
+   eeease, efeberton, efsdcnveoi, eguobyte, ehohnke, Electron John, ElGeorgia, eli123, ellenmentor,
+   Ellenskellington, emilpetersen, Eneasz, Engangskameraten, EnjoyPA, EricSueiro, ErrorCell,
+   espaitecnologic, esperar, eurekaliza94, EvgenyEmelyanov, ewrandom, exotonestudio, fallbackcrush,
+   farbe1001, fattirewhitey, fauxpress, Fedor_Ogon, felix.blume, feluc2010, Ferguido, fernandesbljr,
+   feveran, ficheland, Fiditg, fkunze, fley.erm, flogman, florianreichelt, FngerSounds,
+   folktelemetry, FoolBoyMedia, fortnight, fredzed, freesound, FreqMan, FunWithSound, Fynixx,
+   GagaMan, galora, garynoden, Gauraa, GentlemanWalrus, geoneo0, georgeradio, germanio, ggc9,
+   ghaelen, giovannapaludetto, girlhurl, gis_sweden, Gitanki, gladkiy, gmarchisio, godlesswonder,
+   goldkelchen, grantorino551, greenvwbeetle, grololo, Grubzyy, guamorims, guitarguy1985,
+   gumballworld, Gutek, Gvido, Halima Ahkdar, Harris85, hatchetgirl, Heigh-hoo, helenacm,
+   hello_flowers, higginsdj, Hjaarlmarch, hondajkt, HonorHunter, Hotmailer, HowardV, HunteR4708,
+   husky70, hy96, hz37, iamadam19, Iamgiorgio, iccleste, Igor1998, ikbenraar, inbeeld, Inkahootz81,
+   inmelo, insanity54, iokera, IPaddeh, IrishCinema, isago17, iut_Paris8, jacksonacademyashmore,
+   JacksonMiller0, jallenq, jamesabdulrahman, jameyjosephhart, JapanYoshiTheGamer, JarAxe,
+   jaredpass24, JarredGibb, jasper_sounds, jawbutch, jayfrosting, jazbavac, jessepash, JGrayArt,
+   jgreer, jhumbucker, jhx4mp, jimmyfisher, JL_barrett, jmayoff, jmr_online, Joaofmms, joedeshon,
+   JoeyCorlett, JohnLaVine333, JohnsonBrandEditing, jontahontas, josepharaoh99, joseppujol,
+   Josethehedgehog, joshs, josiahsmith135, jrosin, JuanD20, jukkis111, JulieBaka, justjeiyd,
+   Kalibrk, kanexor, kaonaya, karolist, kb7clx, kellyconidi, kenders2000, kennysvoice,
+   KentVideoProduction, kerauch, Kevinflo, kim.headlee, Kinoton, klangfabrik, Kodack, krismar1230,
+   kupper, kwhite98, kywr, labailey, ladoscuro, lafashion, laiskvorst, lala_davis554, LanDub, las98,
+   laserlife, lazemaze, ldezem, Leafs67, lemigoga, leszekstan, Lewicha, Ligidium, Lioo159,
+   LittleFinny, lmbubec, loisgwenllian, lolamadeus, LoreLya, loullipop, LPSFriend511, macdaddyno1,
+   MadamVicious, Mafon2, magician5, magixmusic, majoranman, Manicciola, manojpamk, marceltavars,
+   marcolo91, mariallinas, mariateresa_garcia, mariiao2, mariolega, mark646, martian,
+   martinstoppacher, marvman, matze73, maurolupo, McMitch, Me_Is_Chaos, Megashot12, meisterleise,
+   mendihola, merrygreen, mewpudding101, mialena24, Mickael_Leroi, mickmon, miguel2613, mikalikes,
+   milton., Mir_Francs, misjoc, MismoMomento, missozzy, MisterTood, mitsumangas, mlestn1, mo_damage,
+   moca, monkeyby, monosfera, monotraum, mooncubedesign, Moonscythe, morenoelena, morganpurkis,
+   morganveilleux, morningfrost, mrdirectx, mrgreaper, mrmunk, mushroomjesus, musicboy9000, mw_1984,
+   myak12, Mynk-01, n3n3, napro_1, NatalieTre, Navadaux, nc3studios08, nebukadnessar, Negraovictor,
+   nekomimi07, nektaria909, NetX_Gameplays, newagesoup, nfrae, ngrib, Nicknam4, nickrave, nicksta18,
+   nickyg11p, nigelnix, nikki bass, NikoMyth, nitsuga94, noahpardo, noblerinthemind, noemicp, nooc,
+   Noscainum, notembug, nslkc, OBXJohn, odilonmarcenaro, ohuican, ojosdedurazno, oldedgar, OliGon,
+   Osendis, otherthings, pan14, pappyant, Paranoye, PaSoul, paulmadore, paulocorona, Pavan_CM,
+   pawsound, payattention, PedroGuerra52, pedrovb, penetrermind, Penumbradubstep, pepezabala,
+   peridactyloptrix, pflanigan, phatkatz4, philippe b, PickleJones, pikachu09, Pipe98x, Piulapiu,
+   pj123pj, plasterbrain, poderarcano, poorenglishjuggler, praxis_bard, producerdan, psnflute1984,
+   PSsoundproject, Psykophobia, ptrmax, pushkin, pyro13djt, QUARTETOFANTASTICO, qubodup,
+   queen_westeros, rachitgupta, rachyray, Radio_fragola_gorizia, random_intruder, RandyLG,
+   RaspberryTickle, RavenBlueFeather, rdneubauer, reasanka, Reino93, Reitanna, Riancodgamer,
+   Rickplayer, RisenCry, rivercold, rogueturtle, roman_cgr, rosmerypillcofarfan, Rudmer_Rotteveel,
+   rui_aires, RutgerMuller, ruthdt98, rwan0731, ryandeschamps, ryanharding95, Ryding, rylandbrooks,
+   s9ames, safadancer, sagetyrtle, Sam54123, SAMAMM101, SamuelGremaud, Samusasi, samwd, sangtao,
+   SansArt, Santiaro99, saraonsins, schafferdavid, schroedel, scorpion67890, scotcampbell,
+   sebbas414, ShadowFlayer, Shinplaster, Shuinvy, ShyBlue, sieah, SieuAmThanh, SilentStrikeZ,
+   sim2710, Sirkoto51, Skjor1, skxr, SkyRaeVoicing, slimclic, smartxxd, snakebarney, Snapalicious32,
+   sonsbcnintercultural, soundatADM, SoundCollectah, SoundEnsemble, SoundProject123456789,
+   SoundsAreGr8, Soundscape_Leuphana, SoundsExciting, SoundsForHim, SoundTechnik, spets880,
+   splewis1977, SpliceSound, spookymodem, sqeeeek, squashy555, staikov, SteveOShore,
+   Stewartcolbourn, Stitlown, stomachache, stuxer, subodh3012, suonidigenova, superEGsonic,
+   supersnd, SypherZent, szuhogyisziszi, tababich, tc630, tchild, tcrocker68, tec studios,
+   Tee_Hee_Tummy_Tums, tehteho, tgfcoder, thatkellytrna, ThatMisfit, the_bakerloo_files, the_vib,
+   the_yura, theartisticfellow, theatertech455, TheAtomicBrain, thebrendanbrown, TheCurlyOne,
+   thedapperdan, thenudo, theorganwizardpony, theredshore, TheRichardGamer, theuncertainman,
+   TheWorkingBamboo, Thisguy_, Thunderbirds705sounds, TiBRo, Timbre, tiptoe84, tlcolbe,
+   toiletrolltube, tomattka, tompallant, Tomycatts, ToniTobe, Topschool, totalcult, TreyHolton,
+   Tristan, tubbers, tuhinpaul, UncleSigmund, undead505, UniqueMAX, univ_lyon3, venicesurf,
+   Veridiansunrise, VeronicaStratton, Vesperia94, victormalloy, vinjatovix, visual, VKProduktion,
+   Vlad99, vmgraw, Voices_Of_Marz, Vospi, Walter_Odington, Wanderklasse, warwolfgaming,
+   wayneoutthere, Who8Mytofu, wrc4all, wuola, xavimuse, xUMR, yacou, Yin_Yang_Jake007, yugi16dm,
+   yummie, YYW, yzplz, Zabuhailo, zeshoog, zheng142326, Ziembee, zogmachine, ZyryTSounds

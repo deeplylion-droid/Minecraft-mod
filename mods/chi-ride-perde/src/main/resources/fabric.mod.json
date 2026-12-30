@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "chiride",
+  "version": "${version}",
+  "name": "Chi Ride Perde",
+  "description": "Whoever laughs in the voice chat loses a heart for good and puts on one more piece of a clown costume. A little network inside the mod hears real laughs (Simple Voice Chat, nothing leaves the server); a video referee plays each laugh again and the friends vote; every few minutes something tries to make them laugh. The last serious person wins. With an icon guide and a fast world.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/chiride/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.chiride.ChiRide"
+    ],
+    "client": [
+      "com.chiride.client.ChiRideClient"
+    ],
+    "voicechat": [
+      "com.chiride.voice.VoicePlugin"
+    ]
+  },
+  "mixins": [
+    "chiride.mixins.json",
+    {
+      "config": "chiride.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "voicechat": "*"
+  }
+}
