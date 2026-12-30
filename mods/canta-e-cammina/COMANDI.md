@@ -1,4 +1,4 @@
-# Canta e Cammina 1.0.0 — comandi in una pagina
+# Canta e Cammina 1.0.1 — comandi in una pagina
 
 Minecraft **26.3**, Fabric (Fabric Loader e Fabric API, Java 25). La mod va nella cartella `mods` del **server e di tutti i giocatori**, insieme a **Simple Voice Chat** (quella che usate già: la voce passa da lì).
 

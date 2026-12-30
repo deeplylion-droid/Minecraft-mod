@@ -1,4 +1,4 @@
-# Vincoli 1.0.0 — comandi in una pagina
+# Vincoli 1.0.1 — comandi in una pagina
 
 Minecraft **26.3**, Fabric (Fabric Loader e Fabric API, Java 25). La mod va nella cartella `mods` del **server e di tutti i giocatori**.
 

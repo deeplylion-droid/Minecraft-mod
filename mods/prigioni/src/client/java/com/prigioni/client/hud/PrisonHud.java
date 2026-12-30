@@ -97,7 +97,7 @@ public final class PrisonHud {
         g.fill(x, y, x + CARD_W, y + CARD_H, 0xC0101010);
         g.fill(x, y, x + 3, y + CARD_H, 0xFF000000 | side.colour);
         // name and level
-        icon(g, side.id(), x + 5, y + 2, 9);
+        icon(g, side == Side.RICH ? "rich" : "poor", x + 5, y + 2, 9);
         MutableComponent name = Component.translatable("prigioni.side." + side.id() + ".short").withStyle(s -> s.withBold(true));
         g.text(font, name, x + 16, y + 3, 0xFF000000 | side.colour);
         Component lvl = Component.translatable("prigioni.hud.level", tier, Tier.of(tier).title());
@@ -114,14 +114,17 @@ public final class PrisonHud {
             cashColour = 0xFFFF7060;
         }
         Component cash = Component.literal(Money.format(shown));
+        Component cells = Component.translatable("prigioni.hud.cells", ClientState.prisoners(side), ClientState.capacity(side) + ClientState.supers(side));
         icon(g, "cash", x + 5, y + 13, 10);
+        // (a million does not fit that big beside the cells)
+        float room = CARD_W - 12 - font.width(cells) * 0.75F - 18.0F;
+        float big = Math.min(1.25F, room / Math.max(1, font.width(cash)));
         g.pose().pushMatrix();
-        g.pose().translate(x + 17, y + 14);
-        g.pose().scale(1.25F, 1.25F);
+        g.pose().translate(x + 17, y + 14 + (1.25F - big) * 4.0F);
+        g.pose().scale(big, big);
         g.text(font, cash, 0, 0, cashColour);
         g.pose().popMatrix();
         // prisoners and guards, small, at the right
-        Component cells = Component.translatable("prigioni.hud.cells", ClientState.prisoners(side), ClientState.capacity(side) + ClientState.supers(side));
         Component guards = Component.translatable("prigioni.hud.guards", ClientState.guards(side));
         g.pose().pushMatrix();
         g.pose().translate(x + CARD_W - 3 - font.width(cells) * 0.75F, y + 13);

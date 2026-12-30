@@ -253,7 +253,7 @@ Per **Fabric 26.3** (l'ultima versione di Minecraft): serve **Fabric API 0.163.0
 
 ![Dalla 1.1.0: la ruota del legame, i poteri dei livelli 6-10, il Teatro e il Burattinaio](docs/filo-rosso-1.1-preview.png)
 
-Per **Fabric 26.3**: serve **Fabric API 0.163.0+26.3** e **Java 25**. Jar: `filorosso-1.1.0.jar` nelle [Releases](../../releases). Va installata sul server **e da tutti i giocatori** (chi entra senza la mod viene rimandato indietro con un messaggio).
+Per **Fabric 26.3**: serve **Fabric API 0.163.0+26.3** e **Java 25**. Jar: `filorosso-1.1.1.jar` nelle [Releases](../../releases). Va installata sul server **e da tutti i giocatori** (chi entra senza la mod viene rimandato indietro con un messaggio).
 
 Ognuno è legato alla sua anima gemella da un **filo rosso del destino lungo 6 blocchi**, che tutti vedono: non potete allontanarvi, e il filo diventa uno strumento.
 
@@ -393,7 +393,7 @@ Un'infezione zombie in **5 stadi**, horror e dark, per **Forge 1.20.1** (47.x), 
 
 ![I dieci macchinari, il boia e cosa vede chi li subisce](docs/punizioni-medievali-preview.png)
 
-Punizioni medievali crude, sanguinose e scenografiche, tutte in 3D, per **Fabric 26.3** (con Fabric API). Jar: `punizioni-1.5.1.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori.
+Punizioni medievali crude, sanguinose e scenografiche, tutte in 3D, per **Fabric 26.3** (con Fabric API). Jar: `punizioni-1.5.2.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori.
 
 - **Undici macchinari**, da piazzare come un supporto per armature (guardano verso chi li piazza). **Chi sta davanti al macchinario quando il boia lo usa (tasto destro) ci finisce dentro**: niente corde da portare in giro. Mentre c'è qualcuno dentro, i clic su di lui arrivano al macchinario. Per smontarlo: accovacciati e colpiscilo due volte.
 - **Le punizioni mortali non fanno perdere niente**: chi muore in un macchinario (o dissanguato dopo) rinasce con l'inventario e l'esperienza.
@@ -558,7 +558,7 @@ Calderone gigante  _ verruca del Nether _ / lingotto di ferro, calderone, lingot
 
 ![Dalla 2.1.0: le isole nuove (atollo con il buco blu e il tempio sommerso, faro, cimitero di navi, giungla con il covo), la Lama della marea, i pirati e la loro nave che affonda](docs/naufraghi-2.1-preview.png)
 
-Sopravvivenza su un'isola deserta, ispirata a Raft, per **Fabric 26.3** (con Fabric API). Jar: `naufraghi-2.1.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori. È pensata per giocare **senza altre mod**: c'è tutto quello che serve.
+Sopravvivenza su un'isola deserta, ispirata a Raft, per **Fabric 26.3** (con Fabric API). Jar: `naufraghi-2.1.1.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori. È pensata per giocare **senza altre mod**: c'è tutto quello che serve.
 
 **Il mondo**: crea il mondo con il tipo **Isole Deserte** (Altre opzioni del mondo → Tipo di mondo; su un server metti `level-type=naufraghi\:isole` nel `server.properties` prima di creare il mondo). È un oceano senza fine con isolette basse di sabbia, palmeti, spiagge con conchiglie, sassi, erba e legni portati dal mare; fra un'isola e l'altra il mare è profondo e scuro. Arrivando si riceve il **Diario del naufrago** e appare **Giorno 1**; a ogni alba **Giorno 2, 3...** sullo schermo di tutti.
 
@@ -887,7 +887,7 @@ Per **Fabric 26.3** (l'ultima versione di Minecraft): serve **Fabric API 0.163.0
 
 ![Babbo Natale e gli elfi nei vestiti 3D, la sculacciata, i regali, la slitta con le renne e la Renna Gigante al posto del drago](docs/babbo-natale-preview.png)
 
-Per **Fabric 26.3** (l'ultima versione di Minecraft): serve **Fabric API 0.163.0+26.3** e **Java 25**. Jar: `natale-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server **e da tutti i giocatori**: chi entra senza la mod viene rimandato indietro con un messaggio.
+Per **Fabric 26.3** (l'ultima versione di Minecraft): serve **Fabric API 0.163.0+26.3** e **Java 25**. Jar: `natale-1.0.1.jar` nelle [Releases](../../releases). Va installata sul server **e da tutti i giocatori**: chi entra senza la mod viene rimandato indietro con un messaggio.
 
 **Lo scopo**: un giocatore è **Babbo Natale**, gli altri sono i suoi **elfi**, e insieme dovete **finire il gioco**: nell'End al posto dell'Ender Dragon c'è la **Renna Gigante**, che vola, fa la cacca dall'alto, lancia regali bomba e congela con la bufera.
 
@@ -1016,7 +1016,7 @@ La mod **non è un gioco**: niente punteggi, niente timer, niente scritte sullo 
 
 ![Il poliziotto da 1€ con la camicia scritta a pennarello e il poliziotto da 1.000.000€ in divisa blu e oro, i loro gadget, il cane K9 e la gallina poliziotto, un ladro mascherato](docs/poliziotti-preview.png)
 
-**Poliziotto da 1€ contro poliziotto da 1.000.000€**: un roleplay leggero in un mondo Minecraft normale. I villager possono essere **criminali** e combinano guai da soli; i giocatori sono **poliziotti**, poveri o ricchissimi, con i gadget che vanno con il portafoglio. Niente punti e niente contatori: si gioca e si recita. Per **Fabric 26.3** (con Fabric API). Jar: `poliziotti-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
+**Poliziotto da 1€ contro poliziotto da 1.000.000€**: un roleplay leggero in un mondo Minecraft normale. I villager possono essere **criminali** e combinano guai da soli; i giocatori sono **poliziotti**, poveri o ricchissimi, con i gadget che vanno con il portafoglio. Niente punti e niente contatori: si gioca e si recita. Per **Fabric 26.3** (con Fabric API). Jar: `poliziotti-1.0.1.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
 
 **All'inizio** ognuno sceglie la sua carta (clic, o tasti **1** e **2**, poi *Conferma*/Invio): **Poliziotto da 1€** o **Poliziotto da 1.000.000€**, quanti se ne vuole di ciascuno. Finché non hai scelto la schermata resta aperta e niente ti fa male. Arrivano la divisa (in 3D sopra la skin, si vede da tutti) e i gadget nella barra; il nome sopra la testa e nella lista Tab ha il distintivo e il colore del poliziotto. I gadget e la divisa non si perdono mai: se muori te li ritrovi.
 
@@ -1070,7 +1070,7 @@ Ai ladri si possono prendere anche la **mazza da baseball**, la **bomboletta spr
 
 ![Il risveglio, il creeper con la bomba atomica, un maiale rabbioso, la luna di sangue, emorragia e infezione, le schegge nella mano, il fungo atomico, lo scheletro cecchino col laser, il filmato della morte](docs/minecraft-letale-preview.png)
 
-**Un Minecraft difficilissimo, da live lunghe**: pochi cuori, ogni mostro ha un trucco che lo rende letale, l'ambiente stesso cerca di ucciderti, e **quando muore uno ricominciate tutti**. L'obiettivo è **battere il drago**, con la guida a icone e il mondo veloce. Per **Fabric 26.3** (con Fabric API). Jar: `letale-1.1.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
+**Un Minecraft difficilissimo, da live lunghe**: pochi cuori, ogni mostro ha un trucco che lo rende letale, l'ambiente stesso cerca di ucciderti, e **quando muore uno ricominciate tutti**. L'obiettivo è **battere il drago**, con la guida a icone e il mondo veloce. Per **Fabric 26.3** (con Fabric API). Jar: `letale-1.1.1.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
 
 **Morte condivisa.** Se muore qualcuno, per tutti il mondo diventa rosso e grigio, la telecamera esce dal corpo e guarda il morto dall'alto, con il nome, cosa l'ha ucciso, quanto è durato il tentativo e il record. Poi nero, e **tutti ricominciano**: inventari, bauli dell'End ed esperienza vuoti, effetti tolti, guida da capo, alba, cielo sereno. Ogni tentativo parte **in un posto nuovo del mondo** (a 6000 blocchi dal precedente), e si apre con **gli occhi che si aprono**: schermo nero, "TENTATIVO 3", le palpebre che si alzano sul cielo, sdraiati per qualche secondo. Chi entra dopo si sveglia anche lui. In alto a destra: tentativo, tempo, record e morti. Il totem salva come sempre.
 
@@ -1259,7 +1259,7 @@ Una **versione a parte di [Disabilità](#disabilità-modsdisabilities)**: le ste
 
 ![La scelta con le quattro carte, il telefono del direttore, la chiamata del boss, il terminale, il market di Tonino, la mensa, la Piramide, i WGF che scendono dall'aereo, i banditi alla barriera laser e la bomba sulla baracca](docs/prigioni-preview.png)
 
-**La Prigione del Povero contro la Prigione del Ricco**, una di fronte all'altra sulla stessa strada, per un video: i due direttori fanno arrivare i detenuti col pullman, ogni detenuto chiuso in cella porta soldi, e con i soldi la prigione **si trasforma da sola** nel livello dopo, dalla baracca di legno fino alla **Piramide**. Il povero parte da una baracca e zero euro, il ricco dal Diamante con 250.000 € in cassa. Si possono fare anche i **detenuti** (giocatori veri): scavano col cucchiaio, gridano per far scoppiare la rivolta, scappano. Alla Piramide arriva in aereo la squadra dei **super criminali WGF**, e con il patto uno di loro vola sulla prigione rivale con la bomba. Per **Fabric 26.3** (con Fabric API). Jar: `prigioni-1.0.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
+**La Prigione del Povero contro la Prigione del Ricco**, una di fronte all'altra sulla stessa strada, per un video: i due direttori fanno arrivare i detenuti col pullman, ogni detenuto chiuso in cella porta soldi, e con i soldi la prigione **si trasforma da sola** nel livello dopo, dalla baracca di legno fino alla **Piramide**. Il povero parte da una baracca e zero euro, il ricco dal Diamante con 250.000 € in cassa. Si possono fare anche i **detenuti** (giocatori veri): scavano col cucchiaio, gridano per far scoppiare la rivolta, scappano. Alla Piramide arriva in aereo la squadra dei **super criminali WGF**, e con il patto uno di loro vola sulla prigione rivale con la bomba. Per **Fabric 26.3** (con Fabric API). Jar: `prigioni-1.0.1.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
 
 **Come si comincia.** Un operatore si mette su un terreno piatto e largo (circa 180 × 75 blocchi davanti a sé) e scrive `/prigione prepara`: il complesso **si costruisce da solo** in una decina di secondi, con la strada, la Prigione del Povero a sinistra, il **market di Tonino** in mezzo e la Prigione del Ricco a destra. Poi a tutti si apre la scelta con **quattro carte**: Direttore povero, Direttore ricco, Detenuto del povero, Detenuto del ricco (passa sopra una carta per leggere cosa fa; si sceglie col clic o con i tasti 1-4). Finché non hai scelto non ti succede niente. Con `/prigione ruolo <giocatori> nessuno` chi riprende resta fuori dal gioco.
 
@@ -1456,7 +1456,7 @@ Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): tutti i giocatori dev
 
 ![Il telecomando del regista, il conto alla rovescia per costruire, l'allarme con le frecce; i raptor che sfondano la porta e il muro, gli pteranodonti sul tetto; il T-Rex boss alto 22 blocchi accanto al bunker, la sua caduta, la vittoria](docs/ondate-preview.png)
 
-**Il telecomando del regista per i video "bunker contro le ondate"** (come *BUNKER SEGRETO CONTRO DINOSAURI GIGANTI*): qualche minuto per costruire il bunker, poi arrivano le ondate di mostri, anche i dinosauri di un'altra mod, che puntano dritte al bunker e sfondano i blocchi deboli; alla fine il boss, un mostro ingigantito. Si vince se almeno uno resta in piedi. Il regista guida tutto con un telecomando: durante le riprese non serve scrivere comandi. Per **Fabric 26.3** (con Fabric API). Jar: `ondate-1.1.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
+**Il telecomando del regista per i video "bunker contro le ondate"** (come *BUNKER SEGRETO CONTRO DINOSAURI GIGANTI*): qualche minuto per costruire il bunker, poi arrivano le ondate di mostri, anche i dinosauri di un'altra mod, che puntano dritte al bunker e sfondano i blocchi deboli; alla fine il boss, un mostro ingigantito. Si vince se almeno uno resta in piedi. Il regista guida tutto con un telecomando: durante le riprese non serve scrivere comandi. Per **Fabric 26.3** (con Fabric API). Jar: `ondate-1.1.1.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori (chi entra senza la mod viene mandato via con un messaggio).
 
 **Come si gioca.**
 
@@ -1547,7 +1547,7 @@ I numeri delle ondate sono per 2 giocatori: con più giocatori arrivano più mos
 |---|---|
 | `ancientcreature-fabric-26.3-26.3.0.5.jar` (Ancient Creature 26.3.0.5) | [Modrinth](https://modrinth.com/mod/ancient-creature) (versione per Fabric 26.3), [link diretto](https://cdn.modrinth.com/data/ygrX3nKx/versions/d45yBDP2/ancientcreature-fabric-26.3-26.3.0.5.jar) |
 | `fabric-api-0.170.0+26.3.jar` (Fabric API) | [Modrinth](https://modrinth.com/mod/fabric-api), [link diretto](https://cdn.modrinth.com/data/P7dR8mSH/versions/uim1dISX/fabric-api-0.170.0%2B26.3.jar) |
-| `ondate-1.1.0.jar` | [Releases](../../releases) |
+| `ondate-1.1.1.jar` | [Releases](../../releases) |
 
 Con Fabric Loader 0.19.5 o più nuovo. Ancient Creature è ancora una beta, solo in inglese. Al primo avvio scrive `config/ancientcreature-common.toml`: **prima della partita** sul server mettete `hunger = false` (se no i predatori affamati cacciano gli altri dinosauri invece del bunker) e `giveOnFirstJoin = false` (se no a tutti arriva il suo libro); `passiveSpecies` deve restare vuoto (le specie scritte lì non attaccano). Le specie (da scrivere in **specie**): `compsognathus`, `velociraptor`, `deinonychus`, `dilophosaurus`, `carnotaurus`, `allosaurus`, `tyrannosaurus_rex`, `tyrannoraptor`, `spinosaurus`, `therizinosaurus`, `triceratops`, `stegoceratops`, `stegosaurus`, `ankylosaurus`, `pachycephalosaurus`, `parasaurolophus`, `brachiosaurus`, `diplodocus`, `argentinosaurus`, `pteranodon` e `quetzalcoatlus` (volano), `smilodon`, `dire_wolf`, `woolly_mammoth`, `woolly_rhinoceros`; `gallimimus` e `arthropleura` non attaccano mai da soli (la mod li fa colpire lo stesso, ma senza la loro animazione), `megalodon`, `mosasaurus`, `plesiosaurus` e `dunkleosteus` vivono nell'acqua. Senza Ancient Creature lo scenario dei dinosauri non parte (il telecomando lo dice) e quello vanilla funziona lo stesso.
 

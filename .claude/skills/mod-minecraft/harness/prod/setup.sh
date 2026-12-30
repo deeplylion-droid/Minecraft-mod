@@ -10,7 +10,7 @@ JAR=$(ls -t $MOD/build/libs/$ID-*.jar | grep -v sources | head -1)
 API=$(ls -t $B/jars/fabric-api-*.jar | head -1)
 echo "jar: $JAR"
 # the test mod, with this mod's extra commands (bench/extra/<mod id>.java, if there is one)
-[ -f $B/extra/$ID.java ] && cp $B/extra/$ID.java $B/ctest/src/main/java/ctest/Extra.java
+cp $([ -f $B/extra/$ID.java ] && echo $B/extra/$ID.java || echo $H/ctest/src/main/java/ctest/Extra.java) $B/ctest/src/main/java/ctest/Extra.java
 for f in gradlew gradle; do [ -e $B/ctest/$f ] || cp -r $MOD/$f $B/ctest/; done
 (cd $B/ctest && chmod +x gradlew && ./gradlew build --offline -q -PmodJar=$JAR 2>&1 | grep -v "JAVA_\|Note:")
 ls -la $B/ctest/build/libs/ctest-1.0.0.jar || exit 1
@@ -31,6 +31,7 @@ for c in cliA cliB cliC; do
   sed -i -e 's/^graphicsPreset:.*/graphicsPreset:"custom"/' -e 's/^renderDistance:.*/renderDistance:5/' -e 's/^simulationDistance:.*/simulationDistance:5/' -e 's/^preferredGraphicsBackend:.*/preferredGraphicsBackend:"opengl"/' $D/$c/options.txt
 done
 sed -i 's/^preferredGraphicsBackend:.*/preferredGraphicsBackend:"vulkan"/' $D/cliA/options.txt   # (needs mesa-vulkan-drivers)
+[ -n "$VIEWER_MODS" ] && cp $VIEWER_MODS $D/cliA/mods/   # what the players use (VIEWER_MODS="<sodium.jar> <iris.jar>"): client A looks at the others through them
 python3 - $D <<'PY'
 import sys,uuid,hashlib
 D=sys.argv[1]

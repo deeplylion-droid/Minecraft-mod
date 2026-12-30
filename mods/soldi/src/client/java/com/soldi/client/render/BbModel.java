@@ -5,6 +5,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.core.Direction;
@@ -12,6 +14,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.Mth;
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import java.io.Reader;
@@ -239,6 +242,32 @@ public final class BbModel {
     }
 
     /**
+     * A cube that draws its own faces. With Sodium a plain cube is redrawn from the numbers of its constructor (box UV), whatever
+     * its polygons say, and every texture would be wrong; this is what the game itself does, and Sodium leaves it alone.
+     */
+    private static final class Faces extends ModelPart.Cube {
+        Faces(float x, float y, float z, float width, float height, float depth, float texW, float texH, EnumSet<Direction> faces) {
+            super(0, 0, x, y, z, width, height, depth, 0, 0, 0, false, texW, texH, faces);
+        }
+
+        @Override
+        public void compile(PoseStack.Pose pose, VertexConsumer builder, int light, int overlay, int color) {
+            Matrix4f matrix = pose.pose();
+            Vector3f v = new Vector3f();
+            for (ModelPart.Polygon polygon : this.polygons) {
+                Vector3f normal = pose.transformNormal(polygon.normal(), v);
+                float nx = normal.x();
+                float ny = normal.y();
+                float nz = normal.z();
+                for (ModelPart.Vertex p : polygon.vertices()) {
+                    matrix.transformPosition(p.worldX(), p.worldY(), p.worldZ(), v);
+                    builder.addVertex(v.x(), v.y(), v.z(), color, p.u(), p.v(), overlay, light, nx, ny, nz);
+                }
+            }
+        }
+    }
+
+    /**
      * One cube, its faces with their own UV rectangles, in the space of a part whose pivot is at
      * {@code pivot} (Blockbench coordinates).
      */
@@ -255,8 +284,7 @@ public final class BbModel {
         for (int i = 0; i < e.faces.size(); i++) {
             dirs.add(all[i]);
         }
-        ModelPart.Cube cube = new ModelPart.Cube(0, 0, pivot[0] - x1, pivot[1] - y1, z0 - pivot[2], x1 - x0, y1 - y0, z1 - z0, 0, 0, 0, false,
-                texW, texH, dirs);
+        ModelPart.Cube cube = new Faces(pivot[0] - x1, pivot[1] - y1, z0 - pivot[2], x1 - x0, y1 - y0, z1 - z0, texW, texH, dirs);
         int i = 0;
         for (Map.Entry<String, float[]> face : e.faces.entrySet()) {
             float[][] c = corners(face.getKey(), x0, y0, z0, x1, y1, z1);
@@ -274,7 +302,7 @@ public final class BbModel {
     /** A cube of side {@code size} centred on its part, every face showing the same small square of the texture. */
     public static ModelPart.Cube solidCube(float size, float u, float v, float texW, float texH) {
         float h = size / 2.0F;
-        ModelPart.Cube cube = new ModelPart.Cube(0, 0, -h, -h, -h, size, size, size, 0, 0, 0, false, texW, texH, EnumSet.allOf(Direction.class));
+        ModelPart.Cube cube = new Faces(-h, -h, -h, size, size, size, texW, texH, EnumSet.allOf(Direction.class));
         float[] pivot = {0, 0, 0};
         int i = 0;
         for (String face : new String[]{"north", "east", "south", "west", "up", "down"}) {
