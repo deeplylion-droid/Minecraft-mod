@@ -1,0 +1,63 @@
+﻿SOUND MIMIC - tutti i suoni di Minecraft li fate voi con la voce
+================================================================
+
+Il vostro server (26.3) NON va bene: la mod c'e' solo per la 26.4 (e la 1.20.1).
+Qui c'e' un server 26.4.1 a parte, solo per questo video, con Simple Voice Chat.
+
+
+1) IL SERVER (una volta sola)
+   - Serve Java 25 (quello che usate gia' per le mod 26.3).
+   - Doppio clic su server\1-SCARICA.bat: prende il server di Fabric e le tre mod
+     dai loro siti ufficiali. (Su Linux: scarica.sh)
+
+2) LA PROVA DEI MICROFONI
+   - Doppio clic su server\2-AVVIA-PROVA.bat. La prima volta si ferma subito:
+     apri server\eula.txt, leggi, scrivi eula=true, salva, e riavvialo.
+   - Nella finestra del server scrivi:  whitelist add NomeGiocatore   (uno per volta)
+   - Entrate TUTTI qui, provate "Microphone..." nel pannello e fate un paio di suoni.
+   Fatelo in questo mondo, MAI in quello del video.
+
+3) I GIOCATORI
+   - Un'istanza 26.4.1 con Fabric 0.20.1, piu' gli stessi tre file di server\mods.
+     Sodium 0.9.4 e Iris 1.12.5 esistono per la 26.4: noi qui non li abbiamo provati.
+   - Copia giocatori\config\soundmimic.properties nella cartella "config" dell'istanza.
+   - Usate le cuffie: con le casse il microfono sente anche il gioco.
+
+4) IL VIDEO
+   - Fate partire OBS PRIMA di entrare. Poi server\3-AVVIA-VIDEO.bat.
+   - Il mondo "video" e' nuovo: nessuno ci e' mai entrato, nessun suono e' registrato.
+     Si nasce in piazza in un villaggio: il primo suono arriva dopo pochi secondi.
+   - Non si cammina e non si rompe niente finche' qualcuno non fa quel suono.
+
+
+COME FUNZIONA
+   - Compare il pannello: Record, fai il suono, Stop, e se passi Continue.
+   - Il pannello esce a tutti quelli vicini: passa il primo che ci riesce, e da li' in poi
+     TUTTI sentono la sua voce. Mentre registri, gli altri ti sentono anche in vocale.
+   - Mentre il pannello e' aperto il gioco va avanti: i mostri picchiano lo stesso.
+   - Trucco: guarda il disegno blu. Contano la durata, i colpi forti e deboli, e se il suono
+     e' acuto o basso. Non "capisce" se hai fatto davvero una mucca.
+   - Menu Esc: "Re-record" rifa' un suono tuo, "Share sounds" li porta in un altro mondo.
+
+LA SOGLIA: 40 (di base e' 50)
+   Provata con 373 registrazioni di persone vere che imitavano un suono appena sentito:
+       soglia 50 -> passano al primo colpo 56 su 100     (un suono a caso: 12 su 100)
+       soglia 40 -> passano al primo colpo 83 su 100     (un suono a caso: 32 su 100)
+       soglia 30 -> passano al primo colpo 97 su 100     (un suono a caso: 66 su 100)
+   Con i suoni cortissimi di Minecraft e' piu' dura: a 40 circa uno su due.
+   Si cambia al volo col bottone "Pass: 40%" del pannello (ognuno il suo).
+
+COSA HO PROVATO
+   Tre giocatori insieme con la chat vocale aperta e microfoni finti che suonavano imitazioni
+   vere: registrazione, voce sentita dagli altri, pannelli che si chiudono, suoni che restano
+   dopo un riavvio. NON ho provato i vostri microfoni e le vostre cuffie, ne' i file .bat su
+   Windows (gli stessi passi li ho fatti su Linux).
+
+SE I .BAT NON VANNO, i file da scaricare a mano
+   server.jar   https://meta.fabricmc.net/v2/versions/loader/26.4.1/0.20.1/2.0.1/server/jar
+   nella cartella mods:
+   Sound Mimic  https://www.curseforge.com/minecraft/mc-mods/sound-mimic/files/10710547
+   Voice Chat   https://modrinth.com/plugin/simple-voice-chat/version/fabric-2.6.28+26.4.1
+   Fabric API   https://modrinth.com/mod/fabric-api/version/0.170.1+26.4.1
+   (Sound Mimic non e' dentro lo zip: la sua pagina dice sia "All Rights Reserved" sia "MIT",
+   quindi nel dubbio si prende sempre dal sito ufficiale.)
