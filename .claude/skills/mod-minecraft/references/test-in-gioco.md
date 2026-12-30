@@ -14,6 +14,7 @@ Tutto quello che serve è in `harness/prod/` (per Fabric 26.3, come lo avvia l'u
 7. Altre versioni e altri casi
 8. Forge 1.20.1 (`harness/forge/`)
 9. Banco di produzione per 26.3 (`harness/prod/`)
+10. Microfoni finti: provare la chat vocale
 
 ## 1. Cosa serve nel container
 
@@ -156,3 +157,12 @@ Trappole trovate qui:
   - Per far tornare il drago: tre cristalli evocati con `summon` sul bordo del portale (y = quella del bordo + 1) e il quarto messo da un giocatore con un clic; torna in mezzo minuto.
 - **Quarto giocatore senza un quarto client**: il jar di ClaudettoWGF tra gli altri jar e `con "claudetto entra"` (senza chiavi sta fermo ma c'è: estrazioni, morti in comune, classifiche). Non ha un client, quindi quello che la mod muove dal client non lo muove.
 - Le opzioni dei client di prova: `graphicsPreset:"custom"` con distanza 5. Con `"fancy"` il gioco rimetteva la distanza a 16 a ogni avvio e tre client andavano a 2 fotogrammi al secondo.
+
+## 10. Microfoni finti: provare la chat vocale
+
+Simple Voice Chat si può provare davvero anche qui, senza microfoni né casse (usato per Canta e Cammina e per Sound Mimic):
+- `harness/prod/microfoni.sh` avvia un PulseAudio per ogni client, ognuno con cuffie finte (`spk`) e microfono finto (`mic`). `lib/head.sh` li assegna da solo ai client quando ci sono (`PULSE_SERVER`, `ALSOFT_DRIVERS=pulse`): va lanciato **prima** di `restart.sh`.
+- Un giocatore "parla" suonando un file nel suo microfono: `PULSE_SERVER=unix:/tmp/pa_b/native paplay --device=mic voce.wav` (Luigi). Quello che sente si registra con `parec --device=spk.monitor`.
+- Nella cartella `config/voicechat/` di ogni client, `voicechat-client.properties`: `onboarding_finished=true` (se no si apre la schermata iniziale), `microphone_activation_type=VOICE`, `muted=false`. Il resto (soppressione del rumore, guadagno automatico) va lasciato **com'è di partenza**, perché è così che lo avranno loro.
+- Per le voci servono **registrazioni vere** e libere (Freesound CC0/CC-BY, VocalSet, LibriSpeech, MLS per l'italiano): una voce sintetica o un tono non dicono niente su come si comporterà una persona. Mai usare per la prova le voci usate per tarare.
+

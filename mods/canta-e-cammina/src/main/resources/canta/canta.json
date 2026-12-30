@@ -1,0 +1,48 @@
+{
+  // ============================================================================================
+  //  CANTA E CAMMINA: le regole. Tutto quello che sta dopo // è una nota: non cambia niente.
+  //  Si modifica anche a partita iniziata: appena salvi, il gioco lo rilegge da solo.
+  //  Se sbagli qualcosa il gioco non si ferma: te lo dice in chat e usa il valore di partenza.
+  //  Per tornare al file originale: /canta ripristina (il tuo resta in canta.json.vecchio).
+  // ============================================================================================
+
+  "partita": {
+    // "punisci" = chi si muove col rosso perde un cuore.   "blocca" = col rosso nessuno riesce a muoversi.
+    "modalita": "punisci",
+    // true = la cantante può muoversi sempre.   false = si muove solo mentre canta, come gli altri.
+    "cantante_esente": true,
+    // Come si chiama sulla barra ("ANNA CANTA: MUOVETEVI!"). Vuoto = il suo nome di Minecraft.
+    "nome": "",
+    // La guida a icone verso il drago, in alto a sinistra.
+    "guida": true
+  },
+
+  "voce": {
+    // "canto" = vale solo se canta davvero: parlare, ridere e urlare non bastano.
+    // "voce"  = basta che faccia rumore abbastanza forte (anche parlando).
+    "riconosci": "canto",
+    // Quanto forte deve cantare, da 0 a 100. Per trovarla da sola: /canta soglia
+    "soglia": 40,
+    // Secondi di canto prima del verde, secondi di silenzio prima del rosso.
+    "verde_dopo": 0.3,
+    "rosso_dopo": 0.7
+  },
+
+  "multa": {
+    // Cuori persi ogni volta (danno: poi si ricuperano mangiando).
+    "cuori": 1,
+    // Secondi dopo il rosso in cui muoversi non conta ancora.
+    "tolleranza": 0.5,
+    // Chi continua a camminare ne perde un altro ogni tot secondi.
+    "ogni_secondi": 1.0,
+    // Il fulmine (finto: non brucia niente e non fa altri danni).
+    "fulmine": true
+  },
+
+  "pubblico": {
+    // Se sta zitta così tanti secondi il pubblico la fischia e le tira i pomodori (0 = mai).
+    "fischi_dopo": 25,
+    // Se canta di fila per così tanti secondi si prende l'applauso (0 = mai).
+    "applausi_dopo": 20
+  }
+}

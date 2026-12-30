@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "com.canta.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AvatarRendererMixin",
+    "BossHealthOverlayAccessor",
+    "EntityRendererMixin",
+    "GameRendererMixin",
+    "HudMixin",
+    "ItemModelResolverMixin",
+    "KeyboardInputMixin",
+    "PlayerModelMixin",
+    "PlayerTabOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

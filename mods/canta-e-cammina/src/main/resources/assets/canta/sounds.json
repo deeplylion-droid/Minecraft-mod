@@ -1,0 +1,105 @@
+{
+  "verde": {
+    "subtitle": "subtitles.canta.verde",
+    "sounds": [
+      {
+        "name": "canta:verde1",
+        "volume": 0.8
+      },
+      "canta:verde2"
+    ]
+  },
+  "rosso": {
+    "subtitle": "subtitles.canta.rosso",
+    "sounds": [
+      {
+        "name": "canta:rosso1",
+        "volume": 0.9
+      },
+      "canta:rosso2"
+    ]
+  },
+  "multa": {
+    "subtitle": "subtitles.canta.multa",
+    "sounds": [
+      {
+        "name": "canta:multa1",
+        "volume": 0.9,
+        "attenuation_distance": 32
+      },
+      {
+        "name": "canta:multa2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "cuore_perso": {
+    "subtitle": "subtitles.canta.cuore_perso",
+    "sounds": [
+      {
+        "name": "canta:cuore_perso",
+        "volume": 0.9
+      }
+    ]
+  },
+  "microfono": {
+    "subtitle": "subtitles.canta.microfono",
+    "sounds": [
+      {
+        "name": "canta:microfono",
+        "volume": 0.55
+      }
+    ]
+  },
+  "applauso": {
+    "subtitle": "subtitles.canta.applauso",
+    "sounds": [
+      {
+        "name": "canta:applauso",
+        "volume": 0.7
+      }
+    ]
+  },
+  "fischi": {
+    "subtitle": "subtitles.canta.fischi",
+    "sounds": [
+      {
+        "name": "canta:fischi",
+        "volume": 0.7
+      }
+    ]
+  },
+  "partenza": {
+    "subtitle": "subtitles.canta.partenza",
+    "sounds": [
+      "canta:partenza"
+    ]
+  },
+  "fine": {
+    "subtitle": "subtitles.canta.fine",
+    "sounds": [
+      {
+        "name": "canta:fine",
+        "volume": 0.8
+      }
+    ]
+  },
+  "conto_tic": {
+    "subtitle": "subtitles.canta.conto_tic",
+    "sounds": [
+      {
+        "name": "canta:conto_tic",
+        "volume": 0.9
+      }
+    ]
+  },
+  "conto_toc": {
+    "subtitle": "subtitles.canta.conto_toc",
+    "sounds": [
+      {
+        "name": "canta:conto_toc",
+        "volume": 0.85
+      }
+    ]
+  }
+}

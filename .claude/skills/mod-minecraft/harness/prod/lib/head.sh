@@ -28,8 +28,9 @@ X2=$!
 sleep 2
 LVP=$(ls /usr/share/vulkan/icd.d/lvp_icd*.json 2>/dev/null | head -1)
 CP=$(cat $S/bench/classpath.txt); INDEX=$(cat $S/bench/assetindex.txt)
-client() { # client <dir> <name> <display> <log> [width height]
-  (cd $1 && VK_ICD_FILENAMES=$LVP DISPLAY=$3 exec timeout 5400 java -Xmx2560M -XX:StackShadowPages=32 --enable-native-access=ALL-UNNAMED \
+client() { # client <dir> <name> <display> <log> [width height]   (with a PulseAudio of his own when /tmp/pa_a, pa_b, pa_c are there: his headphones and his microphone)
+  local pa=/tmp/pa_$(case $2 in Mario) echo a;; Luigi) echo b;; *) echo c;; esac)/native
+  (cd $1 && [ -S $pa ] && export PULSE_SERVER=unix:$pa ALSOFT_DRIVERS=pulse; VK_ICD_FILENAMES=$LVP DISPLAY=$3 exec timeout 5400 java -Xmx2560M -XX:StackShadowPages=32 --enable-native-access=ALL-UNNAMED \
     --add-exports java.base/jdk.internal.misc=ALL-UNNAMED -Dorg.lwjgl.system.SharedLibraryExtractPath=$1/natives -Djna.tmpdir=$1/natives \
     -Dio.netty.native.workdir=$1/natives -Dminecraft.launcher.brand=test -Dminecraft.launcher.version=1 -cp "$CP" \
     net.fabricmc.loader.impl.launch.knot.KnotClient --username $2 --version fabric-loader-test --gameDir $1 \

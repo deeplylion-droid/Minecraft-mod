@@ -1690,3 +1690,19 @@ Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): la mod va sul server 
 - **Il file** `config/vincoli/vincoli.json` sul server: ogni quanto si cambia, quali vincoli possono uscire, quanto è grande il gigante, quanto è lunga la corda, tutto spiegato riga per riga. Si salva e la mod lo rilegge da sola; se c'è un errore lo dice in chat e usa il valore di partenza.
 - **Mondo veloce**: tipo di mondo **Vincoli Veloce** (villaggio, portale in rovina, fortezza e roccaforte vicini). Funziona anche in un mondo normale.
 - I vincoli restano dopo la morte, nel Nether, nell'End e se il server si riavvia. Alla fine, quando muore il drago, il pannello con i premi.
+
+### Canta e Cammina (`mods/canta-e-cammina/`)
+
+Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): la mod va sul server e su tutti i giocatori, insieme a **Simple Voice Chat**. È una sfida stile vanilla: *«Minecraft ma possiamo muoverci solo quando Anna canta»*. Lei canta nel microfono, la barra diventa verde e si cammina; lei tace, rosso: chi fa un passo si prende un fulmine e perde un cuore.
+
+![Canta e Cammina](docs/canta-preview.png)
+
+- **Si parte** con un comando solo: `/canta avvia Anna`. Si alza il sipario e da lì in poi niente più comandi. Alla fine `/canta ferma`. Tutti i comandi in una pagina: [`mods/canta-e-cammina/COMANDI.md`](mods/canta-e-cammina/COMANDI.md).
+- **Vale solo se canta davvero.** Dentro la mod c'è un piccolo orecchio che distingue il canto dal parlato: se parla, ride o urla resta rosso e le esce «Così non vale: devi CANTARE!». Funziona da solo sul server, senza Internet e senza chiavi. Il verde arriva dopo circa mezzo secondo di canto, il rosso dopo 0,7 secondi di silenzio.
+- **Prima volta**: `/canta soglia Anna` ascolta tre secondi di silenzio e otto di canto e regola da sé il microfono. Cuffie per tutti, soprattutto per lei.
+- **Col rosso** perde un cuore chi tocca avanti, indietro, destra, sinistra o salto (mezzo secondo di tolleranza, poi un cuore al secondo a chi insiste). Girare la testa, picchiare, scavare, farsi spingere da un mostro, cadere e la corrente non contano.
+- **La cantante** ha occhiali a stella, fiocco, boa di piume, microfono e un riflettore che la segue. Se sta zitta per 25 secondi il pubblico fischia e le tira i pomodori; se canta 20 secondi di fila, applausi. Se esce dal gioco, tutti liberi finché non torna.
+- **A destra** la classifica dei cuori persi, con la scusa di chi si è mosso («A Mario scappava la pipì»). Alla fine il pannello con i premi, dalla Statua di marmo alle Formiche nel culo.
+- **Il file** `config/canta/canta.json` sul server: punire o bloccare le gambe, il nome sulla barra, quanto forte deve cantare, tempi, cuori, fischi e applausi, tutto spiegato riga per riga. Si salva e la mod lo rilegge da sola.
+- **Senza microfono** la cantante tiene premuto **Z**, che vale come cantare.
+- **Mondo veloce**: tipo di mondo **Canta Veloce** (villaggio, portale in rovina, fortezza e roccaforte vicini), con la guida a icone verso il drago. Funziona anche in un mondo normale.

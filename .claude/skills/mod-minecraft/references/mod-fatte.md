@@ -369,3 +369,18 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Per vedere se l'HUD regge sei giocatori senza sei client basta un comando della mod di test che finge una partita (`fake 6`).
   - Un vincolo dato a uno solo si capisce se lo si vede **addosso** (cappello, corde, cemento, guscio), non solo scritto.
 - **Stato**: provata in produzione con tre client e un quarto giocatore finto (elenco nel `CLAUDE.md`); non ancora provata in gioco dall'utente.
+
+## Canta e Cammina (Fabric 26.3)
+
+- **Richiesta**: la «Mod 2» del documento «Brief per le mod»: «Minecraft ma possiamo muoverci solo quando Anna canta», con la luce verde o rossa decisa dal microfono in Simple Voice Chat, un cuore perso a ogni passo col rosso, barra e classifica, tasto di riserva.
+- **Scelte mie** (nessuna domanda): vale solo il canto vero, non il parlato (una piccola rete dentro la mod, senza Internet né chiavi); sipario, riflettore, occhiali a stella e boa per la cantante; fischi e pomodori se tace troppo; le scuse di chi si muove («A Mario scappava la pipì»).
+- **Cosa ho imparato qui**:
+  - Per riconoscere suoni le classi già pronte di una rete non bastano: pochi pesi nuovi sui suoi ultimi numeri, calcolati su registrazioni libere, fanno passare dal «si confonde» al «quasi mai». Le voci di prova devono essere di persone **mai** usate per l'addestramento, se no i numeri sono finti.
+  - Si può provare una chat vocale vera nel sandbox: un PulseAudio per client con un microfono finto e delle registrazioni.
+  - Quello che succede a uno (i pomodori) va fatto vedere bene **agli altri**: il video lo registrano loro. La prima versione aveva i pomodori solo sullo schermo della cantante.
+- **Stato**: provata con tre client e voci vere registrate (elenco nel `CLAUDE.md`); non ancora provata in gioco dall'utente.
+
+## Sound Mimic (mod pubblica, 26.4.1)
+
+- **Richiesta**: rifare la mod vista in un TikTok (ogni suono di Minecraft lo doppia chi lo sente per primo). Trovata la mod vera, già pronta: "Ma guarda, se c'è già va bene pure, usiamo quella". Consegnato un pacchetto con server e istruzioni (file in `extra/sound-mimic/`).
+- **Lezione**: prima di rifare una mod vista in un video, cercare se esiste per una versione recente e dirlo subito.

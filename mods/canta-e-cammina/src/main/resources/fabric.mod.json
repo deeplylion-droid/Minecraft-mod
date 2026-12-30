@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "canta",
+  "version": "${version}",
+  "name": "Canta e Cammina",
+  "description": "Everybody can move only while the singer sings (her microphone, through Simple Voice Chat): green, walk; red, stand still or a bolt from the sky takes a heart. A little network inside the mod tells singing from talking. Star glasses, feather boa and a spotlight for her, a bar and the hearts lost for everybody, an icon guide and a fast world.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/canta/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.canta.Canta"
+    ],
+    "client": [
+      "com.canta.client.CantaClient"
+    ],
+    "voicechat": [
+      "com.canta.voice.CantaVoicePlugin"
+    ]
+  },
+  "mixins": [
+    "canta.mixins.json",
+    {
+      "config": "canta.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "voicechat": "*"
+  }
+}
