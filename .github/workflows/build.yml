@@ -24,44 +24,56 @@ jobs:
             21
             17
 
+      # The libraries of a build are kept for the next ones, on the working branches too
+      # (normally only on main): the servers they come from are not always there.
       - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
 
       # The repository root is the Würstel Gigante mod; every other mod lives in mods/<name>/
       # as its own Gradle project and is built with the root Gradle wrapper, unless it has its
       # own (mods for Minecraft 26.x need a newer Gradle than the Forge 1.20.1 ones can use).
-      # The servers with the libraries (Forge's above all) sometimes answer "not found" for a few
-      # minutes: a build that fails is tried twice more, asking them for everything again.
+      # The servers with the libraries (Forge's above all) sometimes answer "not found" for files
+      # that are there, and their cache can repeat that answer for hours. So a mod that does not
+      # build never stops the others: it is tried twice more after them, asking for everything
+      # again, and the build turns red only at the end (step "Did every mod build?"), after the
+      # jars of the others have been uploaded and published.
       - name: Build every mod
+        id: build
         run: |
           chmod +x gradlew
-          build_mod() { # build_mod <folder> <java home> [options for Gradle]
-            if [ "$1" != "." ] && [ -f "$1/gradlew" ]; then
-              chmod +x "$1/gradlew"
-              (cd "$1" && JAVA_HOME="$2" ./gradlew build --stacktrace --no-daemon "${@:3}")
+          build_mod() { # build_mod <what to say> <folder> [options for Gradle]
+            local say=$1 dir=$2 java home bad=0; shift 2
+            java=$(grep '^java_version=' "$dir/gradle.properties" | cut -d= -f2- | tr -d '\r')
+            home="JAVA_HOME_${java:-17}_X64"
+            echo "::group::Build $dir (Java ${java:-17}), $say"
+            if [ "$dir" != "." ] && [ -f "$dir/gradlew" ]; then
+              chmod +x "$dir/gradlew"
+              (cd "$dir" && JAVA_HOME="${!home}" timeout -k 30 900 ./gradlew build --stacktrace --no-daemon "$@") || bad=1
             else
-              JAVA_HOME="$2" ./gradlew -p "$1" build --stacktrace --no-daemon "${@:3}"
+              JAVA_HOME="${!home}" timeout -k 30 900 ./gradlew -p "$dir" build --stacktrace --no-daemon "$@" || bad=1
             fi
+            echo "::endgroup::"
+            return $bad
           }
+          kept=no; [ -d ~/.gradle/caches/modules-2 ] && kept=yes   # the libraries of an earlier build
+          missing=()
           for dir in . mods/*/; do
             [ -f "$dir/gradle.properties" ] || continue
-            java=$(grep '^java_version=' "$dir/gradle.properties" | cut -d= -f2- | tr -d '\r')
-            java_home_var="JAVA_HOME_${java:-17}_X64"
-            for try in 1 2 3; do
-              echo "::group::Build $dir (Java ${java:-17}), attempt $try"
-              again=(); [ $try = 1 ] || again=(--refresh-dependencies)
-              if build_mod "$dir" "${!java_home_var}" "${again[@]}"; then
-                echo "::endgroup::"
-                break
-              fi
-              echo "::endgroup::"
-              if [ $try = 3 ]; then
-                echo "::error::$dir does not build"
-                exit 1
-              fi
-              echo "::warning::$dir did not build (attempt $try): trying again in $((try * try)) minutes"
-              sleep $((try * try * 60))
+            if [ $kept = yes ] && build_mod "with the libraries kept from before" "$dir" --offline; then continue; fi
+            if build_mod "first try" "$dir"; then continue; fi
+            echo "::warning::$dir did not build: trying again after the others"
+            missing+=("$dir")
+          done
+          for minutes in 1 4; do
+            [ ${#missing[@]} -gt 0 ] || break
+            sleep $((minutes * 60))
+            again=("${missing[@]}"); missing=()
+            for dir in "${again[@]}"; do
+              build_mod "again, asking the servers for everything" "$dir" --refresh-dependencies || missing+=("$dir")
             done
           done
+          echo "missing=${missing[*]}" >> "$GITHUB_OUTPUT"
 
       - name: Upload jars
         uses: actions/upload-artifact@v4
@@ -96,8 +108,20 @@ jobs:
               echo "$jar_name is already published, nothing to do"
               continue
             fi
+            if [ ! -f "$dir/build/libs/$jar_name" ]; then
+              echo "::warning::$jar_name was not built this time: the next build that makes it will publish it"
+              continue
+            fi
             gh release create "${id}-v${version}" "$dir/build/libs/$jar_name" \
               --target "$GITHUB_SHA" \
               --title "${name} ${version} (${loader} ${mc})" \
               --notes "$notes"
           done
+
+      - name: Did every mod build?
+        if: steps.build.outputs.missing != ''
+        env:
+          MISSING: ${{ steps.build.outputs.missing }}
+        run: |
+          echo "::error::Not built: $MISSING (the reason is in the step \"Build every mod\", first try). The jars of all the others are in the artifact \"mods\"."
+          exit 1
