@@ -393,7 +393,7 @@ Un'infezione zombie in **5 stadi**, horror e dark, per **Forge 1.20.1** (47.x), 
 
 ![I dieci macchinari, il boia e cosa vede chi li subisce](docs/punizioni-medievali-preview.png)
 
-Punizioni medievali crude, sanguinose e scenografiche, tutte in 3D, per **Fabric 26.3** (con Fabric API). Jar: `punizioni-1.5.0.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori.
+Punizioni medievali crude, sanguinose e scenografiche, tutte in 3D, per **Fabric 26.3** (con Fabric API). Jar: `punizioni-1.5.1.jar` nelle [Releases](../../releases). Va installata sul server e da tutti i giocatori.
 
 - **Undici macchinari**, da piazzare come un supporto per armature (guardano verso chi li piazza). **Chi sta davanti al macchinario quando il boia lo usa (tasto destro) ci finisce dentro**: niente corde da portare in giro. Mentre c'è qualcuno dentro, i clic su di lui arrivano al macchinario. Per smontarlo: accovacciati e colpiscilo due volte.
 - **Le punizioni mortali non fanno perdere niente**: chi muore in un macchinario (o dissanguato dopo) rinasce con l'inventario e l'esperienza.
@@ -1664,3 +1664,29 @@ Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): la mod va sul server 
 - **Il file** `config/elementi/elementi.json` sul server: ogni potere, vantaggio, prezzo e azione esclusiva ha il suo interruttore, più danni, ricariche e tempi, tutto spiegato riga per riga. Con `"solo_poteri": true` spariscono i prezzi. Si salva e la mod lo rilegge da sola; se c'è un errore lo dice in chat e usa il valore di partenza.
 - **Mondo veloce**: tipo di mondo **Elementi Veloce** (villaggio, portale in rovina a cui mancano quattro blocchi di ossidiana, una pozza di lava lì accanto, fortezza e roccaforte vicine). Funziona anche in un mondo normale.
 - Gli elementi restano dopo la morte, nel Nether, nell'End e se il server si riavvia; chi esce e rientra ritrova il suo. Alla fine il pannello con i premi: ammazzadraghi, grilletto facile, testa di marmo, il più sfigato, di casa al cimitero.
+
+### Vincoli (`mods/vincoli/`)
+
+Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): la mod va sul server e su tutti i giocatori. È una sfida stile vanilla, *«Ognuno di noi può fare una cosa sola: finiamo Minecraft?»*: uno rompe, uno piazza, uno mena, uno fabbrica. Per le live ci sono altri dieci vincoli, dalle mani legate alle mutande.
+
+![Vincoli](docs/vincoli-preview.png)
+
+- **Si parte** con un comando solo: `/vincoli avvia ruoli`. Si girano i manifesti «CERCASI PERSONALE» e da lì in poi niente più comandi. Con `/vincoli avvia ruoli 5` ogni 5 minuti i mestieri **passano a un altro**: dieci secondi di conto alla rovescia, i manifesti cambiano di mano e i cappelli volano da una testa all'altra. Alla fine `/vincoli ferma`. Tutti i comandi in una pagina: [`mods/vincoli/COMANDI.md`](mods/vincoli/COMANDI.md).
+- **I mestieri** (`avvia ruoli`):
+
+| Mestiere | Può solo | In testa |
+|---|---|---|
+| **Spaccatutto** | Rompere blocchi | Casco da minatore con la luce |
+| **Muratore** | Piazzare blocchi | Cappello di carta di giornale |
+| **Picchiatore** | Menare e tirare | Scolapasta |
+| **Artigiano** | Banco, fornace, incudine... e la griglia dell'inventario | Berretto con gli occhialoni |
+| **Smanettone** (dal 5° giocatore) | Usare gli oggetti: secchi, acciarini, perle, occhi | Berretto con l'elica |
+| **Portinaio** (dal 6° giocatore) | Aprire: porte, bauli, leve, botteghe | Berretto da portiere d'albergo |
+
+- Mangiare, dormire, raccogliere e passarsi le cose lo possono fare tutti. In due o in tre qualcuno ha due mestieri, e due cappelli uno sopra l'altro.
+- **NON PUOI!** Chi prova una cosa non sua viene fermato e legge chi deve chiamare. Sotto ogni tappa della guida c'è scritto chi serve; in alto a destra chi fa cosa.
+- **Gli altri vincoli** (`/vincoli avvia caso 5`: ogni 5 minuti ognuno ne pesca uno, e uno ogni tre cambi è di gruppo): mani legate (per mangiare lo devono imboccare), scarpe di cemento, lumaca con la bava, in mutande, comandi alla rovescia, gigante, minuscolo, cieco, vita condivisa, legati a coppie con la corda.
+- **Se uno esce**, dopo un minuto il suo mestiere lo fa un altro finché non torna. Chi arriva tardi prende quello che manca.
+- **Il file** `config/vincoli/vincoli.json` sul server: ogni quanto si cambia, quali vincoli possono uscire, quanto è grande il gigante, quanto è lunga la corda, tutto spiegato riga per riga. Si salva e la mod lo rilegge da sola; se c'è un errore lo dice in chat e usa il valore di partenza.
+- **Mondo veloce**: tipo di mondo **Vincoli Veloce** (villaggio, portale in rovina, fortezza e roccaforte vicini). Funziona anche in un mondo normale.
+- I vincoli restano dopo la morte, nel Nether, nell'End e se il server si riavvia. Alla fine, quando muore il drago, il pannello con i premi.

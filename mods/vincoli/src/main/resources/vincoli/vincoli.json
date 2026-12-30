@@ -1,0 +1,63 @@
+{
+  // VINCOLI - le regole. Si cambia con il Blocco note e si rilegge da solo dopo pochi secondi (anche a partita iniziata).
+  // Se sbagli qualcosa il gioco non si ferma: usa il valore di partenza e lo dice in chat.
+  // Per rimettere tutto com'era: /vincoli ripristina
+
+  "partita": {
+    // ogni quanti minuti i vincoli passano da uno all'altro (0 = mai). Vale se non lo scrivi nel comando:
+    // /vincoli avvia ruoli 5
+    "cambio_minuti": 0,
+    // chi arriva a partita iniziata: "gioca" (gli tocca quello che manca) o "guarda"
+    "chi_entra_dopo": "gioca",
+    // se uno esce dal server, dopo questi secondi il suo lavoro lo fa un altro finche' non torna (0 = mai)
+    "supplente_secondi": 60,
+    // la guida a icone verso il drago
+    "guida": true
+  },
+
+  "lavori": {
+    // /vincoli avvia ruoli: ognuno sa fare una cosa sola.
+    // Rompere, piazzare, combattere e fabbricare ci sono sempre (in due o tre, qualcuno ne ha piu' di una).
+    // Questi due si aggiungono solo quando siete in tanti: scrivi da quanti giocatori in su (0 = mai).
+    // Finche' nessuno li ha, usare gli oggetti (secchi, acciarini, perle...) e aprire porte e bauli lo possono fare tutti.
+    "solo_usare_da": 5,
+    "solo_aprire_da": 6
+  },
+
+  "caso": {
+    // /vincoli avvia caso: ognuno pesca un vincolo da questa lista.
+    // Quanti a testa (da 1 a 3).
+    "quanti": 1,
+    // ogni quanti cambi ne esce uno di gruppo, uguale per tutti (0 = mai)
+    "di_gruppo_ogni": 3,
+    // true = puo' uscire, false = mai
+    "mani_legate": true,
+    "niente_salto": true,
+    "lumaca": true,
+    "in_mutande": true,
+    "controlli_invertiti": true,
+    "gigante": true,
+    "minuscolo": true,
+    "cieco": true,
+    // di gruppo
+    "vita_condivisa": true,
+    "legati": true
+  },
+
+  "numeri": {
+    // la lumaca va a questa parte della velocita' normale
+    "lumaca_velocita": 0.55,
+    // il gigante e' grande cosi' (2.2 = quattro blocchi scarsi)
+    "gigante_misura": 2.2,
+    // il minuscolo e' alto mezzo blocco abbondante
+    "minuscolo_misura": 0.35,
+    // e i suoi colpi fanno questa parte del danno
+    "minuscolo_danno": 0.5,
+    // legati: quanti blocchi di corda
+    "corda_blocchi": 8,
+    // alla rovescia anche il mouse (1 = si', 0 = no: fa venire il mal di mare)
+    "mouse_alla_rovescia": 0,
+    // vita condivisa: quale parte del danno di uno prendono gli altri (1 = tutto)
+    "danno_condiviso": 1
+  }
+}

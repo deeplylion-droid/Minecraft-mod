@@ -1,0 +1,160 @@
+{
+  "non_puoi": {
+    "subtitle": "subtitles.vincoli.non_puoi",
+    "sounds": [
+      {
+        "name": "vincoli:non_puoi1",
+        "volume": 0.5
+      },
+      {
+        "name": "vincoli:non_puoi2",
+        "volume": 0.75
+      },
+      {
+        "name": "vincoli:non_puoi3",
+        "volume": 0.62
+      },
+      {
+        "name": "vincoli:non_puoi4",
+        "volume": 0.5
+      },
+      {
+        "name": "vincoli:non_puoi5",
+        "volume": 0.45
+      }
+    ]
+  },
+  "cambio": {
+    "subtitle": "subtitles.vincoli.cambio",
+    "sounds": [
+      {
+        "name": "vincoli:cambio",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "conto_tic": {
+    "subtitle": "subtitles.vincoli.conto_tic",
+    "sounds": [
+      "vincoli:conto_tic"
+    ]
+  },
+  "conto_toc": {
+    "subtitle": "subtitles.vincoli.conto_toc",
+    "sounds": [
+      "vincoli:conto_toc"
+    ]
+  },
+  "cappello": {
+    "subtitle": "subtitles.vincoli.cappello",
+    "sounds": [
+      {
+        "name": "vincoli:cappello1",
+        "volume": 0.95
+      },
+      {
+        "name": "vincoli:cappello2",
+        "volume": 0.75
+      },
+      {
+        "name": "vincoli:cappello3",
+        "volume": 0.72
+      }
+    ]
+  },
+  "partenza": {
+    "subtitle": "subtitles.vincoli.partenza",
+    "sounds": [
+      {
+        "name": "vincoli:partenza",
+        "volume": 0.9
+      }
+    ]
+  },
+  "fine": {
+    "subtitle": "subtitles.vincoli.fine",
+    "sounds": [
+      {
+        "name": "vincoli:fine",
+        "volume": 0.9
+      }
+    ]
+  },
+  "corda": {
+    "subtitle": "subtitles.vincoli.corda",
+    "sounds": [
+      {
+        "name": "vincoli:corda1",
+        "volume": 0.75
+      },
+      {
+        "name": "vincoli:corda2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "cemento": {
+    "subtitle": "subtitles.vincoli.cemento",
+    "sounds": [
+      {
+        "name": "vincoli:cemento1",
+        "volume": 0.8
+      },
+      {
+        "name": "vincoli:cemento2",
+        "volume": 0.85
+      },
+      {
+        "name": "vincoli:cemento3",
+        "volume": 0.85
+      }
+    ]
+  },
+  "lumaca": {
+    "subtitle": "subtitles.vincoli.lumaca",
+    "sounds": [
+      {
+        "name": "vincoli:lumaca1",
+        "volume": 0.6
+      },
+      {
+        "name": "vincoli:lumaca2",
+        "volume": 0.62
+      },
+      {
+        "name": "vincoli:lumaca3",
+        "volume": 0.65
+      }
+    ]
+  },
+  "mutande": {
+    "subtitle": "subtitles.vincoli.mutande",
+    "sounds": [
+      {
+        "name": "vincoli:mutande",
+        "volume": 0.9
+      }
+    ]
+  },
+  "invertito": {
+    "subtitle": "subtitles.vincoli.invertito",
+    "sounds": [
+      {
+        "name": "vincoli:invertito",
+        "volume": 0.65
+      }
+    ]
+  },
+  "tappa": {
+    "subtitle": "subtitles.vincoli.tappa",
+    "sounds": [
+      "vincoli:tappa"
+    ]
+  },
+  "vittoria": {
+    "subtitle": "subtitles.vincoli.vittoria",
+    "sounds": [
+      "vincoli:vittoria"
+    ]
+  }
+}

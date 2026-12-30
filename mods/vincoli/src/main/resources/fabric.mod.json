@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "vincoli",
+  "version": "${version}",
+  "name": "Vincoli",
+  "description": "Everybody can do one thing only: one breaks, one places, one fights, one crafts (a fifth uses the tools, a sixth opens doors and chests). Finish the game together, with the jobs that pass from one to the other every few minutes if you like. Also tied hands, concrete shoes, snails, giants, inverted controls, blindfolds, shared life and two on a rope, by hand or drawn at random. An icon guide and a fast world.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/vincoli/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.vincoli.Vincoli"
+    ],
+    "client": [
+      "com.vincoli.client.VincoliClient"
+    ]
+  },
+  "mixins": [
+    "vincoli.mixins.json",
+    {
+      "config": "vincoli.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

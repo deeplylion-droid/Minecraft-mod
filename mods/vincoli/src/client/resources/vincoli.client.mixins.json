@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "com.vincoli.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AvatarRendererMixin",
+    "BossHealthOverlayAccessor",
+    "GameRendererMixin",
+    "HudMixin",
+    "KeyboardInputMixin",
+    "LocalPlayerMixin",
+    "MouseHandlerMixin",
+    "PlayerModelMixin",
+    "PlayerTabOverlayMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

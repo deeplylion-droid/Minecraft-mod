@@ -359,3 +359,13 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - I comandi per le riprese (`vai ...`) sono parte della mod: portavano i giocatori a un passo dalla lava.
   - Un oggetto raro che serve per andare avanti deve avere una certezza (al quarto baule esce): il caso puro ferma il video.
 - **Stato**: provata in produzione con tre client e un quarto giocatore finto (elenco nel `CLAUDE.md`); non ancora provata in gioco dall'utente.
+
+## Vincoli (Fabric 26.3)
+
+- **Richiesta**: la «Mod 1» del documento «Brief per le mod»: «Ognuno di noi può fare una cosa sola: finiamo Minecraft?», con lo scambio a tempo, più i vincoli per le live (vita condivisa, legati, comandi alla rovescia, gigante, minuscolo, cieco).
+- **Scelte mie** (nessuna domanda): i ruoli sono **mestieri** con un manifesto «CERCASI PERSONALE» e un cappello 3D (scolapasta, cappello di giornale, casco con la luce...), il cambio è una scena (i manifesti cambiano mano, i cappelli volano); quinto e sesto mestiere per quando sono in tanti; lumaca e in mutande; chi esce ha un supplente.
+- **Cosa ho imparato qui**:
+  - Provare anche il momento in cui un vincolo **finisce**, non solo quando inizia: togliere la corda a chi era appeso lo faceva buttare fuori dal server. Lo stesso difetto era in due mod già consegnate.
+  - Per vedere se l'HUD regge sei giocatori senza sei client basta un comando della mod di test che finge una partita (`fake 6`).
+  - Un vincolo dato a uno solo si capisce se lo si vede **addosso** (cappello, corde, cemento, guscio), non solo scritto.
+- **Stato**: provata in produzione con tre client e un quarto giocatore finto (elenco nel `CLAUDE.md`); non ancora provata in gioco dall'utente.
