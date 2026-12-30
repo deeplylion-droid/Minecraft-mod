@@ -68,7 +68,7 @@ Per **aggiornare** una mod: leggi la sua sezione nel `CLAUDE.md`, correggi, ripr
 
 | | Forge 1.20.1 | Fabric 1.21.1 | Fabric 26.3 |
 |---|---|---|---|
-| Mod | Würstel (radice), Yo-Yo, Frusta Imperiale, Infezione Zombie, Negozio di Dolci | Sotto la Bedrock, Jumpscare! | Disabilità, Filo Rosso, Chiappe Colossali, Punizioni Medievali, Naufraghi, Quattro Limiti, Babbo Natale, Poliziotti, Minecraft Letale, Tsunami Elementali, Disabilità Mescolate, Prigioni, ClaudettoWGF, Troll, Ondate, Soldi |
+| Mod | Würstel (radice), Yo-Yo, Frusta Imperiale, Infezione Zombie, Negozio di Dolci | Sotto la Bedrock, Jumpscare! | Disabilità, Filo Rosso, Chiappe Colossali, Punizioni Medievali, Naufraghi, Quattro Limiti, Babbo Natale, Poliziotti, Minecraft Letale, Tsunami Elementali, Disabilità Mescolate, Prigioni, ClaudettoWGF, Troll, Ondate, Soldi, Catena, Elementi, Vincoli, Canta e Cammina, Chi Ride Perde |
 | Java | 17 | 21 | 25 |
 | Gradle | wrapper della radice (8.8) | wrapper della radice | **wrapper suo** nella cartella (9.8.1) |
 | Plugin | ForgeGradle `[6.0,6.2)`, Forge 47.2.0, mappature `official` | Loom 1.7.4, mappature Mojang | Loom 1.19.1 (`net.fabricmc.fabric-loom`), niente mappature (non offuscato) |

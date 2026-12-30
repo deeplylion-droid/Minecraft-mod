@@ -9,24 +9,29 @@ In ordine di tempo. Per ognuna: cosa ha chiesto l'utente, cosa c'è, cosa è eme
 | Sotto la Bedrock | `mods/below-bedrock/` | `belowbedrock` | Fabric 1.21.1 | 1.1.0 |
 | Jumpscare! | `mods/jumpscares/` | `jumpscares` | Fabric 1.21.1 | 1.0.0 |
 | Disabilità | `mods/disabilities/` | `disabilities` | Fabric 26.3 | 1.3.0 |
-| Filo Rosso | `mods/filo-rosso/` | `filorosso` | Fabric 26.3 | 1.1.0 |
+| Filo Rosso | `mods/filo-rosso/` | `filorosso` | Fabric 26.3 | 1.1.1 |
 | Chiappe Colossali | `mods/chiappe-colossali/` | `chiappe` | Fabric 26.3 | 1.0.0 |
 | Frusta Imperiale | `mods/frusta-imperiale/` | `frusta` | Forge 1.20.1 | 1.0.1 |
 | Infezione Zombie | `mods/infezione-zombie/` | `infezione` | Forge 1.20.1 | 1.0.1 |
-| Punizioni Medievali | `mods/punizioni-medievali/` | `punizioni` | Fabric 26.3 | 1.5.0 |
-| Naufraghi | `mods/naufraghi/` | `naufraghi` | Fabric 26.3 | 2.1.0 |
+| Punizioni Medievali | `mods/punizioni-medievali/` | `punizioni` | Fabric 26.3 | 1.5.2 |
+| Naufraghi | `mods/naufraghi/` | `naufraghi` | Fabric 26.3 | 2.1.1 |
 | Quattro Limiti | `mods/quattro-limiti/` | `limiti` | Fabric 26.3 | 1.1.0 |
-| Babbo Natale | `mods/babbo-natale/` | `natale` | Fabric 26.3 | 1.0.0 |
+| Babbo Natale | `mods/babbo-natale/` | `natale` | Fabric 26.3 | 1.0.1 |
 | Negozio di Dolci | `mods/negozio-dolci/` | `dolci` | Forge 1.20.1 | 1.0.0 |
-| Poliziotti | `mods/poliziotti/` | `poliziotti` | Fabric 26.3 | 1.0.0 |
-| Minecraft Letale | `mods/minecraft-letale/` | `letale` | Fabric 26.3 | 1.1.0 |
-| Tsunami Elementali | `mods/tsunami-elementali/` | `tsunami` | Fabric 26.3 | 1.1.0 |
+| Poliziotti | `mods/poliziotti/` | `poliziotti` | Fabric 26.3 | 1.0.1 |
+| Minecraft Letale | `mods/minecraft-letale/` | `letale` | Fabric 26.3 | 1.1.1 |
+| Tsunami Elementali | `mods/tsunami-elementali/` | `tsunami` | Fabric 26.3 | 1.1.1 |
 | Disabilità Mescolate | `mods/disabilita-mescolate/` | `mescolate` | Fabric 26.3 | 1.0.1 |
-| Prigioni | `mods/prigioni/` | `prigioni` | Fabric 26.3 | 1.0.0 |
+| Prigioni | `mods/prigioni/` | `prigioni` | Fabric 26.3 | 1.0.1 |
 | ClaudettoWGF | `mods/claudetto-wgf/` | `claudetto` | Fabric 26.3 | 1.0.4 |
-| Troll | `mods/troll/` | `troll` | Fabric 26.3 | 1.1.0 |
-| Ondate | `mods/ondate/` | `ondate` | Fabric 26.3 | 1.1.0 |
-| Soldi | `mods/soldi/` | `soldi` | Fabric 26.3 | 1.0.0 |
+| Troll | `mods/troll/` | `troll` | Fabric 26.3 | 1.1.1 |
+| Ondate | `mods/ondate/` | `ondate` | Fabric 26.3 | 1.1.1 |
+| Soldi | `mods/soldi/` | `soldi` | Fabric 26.3 | 1.0.1 |
+| Catena | `mods/catena/` | `catena` | Fabric 26.3 | 1.0.2 |
+| Elementi | `mods/elementi/` | `elementi` | Fabric 26.3 | 1.0.1 |
+| Vincoli | `mods/vincoli/` | `vincoli` | Fabric 26.3 | 1.0.1 |
+| Canta e Cammina | `mods/canta-e-cammina/` | `canta` | Fabric 26.3 | 1.0.1 |
+| Chi Ride Perde | `mods/chi-ride-perde/` | `chiride` | Fabric 26.3 | 1.0.0 |
 
 C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: modelli horror low-poly in Blockbench con tre bozze, texture, glow, animazioni e anteprime.
 
@@ -235,6 +240,7 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Boss e mostri che saltano o si teletrasportano finiscono dentro il bunker (la heightmap al centro scende nel pozzo dell'ascensore, `randomTeleport` da dentro la cupola atterra dentro): ogni punto d'arrivo va spostato fuori dalla costruzione, in un posto solo (`groundOutsideBunker`).
   - Il glifo di un font non deve essere il componente padre: i figli prendono il suo font e i numeri dopo diventano quadratini.
   - Prove: per un'ora ho cercato un guasto della ruota dei poteri (ogni potere diventava "Bomba di lava") ed era lo script: la funzione che evoca i maiali usava nel suo ciclo la stessa variabile `k` del tasto. In bash le variabili delle funzioni sono globali: `local`, o nomi diversi. Lo ha mostrato un registro temporaneo nella ruota (tasto ricevuto: sempre 3): quando un risultato è "sempre uguale", controllare prima cosa arriva davvero. E il primo tsunami arriva da solo dopo 150 s: nelle prove dei danni va spento (`gamerule tsunami:auto false`), se no la sua inondazione ferisce i maiali e i numeri sono tutti uguali.
+- **1.1.1**: "Correggi lo Tsunami" = solo le texture dei modelli 3D con Sodium, niente altro (prima aveva scritto "lasciala com'è. Mi piace com'è": quando una mod piace, il difetto si dice e si corregge solo quello, dopo il suo sì).
 - **Stato**: vedi CLAUDE.md per le prove della 1.1; non ancora provata in gioco dall'utente; non verificati l'audio (nel sandbox non si sente) e una partita intera vera.
 
 ## Disabilità Mescolate (Fabric 26.3)

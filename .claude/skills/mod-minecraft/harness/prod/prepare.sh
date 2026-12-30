@@ -17,7 +17,7 @@ fi
 cp -r $HERE/lib $HERE/setup.sh $HERE/run.sh $B/
 [ -d $B/ctest ] || cp -r $HERE/../ctest $B/ctest
 python3 - $P $B $GAME <<'PY'
-import json, os, glob, sys
+import hashlib, json, os, glob, sys, urllib.request
 P, B, GAME = sys.argv[1:]
 d = json.load(open(f'/root/.gradle/caches/fabric-loom/{GAME}/mojang_minecraft_info.json'))
 cache = '/root/.gradle/caches/modules-2/files-2.1'
@@ -37,7 +37,16 @@ for l in d['libraries']:
     if not ok(l): continue
     n = l['name'].split(':'); base = os.path.basename(l['downloads']['artifact']['path'])
     if base in have or n[0] == 'org.ow2.asm': continue
-    cp.append(glob.glob(f'{cache}/{n[0]}/{n[1]}/{n[2]}/*/{base}')[0])
+    found = glob.glob(f'{cache}/{n[0]}/{n[1]}/{n[2]}/*/{base}')
+    if not found:
+        # a new container: Gradle only fetches some libraries when it starts a client itself, so take them from where the game does
+        a = l['downloads']['artifact']; f = f'{B}/libraries/{base}'
+        if not os.path.exists(f):
+            data = urllib.request.urlopen(a['url'], timeout=90).read()
+            if hashlib.sha1(data).hexdigest() != a['sha1']: sys.exit('wrong checksum: ' + a['url'])
+            os.makedirs(f'{B}/libraries', exist_ok=True); open(f, 'wb').write(data)
+        found = [f]
+    cp.append(found[0])
 cp.append(f'/root/.gradle/caches/fabric-loom/{GAME}/minecraft-client.jar')
 open(B + '/classpath.txt', 'w').write(':'.join(cp))
 idx = sorted(glob.glob(f'/root/.gradle/caches/fabric-loom/assets/indexes/{GAME}-*.json'))
