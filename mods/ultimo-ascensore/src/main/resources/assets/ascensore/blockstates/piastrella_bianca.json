@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "ascensore:block/piastrella_bianca_0"
+    },
+    "part=1": {
+      "model": "ascensore:block/piastrella_bianca_1"
+    },
+    "part=2": {
+      "model": "ascensore:block/piastrella_bianca_2"
+    },
+    "part=3": {
+      "model": "ascensore:block/piastrella_bianca_3"
+    }
+  }
+}

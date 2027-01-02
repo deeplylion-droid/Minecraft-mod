@@ -32,6 +32,7 @@ In ordine di tempo. Per ognuna: cosa ha chiesto l'utente, cosa c'è, cosa è eme
 | Vincoli | `mods/vincoli/` | `vincoli` | Fabric 26.3 | 1.0.1 |
 | Canta e Cammina | `mods/canta-e-cammina/` | `canta` | Fabric 26.3 | 1.0.1 |
 | Chi Ride Perde | `mods/chi-ride-perde/` | `chiride` | Fabric 26.3 | 1.0.0 |
+| Ultimo Ascensore | `mods/ultimo-ascensore/` | `ascensore` | Fabric 26.3 | 1.0.0 |
 
 C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: modelli horror low-poly in Blockbench con tre bozze, texture, glow, animazioni e anteprime.
 
@@ -399,6 +400,24 @@ C'è anche la skill `monster` (`.claude/skills/monster/`), fatta per l'utente: m
   - Un orologio che si ferma quando non c'è niente da ascoltare rompe tutto quello che si conta in secondi: una risata sì e una no. La prova lunga non l'aveva mostrato perché aveva la pausa corta: provare anche con le impostazioni di partenza.
   - **Provare con Sodium e Iris guardando dall'altro client**: il costume era tutto color pelle, e lo stesso difetto era in tutte le mod con `BbModel` (sezione «Sodium e i modelli 3D» del `CLAUDE.md`).
 - **Stato**: provata con tre client e voci vere registrate (elenco nel `CLAUDE.md`); non ancora provata in gioco dall'utente.
+
+## Ultimo Ascensore (Fabric 26.3)
+
+- **Richiesta** (con un TikTok allegato): rifare uguale la mod del video, «chiudi la porta se non sono umani»: tutti nello stesso ascensore, porte e leva, una cinquantina di piani, 20 minuti, skin a caso e mostri brutti sempre diversi, anche dietro alle persone vere; se ne entra uno si ricomincia da capo.
+- **Scelte mie** (nessuna domanda): piani con regole loro (la statua, il tredici, la hall finta, le mani tra le porte, il braccio dal soffitto), chi resta fuori torna con dei sosia, chi chiude fuori una persona risale (di due piani da quattro giocatori in su), la difficoltà che si regola da sola, le loro skin da un file di testo.
+- **Mentre la finivo**: "Mi raccomando che la difficoltà sia giusta, quindi abbastanza difficile da perdere se non stai attento. Considera anche che siamo in tanti nell'ascensore, quindi siamo ancora più pronti a premere la leva". Con lui i numeri della difficoltà vanno pensati **per il gruppo** (4-6 persone), non per uno solo.
+- **Cosa ho imparato qui**:
+  - «Uguale al video» si fa coi fotogrammi: i colori della parete, della soglia e del corridoio li ho presi dai pixel del video e messi accanto agli screenshot della mod, finché non si distinguevano.
+  - Un posto che si muove si finge: l'ascensore sta fermo, il client disegna il muro che scorre e il server ridipinge il corridoio dietro.
+  - La giustizia si calcola all'indietro: prima quanto tempo devono avere i giocatori, poi da dove deve partire il mostro.
+  - **La difficoltà si prova con gruppi finti**: chi è attento, chi è normale, chi chiacchiera (reazione, mani pronte, distrazioni), centinaia di partite in un minuto. Così si è visto che un margine fisso non va bene per nessuno: troppo facile per sei persone sulla leva, impossibile per chi parla. Ora la mod misura quanto sono svelti e lascia loro poco di più; ogni sconfitta allarga un po'.
+  - In tanti, **premere a caso deve costare**: se chiudere la porta nel dubbio è gratis, in quattro la chiudono sempre.
+  - La durata si prova senza il gioco: il regista dei piani è una classe che gira da sola, duecento partite simulate in pochi secondi.
+  - Un secondo tentativo che ricomincia uguale è noioso da guardare: i mostri mai visti escono per primi e i primi piani cambiano.
+  - I personaggi che entrano in una stanza con i giocatori devono **girare intorno** a loro: chi ti cammina attraverso riempie lo schermo con l'interno di una skin.
+  - Cinquanta modelli si fanno con aiutanti che usano **lo stesso kit** e lo stesso foglio di prova (con la porta davanti e la faccia da vicino): stessa misura, stesse animazioni, stessi nomi, e il codice li carica senza eccezioni.
+  - I modelli con le animazioni cotte pesano: 80 MB di JSON per 50 mostri. Una riga di testo per osso e per canale, senza i fotogrammi che non muovono niente, e sono diventati 14; e si leggono in sottofondo mentre lo schermo è nero.
+- **Stato**: provata in produzione con due client (uno con Sodium e Iris) e da soli in un mondo già fatto: discesa intera di 50 piani in 19 minuti e 55, tutti i 54 mostri, i 13 corridoi, i piani speciali, sconfitta e secondo tentativo, finale, server spento a metà con le cose ridate. Non verificati: l'audio, una partita vera in 4-6, gli shader. Non ancora provata dall'utente.
 
 ## Sound Mimic (mod pubblica, 26.4.1)
 

@@ -1,0 +1,897 @@
+{
+ "ding": {
+  "sounds": [
+   {
+    "name": "ascensore:ding",
+    "volume": 0.8,
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "ascensore.sub.ding"
+ },
+ "porte_apri": {
+  "sounds": [
+   {
+    "name": "ascensore:porte_apri",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "ascensore.sub.porte_apri"
+ },
+ "porte_chiudi": {
+  "sounds": [
+   {
+    "name": "ascensore:porte_chiudi",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "ascensore.sub.porte_chiudi"
+ },
+ "porte_tonfo": {
+  "sounds": [
+   {
+    "name": "ascensore:porte_tonfo1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "ascensore:porte_tonfo2",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "ascensore.sub.porte_tonfo"
+ },
+ "leva": {
+  "sounds": [
+   {
+    "name": "ascensore:leva1",
+    "volume": 0.9,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "ascensore:leva2",
+    "volume": 0.9,
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "ascensore.sub.leva"
+ },
+ "motore": {
+  "sounds": [
+   {
+    "name": "ascensore:motore",
+    "volume": 0.62,
+    "stream": true
+   }
+  ]
+ },
+ "partenza": {
+  "sounds": [
+   {
+    "name": "ascensore:partenza",
+    "volume": 0.8,
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "ascensore.sub.partenza"
+ },
+ "frenata": {
+  "sounds": [
+   {
+    "name": "ascensore:frenata",
+    "volume": 0.8,
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "ascensore.sub.frenata"
+ },
+ "cigolio": {
+  "sounds": [
+   {
+    "name": "ascensore:cigolio1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "ascensore:cigolio2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "ascensore:cigolio3",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "ascensore:cigolio4",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "ascensore.sub.cigolio"
+ },
+ "sfarfallio": {
+  "sounds": [
+   {
+    "name": "ascensore:sfarfallio1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "ascensore:sfarfallio2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "ascensore:sfarfallio3",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "ascensore.sub.sfarfallio"
+ },
+ "luce_spenta": {
+  "sounds": [
+   {
+    "name": "ascensore:luce_spenta1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:luce_spenta2",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.luce_spenta"
+ },
+ "corrente_giu": {
+  "sounds": [
+   {
+    "name": "ascensore:corrente_giu",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "ascensore.sub.corrente_giu"
+ },
+ "musichetta": {
+  "sounds": [
+   {
+    "name": "ascensore:musichetta",
+    "stream": true
+   }
+  ]
+ },
+ "musichetta_rotta": {
+  "sounds": [
+   {
+    "name": "ascensore:musichetta_rotta",
+    "stream": true
+   }
+  ]
+ },
+ "tetto": {
+  "sounds": [
+   {
+    "name": "ascensore:tetto1",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "ascensore:tetto2",
+    "attenuation_distance": 24
+   },
+   {
+    "name": "ascensore:tetto3",
+    "attenuation_distance": 24
+   }
+  ],
+  "subtitle": "ascensore.sub.tetto"
+ },
+ "aria_albergo": {
+  "sounds": [
+   {
+    "name": "ascensore:aria_albergo",
+    "volume": 0.6,
+    "stream": true
+   }
+  ]
+ },
+ "aria_ospedale": {
+  "sounds": [
+   {
+    "name": "ascensore:aria_ospedale",
+    "volume": 0.6,
+    "stream": true
+   }
+  ]
+ },
+ "aria_pietra": {
+  "sounds": [
+   {
+    "name": "ascensore:aria_pietra",
+    "volume": 0.6,
+    "stream": true
+   }
+  ]
+ },
+ "aria_carne": {
+  "sounds": [
+   {
+    "name": "ascensore:aria_carne",
+    "volume": 0.7,
+    "stream": true
+   }
+  ]
+ },
+ "aria_hall": {
+  "sounds": [
+   {
+    "name": "ascensore:aria_hall",
+    "volume": 0.6,
+    "stream": true
+   }
+  ]
+ },
+ "battito": {
+  "sounds": [
+   {
+    "name": "ascensore:battito",
+    "volume": 0.8,
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.battito"
+ },
+ "sussurri": {
+  "sounds": [
+   {
+    "name": "ascensore:sussurri1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:sussurri2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:sussurri3",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.sussurri"
+ },
+ "affanno": {
+  "sounds": [
+   {
+    "name": "ascensore:affanno1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:affanno2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:affanno3",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.affanno"
+ },
+ "paura": {
+  "sounds": [
+   {
+    "name": "ascensore:paura1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:paura2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:paura3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:paura4",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.paura"
+ },
+ "urlo_vittima": {
+  "sounds": [
+   {
+    "name": "ascensore:urlo_vittima1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:urlo_vittima2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:urlo_vittima3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:urlo_vittima4",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:urlo_vittima5",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.urlo_vittima"
+ },
+ "sollievo": {
+  "sounds": [
+   {
+    "name": "ascensore:sollievo1",
+    "volume": 0.7,
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:sollievo2",
+    "volume": 0.7,
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.sollievo"
+ },
+ "esultanza": {
+  "sounds": [
+   {
+    "name": "ascensore:esultanza1",
+    "volume": 0.8,
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:esultanza2",
+    "volume": 0.8,
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.esultanza"
+ },
+ "ossa": {
+  "sounds": [
+   {
+    "name": "ascensore:ossa1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:ossa2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:ossa3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:ossa4",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:ossa5",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.ossa"
+ },
+ "carne": {
+  "sounds": [
+   {
+    "name": "ascensore:carne1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:carne2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:carne3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:carne4",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.carne"
+ },
+ "stiramento": {
+  "sounds": [
+   {
+    "name": "ascensore:stiramento1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:stiramento2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:stiramento3",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.stiramento"
+ },
+ "risata": {
+  "sounds": [
+   {
+    "name": "ascensore:risata1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:risata2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:risata3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:risata4",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:risata5",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.risata"
+ },
+ "risatina": {
+  "sounds": [
+   {
+    "name": "ascensore:risatina1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:risatina2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:risatina3",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.risatina"
+ },
+ "botto": {
+  "sounds": [
+   {
+    "name": "ascensore:botto1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:botto2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:botto3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:botto4",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.botto"
+ },
+ "ringhio": {
+  "sounds": [
+   {
+    "name": "ascensore:ringhio1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:ringhio2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:ringhio3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:ringhio4",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:ringhio5",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:ringhio6",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.ringhio"
+ },
+ "strillo": {
+  "sounds": [
+   {
+    "name": "ascensore:strillo1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:strillo2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:strillo3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:strillo4",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:strillo5",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:strillo6",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.strillo"
+ },
+ "urlo_mostro": {
+  "sounds": [
+   {
+    "name": "ascensore:urlo_mostro1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:urlo_mostro2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:urlo_mostro3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:urlo_mostro4",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:urlo_mostro5",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:urlo_mostro6",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:urlo_mostro7",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.urlo_mostro"
+ },
+ "respiro": {
+  "sounds": [
+   {
+    "name": "ascensore:respiro1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:respiro2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:respiro3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:respiro4",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.respiro"
+ },
+ "gemito": {
+  "sounds": [
+   {
+    "name": "ascensore:gemito1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:gemito2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:gemito3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:gemito4",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.gemito"
+ },
+ "trascina": {
+  "sounds": [
+   {
+    "name": "ascensore:trascina1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:trascina2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:trascina3",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.trascina"
+ },
+ "passo_pesante": {
+  "sounds": [
+   {
+    "name": "ascensore:passo_pesante1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:passo_pesante2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:passo_pesante3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:passo_pesante4",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.passo_pesante"
+ },
+ "zampe": {
+  "sounds": [
+   {
+    "name": "ascensore:zampe1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:zampe2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:zampe3",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.zampe"
+ },
+ "legno": {
+  "sounds": [
+   {
+    "name": "ascensore:legno1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:legno2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:legno3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:legno4",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.legno"
+ },
+ "corda": {
+  "sounds": [
+   {
+    "name": "ascensore:corda1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:corda2",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.corda"
+ },
+ "carillon": {
+  "sounds": [
+   {
+    "name": "ascensore:carillon",
+    "stream": true,
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.carillon"
+ },
+ "viscido": {
+  "sounds": [
+   {
+    "name": "ascensore:viscido1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:viscido2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:viscido3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:viscido4",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:viscido5",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.viscido"
+ },
+ "gocce": {
+  "sounds": [
+   {
+    "name": "ascensore:gocce1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:gocce2",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.gocce"
+ },
+ "ronzio": {
+  "sounds": [
+   {
+    "name": "ascensore:ronzio1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:ronzio2",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.ronzio"
+ },
+ "ninna": {
+  "sounds": [
+   {
+    "name": "ascensore:ninna",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.ninna"
+ },
+ "metallo": {
+  "sounds": [
+   {
+    "name": "ascensore:metallo1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:metallo2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:metallo3",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.metallo"
+ },
+ "colpo_porta": {
+  "sounds": [
+   {
+    "name": "ascensore:colpo_porta1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:colpo_porta2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:colpo_porta3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:colpo_porta4",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:colpo_porta5",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:colpo_porta6",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.colpo_porta"
+ },
+ "graffi": {
+  "sounds": [
+   {
+    "name": "ascensore:graffi1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:graffi2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:graffi3",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.graffi"
+ },
+ "maniglia": {
+  "sounds": [
+   {
+    "name": "ascensore:maniglia1",
+    "volume": 0.8,
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:maniglia2",
+    "volume": 0.8,
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.maniglia"
+ },
+ "morso": {
+  "sounds": [
+   {
+    "name": "ascensore:morso1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:morso2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:morso3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:morso4",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.morso"
+ },
+ "spavento": {
+  "sounds": [
+   {
+    "name": "ascensore:spavento1",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:spavento2",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:spavento3",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:spavento4",
+    "attenuation_distance": 52
+   },
+   {
+    "name": "ascensore:spavento5",
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.spavento"
+ },
+ "vittoria": {
+  "sounds": [
+   {
+    "name": "ascensore:vittoria",
+    "volume": 0.8,
+    "attenuation_distance": 52
+   }
+  ],
+  "subtitle": "ascensore.sub.vittoria"
+ }
+}

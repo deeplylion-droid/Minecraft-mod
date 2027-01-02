@@ -1,0 +1,13 @@
+{
+  "type": "ascensore:torre",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "ascensore:torre",
+      "layers": [],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

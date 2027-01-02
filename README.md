@@ -1722,3 +1722,18 @@ Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): la mod va sul server 
 - **Chi finisce i cuori** diventa un pagliaccio fantasma: vola, non tocca niente, suona il naso e sceglie lui la prossima tentazione. Vince l'ultima persona seria, o chi ha più cuori quando muore il drago. Nel pannello finale si risente *la risata del giorno*.
 - **Il file** `config/chiride/chiride.json` sul server: cuori, severità, VAR, cartellini, tentazioni, fantasmi, spiegati riga per riga. Si salva e la mod lo rilegge da sola.
 - **Mondo veloce**: tipo di mondo **Risate Veloce** (villaggio, portale in rovina, fortezza e roccaforte vicini), con la guida a icone verso il drago. Funziona anche in un mondo normale. Senza Simple Voice Chat si può giocare lo stesso, ma solo con le accuse.
+
+### Ultimo Ascensore (`mods/ultimo-ascensore/`)
+
+Per **Fabric 26.3** (Fabric Loader e Fabric API; Java 25): la mod va sul server e su tutti i giocatori. Siete **tutti nello stesso ascensore**, cinquanta piani da scendere in venti minuti. A ogni piano le porte si aprono su un corridoio buio e arriva qualcuno: *chiudete le porte se non è umano*.
+
+![Ultimo Ascensore](docs/ascensore-preview.png)
+
+- **Si parte** con un comando solo, in qualunque mondo: `/ascensore avvia`. Da lì in poi niente più comandi; alla fine ognuno torna dov'era con le sue cose. Tutti i comandi in una pagina: [`mods/ultimo-ascensore/COMANDI.md`](mods/ultimo-ascensore/COMANDI.md).
+- **La leva**: se chi arriva è una persona la fate entrare, se non lo è tirate la leva (tasto destro sulla leva o sul muro lì intorno). Le porte ci mettono quasi due secondi a chiudersi. **Se ne entra anche solo uno si ricomincia dal piano 50**, con altre persone e con i mostri che non avete ancora visto.
+- **Più di cinquanta mostri diversi**, tutti in 3D e animati: chi sembra una persona finché non gli si apre la testa in due, chi corre, chi striscia, chi cammina sul soffitto, chi spunta da una porta di lato, chi sta *dietro* a una persona vera, chi arriva in mezzo a un gruppo, chi ha la faccia di uno di voi. Quando sono chiusi fuori si vedono dietro ai vetri della porta.
+- **La difficoltà si regola da sola**: più siete e più siete svelti con la leva, meno tempo vi lascia il mostro tra quando si rivela e quando è troppo tardi; dopo ogni sconfitta vi dà un po' di respiro. Se state attenti si arriva in fondo, se chiacchierate no. Nel file si sceglie anche `facile` o `difficile`.
+- **Cento persone con skin diverse**, e le **vostre**: nomi in `config/ascensore/nomi.txt` o file `.png` in `config/ascensore/skin`. Chi si salva resta nell'ascensore con voi, sempre più stretti.
+- **Tredici corridoi** (albergo, ospedale, scuola, metropolitana, asilo, prigione...), sempre più sporchi man mano che si scende, e alcuni piani con regole loro: quelli è meglio scoprirli.
+- **Chi resta chiuso fuori** non è eliminato: al piano dopo si ritrova in fondo al corridoio e deve correre verso la luce. Se chiudete fuori una persona vera l'ascensore risale di un piano, o di due se siete in quattro o più: chiudere a caso non conviene.
+- **Il file** `config/ascensore/ascensore.json` sul server: piani, minuti, difficoltà, cosa succede se lasciate fuori qualcuno, piani speciali, volume dell'urlo. Si salva e la mod lo rilegge da sola.

@@ -1,0 +1,46 @@
+{
+  // ULTIMO ASCENSORE - le regole. Si cambia con il Blocco note e si rilegge da solo dopo pochi secondi
+  // (i piani e i minuti valgono dalla partita dopo).
+  // Se sbagli qualcosa il gioco non si ferma: usa il valore di partenza e lo dice in chat.
+  // Per rimettere tutto com'era: /ascensore ripristina
+
+  "partita": {
+    // da che piano si parte (si scende fino al piano 1) e quanti minuti deve durare una discesa senza errori.
+    // Valgono se non li scrivi nel comando: /ascensore avvia 50 20
+    "piani": 50,
+    "minuti": 20,
+    // "facile", "normale" o "difficile": quanto tempo avete per tirare la leva da quando il mostro si rivela.
+    // La mod si regola da sola: piu' siete e piu' siete svelti, meno tempo vi lascia (in fondo puo' scendere
+    // sotto il secondo); ogni volta che perdete diventa un pelo piu' facile.
+    "difficolta": "normale",
+    // se chiudete fuori una persona vera:
+    //   "niente"  = pazienza, si conta e basta
+    //   "risali"  = l'ascensore risale (e quella persona puo' tornare... diversa)
+    //   "perdi"   = si ricomincia da capo, come se fosse entrato un mostro
+    "se_lasci_fuori_una_persona": "risali",
+    // di quanti piani risale: 0 = decide la mod (1 fino a tre giocatori, 2 da quattro in su)
+    "piani_da_risalire": 0,
+    // i piani speciali (buio, statua, braccio dal soffitto...)
+    "piani_speciali": true,
+    // quanto ci mettono le porte a chiudersi
+    "secondi_per_chiudere_le_porte": 1.7
+  },
+
+  "persone": {
+    // le persone gia' pronte nella mod (circa 100 skin)
+    "skin_della_mod": true,
+    // le VOSTRE skin: metti i file .png in config/ascensore/skin, oppure scrivi i nomi dei giocatori
+    // in config/ascensore/nomi.txt (uno per riga). Poi /ascensore skin per rileggerle.
+    // 0 = mai, 1 = come le altre, 2 = il doppio...
+    "quanto_spesso_le_vostre": 2,
+    // tra chi arriva ci possono essere copie di voi giocatori
+    "copie_dei_giocatori": true
+  },
+
+  "paura": {
+    // il mostro che vi salta in faccia quando perdete
+    "mostro_in_faccia": true,
+    // da 0 (muto) a 1
+    "volume_urlo": 1
+  }
+}

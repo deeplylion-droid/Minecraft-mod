@@ -22,6 +22,8 @@ Le mod 26.3 del repository sono `mods/chiappe-colossali/` (la più piccola: è i
 12f. Boss, villaggi e cupole (Tsunami Elementali)
 12g. Persone che camminano in costruzioni grandi (Prigioni)
 12h. Una casa sott'acqua: liquidi, luce, creature dalle braccia lunghe (Ondate)
+12i. Vietare le azioni a un giocatore (Vincoli, Elementi)
+12j. Un posto finto che si muove, folla mossa dal codice (Ultimo Ascensore)
 13. Cose non ancora usate nel repository
 
 ## 1. Toolchain e file del progetto
@@ -575,6 +577,15 @@ Altri bersagli di mixin che funzionano:
 - Un'azione fermata sul client va comunque raccontata al server (`Net.Tried`, al massimo una volta al secondo), se no i conteggi restano a zero.
 - **Cambiare misura a un giocatore** (`Attributes.SCALE`): un po' per tick e solo se il riquadro nuovo ci sta (`level.noCollision(player, box)`), se no soffoca nel soffitto; chi torna grande dentro un buco aspetta di uscirne.
 - **Una texture grigia tinta con il colore della pelle** (`client/render/SkinTone`, il colore più comune della parte bassa del viso letto dalla skin) dà braccia e gambe nude giuste per ogni skin.
+
+## 12j. Un posto finto che si muove, folla mossa dal codice (Ultimo Ascensore)
+
+- **Un ascensore che non si muove**: la stanza sta ferma in una dimensione sua; quando le porte sono chiuse il client disegna davanti ai vetri un muro che scorre (`submitCustomGeometry`) e intanto il server ridipinge i blocchi dietro, poche fette a tick (`UPDATE_CLIENTS | UPDATE_KNOWN_SHAPE | UPDATE_SUPPRESS_DROPS | UPDATE_SKIP_BLOCK_ENTITY_SIDEEFFECTS`: niente vicini che reagiscono, niente cose che cadono). Il momento in cui cambiare i blocchi e togliere i personaggi è quando il muro copre **tutta** l'apertura, non quando le porte si chiudono: dai vetri si vede.
+- **Stessa luce per tutti, qualunque luminosità abbiano scelto**: TAIL su `LightmapRenderStateExtractor.extract` (`ambientColor`, `skyFactor = 0`, `blockFactor`, `brightness`), e RETURN su `FogRenderer.setupFog` (tutti i campi `*Start`/`*End` di `FogData` e `color`) per il buio in fondo a un corridoio.
+- **Personaggi che seguono un copione**: un'entità senza IA con posizione decisa dal server a ogni tick (`setPos` + `setYRot`) e un'«azione» sincronizzata con il suo istante d'inizio; ogni client anima da lì, e le animazioni restano uguali per tutti anche con il lag. Il colore della pelle o la skin di un giocatore si passa per nome (`player:<uuid>`) e il client la cerca in `PlayerInfo`.
+- **Non farli passare dentro i giocatori**: una spinta di lato rispetto alla direzione di marcia, più forte da vicino, e il lato scelto dal segno del prodotto vettoriale (così non oscilla); in più `EntityRenderer.shouldRender(entity, frustum, x, y, z, partial)` falso quando gli occhi sono dentro il corpo.
+- **Clic ripetuti**: ogni clic è un `useItemOn` a sé (niente pausa di 4 tick: quella vale solo tenendo premuto, 5 al secondo). Con un client lento più clic arrivano al server nello stesso istante: se i clic contano (tiro alla fune con una leva) il limite per giocatore va in tick del server, e i numeri vanno tarati perché basti tenere premuto.
+- **Un errore in un tick del server ferma tutto il server** (e una registrazione): se una mod gira tutta da un suo `END_SERVER_TICK`, mettere un try/catch intorno al tick della partita, scrivere l'errore una volta e andare avanti senza la cosa che l'ha dato.
 
 ## 13. Cose non ancora usate nel repository (verifica nei sorgenti)
 

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "ascensore",
+  "version": "${version}",
+  "name": "Ultimo Ascensore",
+  "description": "Everybody in the same lift, fifty floors to go down. At every floor the doors open on a dark corridor and somebody comes: let the people in, pull the lever before what is not a person gets in. One is enough to start again from the top. More than fifty monsters, people with random skins, twenty minutes.",
+  "authors": [
+    "deeplylion-droid"
+  ],
+  "contact": {
+    "sources": "https://github.com/deeplylion-droid/Minecraft-mod"
+  },
+  "license": "MIT",
+  "icon": "assets/ascensore/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.ascensore.Ascensore"
+    ],
+    "client": [
+      "com.ascensore.client.AscensoreClient"
+    ]
+  },
+  "mixins": [
+    "ascensore.mixins.json",
+    {
+      "config": "ascensore.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,502 @@
+[
+ {
+  "id": "nonna",
+  "nome": "la nonna",
+  "slim": false
+ },
+ {
+  "id": "nonno",
+  "nome": "il nonno",
+  "slim": false
+ },
+ {
+  "id": "impiegato",
+  "nome": "l'impiegato",
+  "slim": false
+ },
+ {
+  "id": "impiegata",
+  "nome": "l'impiegata",
+  "slim": false
+ },
+ {
+  "id": "cuoco",
+  "nome": "il cuoco",
+  "slim": false
+ },
+ {
+  "id": "cameriera",
+  "nome": "la cameriera",
+  "slim": false
+ },
+ {
+  "id": "postina",
+  "nome": "la postina",
+  "slim": false
+ },
+ {
+  "id": "muratore",
+  "nome": "il muratore",
+  "slim": false
+ },
+ {
+  "id": "dottoressa",
+  "nome": "la dottoressa",
+  "slim": false
+ },
+ {
+  "id": "infermiere",
+  "nome": "l'infermiere",
+  "slim": false
+ },
+ {
+  "id": "poliziotta",
+  "nome": "la poliziotta",
+  "slim": false
+ },
+ {
+  "id": "pompiere",
+  "nome": "il pompiere",
+  "slim": false
+ },
+ {
+  "id": "contadino",
+  "nome": "il contadino",
+  "slim": false
+ },
+ {
+  "id": "pescatore",
+  "nome": "il pescatore",
+  "slim": false
+ },
+ {
+  "id": "meccanica",
+  "nome": "la meccanica",
+  "slim": false
+ },
+ {
+  "id": "giardiniera",
+  "nome": "la giardiniera",
+  "slim": false
+ },
+ {
+  "id": "professore",
+  "nome": "il professore",
+  "slim": false
+ },
+ {
+  "id": "suora",
+  "nome": "la suora",
+  "slim": false
+ },
+ {
+  "id": "sposa",
+  "nome": "la sposa",
+  "slim": false
+ },
+ {
+  "id": "ballerina",
+  "nome": "la ballerina",
+  "slim": false
+ },
+ {
+  "id": "calciatore",
+  "nome": "il calciatore",
+  "slim": false
+ },
+ {
+  "id": "nuotatrice",
+  "nome": "la nuotatrice",
+  "slim": false
+ },
+ {
+  "id": "sciatore",
+  "nome": "lo sciatore",
+  "slim": false
+ },
+ {
+  "id": "ciclista",
+  "nome": "la ciclista",
+  "slim": false
+ },
+ {
+  "id": "metallaro",
+  "nome": "il metallaro",
+  "slim": false
+ },
+ {
+  "id": "punkettaro",
+  "nome": "il punkettaro",
+  "slim": false
+ },
+ {
+  "id": "hippie",
+  "nome": "la hippie",
+  "slim": false
+ },
+ {
+  "id": "turista",
+  "nome": "il turista",
+  "slim": false
+ },
+ {
+  "id": "pelliccia",
+  "nome": "la signora impellicciata",
+  "slim": false
+ },
+ {
+  "id": "portiere",
+  "nome": "il portiere d'albergo",
+  "slim": false
+ },
+ {
+  "id": "pigiama",
+  "nome": "la vicina assonnata",
+  "slim": false
+ },
+ {
+  "id": "accappatoio",
+  "nome": "l'uomo in accappatoio",
+  "slim": false
+ },
+ {
+  "id": "universitaria",
+  "nome": "l'universitaria",
+  "slim": false
+ },
+ {
+  "id": "bidella",
+  "nome": "la bidella",
+  "slim": false
+ },
+ {
+  "id": "corriere",
+  "nome": "il corriere",
+  "slim": false
+ },
+ {
+  "id": "clown",
+  "nome": "il pagliaccio",
+  "slim": false
+ },
+ {
+  "id": "mima",
+  "nome": "la mima",
+  "slim": false
+ },
+ {
+  "id": "lottatore",
+  "nome": "il lottatore mascherato",
+  "slim": false
+ },
+ {
+  "id": "goth",
+  "nome": "la ragazza gotica",
+  "slim": false
+ },
+ {
+  "id": "macellaio",
+  "nome": "il macellaio",
+  "slim": false
+ },
+ {
+  "id": "paziente",
+  "nome": "il paziente",
+  "slim": false
+ },
+ {
+  "id": "saldatrice",
+  "nome": "la saldatrice",
+  "slim": false
+ },
+ {
+  "id": "apicoltrice",
+  "nome": "l'apicoltrice",
+  "slim": false
+ },
+ {
+  "id": "monaco",
+  "nome": "il monaco",
+  "slim": false
+ },
+ {
+  "id": "becchino",
+  "nome": "il becchino",
+  "slim": false
+ },
+ {
+  "id": "felpa_viola",
+  "nome": "il gamer viola",
+  "slim": false
+ },
+ {
+  "id": "felpa_gatto",
+  "nome": "la ragazza gatto",
+  "slim": false
+ },
+ {
+  "id": "berretto_arancio",
+  "nome": "il rosso barbuto",
+  "slim": false
+ },
+ {
+  "id": "cappello_indietro",
+  "nome": "il biondino",
+  "slim": false
+ },
+ {
+  "id": "occhialoni",
+  "nome": "la ragazza occhialuta",
+  "slim": false
+ },
+ {
+  "id": "capelli_turchesi",
+  "nome": "la ragazza turchese",
+  "slim": false
+ },
+ {
+  "id": "camicia_quadri",
+  "nome": "lo skater",
+  "slim": false
+ },
+ {
+  "id": "giacca_college",
+  "nome": "lo studente",
+  "slim": false
+ },
+ {
+  "id": "tuta_retro",
+  "nome": "lo zio sportivo",
+  "slim": false
+ },
+ {
+  "id": "punk",
+  "nome": "il punk",
+  "slim": false
+ },
+ {
+  "id": "studentessa",
+  "nome": "la studentessa",
+  "slim": false
+ },
+ {
+  "id": "menta_fragola",
+  "nome": "menta e fragola",
+  "slim": false
+ },
+ {
+  "id": "spadaccino",
+  "nome": "lo spadaccino",
+  "slim": false
+ },
+ {
+  "id": "idol",
+  "nome": "la cantante pop",
+  "slim": false
+ },
+ {
+  "id": "cavaliere",
+  "nome": "il cavaliere",
+  "slim": false
+ },
+ {
+  "id": "re",
+  "nome": "re Baldassone",
+  "slim": false
+ },
+ {
+  "id": "principessa",
+  "nome": "la principessa",
+  "slim": false
+ },
+ {
+  "id": "mago",
+  "nome": "il mago",
+  "slim": false
+ },
+ {
+  "id": "arciera",
+  "nome": "l'arciera",
+  "slim": false
+ },
+ {
+  "id": "pirata",
+  "nome": "il pirata",
+  "slim": false
+ },
+ {
+  "id": "vichingo",
+  "nome": "il vichingo",
+  "slim": false
+ },
+ {
+  "id": "samurai",
+  "nome": "il samurai",
+  "slim": false
+ },
+ {
+  "id": "faraone",
+  "nome": "il faraone",
+  "slim": false
+ },
+ {
+  "id": "cowboy",
+  "nome": "il cowboy",
+  "slim": false
+ },
+ {
+  "id": "astronauta",
+  "nome": "l'astronauta",
+  "slim": false
+ },
+ {
+  "id": "palombaro",
+  "nome": "il palombaro",
+  "slim": false
+ },
+ {
+  "id": "scienziato",
+  "nome": "lo scienziato pazzo",
+  "slim": false
+ },
+ {
+  "id": "robot",
+  "nome": "il robottino",
+  "slim": false
+ },
+ {
+  "id": "supereroe",
+  "nome": "Capitan Cometa",
+  "slim": false
+ },
+ {
+  "id": "alieno",
+  "nome": "l'alieno simpatico",
+  "slim": false
+ },
+ {
+  "id": "dinosauro",
+  "nome": "il dinosauro",
+  "slim": false
+ },
+ {
+  "id": "squalo",
+  "nome": "lo squalo",
+  "slim": false
+ },
+ {
+  "id": "panda",
+  "nome": "il panda",
+  "slim": false
+ },
+ {
+  "id": "ape",
+  "nome": "l'ape",
+  "slim": false
+ },
+ {
+  "id": "unicorno",
+  "nome": "l'unicorno",
+  "slim": false
+ },
+ {
+  "id": "volpe",
+  "nome": "la volpe",
+  "slim": false
+ },
+ {
+  "id": "banana",
+  "nome": "la banana",
+  "slim": false
+ },
+ {
+  "id": "anguria",
+  "nome": "l'anguria",
+  "slim": false
+ },
+ {
+  "id": "pizza",
+  "nome": "la pizza",
+  "slim": false
+ },
+ {
+  "id": "avocado",
+  "nome": "l'avocado",
+  "slim": false
+ },
+ {
+  "id": "ananas",
+  "nome": "l'ananas",
+  "slim": false
+ },
+ {
+  "id": "patatine",
+  "nome": "le patatine",
+  "slim": false
+ },
+ {
+  "id": "pupazzo_neve",
+  "nome": "l'omino di neve",
+  "slim": false
+ },
+ {
+  "id": "mummia",
+  "nome": "la mummia",
+  "slim": false
+ },
+ {
+  "id": "fantasma",
+  "nome": "il fantasma",
+  "slim": false
+ },
+ {
+  "id": "wgf_alexnauts",
+  "nome": "alexnauts",
+  "slim": false
+ },
+ {
+  "id": "wgf_cicotobbiwgf",
+  "nome": "cicotobbiwgf",
+  "slim": false
+ },
+ {
+  "id": "wgf_lyonwgf",
+  "nome": "lyonwgf",
+  "slim": false
+ },
+ {
+  "id": "wgf_metalmavio",
+  "nome": "metalmavio",
+  "slim": false
+ },
+ {
+  "id": "wgf_nameless24",
+  "nome": "nameless24",
+  "slim": false
+ },
+ {
+  "id": "wgf_piace",
+  "nome": "piace",
+  "slim": false
+ },
+ {
+  "id": "wgf_piadinacalda",
+  "nome": "piadinacalda",
+  "slim": false
+ },
+ {
+  "id": "wgf_spinawgf",
+  "nome": "spinawgf",
+  "slim": true
+ },
+ {
+  "id": "wgf_strecatto",
+  "nome": "strecatto",
+  "slim": false
+ },
+ {
+  "id": "wgf_thebadgeorge",
+  "nome": "thebadgeorge",
+  "slim": false
+ }
+]
